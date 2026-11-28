@@ -3,7 +3,7 @@
    Statuts : etabli · probable · debattu · speculatif. */
 window.MODULES = window.MODULES || [];
 window.MODULES.push({
-  id:'quantique', num:'1', court:'Quantique', titre:'Physique quantique',
+  id:'quantique', num:'1', ray:'fond', court:'Quantique', titre:'Physique quantique', sc:'#0B1B33', ac:'#2EE0CF', prep:'de Planck aux ordinateurs',
   couv:{kick:'Module 1 · Physique quantique', t1:'Avant la mesure,', t2:'où est la particule ?',
     lead:"De Planck aux ordinateurs quantiques : ce que la théorie la mieux vérifiée de la physique dit du réel, comment on le sait, et ce qui reste ouvert."},
   lead:"Le module suit l'histoire du problème : la naissance des quanta, les ondes de matière, le formalisme, l'intrication, puis les interprétations et les technologies. Chaque chapitre distingue ce qui est établi, probable, débattu ou spéculatif.",
@@ -1046,7 +1046,20 @@ window.MODULES.push({
 
 /* modules à venir : couvertures du kiosque */
 window.UPCOMING = [
-  {id:'cosmo',court:'Cosmologie',t:"L'univers a-t-il un âge ?",k:'Module 2 · à venir',sc:'#140A2E',ac:'#B794FF'},
-  {id:'vivant',court:'Évolution',t:'Ce que Darwin ne savait pas',k:'Module 3 · à venir',sc:'#062A1F',ac:'#3EE08F'},
-  {id:'climat',court:'Climat',t:'Le carbone, le temps et nous',k:'Module 4 · à venir',sc:'#2A1206',ac:'#FF7A2F'}
+  {id:'relat',ray:'fond',court:'Espace, temps, gravitation',t:"Qu'est-ce que l'espace et le temps ?",k:'Module 3 · à venir',sc:'#170C2C',ac:'#B794FF'},
+  {id:'maths',ray:'fond',court:'Mathématiques',t:'Pourquoi les mathématiques décrivent-elles le monde ?',k:'Module 4 · à venir',sc:'#2A0E22',ac:'#FF7AC6'},
+  {id:'chimie',ray:'fond',court:'Chimie',t:"Comment les atomes s'assemblent-ils ?",k:'Module 5 · à venir',sc:'#0F2410',ac:'#B6F04A'},
+  {id:'cellule',ray:'fond',court:'Le vivant',t:"Qu'est-ce qu'être vivant ?",k:'Module 6 · à venir',sc:'#2A0A0F',ac:'#FF6B7A'},
+  {id:'evolution',ray:'fond',court:'Évolution',t:'Comment naît la diversité du vivant ?',k:'Module 7 · à venir',sc:'#062A1F',ac:'#3EE08F'},
+  {id:'terre',ray:'fond',court:'La Terre',t:'Comment une planète se transforme-t-elle ?',k:'Module 8 · à venir',sc:'#2A1206',ac:'#FF7A2F'},
+  {id:'ecologie',ray:'fond',court:'Écologie et climat',t:'Comment le vivant et son milieu se règlent-ils ?',k:'Module 9 · à venir',sc:'#0A2030',ac:'#4FA8FF'},
+  {id:'neuro',ray:'fond',court:'Neurosciences',t:'Comment le cerveau produit-il la pensée ?',k:'Module 10 · à venir',sc:'#2B1A10',ac:'#FFB08A'},
+  {id:'gq-age',ray:'gq',court:'Quantique, astrophysique, relativité',t:"L'univers a-t-il un âge ?",k:'Grande question · à venir',sc:'#140A2E',ac:'#B794FF'},
+  {id:'gq-continents',ray:'gq',court:'La Terre, physique',t:'Les continents bougent-ils ?',k:'Grande question · à venir',sc:'#2A1206',ac:'#FF7A2F'},
+  {id:'gq-vie',ray:'gq',court:'Chimie, vivant, la Terre',t:"D'où vient la vie ?",k:'Grande question · à venir',sc:'#062A1F',ac:'#3EE08F'},
+  {id:'gq-seuls',ray:'gq',court:'Astrophysique, vivant',t:"Sommes-nous seuls dans l'univers ?",k:'Grande question · à venir',sc:'#1E1505',ac:'#FFC94A'},
+  {id:'gq-hasard',ray:'gq',court:'Quantique, mathématiques',t:'Le hasard existe-t-il ?',k:'Grande question · à venir',sc:'#0B1B33',ac:'#2EE0CF'},
+  {id:'gq-maths',ray:'gq',court:'Mathématiques, physique',t:'Les mathématiques sont-elles inventées ou découvertes ?',k:'Grande question · à venir',sc:'#2A0E22',ac:'#FF7AC6'},
+  {id:'gq-climat',ray:'gq',court:'Écologie et climat, la Terre',t:'Le climat peut-il basculer ?',k:'Grande question · à venir',sc:'#0A2030',ac:'#4FA8FF'},
+  {id:'gq-conscience',ray:'gq',court:'Neurosciences, vivant',t:"La conscience peut-elle s'expliquer ?",k:'Grande question · à venir',sc:'#2B1A10',ac:'#FFB08A'}
 ];

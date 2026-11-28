@@ -54,11 +54,13 @@ window.__syncStart=startSync;window.__syncStop=()=>{SYNC.base=null;setStatus('lo
 
 /* ---------- navigation latérale ---------- */
 let CUR=MODS[0]?MODS[0].id:'';
+const UPC=()=>(window.UPCOMING||[]).filter(u=>!MODS.some(m=>m.id===u.id));
+const FEAT=()=>MODS.find(m=>m.une)||MODS[MODS.length-1];
 function renderSide(r){
   const m=modById(CUR)||MODS[0];const done=m.chapitres.filter(c=>!c.soon&&state.chap.has(c.id)).length,tot=m.chapitres.filter(c=>!c.soon).length;
   $('#sideBody').innerHTML=`
-  <div class="sgrp-t">Module en cours</div>
-  <a class="mtab ${r===m.id?'on':''}" href="#${m.id}"><span class="dot" style="background:var(--acc)"></span>${esc(m.num)} · ${esc(m.titre)}</a>
+  <div class="sgrp-t">Savoirs fondamentaux</div>
+  ${MODS.map(x=>`<a class="mtab ${x.id===m.id?'on':''}" href="#${x.id}"><span class="dot" style="background:${x.ac}"></span>${esc(x.num)} · ${esc(x.titre)}</a>`).join('')}
   <div class="progress"><div class="pbar"><span style="width:${tot?Math.round(100*done/tot):0}%"></span></div><div class="ptext">${done} / ${tot} chapitre${tot>1?'s':''} maîtrisé${done>1?'s':''} · ${m.chapitres.length-tot} en préparation</div></div>
   ${Object.keys(m.parts).map(p=>`<div class="sgrp-t">${esc(m.parts[p])}</div>${m.chapitres.filter(c=>String(c.p)===p).map(c=>`<a href="#${c.id}" class="${r===c.id?'on':''} ${c.soon?'soon':''}"><span class="n">${esc(c.num)}</span>${esc(ft(c))}${state.chap.has(c.id)?' ✓':''}</a>`).join('')}`).join('')}
   <div class="sgrp-t">Partout</div>
@@ -66,8 +68,8 @@ function renderSide(r){
   <a href="#glossaire" class="${r==='glossaire'?'on':''}">Glossaire</a>
   <a href="#sources" class="${r==='sources'?'on':''}">Sources</a>
   <a href="#methode" class="${r==='methode'?'on':''}">Comment lire ce site</a>
-  <div class="sgrp-t">Modules à venir</div>
-  ${(window.UPCOMING||[]).map(u=>`<a class="mtab soon" href="#home"><span class="dot" style="background:${u.ac}"></span>${esc(u.court)}</a>`).join('')}
+  ${UPC().length?'<div class="sgrp-t">Fondamentaux à venir</div>':''}
+  ${UPC().filter(u=>u.ray!=='gq').map(u=>`<a class="mtab soon" href="#home"><span class="dot" style="background:${u.ac}"></span>${esc(u.court)}</a>`).join('')}
   <div id="syncPill" class="sync">Sauvegarde sur cet appareil</div>`;
   if(window.SUPA_SYNC){const p=$('#syncPill');p.classList.add('clickable');p.addEventListener('click',()=>window.SUPA_SYNC.open());}
 }
@@ -75,9 +77,9 @@ function renderSide(r){
 /* ---------- vues ---------- */
 function cover(m){
   const ch=m.chapitres.filter(c=>!c.soon), a=ACTU.filter(x=>x.mod===m.id)[0];
-  const tz=[...ch.map(c=>({k:c.num+' · '+ft(c),h:'#'+c.id,s:c.accroche.split('.')[0]})),...(a?[{k:'Actu',h:'#actu',s:a.titre,box:1}]:[]),{k:'En préparation',h:'#'+m.id,s:`${m.chapitres.length-ch.length} chapitres, de Planck aux ordinateurs`}].slice(0,4);
+  const tz=[...ch.map(c=>({k:c.num+' · '+ft(c),h:'#'+c.id,s:c.accroche.split('.')[0]})),...(a?[{k:'Actu',h:'#actu',s:a.titre,box:1}]:[]),...(m.chapitres.length>ch.length?[{k:'En préparation',h:'#'+m.id,s:`${m.chapitres.length-ch.length} chapitres${m.prep?', '+m.prep:''}`}]:[])].slice(0,4);
   return `<section class="cover" aria-label="Couverture du module">${SC.cover(m.id,COVS)}
-  <div class="ctop"><div class="issue">${MARK}aleph<small>culture scientifique · ordres de grandeur · module ${esc(m.num)}</small></div><span class="badge">Nouveau module</span></div>
+  <div class="ctop"><div class="issue">${MARK}aleph<small>culture scientifique · ordres de grandeur · module ${esc(m.num)}</small></div>${m===FEAT()?'<span class="badge">Nouveau module</span>':''}</div>
   <div class="cbot"><div class="ckick">${esc(m.couv.kick)}</div><h1>${esc(m.couv.t1)}<em>${esc(m.couv.t2)}</em></h1><p class="clead">${esc(m.couv.lead)}</p>
   <div class="cta"><a class="btn acc" href="#${ch[0]?ch[0].id:m.id}">Commencer : ${esc(ch[0]?ch[0].num:'')}</a><a class="btn ghost-w" href="#${m.id}">Sommaire</a></div></div>
   <div class="teasers">${tz.map(t=>`<a class="tz" href="${t.h}"><b class="${t.box?'box':''}">${esc(t.k)}</b><span>${esc(t.s)}</span></a>`).join('')}</div></section>`;
@@ -90,14 +92,15 @@ function actuCard(x){const ch=x.ch&&chapById(x.ch);
   ${ch?`<a class="lk" href="#${ch.id}">→ Dans le module : ${esc(ch.num)} ${esc(ft(ch))}${ch.soon?' (en préparation)':''}</a>`:''}
   <div class="src">Sources : ${x.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(' · ')}</div></div></article>`;}
 function viewHome(){
-  const m=MODS[0];
+  const m=FEAT();CUR=m.id;document.body.dataset.mod=m.id;
   return `${cover(m)}
   <div class="hstrip" style="margin-top:34px"><h2 style="margin:0">Cette semaine</h2><a class="btn ghost" href="#actu">Toute l'actualité</a></div>
   <p class="note" style="margin-top:8px">Veille mise à jour chaque semaine à partir de sources primaires et institutionnelles · dernière mise à jour le ${esc(fdate(window.ACTU_MAJ||''))}</p>
   <div class="actus">${ACTU.slice(0,3).map(actuCard).join('')}</div>
-  <h2>Le kiosque</h2><p class="lead" style="font-size:18px">Un module par grande question. Chacun a sa couleur, sa couverture et ses dossiers illustrés.</p>
-  <div class="kiosk"><a class="issuecard" href="#${m.id}" style="--sc:#0B1B33;--ac:#2EE0CF">${SC.issue(m.id,'#0B1B33','#2EE0CF')}<span class="tag">En cours</span><span class="ik">Module ${esc(m.num)}</span><span class="it">${esc(m.titre)}</span><span class="im">${m.chapitres.filter(c=>!c.soon).length} chapitres rédigés sur ${m.chapitres.length}</span></a>
-  ${(window.UPCOMING||[]).map(u=>`<div class="issuecard soon" style="--sc:${u.sc};--ac:${u.ac}">${SC.issue(u.id,u.sc,u.ac)}<span class="ik">${esc(u.k)}</span><span class="it">${esc(u.t)}</span><span class="im">${esc(u.court)}</span></div>`).join('')}</div>
+  <h2>Le kiosque</h2><p class="lead" style="font-size:18px">Deux rayons. Les savoirs fondamentaux posent les bases de chaque grande science, autour de sa question fondatrice ; les grandes questions mobilisent ces bases pour explorer un débat scientifique d'hier ou d'aujourd'hui.</p>
+  ${[['fond','Savoirs fondamentaux','Un cours général par science, dans l’ordre où les notions s’appuient les unes sur les autres.'],['gq','Grandes questions','Des dossiers transversaux, ouverts une fois leurs fondamentaux en ligne.']].map(([ray,h,p])=>{const ms=MODS.filter(x=>(x.ray||'fond')===ray),us=UPC().filter(u=>(u.ray||'fond')===ray);if(!ms.length&&!us.length)return '';return `<h3 class="rayon">${h}</h3><p class="note" style="margin-top:4px">${p}</p>
+  <div class="kiosk">${ms.map(x=>{const n=x.chapitres.filter(c=>!c.soon).length,tot=x.chapitres.length;return `<a class="issuecard" href="#${x.id}" style="--sc:${x.sc};--ac:${x.ac}">${SC.issue(x.id,x.sc,x.ac)}<span class="tag">${n<tot?'En cours':'Complet'}</span><span class="ik">${ray==='gq'?'Grande question':'Module '+esc(x.num)}</span><span class="it">${esc(x.titre)}</span><span class="im">${n<tot?`${n} chapitre${n>1?'s':''} rédigé${n>1?'s':''} sur ${tot}`:`${tot} chapitres`}</span></a>`;}).join('')}
+  ${us.map(u=>`<div class="issuecard soon" style="--sc:${u.sc};--ac:${u.ac}">${SC.issue(u.id,u.sc,u.ac)}<span class="ik">${esc(u.k)}</span><span class="it">${esc(ray==='gq'?u.t:u.court)}</span><span class="im">${ray==='gq'?'Mobilise : '+esc(u.court):esc(u.t)}</span></div>`).join('')}</div>`;}).join('')}
   <h2>Comment lire</h2><div class="legend">${Object.keys(ST).map(s=>stTag(s)+' '+({etabli:'confirmé par des expériences indépendantes',probable:'fortement soutenu, pas encore consolidé',debattu:'les spécialistes ne sont pas d\'accord',speculatif:'hypothèse sans confirmation'}[s])).map(x=>`<span>${x}</span>`).join('')}</div>`;
 }
 function viewModule(m){
