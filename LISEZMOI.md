@@ -4,11 +4,13 @@ Plateforme de culture scientifique rigoureuse et illustrée. Module 1 : physique
 
 Site statique, sans étape de compilation : HTML, CSS et JavaScript purs.
 
-## Mise en ligne sur Cloudflare Pages
+## Mise en ligne sur Cloudflare
 
-1. Cloudflare → Workers & Pages → Create → Pages → **Connect to Git**, puis choisir le dépôt `adelysekt/Aleph`.
-2. Réglages de build : *Framework preset* : **None** ; *Build command* : laisser vide ; *Build output directory* : `/`.
-3. Save and Deploy. Chaque nouveau commit sur `main` redéploie le site automatiquement.
+Le site est déployé comme un Worker à fichiers statiques (`wrangler.jsonc`), relié au dépôt GitHub : chaque commit sur `main` le redéploie.
+
+- Adresse : `https://aleph.<ton-sous-domaine>.workers.dev`, visible dans Workers & Pages → aleph → Settings → Domains & Routes.
+- Commande de déploiement (réglée par Cloudflare) : `npx wrangler deploy` ; pas de commande de build.
+- `.assetsignore` exclut du site les fichiers qui ne doivent pas être publiés (SQL, notes).
 
 ## Synchronisation entre appareils (facultative)
 
