@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleph</title>
+<script>try{var m=JSON.parse(localStorage.getItem("ordresG:mode")||"null");if(m&&m!=="auto")document.documentElement.dataset.mode=m;}catch(e){}</script>
+<meta name="theme-color" content="#0B1B33">
+<meta name="description" content="Aleph : culture scientifique rigoureuse et illustrée. Module 1 : physique quantique.">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Anybody:wdth,wght@50..100,700..900&family=Archivo+Black&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mod="quantique">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar">
+ <button id="menuBtn" class="tbtn" type="button" aria-label="Ouvrir le sommaire" aria-expanded="false">☰</button>
+ <a class="logo" href="#home" aria-label="Aleph, accueil"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="var(--acc)"/><g fill="none" stroke="var(--on-acc)" stroke-width="3.4" stroke-linecap="round"><path d="M6.5 5.5 L21.5 22.5" stroke-width="4.4"/><path d="M13.6 11.6 L19.2 10.4 L19.8 4.8" stroke-linejoin="round"/><path d="M14.4 16.6 L9.4 17.6 L8.6 22.8 L5.2 22.8" stroke-linejoin="round"/></g></svg><span>aleph</span></a>
+ <span class="sp"></span>
+ <button id="modeBtn" class="tbtn" type="button" aria-label="Changer le thème">◐ <span id="modeLbl">Auto</span></button>
+</header>
+<div class="layout">
+ <nav id="sidebar" class="sidebar" aria-label="Sommaire"><div id="sideBody"></div></nav>
+ <div id="scrim" class="scrim" aria-hidden="true"></div>
+ <main id="main" tabindex="-1"></main>
+</div>
+<script src="config.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/mod-quantique.js"></script>
+<script src="js/actu.js"></script>
+<script src="js/schemas.js"></script>
+<script src="js/schemas-p1.js"></script>
+<script src="js/schemas-p23.js"></script>
+<script src="js/schemas-p4.js"></script>
+<script src="js/schemas-p5.js"></script>
+<script src="js/schemas-p6.js"></script>
+<script src="js/sims.js"></script>
+<script src="js/sims-p1.js"></script>
+<script src="js/sims-p23.js"></script>
+<script src="js/sims-p4.js"></script>
+<script src="js/sims-p5.js"></script>
+<script src="js/sims-p6.js"></script>
+<script src="js/app.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
