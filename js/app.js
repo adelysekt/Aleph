@@ -80,7 +80,7 @@ function cover(m){
   const ch=m.chapitres.filter(c=>!c.soon), a=ACTU.filter(x=>x.mod===m.id)[0];
   const tz=[...ch.map(c=>({k:c.num+' · '+ft(c),h:'#'+c.id,s:c.accroche.split('.')[0]})),...(a?[{k:'Actu',h:'#actu',s:a.titre,box:1}]:[]),...(m.chapitres.length>ch.length?[{k:'En préparation',h:'#'+m.id,s:`${m.chapitres.length-ch.length} chapitres${m.prep?', '+m.prep:''}`}]:[])].slice(0,4);
   return `<section class="cover" aria-label="Couverture du module">${SC.cover(m.id,COVS)}
-  <div class="ctop"><div class="issue">${MARK}aleph<small>culture scientifique · ordres de grandeur · module ${esc(m.num)}</small></div>${m===FEAT()?'<span class="badge">Nouveau module</span>':''}</div>
+  <div class="ctop"><div class="issue">${MARK}Aleph<small>culture scientifique · ordres de grandeur · module ${esc(m.num)}</small></div>${m===FEAT()?'<span class="badge">Nouveau module</span>':''}</div>
   <div class="cbot"><div class="ckick">${esc(m.couv.kick)}</div><h1>${esc(m.couv.t1)}<em>${esc(m.couv.t2)}</em></h1><p class="clead">${esc(m.couv.lead)}</p>
   <div class="cta"><a class="btn acc" href="#${ch[0]?ch[0].id:m.id}">Commencer : ${esc(ch[0]?ch[0].num:'')}</a><a class="btn ghost-w" href="#${m.id}">Sommaire</a></div></div>
   <div class="teasers">${tz.map(t=>`<a class="tz" href="${t.h}"><b class="${t.box?'box':''}">${esc(t.k)}</b><span>${esc(t.s)}</span></a>`).join('')}</div></section>`;
@@ -107,7 +107,7 @@ function viewHome(){
     ...(a0?[{k:'Cette semaine',h:'#actu',s:a0.titre,box:1}]:[]),
     ...(nxt?[{k:'Bientôt',h:'#'+m.id,s:`${nxt.num} · ${ft(nxt)}`}]:[])];
   return `<section class="cover" aria-label="Accueil">${SC.cover('home',COVS)}
-  <div class="ctop"><div class="issue">${MARK}aleph<small>culture scientifique · ordres de grandeur</small></div></div>
+  <div class="ctop"><div class="issue">${MARK}Aleph<small>culture scientifique · ordres de grandeur</small></div></div>
   <div class="cbot"><div class="ckick">${MODS.length} modules en ligne · ${nCh} chapitres · ${nGq} grandes questions en préparation</div><h1>Comprendre les sciences<em>de leurs bases à leurs grandes questions</em></h1>
   <p class="clead">Des cours fondamentaux, de la physique quantique aux neurosciences, puis des dossiers sur les débats qui animent la recherche. Chaque affirmation dit d'où elle vient et à quel point elle est sûre.</p>
   <div class="cta"><a class="btn acc" href="${last?'#'+last.id:'#kiosque'}">${last?'Reprendre : '+esc(last.num):'Voir le kiosque'}</a><a class="btn ghost-w" href="#${m.id}">À la une : ${esc(m.court)}</a></div></div>
