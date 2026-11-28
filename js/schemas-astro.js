@@ -102,4 +102,101 @@ Object.assign(META,{
  'as1-ladder':{k:'Échelle',t:'Une échelle à cinq barreaux',c:"Aucune méthode ne couvre seule toutes les distances. Chaque technique sert à étalonner la suivante, plus puissante mais moins directe. Une erreur sur un barreau se propage à tous ceux du dessus.",s:"Synthèse de la plateforme ; portées indicatives"},
  'as1-candle':{k:'Principe',t:'La chandelle standard',c:"Une lampe deux fois plus loin paraît quatre fois moins brillante. Si l'on connaît la puissance réelle d'une source, son éclat apparent suffit à calculer sa distance.",s:"Loi en inverse du carré de la distance"}
 });
+
+/* ---------- 1.2 La lumière décomposée ---------- */
+/* couleur approximative d'une longueur d'onde visible (nm) */
+const wl=l=>{let r=0,g=0,b=0;if(l<440){r=-(l-440)/60;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=-(l-510)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=-(l-645)/65;}else{r=1;}
+  const f=l<420?.3+.7*(l-380)/40:l>680?.3+.7*(720-l)/40:1;const c=v=>Math.round(255*Math.pow(Math.max(0,Math.min(1,v*f)),.8));return `rgb(${c(r)},${c(g)},${c(b)})`;};
+/* bande de spectre entre x0 et x1, de 390 à 700 nm ; lines = [[nm, épaisseur, couleur]] */
+const band=(id,x0,y0,w,h,lines,mode)=>{const X=l=>x0+(l-390)/(700-390)*w;let g='';
+  if(mode==='emit'){g+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#05060A"/>`;lines.forEach(([l,t])=>{g+=`<rect x="${f1(X(l)-t/2)}" y="${y0}" width="${t}" height="${h}" fill="${wl(l)}"/>`;});}
+  else{let st='';for(let l=390;l<=700;l+=10)st+=`<stop offset="${f1((l-390)/310)}" stop-color="${wl(l)}"/>`;g+=`<defs><linearGradient id="${id}">${st}</linearGradient></defs><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="url(#${id})"/>`;
+    if(mode==='abs')lines.forEach(([l,t])=>{g+=`<rect x="${f1(X(l)-t/2)}" y="${y0}" width="${t}" height="${h}" fill="#05060A"/>`;});}
+  return g;};
+const NM=(x0,w,l)=>x0+(l-390)/310*w;
+const HL=[[656.3,3],[486.1,3],[434.0,2.5],[410.2,2]],NA=[[589.0,2],[589.6,2]],HE=[[587.6,3],[667.8,2],[501.6,2],[447.1,2.5],[492.2,1.5]];
+
+SC.scenes.as2=(r,W,Hh)=>{let g='';
+  /* un spectre-étalon : bande étalée sur toute la largeur, traversée de raies sombres */
+  const y0=150,h=70,x0=430,w=740,X=l=>x0+(l-390)/310*w;let st='';for(let l=390;l<=700;l+=10)st+=`<stop offset="${f1((l-390)/310)}" stop-color="${wl(l)}"/>`;
+  g+=`<defs><linearGradient id="as2sc">${st}</linearGradient></defs><rect class="pop" x="${x0}" y="${y0}" width="${w}" height="${h}" fill="url(#as2sc)" opacity=".95"/>`;
+  const L=[[656.3,4],[589.0,3],[589.6,3],[527,2.5],[517.3,2.5],[486.1,4],[430.8,2.5],[434,2],[410.2,2]];
+  for(let i=0;i<60;i++){const l=392+r()*306;g+=`<rect x="${f1(X(l))}" y="${y0}" width="${f1(.6+r()*1.2)}" height="${h}" fill="#05060A" opacity="${f1(.3+r()*.5)}"/>`;}
+  L.forEach(([l,t],i)=>{g+=`<rect class="pop" style="animation-delay:${(.6+i*.08).toFixed(2)}s" x="${f1(X(l)-t/2)}" y="${y0-8}" width="${t}" height="${h+16}" fill="#05060A"/>`;});
+  /* repères des lettres de Fraunhofer */
+  [[656.3,'C'],[589.3,'D'],[486.1,'F']].forEach(([l,k])=>{g+=`<line x1="${f1(X(l))}" y1="${y0+h+14}" x2="${f1(X(l))}" y2="${y0+h+34}" stroke="#fff" opacity=".7"/><text x="${f1(X(l))}" y="${y0+h+56}" font-size="22" font-weight="700" text-anchor="middle" fill="#fff" opacity=".85">${k}</text>`;});
+  /* graduations */
+  for(let l=400;l<=700;l+=20)g+=`<line x1="${f1(X(l))}" y1="${y0-22}" x2="${f1(X(l))}" y2="${y0-(l%100?14:4)}" stroke="#fff" opacity=".5"/>`;
+  return g;};
+
+FIG['as2-prism']=n=>{
+  const W=n?360:900,Hh=n?470:350;let g='';
+  const x0=n?20:60,w=n?320:780,y0=n?150:120,h=n?60:70;
+  const FL=[[656.3,'C','hydrogène'],[589.3,'D','sodium'],[527.0,'E','fer'],[517.3,'b','magnésium'],[486.1,'F','hydrogène'],[430.8,'G','fer, calcium']];
+  g+=T(x0,y0-58,n?'Spectre du Soleil, du violet au rouge':'Spectre du Soleil, du violet au rouge (de 390 à 700 nanomètres)','font-size="13" fill="var(--ink3)"');
+  g+=band('as2pr',x0,y0,w,h,FL.map(f=>[f[0],f[1]==='D'?4:2.5]),'abs');
+  for(let i=0;i<34;i++){const l=395+((i*37)%300);g+=`<rect x="${f1(NM(x0,w,l))}" y="${y0}" width="1" height="${h}" fill="#05060A" opacity=".5"/>`;}
+  FL.forEach(([l,k,e],i)=>{const x=NM(x0,w,l),up=i%2===0;
+    g+=`<line x1="${f1(x)}" y1="${up?y0-8:y0+h+8}" x2="${f1(x)}" y2="${up?y0-26:y0+h+26}" stroke="var(--ink3)"/>`+T(f1(x),up?y0-32:y0+h+42,k,'font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)"');});
+  [400,500,600,700].forEach(l=>{g+=T(f1(NM(x0,w,Math.min(l,698))),y0+h+(n?78:84),l+' nm','font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  const ly=n?y0+h+112:y0+h+118;
+  if(!n){g+=lab(x0,ly,'Les raies de Fraunhofer (1814)')+small(x0,ly+22,'C et F : hydrogène · D : sodium · E : fer · b : magnésium · G : fer et calcium.')+small(x0,ly+44,'Chaque raie sombre est une couleur absente : de la lumière absorbée par les atomes de l\'atmosphère solaire.');}
+  else{g+=lab(0,ly,'Raies de Fraunhofer (1814)')+small(0,ly+22,'C, F : hydrogène · D : sodium')+small(0,ly+40,'E : fer · b : magnésium')+small(0,ly+58,'G : fer et calcium')+small(0,ly+90,'Chaque raie sombre est une couleur')+small(0,ly+108,'absorbée par les atomes de')+small(0,ly+126,'l\'atmosphère du Soleil.');}
+  return svg(W,Hh,"Spectre du Soleil traversé de raies sombres, désignées par des lettres depuis Fraunhofer",g);};
+
+FIG['as2-kirchhoff']=n=>{
+  const W=n?360:900,Hh=n?610:340;let g='';
+  const rows=[['Corps chaud et dense','spectre continu','cont',[]],['Gaz chaud et peu dense','raies brillantes (émission)','emit',HL],['Gaz froid devant une source chaude','raies sombres (absorption)','abs',HL]];
+  rows.forEach(([t,sub,mode,ls],i)=>{const yb=n?18+i*190:30+i*98;
+    const sx=n?40:60,sy=n?yb+52:yb+38;
+    if(i!==1)g+=`<circle cx="${sx}" cy="${sy}" r="20" fill="#FFB347"/>`;
+    else g+=`<ellipse cx="${sx}" cy="${sy}" rx="26" ry="18" fill="none" stroke="var(--acc-ink)" stroke-width="2" stroke-dasharray="3 3"/><ellipse cx="${sx}" cy="${sy}" rx="18" ry="11" fill="var(--acc)" opacity=".5"/>`;
+    if(i===2)g+=`<ellipse cx="${sx+50}" cy="${sy}" rx="16" ry="26" fill="var(--bg2)" stroke="var(--ink3)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+    const ax=i===2?sx+72:sx+32,bx=n?ax+40:230,bw=n?W-bx-6:380,by=sy-18;
+    g+=`<line x1="${ax}" y1="${sy}" x2="${bx-14}" y2="${sy}" stroke="var(--ink3)" stroke-width="1.5"/><path d="M${bx-14} ${sy-5} L${bx-6} ${sy} L${bx-14} ${sy+5}Z" fill="var(--ink3)"/>`;
+    g+=band('as2k'+i,bx,by,bw,36,ls,mode);
+    if(!n){g+=T(bx,by-10,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(bx+bw+16,sy+5,sub);}
+    else{g+=T(0,yb,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(bx,by+58,sub);}
+  });
+  g+=small(n?0:20,Hh-6,n?'Mêmes couleurs en émission et en absorption.':'Lois de Kirchhoff (1859-1860), ici avec l\'hydrogène : les raies sombres tombent exactement aux couleurs des raies brillantes.');
+  return svg(W,Hh,"Les trois lois de Kirchhoff : spectre continu, raies d'émission, raies d'absorption",g);};
+
+FIG['as2-barcode']=n=>{
+  const W=n?360:900,Hh=n?410:350;let g='';
+  const x0=n?20:150,w=n?320:600,bh=n?30:34;
+  const rows=[['Hydrogène','emit',HL],['Sodium','emit',NA],['Hélium','emit',HE],['Soleil','abs',[...HL,...NA,[527,2],[517.3,2],[430.8,2]]]];
+  rows.forEach(([t,mode,ls],i)=>{const y=(n?40:36)+i*(n?78:62)+(i===3?(n?16:14):0);
+    g+=band('as2b'+i,x0,y,w,bh,ls,mode);
+    g+=n?T(x0,y-8,t,'font-size="13" font-weight="700" fill="var(--ink)"'):T(x0-14,y+bh/2+5,t,'font-size="14" font-weight="700" text-anchor="end" fill="var(--ink)"');});
+  const yS=(n?40:36)+3*(n?78:62)+(n?16:14);
+  [...HL,...NA].forEach(([l])=>{const x=NM(x0,w,l);g+=`<line x1="${f1(x)}" y1="${n?40:36}" x2="${f1(x)}" y2="${yS}" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="2 4"/>`;});
+  const ly=yS+bh+(n?36:40);
+  if(!n){g+=lab(x0,ly,'Chaque élément a sa signature')+small(x0,ly+22,'On retrouve dans le Soleil les raies de l\'hydrogène et du sodium. La raie jaune de l\'hélium')+small(x0,ly+42,'(587,6 nm), vue en 1868 dans une éclipse, n\'appartenait à aucun élément connu sur Terre.');}
+  else{g+=lab(0,ly,'Chaque élément a sa signature')+small(0,ly+22,'Les raies de l\'hydrogène et du sodium')+small(0,ly+40,'se retrouvent dans le Soleil. L\'hélium')+small(0,ly+58,'fut d\'abord vu dans le Soleil (1868).');}
+  return svg(W,Hh,"Signatures spectrales de l'hydrogène, du sodium et de l'hélium comparées au spectre du Soleil",g);};
+
+FIG['as2-sequence']=n=>{
+  const W=n?360:900,Hh=n?470:360;let g='';
+  const C=[['O','> 30 000','#9DB4FF'],['B','10 000-30 000','#AABFFF'],['A','7 500-10 000','#CAD8FF'],['F','6 000-7 500','#F8F7FF'],['G','5 200-6 000','#FFF4E8'],['K','3 700-5 200','#FFD2A1'],['M','2 400-3 700','#FFB56C']];
+  const L=n?36:70,R=n?W-16:600,top=n?40:40,B=n?250:230,step=(R-L)/6;
+  g+=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)"/>`;
+  C.forEach(([k,t,c],i)=>{const x=L+i*step;g+=`<circle cx="${f1(x)}" cy="${B+28}" r="${n?11:14}" fill="${c}" stroke="var(--ink3)"/>`+T(f1(x),B+(n?60:64),k,'font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+    if(!n)g+=T(f1(x),B+82,t,'font-size="11" text-anchor="middle" fill="var(--ink3)"');});
+  /* force des raies (allure qualitative) */
+  const curve=(pk,wd,col,lbl,dy)=>{let d='';for(let i=0;i<=60;i++){const u=i/60*6,v=Math.exp(-((u-pk)**2)/(2*wd*wd));d+=(i?' L':'M')+f1(L+u*step)+' '+f1(B-8-v*(B-top-20));}
+    const xl=L+pk*step;return `<path class="dr" d="${d}" fill="none" stroke="${col}" stroke-width="3"/>`+T(f1(xl),f1(top+dy),lbl,`font-size="12.5" font-weight="700" text-anchor="middle" fill="${col}"`);};
+  g+=curve(2,.8,'var(--acc-ink)','hydrogène',4)+curve(4.3,.7,'var(--acc2-ink)','calcium ionisé',4)+curve(6,.5,'var(--ink2)','',24)+T(f1(R-(n?30:40)),f1(top+(n?60:70)),'molécules','font-size="12.5" font-weight="700" text-anchor="end" fill="var(--ink2)"');
+  g+=T(L-6,top-16,'force des raies','font-size="12" fill="var(--ink3)"');
+  if(!n){g+=T((L+R)/2,B+104,'température de surface (kelvins), de la plus chaude à la plus froide','font-size="12" text-anchor="middle" fill="var(--ink3)"');
+    const lx=640;g+=lab(lx,60,'O B A F G K M')+small(lx,82,'Classement d\'Annie Jump Cannon')+small(lx,100,'(Henry Draper Catalogue, 1918-1924).')+lab(lx,146,'Une raie faible ne veut pas dire','fill="var(--acc-ink)"')+lab(lx,166,'un élément rare','fill="var(--acc-ink)"')+small(lx,190,'Trop chaud, l\'hydrogène s\'ionise ;')+small(lx,208,'trop froid, ses atomes ne sont pas')+small(lx,226,'dans le bon état pour absorber.')+small(lx,252,'Saha (1920), puis Payne (1925).')+small(lx,280,'Le Soleil est de type G2.');}
+  else{g+=T(W/2,B+82,'du plus chaud au plus froid','font-size="12" text-anchor="middle" fill="var(--ink3)"')+lab(0,Hh-110,'Une raie faible ne veut pas dire','fill="var(--acc-ink)"')+lab(0,Hh-90,'un élément rare.','fill="var(--acc-ink)"')+small(0,Hh-66,'Les raies de l\'hydrogène culminent')+small(0,Hh-48,'vers 10 000 K (type A). Le Soleil')+small(0,Hh-30,'est de type G2.')+small(0,Hh-8,'Allure qualitative. Saha 1920, Payne 1925.');}
+  if(!n)g+=small(20,Hh-6,'Allure qualitative de la force des raies selon la température.');
+  return svg(W,Hh,"La séquence spectrale OBAFGKM et la force des raies selon la température",g);};
+
+Object.assign(META,{
+ 'as2-prism':{k:'Observation',t:'Un code-barres dans la lumière',c:"Étalé par un prisme, le spectre du Soleil est traversé de centaines de raies sombres. Fraunhofer les cartographie en 1814 et nomme les plus nettes par des lettres, toujours utilisées.",s:"Fraunhofer (1814-1815) ; longueurs d'onde modernes ; schéma de la plateforme"},
+ 'as2-kirchhoff':{k:'Loi',t:'Trois sortes de spectres',c:"Un corps chaud et dense donne un arc-en-ciel continu. Un gaz chaud et peu dense émet des raies brillantes. Le même gaz, plus froid et placé devant une source chaude, absorbe exactement les mêmes couleurs.",s:"Kirchhoff et Bunsen (1859-1860) ; schéma de la plateforme"},
+ 'as2-barcode':{k:'Méthode',t:'Une signature par élément',c:"Chaque élément émet et absorbe ses propres couleurs. En comparant les raies du Soleil à celles mesurées en laboratoire, on lit sa composition à 150 millions de kilomètres.",s:"Longueurs d'onde : NIST Atomic Spectra Database ; schéma de la plateforme"},
+ 'as2-sequence':{k:'Classement',t:'La température commande les raies',c:"Les étoiles se rangent en sept types, du bleu très chaud au rouge plus froid. La force d'une raie dépend surtout de la température : c'est la clé qui a permis à Cecilia Payne de mesurer la vraie composition des étoiles.",s:"Cannon (1918-1924), Saha (1920), Payne (1925) ; allure qualitative"}
+});
 })();
