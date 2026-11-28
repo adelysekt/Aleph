@@ -28,6 +28,22 @@ SC.cover=(id,narrow)=>{
   g+=`<ellipse cx="150" cy="${narrow?690:640}" rx="330" ry="90" fill="var(--scene2)"/><ellipse cx="950" cy="${narrow?700:665}" rx="420" ry="105" fill="var(--scene2)"/><ellipse cx="560" cy="740" rx="720" ry="120" fill="var(--scene3)"/>`;
   return `<svg class="scene" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="${narrow?'xMidYMid':'xMaxYMid'} slice" aria-hidden="true">${g}</svg>`;
 };
+SC.covers.home=(narrow)=>{ /* accueil : la constellation des modules, dans l'ordre du parcours */
+  const r=R(H('homecov')),W=1200,Hh=760;let g=`<rect width="${W}" height="${Hh}" fill="var(--scene)"/>`;
+  for(let i=0;i<170;i++)g+=`<circle cx="${f1(r()*W)}" cy="${f1(r()*Hh*.82)}" r="${f1(.5+r()*1.4)}" fill="#fff" opacity="${f1(.15+r()*.55)}"/>`;
+  const M=window.MODULES||[],U=window.UPCOMING||[];
+  const fond=[...M.filter(m=>(m.ray||'fond')==='fond').map(m=>({ac:m.ac,on:1})),...U.filter(u=>u.ray!=='gq'&&!M.some(m=>m.id===u.id)).map(u=>({ac:u.ac,on:0}))];
+  const gq=U.filter(u=>u.ray==='gq');
+  const cx=narrow?600:900,cy=narrow?270:290,n=fond.length;
+  const P=fond.map((f,i)=>{const t=i/(Math.max(1,n-1)),a=-2.6+t*4.6,rr=narrow?150+t*230:80+t*190;return [cx+Math.cos(a)*rr*(narrow?1.3:1.1),cy+Math.sin(a)*rr*(narrow?.85:.95)];});
+  let d='';P.forEach((p,i)=>{d+=(i?' L':'M')+f1(p[0])+' '+f1(p[1]);});
+  g+=`<path class="dr" d="${d}" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 7" opacity=".55"/>`;
+  gq.forEach((q,i)=>{const a=i/gq.length*6.283+.4,rr=narrow?460:300,x=cx+Math.cos(a)*rr*(narrow?1.2:1),y=cy+Math.sin(a)*rr*(narrow?.5:.75);if(y>Hh-150||y<40||(!narrow&&x<720))return;
+    g+=`<g class="pop" style="animation-delay:${(1+i*.06).toFixed(2)}s"><rect x="${f1(x-7)}" y="${f1(y-7)}" width="14" height="14" transform="rotate(45 ${f1(x)} ${f1(y)})" fill="none" stroke="${q.ac}" stroke-width="1.6" opacity=".85"/></g>`;});
+  fond.forEach((f,i)=>{const [x,y]=P[i],rad=(f.on?20:9)*(narrow?1.5:1);
+    g+=`<g class="pop" style="animation-delay:${(.3+i*.09).toFixed(2)}s">${f.on?`<circle cx="${f1(x)}" cy="${f1(y)}" r="${rad+14}" fill="none" stroke="${f.ac}" stroke-width="1.4" opacity=".6"/>`:''}<circle cx="${f1(x)}" cy="${f1(y)}" r="${rad}" fill="${f.on?f.ac:'none'}" stroke="${f.ac}" stroke-width="2"/></g>`;});
+  g+=`<ellipse cx="150" cy="${narrow?690:640}" rx="330" ry="90" fill="var(--scene2)"/><ellipse cx="950" cy="${narrow?700:665}" rx="420" ry="105" fill="var(--scene2)"/><ellipse cx="560" cy="740" rx="720" ry="120" fill="var(--scene3)"/>`;
+  return `<svg class="scene" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="${narrow?'xMidYMid':'xMaxYMid'} slice" aria-hidden="true">${g}</svg>`;};
 SC.issue=(id,sc,ac)=>{ /* petites couvertures du kiosque */
   const r=R(H(id)),W=300,Hh=380;let g=`<rect width="${W}" height="${Hh}" fill="${sc}"/>`;
   if(id==='quantique'){for(let i=-4;i<=4;i++){g+=`<rect x="${150+i*26-7}" y="30" width="14" height="230" fill="${ac}" opacity="${(Math.cos(i*.6)**2*.85).toFixed(2)}"/>`;}g+=`<circle cx="150" cy="120" r="6" fill="#fff"/><circle cx="150" cy="120" r="22" fill="none" stroke="#fff" opacity=".5"/>`;}

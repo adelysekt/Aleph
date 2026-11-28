@@ -59,6 +59,7 @@ const FEAT=()=>MODS.find(m=>m.une)||MODS[MODS.length-1];
 function renderSide(r){
   const m=modById(CUR)||MODS[0];const done=m.chapitres.filter(c=>!c.soon&&state.chap.has(c.id)).length,tot=m.chapitres.filter(c=>!c.soon).length;
   $('#sideBody').innerHTML=`
+  <a href="#home" class="${r==='home'||r==='kiosque'?'on':''}">Accueil et kiosque</a>
   <div class="sgrp-t">Savoirs fondamentaux</div>
   ${MODS.map(x=>`<a class="mtab ${x.id===m.id?'on':''}" href="#${x.id}"><span class="dot" style="background:${x.ac}"></span>${esc(x.num)} · ${esc(x.titre)}</a>`).join('')}
   <div class="progress"><div class="pbar"><span style="width:${tot?Math.round(100*done/tot):0}%"></span></div><div class="ptext">${done} / ${tot} chapitre${tot>1?'s':''} maîtrisé${done>1?'s':''} · ${m.chapitres.length-tot} en préparation</div></div>
@@ -69,7 +70,7 @@ function renderSide(r){
   <a href="#sources" class="${r==='sources'?'on':''}">Sources</a>
   <a href="#methode" class="${r==='methode'?'on':''}">Comment lire ce site</a>
   ${UPC().length?'<div class="sgrp-t">Fondamentaux à venir</div>':''}
-  ${UPC().filter(u=>u.ray!=='gq').map(u=>`<a class="mtab soon" href="#home"><span class="dot" style="background:${u.ac}"></span>${esc(u.court)}</a>`).join('')}
+  ${UPC().filter(u=>u.ray!=='gq').map(u=>`<a class="mtab soon" href="#kiosque"><span class="dot" style="background:${u.ac}"></span>${esc(u.court)}</a>`).join('')}
   <div id="syncPill" class="sync">Sauvegarde sur cet appareil</div>`;
   if(window.SUPA_SYNC){const p=$('#syncPill');p.classList.add('clickable');p.addEventListener('click',()=>window.SUPA_SYNC.open());}
 }
@@ -91,16 +92,30 @@ function actuCard(x){const ch=x.ch&&chapById(x.ch);
   ${x.limite?`<p style="font-size:14.5px"><b class="lab" style="font-size:12px">Limites</b> ${esc(x.limite)}</p>`:''}
   ${ch?`<a class="lk" href="#${ch.id}">→ Dans le module : ${esc(ch.num)} ${esc(ft(ch))}${ch.soon?' (en préparation)':''}</a>`:''}
   <div class="src">Sources : ${x.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(' · ')}</div></div></article>`;}
-function viewHome(){
-  const m=FEAT();CUR=m.id;document.body.dataset.mod=m.id;
-  return `${cover(m)}
-  <div class="hstrip" style="margin-top:34px"><h2 style="margin:0">Cette semaine</h2><a class="btn ghost" href="#actu">Toute l'actualité</a></div>
-  <p class="note" style="margin-top:8px">Veille mise à jour chaque semaine à partir de sources primaires et institutionnelles · dernière mise à jour le ${esc(fdate(window.ACTU_MAJ||''))}</p>
-  <div class="actus">${ACTU.slice(0,3).map(actuCard).join('')}</div>
+function kioskHTML(){return `
   <h2>Le kiosque</h2><p class="lead" style="font-size:18px">Deux rayons. Les savoirs fondamentaux posent les bases de chaque grande science, autour de sa question fondatrice ; les grandes questions mobilisent ces bases pour explorer un débat scientifique d'hier ou d'aujourd'hui.</p>
   ${[['fond','Savoirs fondamentaux','Un cours général par science, dans l’ordre où les notions s’appuient les unes sur les autres.'],['gq','Grandes questions','Des dossiers transversaux, ouverts une fois leurs fondamentaux en ligne.']].map(([ray,h,p])=>{const ms=MODS.filter(x=>(x.ray||'fond')===ray),us=UPC().filter(u=>(u.ray||'fond')===ray);if(!ms.length&&!us.length)return '';return `<h3 class="rayon">${h}</h3><p class="note" style="margin-top:4px">${p}</p>
   <div class="kiosk">${ms.map(x=>{const n=x.chapitres.filter(c=>!c.soon).length,tot=x.chapitres.length;return `<a class="issuecard" href="#${x.id}" style="--sc:${x.sc};--ac:${x.ac}">${SC.issue(x.id,x.sc,x.ac)}<span class="tag">${n<tot?'En cours':'Complet'}</span><span class="ik">${ray==='gq'?'Grande question':'Module '+esc(x.num)}</span><span class="it">${esc(x.titre)}</span><span class="im">${n<tot?`${n} chapitre${n>1?'s':''} rédigé${n>1?'s':''} sur ${tot}`:`${tot} chapitres`}</span></a>`;}).join('')}
-  ${us.map(u=>`<div class="issuecard soon" style="--sc:${u.sc};--ac:${u.ac}">${SC.issue(u.id,u.sc,u.ac)}<span class="ik">${esc(u.k)}</span><span class="it">${esc(ray==='gq'?u.t:u.court)}</span><span class="im">${ray==='gq'?'Mobilise : '+esc(u.court):esc(u.t)}</span></div>`).join('')}</div>`;}).join('')}
+  ${us.map(u=>`<div class="issuecard soon" style="--sc:${u.sc};--ac:${u.ac}">${SC.issue(u.id,u.sc,u.ac)}<span class="ik">${esc(u.k)}</span><span class="it">${esc(ray==='gq'?u.t:u.court)}</span><span class="im">${ray==='gq'?'Mobilise : '+esc(u.court):esc(u.t)}</span></div>`).join('')}</div>`;}).join('')}`;}
+function viewHome(){
+  const m=FEAT();CUR=m.id;document.body.dataset.mod='home';
+  const nCh=MODS.reduce((s,x)=>s+x.chapitres.filter(c=>!c.soon).length,0),nGq=UPC().filter(u=>u.ray==='gq').length;
+  const last=state.last&&state.last.any&&chapById(state.last.any),a0=ACTU[0],m1=m.chapitres.find(c=>!c.soon);
+  const nxt=m.chapitres.find(c=>c.soon);
+  const tz=[{k:'À la une',h:'#'+m.id,s:`Module ${m.num} · ${m.titre}`},
+    last?{k:'Reprendre',h:'#'+last.id,s:`${last.num} · ${ft(last)}`}:{k:'Commencer',h:'#'+MODS[0].id,s:`Module 1 · ${MODS[0].titre}`},
+    ...(a0?[{k:'Cette semaine',h:'#actu',s:a0.titre,box:1}]:[]),
+    ...(nxt?[{k:'Bientôt',h:'#'+m.id,s:`${nxt.num} · ${ft(nxt)}`}]:[])];
+  return `<section class="cover" aria-label="Accueil">${SC.cover('home',COVS)}
+  <div class="ctop"><div class="issue">${MARK}aleph<small>culture scientifique · ordres de grandeur</small></div></div>
+  <div class="cbot"><div class="ckick">${MODS.length} modules en ligne · ${nCh} chapitres · ${nGq} grandes questions en préparation</div><h1>Comprendre les sciences<em>de leurs bases à leurs grandes questions</em></h1>
+  <p class="clead">Des cours fondamentaux, de la physique quantique aux neurosciences, puis des dossiers sur les débats qui animent la recherche. Chaque affirmation dit d'où elle vient et à quel point elle est sûre.</p>
+  <div class="cta"><a class="btn acc" href="${last?'#'+last.id:'#kiosque'}">${last?'Reprendre : '+esc(last.num):'Voir le kiosque'}</a><a class="btn ghost-w" href="#${m.id}">À la une : ${esc(m.court)}</a></div></div>
+  <div class="teasers">${tz.slice(0,4).map(t=>`<a class="tz" href="${t.h}"><b class="${t.box?'box':''}">${esc(t.k)}</b><span>${esc(t.s)}</span></a>`).join('')}</div></section>
+  <div id="kiosque"></div>${kioskHTML()}
+  <div class="hstrip" style="margin-top:44px"><h2 style="margin:0">Cette semaine</h2><a class="btn ghost" href="#actu">Toute l'actualité</a></div>
+  <p class="note" style="margin-top:8px">Veille mise à jour chaque semaine à partir de sources primaires et institutionnelles · dernière mise à jour le ${esc(fdate(window.ACTU_MAJ||''))}</p>
+  <div class="actus">${ACTU.slice(0,3).map(actuCard).join('')}</div>
   <h2>Comment lire</h2><div class="legend">${Object.keys(ST).map(s=>stTag(s)+' '+({etabli:'confirmé par des expériences indépendantes',probable:'fortement soutenu, pas encore consolidé',debattu:'les spécialistes ne sont pas d\'accord',speculatif:'hypothèse sans confirmation'}[s])).map(x=>`<span>${x}</span>`).join('')}</div>`;
 }
 function viewModule(m){
@@ -202,7 +217,7 @@ function viewMethode(){return `<div class="wrap"><h1 style="margin-top:34px">Com
 
 /* ---------- routeur ---------- */
 function route(){
-  let r=(location.hash||'#home').slice(1);const main=$('#main');let html;
+  let r=(location.hash||'#home').slice(1);const main=$('#main');let html;const wantK=r==='kiosque';
   const m=modById(r),c=chapById(r);
   if(c)CUR=c.mid;else if(m)CUR=m.id;
   document.body.dataset.mod=CUR;
@@ -213,6 +228,7 @@ function route(){
   if(c&&!c.soon){restoreQuiz(c);if(state.last.any!==c.id){state.last.any=c.id;save();}}
   document.title=(c?c.titre+' · ':m?m.titre+' · ':r==='actu'?'Actualité · ':r==='glossaire'?'Glossaire · ':'')+'Aleph';
   window.scrollTo(0,0);main.focus({preventScroll:true});closeMenu();
+  if(wantK){const k=document.getElementById('kiosque');if(k)k.scrollIntoView();}
 }
 function rerender(){const y=window.scrollY;route();window.scrollTo(0,y);}
 function restoreQuiz(c){c.quiz.forEach((q,i)=>{const v=state.quiz[`${c.id}-${i}`];if(v===undefined)return;const box=$(`.quiz-q[data-key="${c.id}-${i}"]`);if(!box)return;$$('.opt',box).forEach(b=>{b.disabled=true;if(+b.dataset.o===q.r)b.classList.add('good');});$('.expl',box).classList.add('show');});}
