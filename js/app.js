@@ -20,27 +20,30 @@ const covStack=()=>{const w=window.innerWidth;return w<900||(w>=1000&&w<1200);};
 let COVS=covStack();
 
 /* ---------- état et synchronisation ---------- */
-const state={chap:new Set(store.get('chap')||[]),quiz:store.get('quiz')||{},last:store.get('last')||{}};
+const state={chap:new Set(store.get('chap')||[]),quiz:store.get('quiz')||{},last:store.get('last')||{},rev:store.get('rev')||{},notes:store.get('notes')||{}};
 const SYNC={base:null,localT:store.get('syncT')||{},last:{},timers:{},busy:{},again:{}};
-const groups=()=>({prog:{chap:[...state.chap],quiz:state.quiz,last:state.last}});
-function applyGroup(k,d){if(k==='prog'){state.chap=new Set(d.chap||[]);state.quiz=d.quiz||{};state.last=d.last||{};}}
+const groups=()=>({prog:{chap:[...state.chap],quiz:state.quiz,last:state.last,rev:state.rev,notes:state.notes}});
+function applyGroup(k,d){if(k==='prog'){state.chap=new Set(d.chap||[]);state.quiz=d.quiz||{};state.last=d.last||{};state.rev=d.rev||{};state.notes=d.notes||{};}}
 function setStatus(st){const el=$('#syncPill');if(!el)return;el.textContent={local:'Sauvegarde sur cet appareil',login:'Se connecter pour synchroniser',syncing:'Enregistrement…',ok:'Synchronisé',err:'Hors ligne : sauvegarde locale'}[st]+(st==='err'&&window.__syncErr?' · '+window.__syncErr:'');el.dataset.st=st;el.title=st==='err'&&window.__syncErr?window.__syncErr:'';}
 async function pushGroup(k){if(!SYNC.base)return;if(SYNC.busy[k]){SYNC.again[k]=true;return;}SYNC.busy[k]=true;setStatus('syncing');
   try{const body=groups()[k];const json=JSON.stringify(body);await SYNC.base.doc(k).set({...JSON.parse(json),t:SYNC.localT[k]||Date.now()});SYNC.last[k]=json;setStatus('ok');}
   catch(e){if(e&&e.status===401){SYNC.base=null;setStatus('login');}else{window.__syncErr=(e&&e.status?e.status+' ':'')+(e&&e.message||'erreur réseau');setStatus('err');}}
   SYNC.busy[k]=false;if(SYNC.again[k]){SYNC.again[k]=false;pushGroup(k);}}
-function save(){store.set('chap',[...state.chap]);store.set('quiz',state.quiz);store.set('last',state.last);
+function save(){store.set('chap',[...state.chap]);store.set('quiz',state.quiz);store.set('last',state.last);store.set('rev',state.rev);store.set('notes',state.notes);
   const g=groups(),now=Date.now();Object.keys(g).forEach(k=>{const j=JSON.stringify(g[k]);if(j!==SYNC.last[k]){SYNC.last[k]=j;SYNC.localT[k]=now;if(SYNC.base&&SYNC.pulled){clearTimeout(SYNC.timers[k]);SYNC.timers[k]=setTimeout(()=>pushGroup(k),1200);}}});store.set('syncT',SYNC.localT);}
 Object.entries(groups()).forEach(([k,v])=>{SYNC.last[k]=JSON.stringify(v);});
 /* fusion : rien de ce qui est coché ou répondu sur un appareil n'est effacé par un autre */
 function mergeProg(loc,rem,remNewer){const uni=(a,b)=>{const o=[...(a||[])];(b||[]).forEach(x=>{if(!o.includes(x))o.push(x);});return o;};
   const q={...(rem.quiz||{})};Object.entries(loc.quiz||{}).forEach(([k,v])=>{q[k]=(v===true||q[k]===true)?true:v;});
-  const merged={chap:uni(loc.chap,rem.chap),quiz:q,last:(remNewer?rem.last:loc.last)||loc.last||rem.last||{}};
-  const rq=rem.quiz||{},needPush=merged.chap.length!==(rem.chap||[]).length||Object.keys(q).length!==Object.keys(rq).length||Object.keys(q).some(k=>q[k]!==rq[k])||JSON.stringify(merged.last)!==JSON.stringify(rem.last||{});
+  /* révisions : l'entrée la plus récemment révisée l'emporte ; carnet : la note la plus récente */
+  const rv={...(rem.rev||{})};Object.entries(loc.rev||{}).forEach(([k,v])=>{const o=rv[k];if(!o||(v.last||'')>(o.last||'')||((v.last||'')===(o.last||'')&&(v.lvl||0)>(o.lvl||0)))rv[k]=v;});
+  const nt={...(rem.notes||{})};Object.entries(loc.notes||{}).forEach(([k,v])=>{const o=nt[k];if(!o||(v.d||0)>(o.d||0))nt[k]=v;});
+  const merged={chap:uni(loc.chap,rem.chap),quiz:q,last:(remNewer?rem.last:loc.last)||loc.last||rem.last||{},rev:rv,notes:nt};
+  const rq=rem.quiz||{},needPush=JSON.stringify(rv)!==JSON.stringify(rem.rev||{})||JSON.stringify(nt)!==JSON.stringify(rem.notes||{})||merged.chap.length!==(rem.chap||[]).length||Object.keys(q).length!==Object.keys(rq).length||Object.keys(q).some(k=>q[k]!==rq[k])||JSON.stringify(merged.last)!==JSON.stringify(rem.last||{});
   return {merged,needPush};}
 async function pullAll(){if(!SYNC.base)return;try{const snap=await SYNC.base.get();let ch=false;const seen={};
   snap.docs.forEach(d=>{if(!d.exists)return;const b=d.data()||{};seen[d.id]=b.t||0;if(d.id==='prog'){const {t,...rest}=b,loc=groups().prog,mg=mergeProg(loc,rest,(b.t||0)>(SYNC.localT.prog||0));if(JSON.stringify(mg.merged)!==JSON.stringify(loc)){applyGroup('prog',mg.merged);ch=true;}SYNC.localT.prog=mg.needPush?Date.now():Math.max(SYNC.localT.prog||0,b.t||0);SYNC.last.prog=JSON.stringify(groups().prog);return;}if((b.t||0)>(SYNC.localT[d.id]||0)){const {t,...rest}=b;applyGroup(d.id,rest);SYNC.localT[d.id]=b.t;SYNC.last[d.id]=JSON.stringify(groups()[d.id]);ch=true;}});
-  store.set('chap',[...state.chap]);store.set('quiz',state.quiz);store.set('last',state.last);store.set('syncT',SYNC.localT);
+  store.set('chap',[...state.chap]);store.set('quiz',state.quiz);store.set('last',state.last);store.set('rev',state.rev);store.set('notes',state.notes);store.set('syncT',SYNC.localT);
   Object.keys(groups()).forEach(k=>{if((SYNC.localT[k]||0)>(seen[k]||0))pushGroup(k);});SYNC.pulled=true;setStatus('ok');if(ch)rerender();}
   catch(e){if(e&&e.status===401){SYNC.base=null;setStatus('login');}else{window.__syncErr=(e&&e.status?e.status+' ':'')+(e&&e.message||'erreur réseau');setStatus('err');}}}
 async function startSync(b){SYNC.base=b;await pullAll();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullAll();});}
@@ -52,19 +55,61 @@ window.__syncStart=startSync;window.__syncStop=()=>{SYNC.base=null;setStatus('lo
   try{const db=await window.claude.use('db');const user=await window.claude.use('user');const id=user?await user.id():null;if(!db||!id||!db.collection){setStatus('local');return;}await startSync(db.collection('data/users/'+id));}catch(e){setStatus('local');}
 })();
 
+/* ---------- révisions espacées, carnet, maîtrise ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>dstr(new Date());
+const addD=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return dstr(d);};
+const STEP=[1,7,30,90];/* niveau 0 : J+1 · 1 : J+7 · 2 : J+30 · 3 : J+90 */
+const qByKey=k=>{const m=k.match(/^(.*)-(\d+)$/);if(!m)return null;const c=chapById(m[1]);return c&&!c.soon&&c.quiz[+m[2]]?{c,q:c.quiz[+m[2]],i:+m[2]}:null;};
+function enroll(k){if(!state.rev[k]&&qByKey(k))state.rev[k]={lvl:0,due:addD(1),last:today()};}
+/* questions déjà répondues avant l'arrivée des révisions : disponibles dès aujourd'hui */
+Object.keys(state.quiz).forEach(k=>{if(!state.rev[k]&&qByKey(k))state.rev[k]={lvl:0,due:today(),last:''};});
+const dueKeys=()=>Object.keys(state.rev).filter(k=>qByKey(k)&&state.rev[k].due<=today()).sort((a,b)=>state.rev[a].due.localeCompare(state.rev[b].due)||a.localeCompare(b));
+function review(k,ok){const r=state.rev[k]||{lvl:0};const lvl=ok?Math.min(3,(r.lvl||0)+1):0;state.rev[k]={lvl,due:addD(ok?STEP[lvl]:1),last:today()};save();}
+const qPct=c=>c.quiz.length?c.quiz.filter((q,i)=>state.quiz[`${c.id}-${i}`]===true).length/c.quiz.length:0;
+const rev7=c=>c.quiz.filter((q,i)=>(state.rev[`${c.id}-${i}`]||{}).lvl>=2).length;
+const autoM=c=>!c.soon&&qPct(c)>=.8&&rev7(c)>=Math.ceil(c.quiz.length/2);
+const mastered=c=>!c.soon&&(state.chap.has(c.id)||autoM(c));
+function masteryHTML(c){const p=Math.round(100*qPct(c)),n=rev7(c),need=Math.ceil(c.quiz.length/2),okQ=p>=80,okR=n>=need;
+  return `<div class="maitrise" id="mt-${c.id}"><span class="lab">Maîtrise</span><span class="${okQ?'ok':''}">${okQ?'✓':'○'} Quiz réussi à 80 % ou plus (${p} %)</span><span class="${okR?'ok':''}">${okR?'✓':'○'} Révision réussie au moins 7 jours plus tard (${n} / ${need} questions)</span>${autoM(c)?'<b>Chapitre maîtrisé</b>':''}</div>`;}
+const shuf=(n,seed)=>{let h=2166136261;for(const ch of String(seed))h=Math.imul(h^ch.charCodeAt(0),16777619);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=Math.imul(h^h>>>13,1274126177)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+let RVS=null;/* session de révision en cours */
+function viewRevision(){
+  const due=dueKeys();if(!RVS||RVS.day!==today())RVS={day:today(),keys:due.slice(0,10),done:{}};
+  const keys=RVS.keys.filter(k=>qByKey(k)),left=keys.filter(k=>RVS.done[k]===undefined).length;
+  const up=Object.values(state.rev).map(r=>r.due).filter(d=>d>today()).sort(),nx=up[0];
+  const total=Object.keys(state.rev).length;
+  const card=k=>{const {c,q,i}=qByKey(k),d=RVS.done[k],ord=shuf(q.c.length,k+RVS.day);
+    return `<div class="quiz-q rv" data-key="${k}"><div class="qk"><a href="#${c.id}">${esc(modById(c.mid).court)} · ${esc(c.num)} ${esc(ft(c))}</a></div><div class="qt">${esc(q.q)}</div><div class="opts">${ord.map(oi=>`<button class="opt${d!==undefined&&oi===q.r?' good':''}${d!==undefined&&d===oi&&oi!==q.r?' bad':''}" data-act="ropt" data-o="${oi}" data-r="${q.r}" ${d!==undefined?'disabled':''}>${esc(q.c[oi])}</button>`).join('')}</div><div class="expl ${d!==undefined?'show':''}"><b>Réponse : ${esc(q.c[q.r])}.</b> ${esc(q.e)}</div></div>`;};
+  return `<div class="wrap"><h1 style="margin-top:34px">À réviser <span style="color:var(--acc-ink)">aujourd'hui</span></h1>${ornHTML('revision')}
+  <p class="lead">Retrouver une réponse de mémoire l'ancre mieux que relire. Chaque question revient 1 jour, puis 7 jours, puis 30 jours après une bonne réponse ; une erreur la fait revenir dès le lendemain. Une session compte 10 questions au plus, environ 5 minutes.</p>
+  ${!total?`<div class="veille">Aucune question en révision pour l'instant. Réponds au quiz d'un chapitre : ses questions reviendront ici le lendemain.</div>`:
+   !keys.length?`<div class="veille"><b>Rien à réviser aujourd'hui.</b> ${total} question${total>1?'s':''} en cours de révision${nx?` · prochaine échéance le ${esc(fdate(nx))}`:''}.</div>`:
+   `<div class="veille" id="rvHead">${left?`<b>${left} question${left>1?'s':''}</b> à faire dans cette session${due.length>keys.length?` · ${due.length-keys.length} autre${due.length-keys.length>1?'s':''} en attente`:''}.`:`<b>Session terminée.</b> ${nx?`Prochaine échéance le ${esc(fdate(nx))}.`:''}`}</div>${keys.map(card).join('')}`}
+  </div>`;}
+function viewCarnet(){
+  const has=MODS.map(m=>({m,ch:m.chapitres.filter(c=>state.notes[c.id]&&state.notes[c.id].t)})).filter(x=>x.ch.length);
+  return `<div class="wrap"><h1 style="margin-top:34px">Mon <span style="color:var(--acc-ink)">carnet</span></h1>${ornHTML('carnet')}
+  <p class="lead">Tes reformulations, chapitre par chapitre. Expliquer avec ses mots révèle ce qu'on a compris et ce qui reste flou ; relis-les en les comparant à « À retenir ».</p>
+  ${has.length?has.map(({m,ch})=>`<h2>${esc(m.num)} · ${esc(m.titre)}</h2>${ch.map(c=>`<div class="carnet"><a class="ck" href="#${c.id}">${esc(c.num)} · ${esc(ft(c))}</a><p>${esc(state.notes[c.id].t).replace(/\n/g,'<br>')}</p><span class="note">Écrit le ${esc(new Date(state.notes[c.id].d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))}</span></div>`).join('')}`).join(''):`<div class="veille">Ton carnet est vide. À la fin de chaque chapitre, la section « À toi de jouer » te propose d'expliquer l'idée centrale en trois phrases.</div>`}
+  </div>`;}
+
 /* ---------- navigation latérale ---------- */
 let CUR=MODS[0]?MODS[0].id:'';
 const UPC=()=>(window.UPCOMING||[]).filter(u=>!MODS.some(m=>m.id===u.id));
 const FEAT=()=>MODS.find(m=>m.une)||MODS[MODS.length-1];
 function renderSide(r){
-  const m=modById(CUR)||MODS[0];const done=m.chapitres.filter(c=>!c.soon&&state.chap.has(c.id)).length,tot=m.chapitres.filter(c=>!c.soon).length;
+  const m=modById(CUR)||MODS[0];const done=m.chapitres.filter(c=>mastered(c)).length,tot=m.chapitres.filter(c=>!c.soon).length;
   $('#sideBody').innerHTML=`
   <a href="#home" class="${r==='home'||r==='kiosque'?'on':''}">Accueil et kiosque</a>
   <div class="sgrp-t">Savoirs fondamentaux</div>
   ${MODS.map(x=>`<a class="mtab ${x.id===m.id?'on':''}" href="#${x.id}"><span class="dot" style="background:${x.ac}"></span>${esc(x.num)} · ${esc(x.titre)}</a>`).join('')}
   <div class="progress"><div class="pbar"><span style="width:${tot?Math.round(100*done/tot):0}%"></span></div><div class="ptext">${done} / ${tot} chapitre${tot>1?'s':''} maîtrisé${done>1?'s':''} · ${m.chapitres.length-tot} en préparation</div></div>
-  ${Object.keys(m.parts).map(p=>`<div class="sgrp-t">${esc(m.parts[p])}</div>${m.chapitres.filter(c=>String(c.p)===p).map(c=>`<a href="#${c.id}" class="${r===c.id?'on':''} ${c.soon?'soon':''}"><span class="n">${esc(c.num)}</span>${esc(ft(c))}${state.chap.has(c.id)?' ✓':''}</a>`).join('')}`).join('')}
+  ${Object.keys(m.parts).map(p=>`<div class="sgrp-t">${esc(m.parts[p])}</div>${m.chapitres.filter(c=>String(c.p)===p).map(c=>`<a href="#${c.id}" class="${r===c.id?'on':''} ${c.soon?'soon':''}"><span class="n">${esc(c.num)}</span>${esc(ft(c))}${mastered(c)?' ✓':''}</a>`).join('')}`).join('')}
   <div class="sgrp-t">Partout</div>
+  <a href="#revision" class="${r==='revision'?'on':''}">À réviser aujourd'hui${dueKeys().length?` <span class="cnt">${dueKeys().length}</span>`:''}</a>
+  <a href="#carnet" class="${r==='carnet'?'on':''}">Mon carnet</a>
   <a href="#actu" class="${r==='actu'?'on':''}">Actualité de la semaine</a>
   <a href="#glossaire" class="${r==='glossaire'?'on':''}">Glossaire</a>
   <a href="#sources" class="${r==='sources'?'on':''}">Sources</a>
@@ -105,7 +150,7 @@ function viewHome(){
   const tz=[{k:'À la une',h:'#'+m.id,s:`Module ${m.num} · ${m.titre}`},
     last?{k:'Reprendre',h:'#'+last.id,s:`${last.num} · ${ft(last)}`}:{k:'Commencer',h:'#'+MODS[0].id,s:`Module 1 · ${MODS[0].titre}`},
     ...(a0?[{k:'Cette semaine',h:'#actu',s:a0.titre,box:1}]:[]),
-    ...(nxt?[{k:'Bientôt',h:'#'+m.id,s:`${nxt.num} · ${ft(nxt)}`}]:[])];
+    ...(dueKeys().length?[{k:'À réviser',h:'#revision',s:`${dueKeys().length} question${dueKeys().length>1?'s':''} aujourd'hui`}]:nxt?[{k:'Bientôt',h:'#'+m.id,s:`${nxt.num} · ${ft(nxt)}`}]:[])];
   return `<section class="cover" aria-label="Accueil">${SC.cover('home',COVS)}
   <div class="ctop"><div class="issue">${MARK}aleph<small>culture scientifique · ordres de grandeur</small></div></div>
   <div class="cbot"><div class="ckick">${MODS.length} modules en ligne · ${nCh} chapitres · ${nGq} grandes questions en préparation</div><h1>Comprendre les sciences<em>de leurs bases à leurs grandes questions</em></h1>
@@ -159,10 +204,14 @@ function viewChapter(c){
   <h2>Savantes et savants</h2>
   <div class="savants">${c.auteurs.map(a=>`<div class="sv">${monoSVG(a.a)}<div><b>${esc(a.a)}</b><span>${esc(a.d)}</span></div></div>`).join('')}</div>
   <h2 id="s-s">À toi de jouer</h2>${sim}
-  <div class="retenir"><span class="lab">À retenir</span><ul>${c.retenir.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="reform"><span class="lab">Explique-le avec tes mots</span><p class="note">En trois phrases, l'idée centrale du chapitre, comme à quelqu'un qui ne l'a pas lu. Puis compare avec « À retenir ».</p>
+  <textarea id="nt-${c.id}" rows="5" placeholder="L'idée centrale, c'est que…">${esc((state.notes[c.id]||{}).t||'')}</textarea>
+  <div class="cta-r"><button class="btn acc" data-act="nsave" data-id="${c.id}">Enregistrer et comparer</button>${(state.notes[c.id]||{}).t?'':`<button class="btn ghost" data-act="nshow" data-id="${c.id}">Voir sans écrire</button>`}<span class="note" id="ns-${c.id}">${(state.notes[c.id]||{}).d?'Enregistré dans ton carnet.':''}</span></div></div>
+  <div class="retenir ${(state.notes[c.id]||{}).t?'':'veil'}" id="rt-${c.id}"><span class="lab">À retenir</span><ul>${c.retenir.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <h2 id="s-q">Quiz</h2>
   <div>${c.quiz.map((q,k)=>quizQ(q,c.id,k)).join('')}<div class="score-row"><span id="score-${c.id}">${scoreText(c)}</span><button class="btn ghost" data-act="qreset" data-m="${c.id}">Refaire le quiz</button></div></div>
-  <label class="chk"><input type="checkbox" data-act="chapdone" data-id="${c.id}" ${state.chap.has(c.id)?'checked':''}> Je maîtrise ce chapitre</label>
+  ${masteryHTML(c)}
+  <label class="chk"><input type="checkbox" data-act="chapdone" data-id="${c.id}" ${state.chap.has(c.id)?'checked':''}> Je le considère comme maîtrisé</label>
   <h2 id="s-p">Pour aller plus loin</h2>
   <div class="plus">${c.plus.map(p=>p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="pk">${esc(p.k)}</span><b>${esc(p.t)}</b><span>${esc(p.s)}</span></a>`:`<div><span class="pk">${esc(p.k)}</span><b>${esc(p.t)}</b><span>${esc(p.s)}</span></div>`).join('')}</div>
   ${rel.length?`<h2>L'actualité liée</h2><div class="actus">${rel.map(actuCard).join('')}</div>`:''}
@@ -221,12 +270,12 @@ function route(){
   const m=modById(r),c=chapById(r);
   if(c)CUR=c.mid;else if(m)CUR=m.id;
   document.body.dataset.mod=CUR;
-  if(m)html=viewModule(m);else if(c)html=viewChapter(c);else if(r==='actu')html=viewActu();else if(r==='glossaire')html=viewGloss();else if(r==='sources')html=viewSources();else if(r==='methode')html=viewMethode();else{r='home';html=viewHome();}
+  if(m)html=viewModule(m);else if(c)html=viewChapter(c);else if(r==='actu')html=viewActu();else if(r==='glossaire')html=viewGloss();else if(r==='sources')html=viewSources();else if(r==='methode')html=viewMethode();else if(r==='revision')html=viewRevision();else if(r==='carnet')html=viewCarnet();else{r='home';html=viewHome();}
   main.innerHTML=html;renderSide(r);
   if(r==='glossaire')glDraw();
   if(c&&!c.soon&&window.SIMS&&SIMS[c.sim])SIMS[c.sim].init();
   if(c&&!c.soon){restoreQuiz(c);if(state.last.any!==c.id){state.last.any=c.id;save();}}
-  document.title=(c?c.titre+' · ':m?m.titre+' · ':r==='actu'?'Actualité · ':r==='glossaire'?'Glossaire · ':'')+'Aleph';
+  document.title=(c?c.titre+' · ':m?m.titre+' · ':r==='actu'?'Actualité · ':r==='glossaire'?'Glossaire · ':r==='revision'?'Révisions · ':r==='carnet'?'Carnet · ':'')+'Aleph';
   window.scrollTo(0,0);main.focus({preventScroll:true});closeMenu();
   if(wantK){const k=document.getElementById('kiosque');if(k)k.scrollIntoView();}
 }
@@ -239,8 +288,13 @@ document.addEventListener('click',e=>{
   if(t.dataset.scroll){e.preventDefault();const el=document.getElementById(t.dataset.scroll);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1600);}return;}
   if(t.dataset.af){AF=t.dataset.af;$$('[data-af]').forEach(b=>b.setAttribute('aria-pressed',b===t?'true':'false'));$('#aList').innerHTML=actuList();return;}
   const act=t.dataset.act;
-  if(act==='opt'){const box=t.closest('.quiz-q'),key=box.dataset.key,ok=+t.dataset.o===+t.dataset.r;$$('.opt',box).forEach(b=>{b.disabled=true;if(+b.dataset.o===+t.dataset.r)b.classList.add('good');});if(!ok)t.classList.add('bad');$('.expl',box).classList.add('show');state.quiz[key]=ok;save();const id=key.replace(/-\d+$/,''),c=chapById(id),el=$('#score-'+id);if(c&&el)el.textContent=scoreText(c);}
+  if(act==='opt'){const box=t.closest('.quiz-q'),key=box.dataset.key,ok=+t.dataset.o===+t.dataset.r;$$('.opt',box).forEach(b=>{b.disabled=true;if(+b.dataset.o===+t.dataset.r)b.classList.add('good');});if(!ok)t.classList.add('bad');$('.expl',box).classList.add('show');state.quiz[key]=ok;enroll(key);save();const id=key.replace(/-\d+$/,''),c=chapById(id),el=$('#score-'+id);if(c&&el)el.textContent=scoreText(c);const mt=$('#mt-'+id);if(c&&mt)mt.outerHTML=masteryHTML(c);renderSide(id);}
   else if(act==='qreset'){const id=t.dataset.m,c=chapById(id);Object.keys(state.quiz).forEach(k=>{if(k.startsWith(id+'-'))delete state.quiz[k];});save();$$('.quiz-q').forEach(q=>{$$('.opt',q).forEach(b=>{b.disabled=false;b.classList.remove('good','bad');});$('.expl',q).classList.remove('show');});$('#score-'+id).textContent=scoreText(c);}
+  else if(act==='ropt'){const box=t.closest('.quiz-q'),key=box.dataset.key,ok=+t.dataset.o===+t.dataset.r;if(!RVS||RVS.done[key]!==undefined)return;RVS.done[key]=+t.dataset.o;review(key,ok);
+    $$('.opt',box).forEach(b=>{b.disabled=true;if(+b.dataset.o===+t.dataset.r)b.classList.add('good');});if(!ok)t.classList.add('bad');$('.expl',box).classList.add('show');
+    const left=RVS.keys.filter(k=>RVS.done[k]===undefined).length,h=$('#rvHead');if(h)h.innerHTML=left?`<b>${left} question${left>1?'s':''}</b> à faire dans cette session.`:'<b>Session terminée.</b> Les questions réussies reviendront plus tard, les autres dès demain.';renderSide('revision');}
+  else if(act==='nsave'){const id=t.dataset.id,v=($('#nt-'+id)||{}).value||'';state.notes[id]={t:v.trim(),d:Date.now()};if(!v.trim())delete state.notes[id];save();const rt=$('#rt-'+id);if(rt){rt.classList.remove('veil');rt.scrollIntoView({behavior:'smooth',block:'center'});}const nb=$(`[data-act=nshow][data-id="${id}"]`);if(nb&&v.trim())nb.remove();const ns=$('#ns-'+id);if(ns)ns.textContent=v.trim()?'Enregistré dans ton carnet. Compare avec « À retenir » ci-dessous.':'';}
+  else if(act==='nshow'){const rt=$('#rt-'+t.dataset.id);if(rt)rt.classList.remove('veil');t.remove();}
   else if(act==='gla'){gl.a=t.dataset.a;gl.m='all';$('#glA').value=gl.a;$('#glM').value='all';glDraw();window.scrollTo({top:0,behavior:'smooth'});}
 });
 document.addEventListener('change',e=>{const t=e.target;
