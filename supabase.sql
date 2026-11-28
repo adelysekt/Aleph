@@ -24,3 +24,8 @@ begin new.updated_at := now(); return new; end $$;
 drop trigger if exists aleph_progress_touch on public.aleph_progress;
 create trigger aleph_progress_touch before update on public.aleph_progress
   for each row execute function public.aleph_progress_touch();
+
+-- Accès à la table pour les comptes connectés (les nouveaux projets Supabase ne l'accordent plus automatiquement).
+grant select, insert, update, delete on table public.aleph_progress to authenticated;
+-- Prise en compte immédiate par l'API.
+notify pgrst, 'reload schema';
