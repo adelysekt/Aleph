@@ -24,10 +24,10 @@ const state={chap:new Set(store.get('chap')||[]),quiz:store.get('quiz')||{},last
 const SYNC={base:null,localT:store.get('syncT')||{},last:{},timers:{},busy:{},again:{}};
 const groups=()=>({prog:{chap:[...state.chap],quiz:state.quiz,last:state.last}});
 function applyGroup(k,d){if(k==='prog'){state.chap=new Set(d.chap||[]);state.quiz=d.quiz||{};state.last=d.last||{};}}
-function setStatus(st){const el=$('#syncPill');if(!el)return;el.textContent={local:'Sauvegarde sur cet appareil',login:'Se connecter pour synchroniser',syncing:'Enregistrement…',ok:'Synchronisé',err:'Hors ligne : sauvegarde locale'}[st];el.dataset.st=st;}
+function setStatus(st){const el=$('#syncPill');if(!el)return;el.textContent={local:'Sauvegarde sur cet appareil',login:'Se connecter pour synchroniser',syncing:'Enregistrement…',ok:'Synchronisé',err:'Hors ligne : sauvegarde locale'}[st]+(st==='err'&&window.__syncErr?' · '+window.__syncErr:'');el.dataset.st=st;el.title=st==='err'&&window.__syncErr?window.__syncErr:'';}
 async function pushGroup(k){if(!SYNC.base)return;if(SYNC.busy[k]){SYNC.again[k]=true;return;}SYNC.busy[k]=true;setStatus('syncing');
   try{const body=groups()[k];const json=JSON.stringify(body);await SYNC.base.doc(k).set({...JSON.parse(json),t:SYNC.localT[k]||Date.now()});SYNC.last[k]=json;setStatus('ok');}
-  catch(e){if(e&&e.status===401){SYNC.base=null;setStatus('login');}else setStatus('err');}
+  catch(e){if(e&&e.status===401){SYNC.base=null;setStatus('login');}else{window.__syncErr=(e&&e.status?e.status+' ':'')+(e&&e.message||'erreur réseau');setStatus('err');}}
   SYNC.busy[k]=false;if(SYNC.again[k]){SYNC.again[k]=false;pushGroup(k);}}
 function save(){store.set('chap',[...state.chap]);store.set('quiz',state.quiz);store.set('last',state.last);
   const g=groups(),now=Date.now();Object.keys(g).forEach(k=>{const j=JSON.stringify(g[k]);if(j!==SYNC.last[k]){SYNC.last[k]=j;SYNC.localT[k]=now;if(SYNC.base){clearTimeout(SYNC.timers[k]);SYNC.timers[k]=setTimeout(()=>pushGroup(k),1200);}}});store.set('syncT',SYNC.localT);}
@@ -36,7 +36,7 @@ async function pullAll(){if(!SYNC.base)return;try{const snap=await SYNC.base.get
   snap.docs.forEach(d=>{if(!d.exists)return;const b=d.data()||{};seen[d.id]=b.t||0;if((b.t||0)>(SYNC.localT[d.id]||0)){const {t,...rest}=b;applyGroup(d.id,rest);SYNC.localT[d.id]=b.t;SYNC.last[d.id]=JSON.stringify(groups()[d.id]);ch=true;}});
   store.set('chap',[...state.chap]);store.set('quiz',state.quiz);store.set('last',state.last);store.set('syncT',SYNC.localT);
   Object.keys(groups()).forEach(k=>{if((SYNC.localT[k]||0)>(seen[k]||0))pushGroup(k);});setStatus('ok');if(ch)rerender();}
-  catch(e){if(e&&e.status===401){SYNC.base=null;setStatus('login');}else setStatus('err');}}
+  catch(e){if(e&&e.status===401){SYNC.base=null;setStatus('login');}else{window.__syncErr=(e&&e.status?e.status+' ':'')+(e&&e.message||'erreur réseau');setStatus('err');}}}
 async function startSync(b){SYNC.base=b;await pullAll();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullAll();});}
 window.__syncStart=startSync;window.__syncStop=()=>{SYNC.base=null;setStatus('login');};
 (async()=>{

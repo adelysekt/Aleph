@@ -34,7 +34,7 @@
       const tk = await token();
       const r = await fetch(URL0 + '/rest/v1/' + path, { method, headers:H(Object.assign({ Authorization:'Bearer ' + tk }, prefer ? { Prefer:prefer } : {})), body: body ? JSON.stringify(body) : undefined });
       if(r.status === 401 && attempt === 0){ try{ await refresh(); continue; }catch(e){ keep(null); throw Object.assign(new Error('session'), { status:401 }); } }
-      if(!r.ok) throw Object.assign(new Error('Erreur ' + r.status), { status:r.status });
+      if(!r.ok){ const j = await r.json().catch(()=>({})); throw Object.assign(new Error((j.code ? j.code + ' : ' : '') + (j.message || ('Erreur ' + r.status))), { status:r.status }); }
       return r.status === 204 ? null : r.json().catch(()=>null);
     }
   }
