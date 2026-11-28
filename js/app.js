@@ -30,12 +30,18 @@ async function pushGroup(k){if(!SYNC.base)return;if(SYNC.busy[k]){SYNC.again[k]=
   catch(e){if(e&&e.status===401){SYNC.base=null;setStatus('login');}else{window.__syncErr=(e&&e.status?e.status+' ':'')+(e&&e.message||'erreur réseau');setStatus('err');}}
   SYNC.busy[k]=false;if(SYNC.again[k]){SYNC.again[k]=false;pushGroup(k);}}
 function save(){store.set('chap',[...state.chap]);store.set('quiz',state.quiz);store.set('last',state.last);
-  const g=groups(),now=Date.now();Object.keys(g).forEach(k=>{const j=JSON.stringify(g[k]);if(j!==SYNC.last[k]){SYNC.last[k]=j;SYNC.localT[k]=now;if(SYNC.base){clearTimeout(SYNC.timers[k]);SYNC.timers[k]=setTimeout(()=>pushGroup(k),1200);}}});store.set('syncT',SYNC.localT);}
+  const g=groups(),now=Date.now();Object.keys(g).forEach(k=>{const j=JSON.stringify(g[k]);if(j!==SYNC.last[k]){SYNC.last[k]=j;SYNC.localT[k]=now;if(SYNC.base&&SYNC.pulled){clearTimeout(SYNC.timers[k]);SYNC.timers[k]=setTimeout(()=>pushGroup(k),1200);}}});store.set('syncT',SYNC.localT);}
 Object.entries(groups()).forEach(([k,v])=>{SYNC.last[k]=JSON.stringify(v);});
+/* fusion : rien de ce qui est coché ou répondu sur un appareil n'est effacé par un autre */
+function mergeProg(loc,rem,remNewer){const uni=(a,b)=>{const o=[...(a||[])];(b||[]).forEach(x=>{if(!o.includes(x))o.push(x);});return o;};
+  const q={...(rem.quiz||{})};Object.entries(loc.quiz||{}).forEach(([k,v])=>{q[k]=(v===true||q[k]===true)?true:v;});
+  const merged={chap:uni(loc.chap,rem.chap),quiz:q,last:(remNewer?rem.last:loc.last)||loc.last||rem.last||{}};
+  const rq=rem.quiz||{},needPush=merged.chap.length!==(rem.chap||[]).length||Object.keys(q).length!==Object.keys(rq).length||Object.keys(q).some(k=>q[k]!==rq[k])||JSON.stringify(merged.last)!==JSON.stringify(rem.last||{});
+  return {merged,needPush};}
 async function pullAll(){if(!SYNC.base)return;try{const snap=await SYNC.base.get();let ch=false;const seen={};
-  snap.docs.forEach(d=>{if(!d.exists)return;const b=d.data()||{};seen[d.id]=b.t||0;if((b.t||0)>(SYNC.localT[d.id]||0)){const {t,...rest}=b;applyGroup(d.id,rest);SYNC.localT[d.id]=b.t;SYNC.last[d.id]=JSON.stringify(groups()[d.id]);ch=true;}});
+  snap.docs.forEach(d=>{if(!d.exists)return;const b=d.data()||{};seen[d.id]=b.t||0;if(d.id==='prog'){const {t,...rest}=b,loc=groups().prog,mg=mergeProg(loc,rest,(b.t||0)>(SYNC.localT.prog||0));if(JSON.stringify(mg.merged)!==JSON.stringify(loc)){applyGroup('prog',mg.merged);ch=true;}SYNC.localT.prog=mg.needPush?Date.now():Math.max(SYNC.localT.prog||0,b.t||0);SYNC.last.prog=JSON.stringify(groups().prog);return;}if((b.t||0)>(SYNC.localT[d.id]||0)){const {t,...rest}=b;applyGroup(d.id,rest);SYNC.localT[d.id]=b.t;SYNC.last[d.id]=JSON.stringify(groups()[d.id]);ch=true;}});
   store.set('chap',[...state.chap]);store.set('quiz',state.quiz);store.set('last',state.last);store.set('syncT',SYNC.localT);
-  Object.keys(groups()).forEach(k=>{if((SYNC.localT[k]||0)>(seen[k]||0))pushGroup(k);});setStatus('ok');if(ch)rerender();}
+  Object.keys(groups()).forEach(k=>{if((SYNC.localT[k]||0)>(seen[k]||0))pushGroup(k);});SYNC.pulled=true;setStatus('ok');if(ch)rerender();}
   catch(e){if(e&&e.status===401){SYNC.base=null;setStatus('login');}else{window.__syncErr=(e&&e.status?e.status+' ':'')+(e&&e.message||'erreur réseau');setStatus('err');}}}
 async function startSync(b){SYNC.base=b;await pullAll();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullAll();});}
 window.__syncStart=startSync;window.__syncStop=()=>{SYNC.base=null;setStatus('login');};
