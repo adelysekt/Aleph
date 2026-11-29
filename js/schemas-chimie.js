@@ -616,4 +616,117 @@ Object.assign(META,{
  'ch10-frise':{k:'Chronologie',t:'Les molécules du vivant',c:"De la nucléine de Miescher à AlphaFold.",s:"Sources du chapitre"}
 });
 
+/* ---------- 4.2 Chimie et environnement ---------- */
+SC.scenes.ch11=(r,W,Hh)=>{let g='';for(let k=0;k<4;k++)g+=`<path class="dr" style="animation-delay:${k*.15}s" d="M600 ${300-k*34} Q 880 ${200-k*40} 1180 ${300-k*34}" fill="none" stroke="${k===2?'var(--acc)':'#fff'}" stroke-width="${k===2?4:1.5}" opacity="${k===2?.9:.4}"/>`;
+  g+=`<ellipse class="pop" cx="900" cy="150" rx="70" ry="26" fill="var(--scene)" stroke="var(--acc2)" stroke-dasharray="5 4" stroke-width="2"/>`;for(let i=0;i<7;i++)g+=`<line x1="${700+i*60}" y1="40" x2="${730+i*60}" y2="110" stroke="var(--acc2)" stroke-width="2" opacity=".6"/>`;return g;};
+
+FIG['ch11-ozone']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';const cx=n?180:250,cy=n?130:150,R0=n?62:105;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="10 6"/>`;
+  const node=(a,t,c)=>{const x=cx+Math.cos(a)*R0,y=cy+Math.sin(a)*R0;return `<circle class="pop" cx="${f1(x)}" cy="${f1(y)}" r="26" fill="${c}" stroke="var(--ink)"/>`+T(f1(x),f1(y+5),t,'font-size="14" text-anchor="middle" font-weight="700" fill="#111"');};
+  g+=node(-Math.PI/2,'Cl','#9BE36B')+node(Math.PI/2,'ClO','#F2C14E');
+  const side=(a,t1,t2,anc)=>{const x=cx+Math.cos(a)*(R0+(n?14:44)),y=cy+Math.sin(a)*(R0+(n?14:44));return T(f1(x),f1(y-4),t1,`font-size="12.5" text-anchor="${anc}" fill="var(--ink)" font-weight="700"`)+T(f1(x),f1(y+14),t2,`font-size="11.5" text-anchor="${anc}" fill="var(--ink2)"`);};
+  g+=side(0,'+ O₃ → + O₂','ozone détruit','start')+side(Math.PI,'+ O → + O₂','chlore régénéré','end');
+  g+=arrow(cx+R0*.7,cy-R0*.72,cx+R0*.74,cy-R0*.66,'var(--acc-ink)',2.4)+arrow(cx-R0*.7,cy+R0*.72,cx-R0*.74,cy+R0*.66,'var(--acc-ink)',2.4);
+  g+=T(cx,cy+5,n?'cycle':'cycle catalytique','font-size="12" text-anchor="middle" fill="var(--ink2)"');
+  const tx=n?0:520,ty=n?cy+R0+70:40;g+=lab(tx,ty,'Comment le chlore détruit l\'ozone');
+  const L=n?["Les ultraviolets cassent les CFC dans la","stratosphère et libèrent du chlore. Chaque","atome détruit une molécule d'ozone, puis","est régénéré : il peut en détruire des","milliers avant d'être piégé. Les nuages","polaires de l'Antarctique accélèrent le","processus au printemps austral."]:["Les ultraviolets cassent les CFC dans la","stratosphère et libèrent du chlore.","","Chaque atome de chlore détruit une molécule","d'ozone, puis est régénéré : il peut en","détruire des milliers avant d'être piégé.","","Les nuages stratosphériques polaires de","l'Antarctique accélèrent le processus au","printemps austral : c'est le « trou »."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Cycle catalytique de destruction de l'ozone par le chlore",g);};
+
+FIG['ch11-frise']=n=>{
+  const ev=[[1921,'Midgley','essence au plomb',0],[1930,'CFC','réfrigérants',1],[1962,'Carson','Printemps silencieux',0],[1974,'Molina, Rowland','CFC et ozone',2],[1985,'Farman','trou d\'ozone',1],[1987,'Montréal','protocole',3],[1995,'Nobel','Crutzen, Molina, Rowland',0],[2021,'Fin du plomb','dans l\'essence',2],[2026,'PFAS','interdits (France)',1],[2066,'Ozone','antarctique rétabli',3]];
+  if(n){const W=360,Hh=40+ev.length*60;let g=`<line x1="20" y1="20" x2="20" y2="${Hh-24}" stroke="var(--ink3)" stroke-width="1.5"/>`;
+    ev.forEach(([y,t,d],i)=>{const yy=34+i*60;g+=`<circle class="pop" cx="20" cy="${yy}" r="7" fill="${y>2026?'none':'var(--acc)'}" stroke="var(--ink)"/>`+T(40,yy-6,(y>2026?'vers ':'')+y,'font-size="12" fill="var(--acc-ink)" font-weight="700"')+T(40,yy+12,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(40,yy+30,d,'font-size="12.5"');});
+    return svg(W,Hh,"Frise : pollutions chimiques et réponses",g);}
+  const W=900,Hh=340,x=y=>50+(y-1915)/155*810;let g=`<line x1="30" y1="170" x2="880" y2="170" stroke="var(--ink3)" stroke-width="1.5"/>`;
+  [1920,1950,1980,2010,2040,2070].forEach(y=>g+=`<line x1="${f1(x(y))}" y1="165" x2="${f1(x(y))}" y2="175" stroke="var(--ink3)"/>`+T(f1(x(y)),192,String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  ev.forEach(([y,t,d,lv],i)=>{const X=x(y),Y=[100,236,58,282][lv],dn=lv%2===1;g+=`<line x1="${f1(X)}" y1="170" x2="${f1(X)}" y2="${dn?Y-16:Y+26}" stroke="var(--acc-ink)" stroke-dasharray="2 3"/><circle class="pop" style="animation-delay:${f1(i*.08)}s" cx="${f1(X)}" cy="170" r="6.5" fill="${y>2026?'var(--card)':'var(--acc)'}" stroke="var(--ink)"/>`;
+    const anc=i===0?'start':(i===ev.length-1?'end':'middle'),dx=i===0?-8:(i===ev.length-1?8:0);
+    g+=T(f1(X+dx),Y-18,(y>2026?'vers ':'')+y,`font-size="11.5" fill="var(--acc-ink)" font-weight="700" text-anchor="${anc}"`)+T(f1(X+dx),Y,esc(t),`font-size="13" font-weight="700" fill="var(--ink)" text-anchor="${anc}"`)+T(f1(X+dx),Y+17,esc(d),`font-size="11.5" fill="var(--ink2)" text-anchor="${anc}"`);});
+  g+=small(30,16,"Un siècle de substances miracles, de dommages découverts tard et de réparations collectives.");
+  return svg(W,Hh,"Frise : pollutions chimiques et réponses",g);};
+
+FIG['ch11-pfas']=n=>{
+  const W=n?360:900,Hh=n?540:300;let g='';const s=n?13:17;
+  const n0=n?6:8,x0=n?30:50,y0=n?70:90;let d='';for(let i=0;i<n0;i++){const x=x0+i*s*2.2,y=y0+(i%2?-s*.6:s*.6);d+=(i?' L':'M')+f1(x)+' '+f1(y);}g+=`<path d="${d}" stroke="var(--ink)" stroke-width="2.4" fill="none"/>`;
+  for(let i=0;i<n0;i++){const x=x0+i*s*2.2,y=y0+(i%2?-s*.6:s*.6),up=i%2?-1:1;[[-.5,up],[.5,up]].forEach(([dx,dy])=>{const fx=x+dx*s*1.6,fy=y+dy*s*1.9;g+=`<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(fx)}" y2="${f1(fy)}" stroke="var(--ink)" stroke-width="1.6"/>`+atom(fx,fy,s*.62,'#9BE3D0','F','#111');});g+=atom(x,y,s*.7,COL.C,'C','#fff');}
+  g+=T(x0-10,y0+(n?70:76),'une chaîne perfluorée : chaque carbone est entouré de fluor','font-size="12" fill="var(--ink2)"');
+  const B=[['C–F',485],['C–H',413],['C–C',347],['C–Cl',328]];const bx=n?20:540,by=n?190:40,bw=n?250:300;
+  g+=T(bx,by,'Énergie moyenne de liaison (kJ/mol)','font-size="13" font-weight="700" fill="var(--ink)"');
+  B.forEach(([t,v],i)=>{const y=by+24+i*34;g+=T(bx,y+15,t,'font-size="13" font-weight="700" fill="var(--ink)"')+`<rect class="pop" style="animation-delay:${f1(i*.08)}s" x="${bx+50}" y="${y}" width="${f1(v/500*bw)}" height="20" rx="3" fill="${i?'var(--ink3)':'var(--acc)'}"/>`+T(bx+56+v/500*bw,y+15,String(v),'font-size="12" fill="var(--ink)"');});
+  const ty=n?370:220,tx=n?0:540;const L=n?["La liaison carbone-fluor est l'une des plus","solides de la chimie organique. Les PFAS","résistent à la chaleur, à l'eau, aux graisses,","et presque à toute dégradation naturelle :","d'où leurs usages, et leur persistance.","Valeurs moyennes usuelles des tables."]:["La liaison C–F est l'une des plus solides de la","chimie organique : d'où les usages des PFAS,","et leur persistance. Valeurs moyennes usuelles."];
+  L.forEach((t,i)=>g+=small(tx,ty+i*20,t));
+  return svg(W,Hh,"Une molécule de PFAS et la force de la liaison carbone-fluor",g);};
+
+FIG['ch11-green']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';
+  const bar=(x,y,w,t,steps,pct,col)=>T(x,y,t,'font-size="14" font-weight="700" fill="var(--ink)"')+T(x,y+20,steps,'font-size="12" fill="var(--ink2)"')+`<rect x="${x}" y="${y+32}" width="${w}" height="26" rx="4" fill="var(--line)"/><rect class="pop" x="${x}" y="${y+32}" width="${f1(w*pct/100)}" height="26" rx="4" fill="${col}"/>`+T(x+w*pct/100+8,y+51,'≈ '+pct+' %','font-size="13" font-weight="700" fill="var(--ink)"');
+  const w=n?260:420;g+=T(n?0:30,24,"L'ibuprofène : économie d'atomes de deux procédés",'font-size="13.5" font-weight="700" fill="var(--ink)"');
+  g+=bar(n?0:30,60,w,'Procédé Boots (années 1960)','six étapes ; beaucoup de sous-produits',40,'var(--ink3)')+bar(n?0:30,150,w,'Procédé BHC (années 1990)','trois étapes catalytiques',77,'var(--acc)');
+  const tx=n?0:520,ty=n?260:60;g+=lab(tx,ty,'Concevoir pour moins de déchets');
+  const L=n?["Le procédé BHC incorpore environ 77 % de","la masse des réactifs dans l'ibuprofène,","contre 40 % pour l'ancien ; avec la","récupération de l'acide acétique formé,","il approche 99 %. Il a reçu en 1997 un","Presidential Green Chemistry Award.","Valeurs d'enseignement usuelles."]:["Le procédé BHC incorpore environ 77 % de la","masse des réactifs dans l'ibuprofène, contre","40 % pour le procédé Boots ; en récupérant","l'acide acétique formé, il approche 99 %.","","Il a reçu en 1997 un Presidential Green","Chemistry Challenge Award aux États-Unis.","Valeurs d'enseignement usuelles."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Économie d'atomes de deux procédés de fabrication de l'ibuprofène",g);};
+
+/* ---------- 4.3 La chimie se réduit-elle à la physique ? ---------- */
+SC.scenes.ch12=(r,W,Hh)=>{let g='';[['particules',320],['atomes',250],['molécules',180],['cellules',110]].forEach(([t,y],i)=>{g+=`<rect class="pop" style="animation-delay:${f1(i*.12)}s" x="${700+i*30}" y="${y-26}" width="${360-i*60}" height="44" rx="6" fill="${i===2?'var(--acc)':'none'}" stroke="#fff" opacity="${i===2?.85:.6}"/>`+T(880,y+2,t,`font-size="16" text-anchor="middle" fill="${i===2?'#13240A':'#fff'}" font-weight="700"`);});
+  g+=`<path class="dr" d="M660 320 C 620 250 620 180 660 110" fill="none" stroke="var(--acc2)" stroke-width="2.5" stroke-dasharray="6 5"/>`;return g;};
+
+FIG['ch12-ladder']=n=>{
+  const W=n?360:900,Hh=n?540:320;let g='';const Lv=[['Biologie','cellules, organismes'],['Chimie','molécules, réactions'],['Physique atomique','noyaux et électrons'],['Physique des particules','quarks, champs']];
+  const x0=n?20:60,w=n?220:300,h=54,gap=n?20:16;
+  Lv.forEach(([t,s],i)=>{const y=10+i*(h+gap);g+=`<rect class="pop" style="animation-delay:${f1(i*.1)}s" x="${x0}" y="${y}" width="${w}" height="${h}" rx="10" fill="${i===1?'var(--acc)':'var(--card)'}" stroke="var(--ink)"/>`+T(x0+16,y+24,t,`font-size="14" font-weight="700" fill="${i===1?'#13240A':'var(--ink)'}"`)+T(x0+16,y+43,s,`font-size="12" fill="${i===1?'#13240A':'var(--ink2)'}"`);});
+  const ax=x0+w+(n?20:30);g+=arrow(ax,10+3*(h+gap)+h/2,ax,10+h/2,'var(--acc-ink)',2)+T(ax+8,(10+3*(h+gap))/2+30,'composition','font-size="11.5" fill="var(--acc-ink)" transform="rotate(-90 '+(ax+8)+' '+((10+3*(h+gap))/2+30)+')"');
+  const bx=ax+(n?30:50);g+=arrow(bx,10+h/2,bx,10+3*(h+gap)+h/2,'var(--ink3)',2)+T(bx+8,(10+3*(h+gap))/2+30,'explication ?','font-size="11.5" fill="var(--ink2)" transform="rotate(-90 '+(bx+8)+' '+((10+3*(h+gap))/2+30)+')"');
+  const tx=n?0:520,ty=n?320:40;g+=lab(tx,ty,'Une hiérarchie des sciences ?');
+  const L=n?["Chaque niveau est composé du précédent.","Mais les lois et les concepts d'un niveau","se déduisent-ils de ceux du niveau","inférieur ? Pour la chimie, la question","oppose réduction et émergence."]:["Comte classait les sciences en une","hiérarchie, de la plus générale à la plus","complexe.","","Chaque niveau est composé du précédent.","Mais ses lois et ses concepts se","déduisent-ils de ceux du niveau inférieur ?","Pour la chimie, la question oppose","réduction et émergence."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Niveaux d'organisation : particules, atomes, molécules, cellules",g);};
+
+FIG['ch12-cost']=n=>{
+  const W=n?360:900,Hh=n?500:320;let g='';const ox=n?46:70,oy=20,gw=n?290:440,gh=n?250:240;const X=N=>ox+(N-2)/98*gw,Y=lg=>oy+gh-(lg)/30*gh;
+  [0,10,20,30].forEach(k=>g+=`<line x1="${ox}" y1="${f1(Y(k))}" x2="${ox+gw}" y2="${f1(Y(k))}" stroke="var(--line)"/>`+T(ox-6,f1(Y(k)+4),'10^'+k,'font-size="10.5" text-anchor="end" fill="var(--ink2)"'));
+  [2,25,50,75,100].forEach(N=>g+=T(f1(X(N)),oy+gh+16,String(N),'font-size="10.5" text-anchor="middle" fill="var(--ink2)"'));
+  const M=[['DFT ~ N³','var(--acc-ink)',N=>3*Math.log10(N)],['CCSD(T) ~ N⁷','var(--acc2)',N=>7*Math.log10(N)],['Exact : exponentiel','#FF6B6B',N=>N*0.6]];
+  M.forEach(([t,c,f],k)=>{let d='';for(let N=2;N<=100;N+=1){const v=f(N);if(v>30)break;d+=(N>2?' L':'M')+f1(X(N))+' '+f1(Y(v));}g+=`<path class="dr" d="${d}" fill="none" stroke="${c}" stroke-width="2.6"/>`;g+=`<rect x="${ox+10}" y="${oy+6+k*20}" width="14" height="4" fill="${c}"/>`+T(ox+30,oy+12+k*20,t,'font-size="11.5" fill="var(--ink)"');});
+  g+=T(ox+gw/2,oy+gh+34,'nombre d\'électrons','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+T(ox,oy-6,'coût relatif du calcul','font-size="11" fill="var(--ink2)"');
+  const tx=n?0:560,ty=n?oy+gh+70:40;g+=lab(tx,ty,'Le mur de la complexité');
+  const L=n?["Échelle logarithmique, ordres de grandeur.","Le calcul exact explose avec le nombre","d'électrons ; les méthodes approchées","restent polynomiales. Tout l'art de la","chimie quantique est dans ces compromis."]:["Échelle logarithmique ; ordres de grandeur","schématiques, non des temps réels.","","Le calcul exact croît exponentiellement","avec le nombre d'électrons. Les méthodes","approchées, polynomiales, rendent possible","la chimie numérique, au prix de choix et","de calibrations faits par les chimistes."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Croissance du coût de calcul selon les méthodes de chimie quantique",g);};
+
+FIG['ch12-shape']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';const ox=n?20:40,oy=40,gw=n?320:420,gh=n?180:190;
+  let d='';for(let i=0;i<=100;i++){const x=-1.3+2.6*i/100,v=(x*x-1)*(x*x-1);d+=(i?' L':'M')+f1(ox+(x+1.3)/2.6*gw)+' '+f1(oy+gh-Math.min(1.4,v+.05)/1.5*gh);}
+  g+=`<path class="dr" d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`;
+  const pyr=(cx,cy,up)=>{let t='';const ny=cy+(up?-16:16);[[-14,8],[14,8],[0,-6]].forEach(([dx,dy])=>{t+=`<line x1="${cx}" y1="${ny}" x2="${cx+dx}" y2="${cy+dy*.4}" stroke="var(--ink)" stroke-width="1.6"/>`+atom(cx+dx,cy+dy*.4,6,'#F2F2F2','','');});t+=atom(cx,ny,9,COL.N,'N','#fff');return t;};
+  const xl=ox+(-1+1.3)/2.6*gw,xr=ox+(1+1.3)/2.6*gw,yb=oy+gh-.05/1.5*gh-30;g+=pyr(xl,yb,true)+pyr(xr,yb,false);
+  g+=`<path d="M${f1(xl+30)} ${f1(yb-40)} Q ${f1((xl+xr)/2)} ${f1(yb-90)} ${f1(xr-30)} ${f1(yb-40)}" fill="none" stroke="var(--acc-ink)" stroke-width="2" stroke-dasharray="5 4"/>`+T((xl+xr)/2,yb-80,'effet tunnel','font-size="12" text-anchor="middle" fill="var(--acc-ink)" font-weight="700"');
+  g+=T(xl,oy+gh+18,'forme A','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(xr,oy+gh+18,'forme B','font-size="12" text-anchor="middle" fill="var(--ink2)"');
+  const tx=n?0:520,ty=n?oy+gh+60:40;g+=lab(tx,ty,'Une molécule a-t-elle une forme ?');
+  const L=n?["L'ammoniac peut se retourner comme un","parapluie : ses deux formes sont séparées","par une barrière franchie par effet tunnel.","Son état d'énergie le plus bas est un","mélange des deux. La même énigme se pose","pour les énantiomères (Hund, Woolley)."]:["L'ammoniac peut se retourner comme un","parapluie. Ses deux formes sont séparées","par une barrière que la molécule franchit","par effet tunnel, environ 24 milliards de","fois par seconde.","","Son état stationnaire le plus bas mélange","les deux formes. Pourquoi les molécules","chirales, elles, gardent-elles une forme ?"];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Inversion de l'ammoniac : double puits d'énergie et effet tunnel",g);};
+
+FIG['ch12-positions']=n=>{
+  const P=[['Réductionnisme fort','La chimie est de la physique appliquée ; ses concepts se déduisent en principe.','Dirac (1929), Nagel'],['Réduction ontologique seule','Les molécules ne sont que noyaux et électrons, mais les concepts chimiques ne se déduisent pas tous.','Scerri, nombreux chimistes'],['Émergence','Certaines propriétés, comme la structure moléculaire, ont un statut et des causes propres.','Hendry, Woolley (en partie)'],['Pluralisme','La chimie organise ses objets par des concepts propres, cohérents sans être déduits.','Bachelard (1932)']];
+  const W=n?360:900,Hh=n?600:300;let g='';
+  P.forEach(([t,d,a],i)=>{const c=n?0:i%2,r=n?i:Math.floor(i/2),x=c*450,y=8+r*(n?146:144),w=n?W:430,h=n?134:132;
+    g+=`<rect class="pop" style="animation-delay:${f1(i*.1)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card)" stroke="var(--line)"/><rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="${['var(--ink3)','var(--acc)','var(--acc2)','#FF7AC6'][i]}"/>`+T(x+18,y+28,t,'font-size="14.5" font-weight="700" fill="var(--ink)"');
+    const words=d.split(' ');let line='',ly=y+52;const max=n?44:58;words.forEach(wd=>{if((line+' '+wd).length>max){g+=T(x+18,ly,esc(line.trim()),'font-size="12" fill="var(--ink2)"');ly+=17;line=wd;}else line+=' '+wd;});g+=T(x+18,ly,esc(line.trim()),'font-size="12" fill="var(--ink2)"');
+    g+=T(x+18,y+h-14,esc(a),'font-size="12" fill="var(--acc-ink)" font-weight="700"');});
+  return svg(W,Hh,"Quatre positions sur la réduction de la chimie à la physique",g);};
+
+Object.assign(META,{
+ 'ch11-ozone':{k:'Mécanisme',t:'Le chlore contre l\'ozone',c:"Un cycle catalytique : chaque atome de chlore peut détruire des milliers de molécules d'ozone.",s:"Molina et Rowland, Nature (1974)"},
+ 'ch11-frise':{k:'Chronologie',t:'Substances miracles et réparations',c:"De l'essence au plomb aux PFAS, en passant par la couche d'ozone.",s:"Sources du chapitre ; PNUE et OMM (2023)"},
+ 'ch11-pfas':{k:'Persistance',t:'La force du fluor',c:"Les liaisons carbone-fluor, très solides, rendent les PFAS utiles et presque indestructibles.",s:"Énergies de liaison moyennes des tables usuelles"},
+ 'ch11-green':{k:'Chimie verte',t:"L'économie d'atomes",c:"Deux procédés pour le même médicament : moins d'étapes, moins de déchets.",s:"Exemple classique d'enseignement (BHC, prix 1997)"},
+ 'ch12-ladder':{k:'Niveaux',t:'Une hiérarchie des sciences',c:"Chaque niveau est composé du précédent ; ses lois en découlent-elles ?",s:"A. Comte ; schéma de la plateforme"},
+ 'ch12-cost':{k:'Calcul',t:'Le mur de la complexité',c:"Le coût d'un calcul exact explose avec le nombre d'électrons ; les méthodes approchées le contournent.",s:"Lois d'échelle usuelles, schématiques"},
+ 'ch12-shape':{k:'Forme',t:"L'ammoniac qui se retourne",c:"Deux formes séparées par une barrière franchie par effet tunnel : la forme moléculaire n'est pas une évidence quantique.",s:"Inversion de NH₃ (≈ 24 GHz) ; Woolley (1978)"},
+ 'ch12-positions':{k:'Philosophie',t:'Quatre positions',c:"Du réductionnisme de Dirac au pluralisme de Bachelard.",s:"Littérature de philosophie de la chimie"}
+});
+
 })();

@@ -761,7 +761,149 @@ window.MODULES.push({
     {k:'Base',t:'AlphaFold Protein Structure Database',s:'EMBL-EBI et Google DeepMind',url:'https://alphafold.ebi.ac.uk/'},
     {k:'Lien',t:'Le vivant ; Évolution',s:'Voir les modules 6 et 7 (à venir)'}
    ]},
-  {id:'ch11',p:4,num:'4.2',titre:"Chimie",titreAcc:'et environnement',accroche:"Les CFC ont percé la couche d'ozone, les plastiques et les PFAS s'accumulent partout. Mais le protocole de Montréal montre qu'une action collective fondée sur la chimie peut réparer. Vers une chimie verte ?",soon:true},
-  {id:'ch12',p:4,num:'4.3',titre:"La chimie",titreAcc:'se réduit-elle à la physique ?',accroche:"Dirac affirmait en 1929 que la chimie était en principe entièrement contenue dans la mécanique quantique. Les chimistes et les philosophes en discutent encore : réduction, émergence et autonomie d'une science.",soon:true}
+  {id:'ch11',p:4,num:'4.2',titre:"Chimie",titreAcc:'et environnement',
+   accroche:"Les CFC ont percé la couche d'ozone, le plomb de l'essence a contaminé la planète, les plastiques et les PFAS s'accumulent partout. Mais l'histoire de l'ozone montre aussi qu'une science bien établie et un accord international peuvent réparer un dommage global. La chimie verte cherche à concevoir des produits qui ne créent pas ces problèmes.",
+   chiffres:[{v:'1987',u:'',l:"Signature du protocole de Montréal, premier traité de l'ONU ratifié par tous les États"},{v:'~ 99 %',u:'',l:"Part des substances appauvrissant l'ozone visées par le protocole qui ont été éliminées"},{v:'2066',u:'',l:"Date prévue du retour de l'ozone antarctique à son niveau de 1980"},{v:'~ 430',u:'ppm',l:"Concentration de CO₂ mesurée à Mauna Loa au printemps 2025, contre 280 avant l'ère industrielle"}],
+   synthese:[
+    "Le chimiste américain Thomas Midgley a eu deux idées qui semblaient brillantes. En 1921, il découvre que le plomb tétraéthyle empêche le cliquetis des moteurs ; l'essence au plomb se répand dans le monde entier. Vers 1930, il met au point les chlorofluorocarbures (CFC), gaz réfrigérants stables, ininflammables et non toxiques. Ces deux inventions ont causé parmi les plus grands dommages environnementaux de l'histoire.",
+    "Le géochimiste Clair Patterson, en cherchant à dater la Terre par le plomb (4,55 milliards d'années, 1956), découvre que la contamination au plomb est partout, jusque dans les glaces du Groenland. Il mène une longue bataille contre l'industrie. Le plomb, toxique pour le cerveau des enfants même à faible dose, est retiré progressivement de l'essence ; le dernier pays à en vendre, l'Algérie, cesse en 2021 selon le Programme des Nations unies pour l'environnement.",
+    "En 1974, Mario Molina et Sherwood Rowland montrent que les CFC, trop stables pour être détruits dans la basse atmosphère, montent jusqu'à la stratosphère. Les ultraviolets y libèrent des atomes de chlore, qui détruisent l'ozone par une réaction en chaîne : un seul atome peut détruire des milliers de molécules. En 1985, Joseph Farman et ses collègues du British Antarctic Survey publient la découverte d'un « trou » saisonnier dans l'ozone au-dessus de l'Antarctique, bien plus profond que prévu.",
+    "La réponse est rapide. Le protocole de Montréal, signé en 1987, organise l'élimination progressive des CFC et d'autres substances ; il est renforcé à mesure que la science progresse, et devient le premier traité de l'ONU ratifié par tous les États. Molina, Rowland et Paul Crutzen reçoivent le prix Nobel de chimie en 1995. Selon l'évaluation scientifique de 2022, près de 99 % des substances visées ont été éliminées ; l'ozone devrait retrouver son niveau de 1980 vers 2040 dans la plupart des régions et vers 2066 au-dessus de l'Antarctique.",
+    "Le succès a des conditions : un mécanisme chimique clair, des mesures convaincantes, des substituts disponibles et un nombre limité de producteurs. Le climat est un problème plus difficile, car le CO₂ vient de toute l'activité énergétique. Sa concentration est passée d'environ 280 ppm avant l'ère industrielle à plus de 430 ppm au printemps 2025 à Mauna Loa. Une partie du CO₂ émis reste dans l'atmosphère pendant des siècles à des millénaires (module 9).",
+    "D'autres substances posent un problème de persistance. Les PFAS, substances per- et polyfluoroalkylées, sont des milliers de composés aux liaisons carbone-fluor, parmi les plus solides de la chimie. Utilisés dans les poêles antiadhésives, les mousses anti-incendie, les textiles imperméables, ils ne se dégradent presque pas : on les surnomme « polluants éternels ». On en trouve dans l'eau potable, les sols et le sang de la plupart des humains. Certains sont associés à des effets sur la santé, d'autres sont encore mal étudiés.",
+    "La réglementation s'adapte. En Europe, le règlement REACH (2007) impose aux industriels de démontrer la sécurité de leurs substances. En France, la loi du 27 février 2025 interdit depuis le 1er janvier 2026 les PFAS dans les cosmétiques, les farts, les vêtements et les chaussures, et les étendra à tous les textiles en 2030. Une restriction générale des PFAS est discutée au niveau européen. Côté plastiques, un traité international est en négociation depuis 2022.",
+    "La chimie verte, formalisée par Paul Anastas et John Warner en 1998 en douze principes, propose de prévenir plutôt que traiter : éviter les déchets, utiliser des matières premières renouvelables, préférer les catalyseurs, concevoir des produits qui se dégradent après usage. L'économie d'atomes, introduite par Barry Trost en 1991, mesure la part des atomes des réactifs qui se retrouvent dans le produit utile. Le défi est de rendre ces procédés aussi efficaces et bon marché que ceux qu'ils remplacent."
+   ],
+   textes:[
+    {p:4,t:"Le rapport d'évaluation scientifique confirme l'élimination de près de 99 % des substances appauvrissant l'ozone interdites.",ref:"PNUE et OMM, évaluation scientifique 2022 (communiqué de janvier 2023)",url:'https://www.unep.org/index.php/news-and-stories/press-release/ozone-layer-recovery-track-helping-avoid-global-warming-05degc'},
+    {p:4,t:"Si les politiques actuelles sont maintenues, l'ozone retrouvera ses valeurs de 1980 vers 2066 au-dessus de l'Antarctique, 2045 en Arctique et 2040 ailleurs.",ref:"PNUE, ibid.",url:'https://www.unep.org/index.php/news-and-stories/press-release/ozone-layer-recovery-track-helping-avoid-global-warming-05degc'},
+    {p:4,t:"Le trou d'ozone antarctique de 2025 a été le plus petit depuis cinq ans et s'est refermé le 1er décembre, confirmant la tendance au rétablissement.",ref:"OMM, 12 décembre 2025",url:'https://wmo.int/media/news/small-and-short-lived-2025-ozone-hole-confirms-long-term-recovery-trend'},
+    {p:5,t:"En mai 2025, la moyenne mensuelle de CO₂ à Mauna Loa atteint 430,5 ppm selon la NOAA, une hausse de 3,6 ppm en un an.",ref:"Scripps Institution of Oceanography (2025)",url:'https://scripps.ucsd.edu/news/annual-carbon-dioxide-peak-passes-another-milestone'},
+    {p:7,t:"Depuis le 1er janvier 2026, la loi interdit les cosmétiques, les vêtements, les chaussures et les farts pour skis contenant des PFAS.",ref:"Ministère de la Transition écologique",url:'https://www.ecologie.gouv.fr/politiques-publiques/proteger-population-risques-lies-aux-pfas-loi-du-27-fevrier-2025'},
+    {p:7,t:"En 2030, tous les textiles contenant des PFAS seront interdits.",ref:"Vie-publique.fr",url:'https://www.vie-publique.fr/loi/293656-pfas-polluants-eternels-loi-ecologiste-du-27-fevrier-2025'}
+   ],
+   figs:['ch11-ozone','ch11-frise','ch11-pfas','ch11-green'],
+   sim:'persistance',
+   formules:[{f:'Cl + O₃ → ClO + O₂ ;  ClO + O → Cl + O₂',d:"Cycle catalytique du chlore : l'atome de chlore est régénéré à chaque tour et peut détruire des milliers de molécules d'ozone."},{f:'économie d\'atomes = M(produit) / Σ M(réactifs)',d:"Indicateur de Trost (1991) : la part de la masse des réactifs qui finit dans le produit voulu."},{f:'C(t) = C₀ · e^(−t/τ)',d:"Décroissance d'un polluant de durée de vie τ une fois les émissions arrêtées ; le CO₂ ne suit pas une seule exponentielle."}],
+   experiences:[
+    {y:'1956',t:'Patterson',d:"L'âge de la Terre et la pollution au plomb.",ref:'Geochimica et Cosmochimica Acta',url:'https://en.wikipedia.org/wiki/Clair_Cameron_Patterson'},
+    {y:'1962',t:'Carson',d:"Printemps silencieux, sur le DDT.",ref:'Houghton Mifflin',url:'https://en.wikipedia.org/wiki/Silent_Spring'},
+    {y:'1974',t:'Molina et Rowland',d:"Les CFC menacent l'ozone.",ref:'Nature 249',url:'https://www.nobelprize.org/prizes/chemistry/1995/summary/'},
+    {y:'1985',t:'Farman, Gardiner, Shanklin',d:"Le trou d'ozone.",ref:'Nature 315',url:'https://www.nature.com/articles/315207a0'},
+    {y:'1987',t:'Montréal',d:"Le protocole sur l'ozone.",ref:'PNUE',url:'https://ozone.unep.org/treaties/montreal-protocol'},
+    {y:'1998',t:'Anastas et Warner',d:"Les douze principes de la chimie verte.",ref:'Oxford University Press',url:'https://www.acs.org/greenchemistry/principles/12-principles-of-green-chemistry.html'}
+   ],
+   debats:[
+    {t:"Le succès de Montréal peut-il servir de modèle pour le climat ?",statut:'debattu',d:"Le traité a montré l'efficacité d'une action fondée sur la science, et ses amendements (Kigali, 2016) limitent aussi des gaz à effet de serre. Mais les CFC concernaient peu de producteurs et avaient des substituts ; le CO₂ touche toute l'économie."},
+    {t:"Faut-il interdire les PFAS par famille entière ?",statut:'debattu',d:"Les autorités de plusieurs pays européens défendent une restriction de la famille entière, faute de pouvoir évaluer des milliers de composés un à un. Des industriels plaident pour des exemptions d'usages jugés essentiels (santé, énergie, électronique)."},
+    {t:"Les émissions de CFC-11 ont-elles repris ?",statut:'etabli',d:"Une hausse inattendue détectée en 2018 a été attribuée à une production illégale dans l'est de la Chine. Après intervention, les émissions ont de nouveau diminué : la surveillance atmosphérique a servi de contrôle."}
+   ],
+   notions:[
+    {t:'Couche d\'ozone',d:"Région de la stratosphère riche en ozone (O₃), qui absorbe la plus grande partie des ultraviolets solaires."},
+    {t:'CFC',d:"Chlorofluorocarbures : gaz stables, utilisés comme réfrigérants et propulseurs, qui libèrent du chlore dans la stratosphère."},
+    {t:'Protocole de Montréal',d:"Traité de 1987 sur l'élimination des substances qui appauvrissent la couche d'ozone."},
+    {t:'Polluant persistant',d:"Substance qui se dégrade très lentement et s'accumule dans l'environnement et les organismes."},
+    {t:'PFAS',d:"Substances per- et polyfluoroalkylées, à liaisons carbone-fluor très stables, surnommées « polluants éternels »."},
+    {t:'Durée de vie atmosphérique',d:"Temps caractéristique d'élimination d'un gaz de l'atmosphère après l'arrêt des émissions."},
+    {t:'Chimie verte',d:"Conception de produits et de procédés qui réduisent ou éliminent l'usage et la production de substances dangereuses."},
+    {t:'Économie d\'atomes',d:"Part de la masse des réactifs incorporée dans le produit désiré (Trost, 1991)."},
+    {t:'REACH',d:"Règlement européen (2007) sur l'enregistrement, l'évaluation et l'autorisation des substances chimiques."}
+   ],
+   auteurs:[
+    {a:'Thomas Midgley (1889-1944)',d:"Invente l'essence au plomb (1921) et les CFC (années 1930)."},
+    {a:'Clair Patterson (1922-1995)',d:"Date la Terre et révèle la pollution mondiale au plomb."},
+    {a:'Rachel Carson (1907-1964)',d:"Printemps silencieux (1962), sur les effets des pesticides."},
+    {a:'Mario Molina (1943-2020)',d:"Avec Rowland, montre la menace des CFC (1974) ; Nobel 1995."},
+    {a:'Paul Crutzen (1933-2021)',d:"Chimie de l'ozone et des oxydes d'azote ; Nobel 1995 ; popularise le mot « anthropocène »."},
+    {a:'Paul Anastas (né en 1962)',d:"Coauteur des douze principes de la chimie verte (1998)."}
+   ],
+   etrange:"Un même chimiste, Thomas Midgley, a inventé l'essence au plomb et les CFC. L'historien John McNeill a écrit qu'il avait eu plus d'impact sur l'atmosphère que n'importe quel autre organisme de l'histoire de la Terre.",
+   retenir:["Les CFC libèrent du chlore dans la stratosphère, qui détruit l'ozone par un cycle catalytique (Molina et Rowland, 1974).","Le protocole de Montréal (1987) a permis d'éliminer près de 99 % des substances visées ; l'ozone se rétablit d'ici 2040 à 2066.","Le plomb de l'essence, retiré partout en 2021, et les PFAS montrent le coût des substances persistantes.","Le CO₂ a dépassé 430 ppm ; le problème climatique est plus difficile car il touche toute l'énergie.","La chimie verte vise à prévenir les pollutions dès la conception des molécules et des procédés."],
+   quiz:[
+    {q:"Pourquoi les CFC atteignent-ils la stratosphère ?",c:["Parce qu'ils sont plus légers que l'air","Parce qu'ils sont si stables qu'ils ne sont pas détruits dans la basse atmosphère","Parce qu'ils sont produits en altitude","Parce qu'ils réagissent avec la pluie"],r:1,e:"Leur stabilité, qui les rendait sûrs, les laisse monter jusqu'aux ultraviolets qui les décomposent."},
+    {q:"Pourquoi un seul atome de chlore détruit-il tant d'ozone ?",c:["Parce qu'il est radioactif","Parce qu'il agit comme catalyseur et est régénéré à chaque cycle","Parce qu'il est très lourd","Parce qu'il réchauffe l'air"],r:1,e:"Cl + O₃ → ClO + O₂, puis ClO + O → Cl + O₂ : le chlore revient."},
+    {q:"Qu'a établi le protocole de Montréal ?",c:["Une taxe carbone","L'élimination progressive des substances qui appauvrissent la couche d'ozone","L'interdiction des plastiques","Le recyclage obligatoire"],r:1,e:"Signé en 1987, ratifié par tous les États, régulièrement renforcé."},
+    {q:"Pourquoi appelle-t-on les PFAS « polluants éternels » ?",c:["Parce qu'ils sont radioactifs","Parce que leurs liaisons carbone-fluor sont très difficiles à rompre","Parce qu'ils sont fabriqués depuis l'Antiquité","Parce qu'ils sont invisibles"],r:1,e:"Ils se dégradent extrêmement lentement et s'accumulent."},
+    {q:"Pourquoi le climat est-il plus difficile à traiter que l'ozone ?",c:["Parce que le CO₂ n'est pas mesurable","Parce que le CO₂ vient de toute l'activité énergétique, sans substitut simple","Parce que l'ozone n'a pas d'importance","Parce qu'il n'y a pas de traité"],r:1,e:"Les CFC concernaient quelques produits et producteurs ; l'énergie fossile concerne tout."},
+    {q:"Que mesure l'économie d'atomes ?",c:["Le prix des réactifs","La part de la masse des réactifs qui se retrouve dans le produit voulu","Le nombre d'atomes d'une molécule","L'énergie d'une réaction"],r:1,e:"Un procédé à forte économie d'atomes produit moins de déchets."}
+   ],
+   plus:[
+    {k:'Source',t:'Scientific Assessment of Ozone Depletion 2022',s:'OMM et PNUE',url:'https://www.unep.org/index.php/news-and-stories/press-release/ozone-layer-recovery-track-helping-avoid-global-warming-05degc'},
+    {k:'Article',t:'Large losses of total ozone in Antarctica',s:'J. Farman et al., Nature (1985)',url:'https://www.nature.com/articles/315207a0'},
+    {k:'Loi',t:'Loi du 27 février 2025 sur les PFAS',s:'Vie-publique.fr',url:'https://www.vie-publique.fr/loi/293656-pfas-polluants-eternels-loi-ecologiste-du-27-fevrier-2025'},
+    {k:'Source',t:'12 Principles of Green Chemistry',s:'American Chemical Society',url:'https://www.acs.org/greenchemistry/principles/12-principles-of-green-chemistry.html'},
+    {k:'Lien',t:'Écologie et climat',s:'Voir le module 9 (à venir)'}
+   ]},,
+  {id:'ch12',p:4,num:'4.3',titre:"La chimie",titreAcc:'se réduit-elle à la physique ?',
+   accroche:"En 1929, Paul Dirac affirme que les lois nécessaires à « toute la chimie » sont désormais connues : il ne resterait qu'à calculer. Près d'un siècle plus tard, les ordinateurs calculent des molécules avec une grande précision, mais les chimistes pensent toujours en liaisons, en formes et en réactions. La chimie est-elle de la physique appliquée, ou une science autonome ?",
+   chiffres:[{v:'1929',u:'',l:"Dirac écrit que les lois de « toute la chimie » sont connues, mais les équations trop complexes"},{v:'1927',u:'',l:"Heitler et London expliquent la liaison de H₂ par la mécanique quantique"},{v:'1998',u:'',l:"Prix Nobel de chimie à Walter Kohn et John Pople pour la chimie quantique numérique"},{v:'~ 10¹⁸',u:'',l:"Opérations par seconde d'un supercalculateur exaflopique, encore insuffisant pour un calcul exact de grosse molécule"}],
+   synthese:[
+    "Dès le XIXᵉ siècle, Auguste Comte classe les sciences en une hiérarchie où chacune dépend de la précédente : mathématiques, astronomie, physique, chimie, biologie, sociologie. La question se précise au XXᵉ siècle. Si les atomes sont faits de noyaux et d'électrons obéissant à la mécanique quantique, les propriétés chimiques ne devraient-elles pas s'en déduire ? La chimie serait alors une branche de la physique, comme la thermodynamique s'explique par la mécanique statistique.",
+    "En 1927, Walter Heitler et Fritz London calculent la liaison de la molécule d'hydrogène à partir de l'équation de Schrödinger : la liaison chimique devient un phénomène quantique. Deux ans plus tard, Dirac écrit que les lois physiques nécessaires à une grande partie de la physique et à « toute la chimie » sont complètement connues ; la seule difficulté est que les équations sont beaucoup trop compliquées pour être résolues. Il appelle à développer des méthodes approchées.",
+    "C'est ce qui se passe. Linus Pauling, Robert Mulliken et d'autres construisent dans les années 1930 des théories de la liaison (liaison de valence, orbitales moléculaires) qui mêlent mécanique quantique et intuitions chimiques. Avec les ordinateurs, la chimie quantique devient calculatoire : méthodes de Hartree-Fock, puis théorie de la fonctionnelle de la densité (Kohn, années 1960), reconnues par le Nobel 1998 avec John Pople. En 2013, Karplus, Levitt et Warshel sont récompensés pour des modèles multi-échelles des grandes molécules.",
+    "Le calcul exact reste pourtant hors de portée pour la plupart des molécules : la complexité de l'équation de Schrödinger croît exponentiellement avec le nombre d'électrons. Les méthodes utilisées sont des approximations, choisies et calibrées par des chimistes en fonction du problème. Un calcul ne remplace pas l'expérience ; il est validé par elle. Les ordinateurs quantiques sont espérés pour certains problèmes, comme le site actif de la nitrogénase, sans résultat décisif à ce jour.",
+    "Les philosophes de la chimie distinguent plusieurs sens de la réduction. La réduction ontologique dit que les molécules ne sont rien d'autre que des noyaux et des électrons : peu de chimistes la contestent. La réduction épistémologique dit que les théories et concepts chimiques se déduisent de la physique : elle est beaucoup plus discutée. Eric Scerri a montré que l'ordre de remplissage des couches électroniques, qui explique le tableau périodique, n'est pas strictement déduit de la mécanique quantique mais en partie ajusté aux données.",
+    "Un problème plus profond concerne la forme des molécules. En 1978, Guy Woolley demande dans le Journal of the American Chemical Society si une molécule doit avoir une forme. Dans la mécanique quantique d'une molécule isolée, les noyaux ne sont pas fixés : la structure, centrale pour les chimistes, apparaît quand on « fige » les noyaux (approximation de Born-Oppenheimer) ou quand la molécule interagit avec son environnement. La chiralité pose une énigme semblable : l'état d'énergie le plus bas devrait mélanger les deux énantiomères.",
+    "Certains, comme le philosophe Robin Hendry, y voient de l'émergence : des propriétés et des causes propres au niveau moléculaire, qui ne se laissent pas dériver du niveau inférieur. D'autres, comme Scerri, jugent cette conclusion excessive : l'impossibilité pratique du calcul ne prouve pas une autonomie de principe. En France, Gaston Bachelard avait déjà décrit dans Le Pluralisme cohérent de la chimie moderne (1932) une science qui organise la diversité de ses substances par des concepts propres.",
+    "La chimie a aussi une particularité que la physique n'a pas au même degré : elle crée ses objets. Selon le chimiste Marcellin Berthelot, elle « crée son objet », en fabriquant des millions de substances qui n'existaient pas. Ses concepts, liaison, groupe fonctionnel, acidité, aromaticité, sont des outils de classification et de conception plus que des déductions. Qu'on parle de réduction ou d'autonomie, la chimie montre comment une science peut reposer sur une autre sans s'y dissoudre."
+   ],
+   textes:[
+    {p:2,t:"Dirac : les lois physiques nécessaires pour « the whole of chemistry are thus completely known ».",ref:"P. A. M. Dirac, Proc. R. Soc. A 123 (1929), p. 714",url:'https://doi.org/10.1098/rspa.1929.0094'},
+    {p:2,t:"Trois ans seulement après la naissance de la mécanique quantique, Dirac fait sa célèbre déclaration, alors qu'aucune application moléculaire précise n'existe encore.",ref:"C. A. Coulson, Pure and Applied Chemistry (1976)",url:'https://joomla.iupac.org/publications/pac/1976/pdf/4701x0041.pdf'},
+    {p:5,t:"La réduction de la chimie à la physique quantique a longtemps été présentée comme la question centrale de la philosophie de la chimie.",ref:"« Reframing the Reduction/Emergence Debate around Chemistry », PhilSci Archive",url:'https://philsci-archive.pitt.edu/25553/1/Reframing%20the%20Reduction_Emergence%20Debate%20around%20Chemistry%20Preprint.pdf'},
+    {p:6,t:"R. G. Woolley, « Must a Molecule Have a Shape? », Journal of the American Chemical Society 100 (1978), p. 1073-1078.",ref:"Références citées dans Foundations of Chemistry (2017)",url:'https://link.springer.com/doi/10.1007/s10698-017-9284-5'},
+    {p:7,t:"Scerri juge « plutôt extravagante » la conclusion de Hendry en faveur de l'émergence.",ref:"E. Scerri, « A Commentary on Robin Hendry's Views » (2024)",url:'https://philarchive.org/archive/SCEACO-5'}
+   ],
+   figs:['ch12-ladder','ch12-cost','ch12-shape','ch12-positions'],
+   sim:'calcul',
+   formules:[{f:'Ĥ Ψ = E Ψ',d:"L'équation de Schrödinger d'une molécule contient, en principe, toute sa chimie ; elle n'est résoluble exactement que pour les systèmes les plus simples."},{f:'Ψ(r₁, …, r_N) : 3N variables',d:"La fonction d'onde de N électrons dépend de 3N coordonnées : la difficulté croît exponentiellement avec N."},{f:'E[ρ]',d:"Théorie de la fonctionnelle de la densité (Hohenberg, Kohn, Sham) : l'énergie s'écrit en fonction de la densité électronique, qui ne dépend que de 3 variables."}],
+   experiences:[
+    {y:'1927',t:'Heitler et London',d:"La liaison de H₂ calculée.",ref:'Zeitschrift für Physik',url:'https://wucj.lab.westlake.edu.cn/Others/classic-literature-reading/Between_Accuracy_and_Manageability.pdf'},
+    {y:'1929',t:'Dirac',d:"« Toute la chimie » est connue en principe.",ref:'Proc. R. Soc. A 123',url:'https://doi.org/10.1098/rspa.1929.0094'},
+    {y:'1932',t:'Bachelard',d:"Le Pluralisme cohérent de la chimie moderne.",ref:'Vrin',url:'https://fr.wikipedia.org/wiki/Le_Pluralisme_coh%C3%A9rent_de_la_chimie_moderne'},
+    {y:'1964',t:'Hohenberg et Kohn',d:"La fonctionnelle de la densité.",ref:'Physical Review',url:'https://www.nobelprize.org/prizes/chemistry/1998/summary/'},
+    {y:'1978',t:'Woolley',d:"Une molécule doit-elle avoir une forme ?",ref:'JACS 100',url:'https://doi.org/10.1021/ja00472a009'},
+    {y:'2013',t:'Karplus, Levitt, Warshel',d:"Les modèles multi-échelles.",ref:'Prix Nobel',url:'https://www.nobelprize.org/prizes/chemistry/2013/summary/'}
+   ],
+   debats:[
+    {t:"La chimie est-elle ontologiquement réductible à la physique ?",statut:'probable',d:"La plupart des chimistes et philosophes admettent que les molécules ne sont faites que de noyaux et d'électrons obéissant à la physique. Quelques auteurs défendent une émergence forte, avec des causes propres au niveau chimique."},
+    {t:"Les concepts chimiques se déduisent-ils de la mécanique quantique ?",statut:'debattu',d:"Liaison, structure moléculaire, aromaticité ou électronégativité n'ont pas de définition unique en mécanique quantique. Pour les uns, c'est une limite pratique ; pour les autres, le signe d'une autonomie conceptuelle."},
+    {t:"Les ordinateurs quantiques révolutionneront-ils la chimie ?",statut:'speculatif',d:"La simulation de molécules est l'une de leurs applications les plus attendues. Les machines actuelles restent trop bruitées pour dépasser les méthodes classiques sur des problèmes chimiques utiles."}
+   ],
+   notions:[
+    {t:'Réduction',d:"Relation par laquelle une théorie ou une science est expliquée, ou déduite, à partir d'une autre plus fondamentale."},
+    {t:'Réduction ontologique',d:"Thèse selon laquelle les entités d'un niveau ne sont rien d'autre que celles du niveau inférieur."},
+    {t:'Réduction épistémologique',d:"Thèse selon laquelle les lois et concepts d'une science se déduisent de ceux d'une autre."},
+    {t:'Émergence',d:"Apparition, à un niveau d'organisation, de propriétés qui ne se laissent pas déduire du niveau inférieur."},
+    {t:'Chimie quantique',d:"Application de la mécanique quantique au calcul des propriétés des atomes et des molécules."},
+    {t:'Approximation de Born-Oppenheimer',d:"Traitement séparé des noyaux, lents, et des électrons, rapides ; elle donne sens à la notion de forme moléculaire."},
+    {t:'Fonctionnelle de la densité',d:"Méthode de calcul fondée sur la densité électronique, la plus utilisée en chimie numérique."},
+    {t:'Explosion combinatoire',d:"Croissance exponentielle de la complexité d'un calcul exact avec le nombre d'électrons."}
+   ],
+   auteurs:[
+    {a:'Auguste Comte (1798-1857)',d:"Classification hiérarchique des sciences."},
+    {a:'Paul Dirac (1902-1984)',d:"Déclaration de 1929 sur la chimie et la mécanique quantique."},
+    {a:'Walter Kohn (1923-2016)',d:"Théorie de la fonctionnelle de la densité ; Nobel 1998."},
+    {a:'Gaston Bachelard (1884-1962)',d:"Le Pluralisme cohérent de la chimie moderne (1932)."},
+    {a:'Eric Scerri (né en 1953)',d:"Philosophe et historien de la chimie, spécialiste du tableau périodique et de la réduction."},
+    {a:'Robin Hendry',d:"Philosophe de la chimie, défenseur d'une émergence de la structure moléculaire."}
+   ],
+   etrange:"Pour la mécanique quantique, une molécule isolée et parfaitement immobile n'aurait pas de forme définie, ni de « gauche » ou de « droite ». Pourtant, c'est par leur forme que les chimistes expliquent presque tout.",
+   retenir:["Dirac (1929) : les lois de « toute la chimie » seraient connues ; seules les équations sont trop complexes.","La chimie quantique calcule les molécules par des méthodes approchées, de Heitler-London (1927) à la DFT (Nobel 1998).","La réduction ontologique est largement admise ; la réduction épistémologique des concepts chimiques est débattue.","La forme moléculaire et la chiralité posent des problèmes conceptuels à la mécanique quantique (Woolley, 1978).","Réduction ou émergence : la chimie illustre comment une science s'appuie sur une autre en gardant ses propres concepts."],
+   quiz:[
+    {q:"Qu'affirme Dirac en 1929 ?",c:["Que la chimie est inutile","Que les lois de toute la chimie sont connues, mais que les équations sont trop compliquées à résoudre","Que la mécanique quantique est fausse","Que la chimie ne peut pas être calculée"],r:1,e:"Il appelle à développer des méthodes approchées."},
+    {q:"Pourquoi le calcul exact d'une molécule est-il si difficile ?",c:["Parce que les électrons sont invisibles","Parce que la complexité croît exponentiellement avec le nombre d'électrons","Parce que les ordinateurs sont lents par nature","Parce que les noyaux sont trop lourds"],r:1,e:"La fonction d'onde dépend de 3N coordonnées."},
+    {q:"Quelle différence entre réduction ontologique et épistémologique ?",c:["Aucune","L'une porte sur ce que sont les choses, l'autre sur la déduction des théories et concepts","L'une est française, l'autre anglaise","L'une concerne la biologie, l'autre la chimie"],r:1,e:"On peut admettre la première sans la seconde."},
+    {q:"Quelle question pose Woolley en 1978 ?",c:["Faut-il interdire les CFC ?","Une molécule doit-elle avoir une forme ?","Les atomes existent-ils ?","Le tableau périodique est-il complet ?"],r:1,e:"La forme apparaît quand on fige les noyaux ou que la molécule interagit avec son environnement."},
+    {q:"Que récompense le Nobel 1998 de Kohn et Pople ?",c:["La synthèse de l'urée","Les méthodes de calcul de la chimie quantique","La découverte de l'ozone","Les quasi-cristaux"],r:1,e:"La DFT de Kohn et les méthodes de calcul de Pople sont devenues des outils quotidiens."},
+    {q:"Pourquoi certains philosophes parlent-ils d'émergence en chimie ?",c:["Parce que les molécules sont vivantes","Parce que des propriétés comme la structure moléculaire semblent ne pas se déduire simplement de la physique","Parce que la chimie est plus ancienne que la physique","Parce que les chimistes refusent la mécanique quantique"],r:1,e:"La thèse est contestée, notamment par Scerri."}
+   ],
+   plus:[
+    {k:'Article',t:'Quantum Mechanics of Many-Electron Systems',s:'P. A. M. Dirac, Proc. R. Soc. A (1929)',url:'https://doi.org/10.1098/rspa.1929.0094'},
+    {k:'Article',t:'Must a Molecule Have a Shape?',s:'R. G. Woolley, JACS (1978)',url:'https://doi.org/10.1021/ja00472a009'},
+    {k:'Livre',t:'Le Pluralisme cohérent de la chimie moderne',s:'G. Bachelard (1932)'},
+    {k:'Encyclopédie',t:'Philosophy of Chemistry',s:'Stanford Encyclopedia of Philosophy',url:'https://plato.stanford.edu/entries/chemistry/'},
+    {k:'Lien',t:'Le quantique ; Les mathématiques',s:'Voir les modules 1 et 4'}
+   ]}
   ]
 });

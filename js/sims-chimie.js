@@ -1,4 +1,4 @@
-/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg, ck, ca, cx, cf, cc, cd. */
+/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg, ck, ca, cx, cf, cc, cd, cy, cq. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -335,5 +335,50 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(e.target.id==='cdR'){CD.seq=CD.orig;cdDraw();}
   if(e.target.id==='cdS'){CD.key='hbb';CD.orig=CDP.hbb[1];CD.seq=CD.orig.slice(0,19)+'T'+CD.orig.slice(20);const g=document.getElementById('cdG');if(g)g.value='hbb';cdDraw();}});
 document.addEventListener('change',e=>{if(e.target.id==='cdG'){CD.key=e.target.value;CD.seq=CD.orig=CDP[CD.key][1];cdDraw();}});
+
+
+/* ---------- 4.2 : la persistance des polluants ---------- */
+/* Fraction restante après une émission ponctuelle. Durées de vie (perturbation) : GIEC AR6, chap. 7, annexe 7.SM.
+   CO₂ : fonction de réponse de Joos et al. (2013), Atmos. Chem. Phys. 13, 2793 (moyenne multimodèle). */
+const CEG={co2:['CO₂',null],ch4:['Méthane (CH₄)',11.8],n2o:['Protoxyde d\'azote (N₂O)',109],cfc11:['CFC-11',52],cfc12:['CFC-12',102]};
+const CE={on:{co2:true,ch4:true,cfc11:true,n2o:false,cfc12:false},t:100};
+const ceF=(k,t)=>k==='co2'?.2173+.2240*Math.exp(-t/394.4)+.2824*Math.exp(-t/36.54)+.2763*Math.exp(-t/4.304):Math.exp(-t/CEG[k][1]);
+const CECOL={co2:'#FFFFFF',ch4:'#B6F04A',n2o:'#5BD6FF',cfc11:'#FFD36B',cfc12:'#FF7AC6'};
+function ceDraw(){const cv=document.getElementById('cyCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.42);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const ox=44,oy=14,gw=w-ox-16,gh=h-oy-34,X=t=>ox+Math.log10(1+t)/3*gw,Y=f=>oy+gh-f*gh;
+  c.strokeStyle='rgba(255,255,255,.12)';c.fillStyle='rgba(255,255,255,.65)';c.font='11px system-ui';
+  for(let f=0;f<=1;f+=.25){c.beginPath();c.moveTo(ox,Y(f));c.lineTo(ox+gw,Y(f));c.stroke();c.textAlign='right';c.fillText(Math.round(f*100)+' %',ox-5,Y(f)+4);}
+  c.textAlign='center';[0,1,10,100,1000].forEach(t=>c.fillText(t+(t===1000?' ans':''),X(t),oy+gh+16));
+  c.strokeStyle='rgba(255,255,255,.5)';c.setLineDash([4,4]);c.beginPath();c.moveTo(X(CE.t),oy);c.lineTo(X(CE.t),oy+gh);c.stroke();c.setLineDash([]);
+  const rows=[];Object.keys(CEG).forEach(k=>{if(!CE.on[k])return;c.beginPath();for(let i=0;i<=300;i++){const t=Math.pow(10,i/100)-1;const x=X(t),y=Y(ceF(k,t));i?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle=CECOL[k];c.lineWidth=2.4;c.stroke();
+    const v=ceF(k,CE.t);c.beginPath();c.arc(X(CE.t),Y(v),5,0,7);c.fillStyle=CECOL[k];c.fill();rows.push(`<span><span class="note" style="color:${k==='co2'?'inherit':CECOL[k]}">${CEG[k][0]}</span><br><span class="readout">${nf(v*100,v<.1?1:0)} %</span></span>`);});
+  const r=document.getElementById('cyR');if(r)r.innerHTML=rows.join('');const tv=document.getElementById('cyTv');if(tv)tv.textContent=CE.t+(CE.t>1?' ans':' an');}
+window.SIMS.persistance={html:()=>box('simCY','Simulation','Combien en reste-t-il, et pour combien de temps ?',`<canvas id="cyCv" aria-label="Fraction restante de différents gaz après une émission, en fonction du temps"></canvas>
+<div class="ctrls" style="gap:8px 18px">${Object.entries(CEG).map(([k,v])=>`<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" class="cyC" data-k="${k}" ${CE.on[k]?'checked':''} style="width:20px;height:20px"> ${v[0]}</label>`).join('')}</div>
+<div class="ctrls"><label>Années après l'émission : <span id="cyTv"></span> <input type="range" id="cyT" min="0" max="1000" step="1" value="100"></label></div>
+<div class="ctrls" id="cyR" style="gap:18px 26px"></div>
+<p class="note" style="margin-top:10px">Part restante dans l'atmosphère d'une émission ponctuelle, temps en échelle logarithmique. Durées de vie du GIEC (AR6). Le CO₂ n'a pas de durée de vie unique : il est absorbé par les océans et la végétation en quelques décennies à quelques siècles, mais environ un cinquième reste pendant des millénaires (modèle de Joos et al., 2013).</p>`),init:()=>{CE.t=100;ceDraw();}};
+document.addEventListener('input',e=>{if(e.target.id==='cyT'){CE.t=+e.target.value;ceDraw();}});
+document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('cyC')){CE.on[e.target.dataset.k]=e.target.checked;ceDraw();}});
+window.addEventListener('resize',()=>{if(document.getElementById('cyCv'))ceDraw();});
+
+/* ---------- 4.3 : le mur du calcul ---------- */
+/* Ordres de grandeur : interaction de configurations complète avec N électrons dans 2N orbitales
+   (nombre de déterminants C(2N, N/2)²), comparée à des méthodes en N³ (DFT) et N⁷ (CCSD(T)).
+   Constantes arbitraires calées pour qu'un calcul DFT sur 10 électrons prenne environ 1 seconde ; machine de 10¹⁸ opérations/s. */
+const CQ={N:10};
+const lnC=(n,k)=>{let s=0;for(let i=1;i<=k;i++)s+=Math.log(n-k+i)-Math.log(i);return s;};
+const cqTime=lgOps=>{const lg=lgOps-18;const s=Math.pow(10,lg);if(lg<-6)return 'moins d\'une microseconde';if(s<1)return nf(s*1e3,2)+' ms';if(s<60)return nf(s,1)+' s';if(s<3600)return nf(s/60,1)+' min';if(s<86400)return nf(s/3600,1)+' h';if(s<3.156e7)return nf(s/86400,1)+' jours';const y=s/3.156e7;if(y<1e9)return y<1e6?Math.round(y).toLocaleString('fr-FR')+' ans':nf(y/1e6,1)+' millions d\'années';if(y<1.38e10)return nf(y/1e9,1)+' milliards d\'années';return '10^'+Math.round(Math.log10(y/1.38e10))+' fois l\'âge de l\'Univers';};
+function cqDraw(){const N=CQ.N,set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const lgDet=2*lnC(2*N,Math.floor(N/2))/Math.LN10;const lgDFT=18+3*Math.log10(N/10),lgCC=18+7*Math.log10(N/10)+1,lgFCI=Math.max(lgDet*2+4,0);
+  set('cqNv',N+' électrons');set('cqDv','≈ 10^'+nf(lgDet,1));set('cqA',cqTime(lgDFT));set('cqB',cqTime(lgCC));set('cqC',cqTime(lgFCI));
+  set('cqE',N===2?'H₂':N===10?'eau, ammoniac, méthane':N===16?'O₂':N===42?'benzène':N===94?'aspirine':N===96?'glucose':N===102?'caféine':'—');}
+window.SIMS.calcul={html:()=>box('simCQ','Simulation','Combien coûte une molécule exacte ?',`<div class="ctrls"><label>Nombre d'électrons <input type="range" id="cqN" min="2" max="120" step="2" value="10"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">Taille</span><br><span class="readout" id="cqNv"></span></span><span><span class="note">Exemple</span><br><span class="readout" id="cqE" style="font-size:1.1em"></span></span><span><span class="note">Configurations électroniques à considérer</span><br><span class="readout" id="cqDv"></span></span></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">DFT (∝ N³)</span><br><span class="readout" id="cqA"></span></span><span><span class="note">Méthode de référence CCSD(T) (∝ N⁷)</span><br><span class="readout" id="cqB"></span></span><span><span class="note">Calcul exact</span><br><span class="readout" id="cqC"></span></span></div>
+<div class="ctrls"><button class="btn cqP" type="button" data-n="2">H₂</button><button class="btn cqP" type="button" data-n="10">Eau</button><button class="btn cqP" type="button" data-n="42">Benzène</button><button class="btn cqP" type="button" data-n="94">Aspirine</button><button class="btn cqP" type="button" data-n="102">Caféine</button></div>
+<p class="note" style="margin-top:10px">Ordres de grandeur seulement, pour une machine de 10¹⁸ opérations par seconde. Le calcul exact (interaction de configurations complète) est estimé avec deux orbitales par électron ; les constantes des méthodes approchées sont arbitraires. Les temps réels dépendent beaucoup de la base, du code et de la machine ; seule la forme des croissances compte ici.</p>`),init:()=>{CQ.N=10;cqDraw();}};
+document.addEventListener('input',e=>{if(e.target.id==='cqN'){CQ.N=+e.target.value;cqDraw();}});
+document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('cqP')){CQ.N=+e.target.dataset.n;const s=document.getElementById('cqN');if(s)s.value=CQ.N;cqDraw();}});
 
 })();
