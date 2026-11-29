@@ -155,4 +155,125 @@ Object.assign(META,{
  'rg2-neptune':{k:'Prédiction',t:'Neptune au bout du calcul',c:"Les irrégularités d'Uranus révèlent une planète invisible. C'est le triomphe le plus spectaculaire de la mécanique de Newton.",s:"APS News (2020) ; schéma"},
  'rg2-mercury':{k:'Anomalie',t:'Les 43 secondes de Mercure',c:"L'orbite de Mercure tourne lentement sur elle-même. Presque toute cette rotation s'explique par les autres planètes, mais pas le dernier petit reste.",s:"Le Verrier (1859), Newcomb (1882) ; valeurs arrondies"}
 });
+
+/* ---------- 1.3 La lumière et l'éther ---------- */
+SC.scenes.rg3=(r,W,Hh)=>{let g='';const cx=860,cy=210;
+  g+=`<rect x="${cx-150}" y="${cy-20}" width="300" height="40" fill="none" stroke="#fff" opacity=".35"/>`;
+  g+=`<line class="dr" x1="${cx-300}" y1="${cy}" x2="${cx+230}" y2="${cy}" stroke="var(--acc)" stroke-width="2.5"/><line class="dr" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-180}" stroke="var(--acc)" stroke-width="2.5"/>`;
+  g+=`<rect x="${cx-12}" y="${cy-12}" width="24" height="24" transform="rotate(45 ${cx} ${cy})" fill="none" stroke="#fff" stroke-width="2"/><line x1="${cx+230}" y1="${cy-26}" x2="${cx+230}" y2="${cy+26}" stroke="#fff" stroke-width="4"/><line x1="${cx-26}" y1="${cy-180}" x2="${cx+26}" y2="${cy-180}" stroke="#fff" stroke-width="4"/>`;
+  for(let i=0;i<8;i++){g+=`<line class="pop" style="animation-delay:${(.4+i*.08).toFixed(2)}s" x1="${cx-30+i*8}" y1="${cy+90}" x2="${cx-30+i*8}" y2="${cy+140}" stroke="var(--acc2)" stroke-width="3" opacity="${f1(.3+.6*Math.cos(i*.8)**2)}"/>`;}return g;};
+
+FIG['rg3-maxwell']=n=>{
+  const W=n?360:900,Hh=n?420:290;let g='';const x0=n?20:30,x1=n?W-10:560,yc=n?110:140,A=n?50:70;
+  g+=`<line x1="${x0}" y1="${yc}" x2="${x1}" y2="${yc}" stroke="var(--ink3)"/>`;
+  let d='',e='';for(let i=0;i<=200;i++){const t=i/200,x=x0+(x1-x0)*t,s=Math.sin(t*4*2*Math.PI);d+=(i?' L':'M')+f1(x)+' '+f1(yc-A*s);e+=(i?' L':'M')+f1(x+s*A*.45)+' '+f1(yc+s*A*.22);}
+  g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.2"/><path class="dr" d="${e}" fill="none" stroke="var(--acc2-ink)" stroke-width="2" opacity=".85"/>`;
+  g+=arrow(x1-40,yc+A+20,x1,yc+A+20,'var(--ink)',1.6)+T(x1-46,yc+A+24,'c','font-size="14" font-weight="700" text-anchor="end" fill="var(--ink)"');
+  g+=T(x0,yc-A-12,'champ électrique','font-size="12" fill="var(--acc-ink)"')+T(x0+(n?120:150),yc-A-12,'champ magnétique','font-size="12" fill="var(--acc2-ink)"');
+  if(!n)g+=lab(600,50,'La lumière, onde électrique')+small(600,74,'En 1865, les équations de Maxwell')+small(600,92,'prédisent des ondes qui vont à')+small(600,110,'310 740 km/s, une valeur tirée de')+small(600,128,'simples mesures électriques.')+small(600,164,'C\'est la vitesse de la lumière.')+small(600,182,'Mais par rapport à quoi ?')+small(600,200,'On répond : par rapport à l\'éther.')+small(20,Hh-8,'Schéma : les deux champs oscillent perpendiculairement entre eux et à la direction de propagation.');
+  else g+=lab(0,Hh-80,'La lumière, onde électrique')+small(0,Hh-58,'Les équations de Maxwell donnent une')+small(0,Hh-40,'vitesse, c. Mais par rapport à quoi ?')+small(0,Hh-14,'Schéma.');
+  return svg(W,Hh,"Une onde électromagnétique selon Maxwell",g);};
+
+FIG['rg3-interfero']=n=>{
+  const W=n?360:900,Hh=n?440:370;let g='';const cx=n?160:220,cy=n?200:200,L=n?120:150;
+  g+=`<rect x="${cx-L-60}" y="${cy-L-30}" width="${2*L+90}" height="${L*2}" rx="16" fill="#9AA0A6" opacity=".18" stroke="var(--ink3)"/>`+T(cx-L-50,cy+L-40,'dalle de pierre sur mercure','font-size="11.5" fill="var(--ink3)"');
+  g+=`<line x1="${cx-L-40}" y1="${cy}" x2="${cx+L}" y2="${cy}" stroke="var(--acc-ink)" stroke-width="2.2"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-L}" stroke="var(--acc2-ink)" stroke-width="2.2"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+L*.7}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`;
+  g+=`<circle cx="${cx-L-40}" cy="${cy}" r="8" fill="#FFE08A" stroke="var(--ink)"/>`+T(cx-L-40,cy-14,'source','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  g+=`<line x1="${cx-12}" y1="${cy+12}" x2="${cx+12}" y2="${cy-12}" stroke="var(--ink)" stroke-width="3"/>`+T(cx+14,cy+20,'lame séparatrice','font-size="11.5" fill="var(--ink2)"');
+  g+=`<line x1="${cx+L}" y1="${cy-18}" x2="${cx+L}" y2="${cy+18}" stroke="var(--ink)" stroke-width="5"/><line x1="${cx-18}" y1="${cy-L}" x2="${cx+18}" y2="${cy-L}" stroke="var(--ink)" stroke-width="5"/>`+T(cx+L+8,cy+4,'miroir','font-size="11.5" fill="var(--ink2)"')+T(cx+22,cy-L+4,'miroir','font-size="11.5" fill="var(--ink2)"');
+  g+=`<rect x="${cx-14}" y="${cy+L*.7}" width="28" height="14" fill="var(--ink)"/>`+T(cx+20,cy+L*.7+12,'franges','font-size="11.5" fill="var(--ink2)"');
+  g+=arrow(cx+L*.4,cy+L*.55,cx+L*.9,cy+L*.55,'var(--acc-ink)',1.6)+T(cx+L*.4,cy+L*.55-8,'vent d\'éther supposé','font-size="11.5" fill="var(--acc-ink)"');
+  if(!n)g+=lab(520,50,'L\'interféromètre, Cleveland 1887')+small(520,74,'Un faisceau est coupé en deux par une lame')+small(520,92,'à demi argentée. Les deux moitiés font')+small(520,110,'un aller-retour dans deux bras perpendi-')+small(520,128,'culaires, puis se recombinent.')+small(520,164,'Contre le vent d\'éther, l\'aller-retour devrait')+small(520,182,'être un peu plus long que de travers.')+small(520,218,'En tournant la dalle, on échange les bras :')+small(520,236,'les franges devraient se déplacer.')+small(20,Hh-8,'Schéma ; dans l\'appareil réel, des miroirs multiples allongent chaque bras à 11 mètres.');
+  else g+=lab(0,Hh-80,'L\'interféromètre, 1887')+small(0,Hh-58,'Deux allers-retours perpendiculaires :')+small(0,Hh-40,'le vent d\'éther devrait les rendre')+small(0,Hh-22,'inégaux et déplacer les franges.');
+  return svg(W,Hh,"Schéma de l'interféromètre de Michelson et Morley",g);};
+
+FIG['rg3-null']=n=>{
+  const W=n?360:900,Hh=n?400:300;let g='';const x0=n?40:60,x1=n?W-10:600,yc=n?140:150,A=n?80:100;
+  g+=`<line x1="${x0}" y1="${yc}" x2="${x1}" y2="${yc}" stroke="var(--ink3)"/><line x1="${x0}" y1="${yc-A-10}" x2="${x0}" y2="${yc+A+10}" stroke="var(--ink3)"/>`;
+  [[.4,'+0,4'],[0,'0'],[-.4,'−0,4']].forEach(([v,t])=>{g+=T(x0-6,f1(yc-v/.4*A+4),t,'font-size="11.5" text-anchor="end" fill="var(--ink3)"');});
+  let d='',e='';const rnd=R(H('mm1887'));for(let i=0;i<=200;i++){const t=i/200,x=x0+(x1-x0)*t,s=Math.cos(t*4*Math.PI);d+=(i?' L':'M')+f1(x)+' '+f1(yc-A*s);}
+  g+=`<path d="${d}" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  for(let k=0;k<=16;k++){const t=k/16,x=x0+(x1-x0)*t,v=(rnd()-.5)*.03+.012*Math.cos(t*4*Math.PI);e+=(k?' L':'M')+f1(x)+' '+f1(yc-v/.4*A);g+=`<circle cx="${f1(x)}" cy="${f1(yc-v/.4*A)}" r="3.5" fill="var(--acc-ink)"/>`;}
+  g+=`<path class="dr" d="${e}" fill="none" stroke="var(--acc-ink)" stroke-width="2"/>`;
+  [[0,'0°'],[.25,'90°'],[.5,'180°'],[.75,'270°'],[1,'360°']].forEach(([t,s])=>{g+=T(f1(x0+(x1-x0)*t),yc+A+28,s,'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  g+=T(f1((x0+x1)/2),yc+A+46,'orientation de la dalle','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(x0,yc-A-20,'décalage des franges','font-size="12" fill="var(--ink2)"');
+  if(!n)g+=lab(640,60,'Le résultat nul')+T(640,86,'— — attendu avec l\'éther','font-size="13" fill="var(--ink3)"')+T(640,106,'●— mesuré','font-size="13" fill="var(--acc-ink)"')+small(640,142,'Le décalage observé est certainement')+small(640,160,'inférieur au vingtième de l\'effet')+small(640,178,'attendu, probablement au quarantième.')+small(640,214,'Points : allure schématique,')+small(640,232,'d\'après la figure de l\'article de 1887.');
+  else g+=small(0,Hh-46,'Pointillés : attendu avec l\'éther.')+small(0,Hh-28,'Points : mesuré, moins d\'un 40ᵉ.')+small(0,Hh-8,'Allure schématique.');
+  return svg(W,Hh,"Décalage des franges attendu et mesuré par Michelson et Morley",g);};
+
+FIG['rg3-contraction']=n=>{
+  const W=n?360:900,Hh=n?460:300;let g='';
+  const items=[[1887,'Michelson et Morley','pas de vent d\'éther'],[1889,'FitzGerald','les corps se contractent dans le sens du mouvement'],[1892,'Lorentz','même idée, avec une théorie des électrons'],[1898,'Poincaré','la simultanéité de deux lieux éloignés est une convention'],[1904,'Lorentz','transformations complètes et «\u00a0temps local\u00a0»'],[1905,'Poincaré, puis Einstein','principe de relativité ; Einstein supprime l\'éther']];
+  if(!n){const y=150,X=yr=>60+(W-120)*(yr-1886)/20;g+=`<line x1="40" y1="${y}" x2="${W-40}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`;
+    items.forEach(([yr,who,what],i)=>{const x=X(yr),up=i%2===0,yy=up?y-60:y+50;g+=`<circle cx="${f1(x)}" cy="${y}" r="6" fill="${i===5?'var(--acc-ink)':'var(--acc2)'}" stroke="var(--ink)"/><line x1="${f1(x)}" y1="${y}" x2="${f1(x)}" y2="${up?yy+8:yy-14}" stroke="var(--ink3)"/>`+T(f1(x),yy-(up?18:0),yr+' · '+esc(who),'font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+      const w=what.length>34?[what.slice(0,what.lastIndexOf(' ',34)),what.slice(what.lastIndexOf(' ',34)+1)]:[what];w.forEach((l,k)=>{g+=T(f1(x),yy+(up?0:16)+k*15,esc(l),'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');});});
+    g+=small(40,Hh-10,'De 1887 à 1905, l\'éther est sauvé par des hypothèses de plus en plus élaborées, jusqu\'à devenir inutile.');}
+  else{g+=`<line x1="30" y1="20" x2="30" y2="${Hh-40}" stroke="var(--ink)" stroke-width="2"/>`;items.forEach(([yr,who,what],i)=>{const y=34+i*64;g+=`<circle cx="30" cy="${y}" r="5" fill="${i===5?'var(--acc-ink)':'var(--acc2)'}" stroke="var(--ink)"/>`+T(44,y+4,yr+' · '+esc(who),'font-size="12.5" font-weight="700" fill="var(--ink)"');const w=what.length>38?[what.slice(0,what.lastIndexOf(' ',38)),what.slice(what.lastIndexOf(' ',38)+1)]:[what];w.forEach((l,k)=>{g+=T(44,y+21+k*15,esc(l),'font-size="11.5" fill="var(--ink2)"');});});}
+  return svg(W,Hh,"De l'expérience de 1887 à la relativité : les tentatives pour sauver l'éther",g);};
+
+/* ---------- 2.1 1905 : la lumière fixe la règle ---------- */
+SC.scenes.rg4=(r,W,Hh)=>{let g='';
+  g+=`<rect x="600" y="230" width="480" height="70" rx="10" fill="none" stroke="var(--acc)" stroke-width="2"/><line x1="560" y1="320" x2="1160" y2="320" stroke="#fff" opacity=".5"/>`;
+  [[600,'M600 60 L585 130 L605 130 L590 220'],[1080,'M1080 60 L1065 130 L1085 130 L1070 220']].forEach(([x,d],i)=>{g+=`<path class="dr" style="animation-delay:${(.2+i*.15).toFixed(2)}s" d="${d}" fill="none" stroke="#FFE08A" stroke-width="3"/>`;});
+  for(let k=1;k<4;k++){g+=`<circle class="pop" style="animation-delay:${(.5+k*.12).toFixed(2)}s" cx="600" cy="265" r="${k*40}" fill="none" stroke="#FFE08A" opacity="${f1(.6-k*.15)}"/><circle class="pop" style="animation-delay:${(.5+k*.12).toFixed(2)}s" cx="1080" cy="265" r="${k*40}" fill="none" stroke="#FFE08A" opacity="${f1(.6-k*.15)}"/>`;}
+  g+=`<circle cx="840" cy="265" r="10" fill="var(--acc2)"/>`;return g;};
+
+FIG['rg4-postulats']=n=>{
+  const W=n?360:900,Hh=n?470:280;let g='';
+  const card=(x,y,w,h,num,t,lines,col)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--card)" stroke="${col}" stroke-width="2"/>`+T(x+16,y+30,num,`font-size="13" font-weight="700" fill="${col}"`)+T(x+16,y+54,esc(t),'font-size="15" font-weight="700" fill="var(--ink)"');lines.forEach((l,k)=>{s+=T(x+16,y+80+k*18,esc(l),'font-size="12.5" fill="var(--ink2)"');});return s;};
+  if(!n){g+=card(20,30,400,170,'POSTULAT 1','Relativité',['Les lois de la physique, mécanique, optique','et électrodynamique, sont les mêmes dans','tous les repères en mouvement uniforme.','Galilée, étendu à toute la physique.'],'var(--acc-ink)');
+    g+=card(470,30,400,170,'POSTULAT 2','Constance de la vitesse de la lumière',['Dans le vide, la lumière va toujours à la','vitesse c, quel que soit le mouvement de','sa source. Maxwell, pris au pied de','la lettre.'],'var(--acc2-ink)');
+    g+=small(20,236,'Ensemble, ils semblent contradictoires. Pour les concilier, Einstein renonce au temps absolu :')+small(20,254,'l\'éther devient superflu et la simultanéité dépend du repère.');}
+  else{g+=card(0,10,360,160,'POSTULAT 1','Relativité',['Les lois de la physique sont les mêmes','dans tous les repères en mouvement','uniforme.'],'var(--acc-ink)');
+    g+=card(0,190,360,160,'POSTULAT 2','Vitesse de la lumière',['Dans le vide, la lumière va toujours à c,','quel que soit le mouvement de','sa source.'],'var(--acc2-ink)');
+    g+=small(0,Hh-46,'Pour les concilier, Einstein renonce au')+small(0,Hh-28,'temps absolu : l\'éther devient superflu.');}
+  return svg(W,Hh,"Les deux postulats de la relativité restreinte",g);};
+
+FIG['rg4-sync']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';const xa=n?50:90,xb=n?310:470,y0=50,y1=n?300:250;
+  [[xa,'A'],[xb,'B']].forEach(([x,t])=>{g+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="var(--ink)" stroke-width="2"/>`+T(x,y0-12,'horloge '+t,'font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)"');});
+  const tA=y0+30,tB=(y0+30+y1-20)/2,tA2=y1-20;
+  g+=`<line class="dr" x1="${xa}" y1="${tA}" x2="${xb}" y2="${f1(tB)}" stroke="#E0A800" stroke-width="2.2"/><line class="dr" x1="${xb}" y1="${f1(tB)}" x2="${xa}" y2="${tA2}" stroke="#E0A800" stroke-width="2.2"/>`;
+  [[xa,tA,'départ t_A'],[xb,tB,'réflexion t_B'],[xa,tA2,'retour t′_A']].forEach(([x,y,t],i)=>{g+=`<circle cx="${x}" cy="${f1(y)}" r="5" fill="var(--acc-ink)"/>`+T(x+(i===1?-10:10),f1(y+4),t,`font-size="12" ${i===1?'text-anchor="end"':''} fill="var(--ink)"`);});
+  g+=arrow(n?20:40,y0+10,n?20:40,y1,'var(--ink3)',1.2)+T(n?14:34,y1+16,'temps','font-size="11.5" fill="var(--ink3)"');
+  if(!n)g+=lab(540,60,'Régler deux horloges éloignées')+small(540,84,'On envoie un éclair de A vers B, où un')+small(540,102,'miroir le renvoie vers A.')+T(540,138,'Convention : t_B − t_A = t′_A − t_B','font-size="13" font-weight="700" fill="var(--acc-ink)"')+small(540,164,'L\'aller et le retour sont supposés durer')+small(540,182,'le même temps. On en déduit l\'heure')+small(540,200,'qu\'il faut afficher en B.')+small(540,236,'Einstein, 1905, § 1 : sans une telle')+small(540,254,'règle, « en même temps » n\'a pas de sens.');
+  else g+=T(0,Hh-74,'t_B − t_A = t′_A − t_B','font-size="13" font-weight="700" fill="var(--acc-ink)"')+small(0,Hh-50,'On suppose l\'aller et le retour égaux :')+small(0,Hh-32,'c\'est la règle de synchronisation')+small(0,Hh-14,'d\'Einstein (1905, § 1).');
+  return svg(W,Hh,"La synchronisation d'horloges par aller-retour de lumière",g);};
+
+FIG['rg4-train']=n=>{
+  const W=n?360:900,Hh=n?540:330;let g='';
+  const scene=(oy,title,shift,first)=>{let s=T(n?0:30,oy,title,'font-size="13.5" font-weight="700" fill="var(--ink)"');const x0=n?20:60,len=n?300:460,mid=x0+len/2;
+    s+=`<line x1="${x0-20}" y1="${oy+86}" x2="${x0+len+40}" y2="${oy+86}" stroke="var(--ink3)"/><rect x="${x0+shift}" y="${oy+46}" width="${len}" height="36" rx="8" fill="var(--acc2)" opacity=".3" stroke="var(--ink)"/>`;
+    s+=`<path d="M${x0} ${oy+12} l-6 14 l8 0 l-6 16" fill="none" stroke="#E0A800" stroke-width="2.5"/><path d="M${x0+len} ${oy+12} l-6 14 l8 0 l-6 16" fill="none" stroke="#E0A800" stroke-width="2.5"/>`;
+    s+=`<circle cx="${mid}" cy="${oy+100}" r="6" fill="var(--ink)"/>`+T(mid,oy+120,'quai','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+    s+=`<circle cx="${mid+shift}" cy="${oy+64}" r="6" fill="var(--acc-ink)"/>`+T(mid+shift,oy+40,'voyageur','font-size="11.5" text-anchor="middle" fill="var(--acc-ink)"');
+    return s;};
+  if(!n){g+=scene(30,'1. Deux éclairs frappent les extrémités, simultanés pour le quai',0)+arrow(560,92,610,92,'var(--ink3)',1.4);
+    g+=scene(180,'2. Le voyageur avance vers l\'avant : il reçoit d\'abord la lumière de l\'avant',60);
+    {const yv=180+64,xv=60+230+60;g+=arrow(60+460,yv,xv+10,yv,'#E0A800',2.2)+`<line x1="60" y1="${yv}" x2="${xv-150}" y2="${yv}" stroke="#E0A800" stroke-width="2.2" stroke-dasharray="5 4"/>`+T(80,yv-46,'la lumière de l\'arrière est encore en route','font-size="11" fill="#B88A00"');}
+    g+=lab(620,60,'Qui a raison ?')+small(620,84,'Pour le quai, les éclairs sont')+small(620,102,'simultanés.')+small(620,138,'Pour le voyageur, la lumière va à c')+small(620,156,'dans les deux sens : s\'il reçoit l\'avant')+small(620,174,'en premier, c\'est que l\'éclair de l\'avant')+small(620,192,'a frappé en premier.')+small(620,228,'Les deux ont raison, chacun dans')+small(620,246,'son repère.');}
+  else{g+=scene(20,'1. Simultanés pour le quai',0)+scene(180,'2. Le voyageur reçoit l\'avant d\'abord',40);{const yv=244,xv=20+150+40;g+=arrow(320,yv,xv+8,yv,'#E0A800',2.2)+`<line x1="20" y1="${yv}" x2="${xv-90}" y2="${yv}" stroke="#E0A800" stroke-width="2.2" stroke-dasharray="5 4"/>`;}g+=small(0,Hh-130,'Pour le voyageur, la lumière va à c dans')+small(0,Hh-112,'les deux sens : s\'il reçoit l\'avant en')+small(0,Hh-94,'premier, c\'est que l\'éclair de l\'avant a')+small(0,Hh-76,'frappé en premier.')+lab(0,Hh-46,'Les deux ont raison,')+lab(0,Hh-24,'chacun dans son repère.');}
+  return svg(W,Hh,"Le train et les éclairs : la relativité de la simultanéité",g);};
+
+FIG['rg4-diagram']=n=>{
+  const W=n?360:900,Hh=n?460:340;let g='';const ox=n?60:90,oy=n?300:290,S=n?220:240;const b=.45;
+  g+=arrow(ox,oy,ox+S,oy,'var(--ink)',1.6)+arrow(ox,oy,ox,oy-S,'var(--ink)',1.6)+T(ox+S,oy+18,'x (quai)','font-size="12" text-anchor="end" fill="var(--ink)"')+T(ox-8,oy-S+6,'t','font-size="13" text-anchor="end" fill="var(--ink)"');
+  g+=`<line x1="${ox}" y1="${oy}" x2="${ox+S*.95}" y2="${oy-S*.95}" stroke="#E0A800" stroke-width="1.6" stroke-dasharray="5 4"/>`+T(ox+S*.95,oy-S*.95-6,'lumière','font-size="11.5" text-anchor="end" fill="#B88A00"');
+  g+=`<line x1="${ox}" y1="${oy}" x2="${f1(ox+S*b*.95)}" y2="${f1(oy-S*.95)}" stroke="var(--acc-ink)" stroke-width="2"/><line x1="${ox}" y1="${oy}" x2="${f1(ox+S*.95)}" y2="${f1(oy-S*b*.95)}" stroke="var(--acc-ink)" stroke-width="2"/>`+T(f1(ox+S*b*.95+6),f1(oy-S*.95+10),"t′ (train)",'font-size="12" fill="var(--acc-ink)"')+T(f1(ox+S*.95),f1(oy-S*b*.95-8),"x′",'font-size="12" text-anchor="end" fill="var(--acc-ink)"');
+  for(let k=1;k<=3;k++){const y=oy-k*S*.25;g+=`<line x1="${ox}" y1="${f1(y)}" x2="${ox+S}" y2="${f1(y)}" stroke="var(--ink3)" stroke-width="1" opacity=".5"/>`;const y2=oy-k*S*.25;g+=`<line x1="${ox}" y1="${f1(y2)}" x2="${f1(ox+S)}" y2="${f1(y2-S*b)}" stroke="var(--acc-ink)" stroke-width="1" opacity=".55"/>`;}
+  const e1=[ox+S*.2,oy-S*.5],e2=[ox+S*.8,oy-S*.5];[e1,e2].forEach(([x,y],i)=>{g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="var(--acc2)" stroke="var(--ink)"/>`+T(f1(x),f1(y+20),i?'éclair avant':'éclair arrière','font-size="11.5" text-anchor="middle" fill="var(--ink)"');});
+  if(!n)g+=lab(420,60,'Le diagramme d\'espace-temps')+small(420,84,'Lignes grises : les instants « simultanés »')+small(420,102,'pour le quai, horizontales.')+small(420,138,'Lignes violettes : les instants simultanés pour')+small(420,156,'le train, inclinées. Plus le train va vite,')+small(420,174,'plus elles se rapprochent de la diagonale')+small(420,192,'de la lumière.')+small(420,228,'Les deux éclairs sont sur la même ligne grise :')+small(420,246,'simultanés pour le quai. Pour le train,')+small(420,264,'l\'éclair avant est sur une ligne plus basse :')+small(420,282,'il a lieu avant.')+small(20,Hh-8,'Train à 45 % de la vitesse de la lumière ; unités où c = 1.');
+  else g+=small(0,Hh-64,'Gris : simultané pour le quai.')+small(0,Hh-46,'Violet : simultané pour le train (incliné).')+small(0,Hh-28,'Pour le train, l\'éclair avant a lieu avant.')+small(0,Hh-8,'Train à 0,45 c.');
+  return svg(W,Hh,"Diagramme d'espace-temps : lignes de simultanéité du quai et du train",g);};
+
+Object.assign(META,{
+ 'rg3-maxwell':{k:'Théorie',t:'La lumière électromagnétique',c:"Les équations de Maxwell prédisent des ondes qui vont à la vitesse de la lumière. Elles ne disent pas par rapport à quoi : le XIXᵉ siècle répond, l'éther.",s:"Maxwell, Philosophical Transactions (1865)"},
+ 'rg3-interfero':{k:'Instrument',t:"L'interféromètre",c:"Deux faisceaux font un aller-retour dans deux directions perpendiculaires. La moindre différence de durée déplace les franges d'interférence.",s:"Michelson et Morley (1887) ; schéma"},
+ 'rg3-null':{k:'Résultat',t:'Rien',c:"La dalle tourne, les franges devraient osciller de 0,4 frange. Elles bougent à peine, dans les limites des erreurs de mesure.",s:"American Journal of Science 34 (1887) ; allure schématique"},
+ 'rg3-contraction':{k:'Chronologie',t:"Sauver l'éther",c:"Contraction, temps local, convention de simultanéité : en dix-huit ans, les physiciens réunissent presque tous les ingrédients de la relativité, sans abandonner l'éther.",s:"Synthèse de la plateforme"},
+ 'rg4-postulats':{k:'Principes',t:'Deux postulats',c:"Einstein élève deux régularités au rang de principes. Toute la relativité restreinte en découle.",s:"Einstein, Annalen der Physik 17 (1905)"},
+ 'rg4-sync':{k:'Définition',t:'Régler les horloges',c:"Pour comparer des instants en deux lieux, il faut une règle. Celle d'Einstein suppose que la lumière met le même temps à l'aller et au retour.",s:"Einstein (1905), § 1"},
+ 'rg4-train':{k:'Expérience de pensée',t:'Le train et les éclairs',c:"Deux éclairs simultanés pour le quai ne le sont pas pour le voyageur. Aucun des deux points de vue n'est privilégié.",s:"Einstein, La Relativité (1916)"},
+ 'rg4-diagram':{k:'Diagramme',t:'Les lignes de simultanéité',c:"Dans un diagramme où le temps monte et l'espace s'étend à l'horizontale, ce qui est « en même temps » pour un repère en mouvement forme des lignes inclinées.",s:"Schéma de la plateforme"}
+});
 })();
