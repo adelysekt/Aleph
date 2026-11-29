@@ -375,4 +375,129 @@ Object.assign(META,{
  'ch6-redox':{k:'Oxydoréduction',t:"Des électrons qui changent de mains",c:"Rouille, respiration, photosynthèse et batteries reposent sur des transferts d'électrons.",s:"Schéma de la plateforme"}
 });
 
+/* ---------- 3.1 Les molécules dans l'espace ---------- */
+const tetra=(cx,cy,s,cols,mir)=>{const m=mir?-1:1;const P=[[0,-1.15,0],[-.95*m,.5,1],[.95*m,.55,2],[.32*m,.12,3]];let g='';
+  [3,0,1,2].forEach(i=>{const [dx,dy,k]=P[i];const x=cx+dx*s,y=cy+dy*s;if(i===3)g+=`<line x1="${f1(cx)}" y1="${f1(cy)}" x2="${f1(x)}" y2="${f1(y)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>`;else if(i===2)g+=`<path d="M${f1(cx)} ${f1(cy)} L${f1(x)} ${f1(y-5)} L${f1(x)} ${f1(y+5)}Z" fill="var(--ink)"/>`;else g+=`<line x1="${f1(cx)}" y1="${f1(cy)}" x2="${f1(x)}" y2="${f1(y)}" stroke="var(--ink)" stroke-width="2.4"/>`;});
+  [3,0,1,2].forEach(i=>{const [dx,dy,k]=P[i];g+=atom(cx+dx*s,cy+dy*s,(i===3?.3:.36)*s,cols[k],'','');});g+=atom(cx,cy,.28*s,COL.C,'C','#fff');return g;};
+const QC=['#FF6B6B','#6FA8FF','#9BE36B','#F2F2F2'];
+SC.scenes.ch7=(r,W,Hh)=>{let g=`<line class="dr" x1="900" y1="60" x2="900" y2="340" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="8 6"/>`;g+=`<g opacity=".95">${tetra(780,210,80,QC,false)}${tetra(1020,210,80,QC,true)}</g>`;return g;};
+
+FIG['ch7-mirror']=n=>{
+  const W=n?360:900,Hh=n?470:300;let g='';const s=n?46:62,cy=n?120:140,x1=n?90:150,x2=n?270:450,mx=(x1+x2)/2;
+  g+=`<rect x="${mx-3}" y="${cy-s*1.6}" width="6" height="${s*3.1}" fill="var(--acc)" opacity=".5"/>`+T(mx,cy+s*1.75,'miroir','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  g+=tetra(x1,cy,s,QC,false)+tetra(x2,cy,s,QC,true);
+  const tx=n?0:560,ty=n?cy+s*2.2+10:50;g+=lab(tx,ty,'Deux mains moléculaires');
+  const L=n?["Un carbone lié à quatre groupes","différents et son image dans un miroir.","Aucune rotation ne permet de les","superposer : ce sont deux énantiomères.","Si deux groupes étaient identiques, la","molécule serait superposable à son image."]:["Un carbone lié à quatre groupes différents,","et son image dans un miroir. Les liaisons","pointent vers les sommets d'un tétraèdre :","trait plein dans le plan, triangle vers nous,","pointillés vers l'arrière.","","Aucune rotation ne superpose les deux.","Avec deux groupes identiques, la molécule","redeviendrait superposable à son image."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Un carbone asymétrique et son image dans un miroir",g);};
+
+FIG['ch7-pasteur']=n=>{
+  const W=n?360:900,Hh=n?560:320;let g='';
+  const cryst=(cx,cy,s,m)=>{const p=[[-1,-.5],[0,-1.1],[1,-.5],[1,.6],[0,1.1],[-1,.6]].map(([x,y])=>[cx+x*s,cy+y*s]);let d='M'+p.map(q=>f1(q[0])+' '+f1(q[1])).join(' L')+'Z';const f=[[cx+m*s*.2,cy-s*.95],[cx+m*s,cy-s*.5],[cx+m*s*.95,cy-s*.15],[cx+m*s*.35,cy-s*.55]];return `<path class="pop" d="${d}" fill="var(--acc)" opacity=".35" stroke="var(--ink)" stroke-width="1.5"/><path d="M${f.map(q=>f1(q[0])+' '+f1(q[1])).join(' L')}Z" fill="var(--acc-ink)" opacity=".8"/>`;};
+  const pol=(cx,cy,ang,lbl)=>{const a=(ang-90)*Math.PI/180;return `<circle cx="${cx}" cy="${cy}" r="30" fill="var(--card)" stroke="var(--ink)"/><line x1="${cx}" y1="${cy+30}" x2="${cx}" y2="${cy-30}" stroke="var(--ink3)" stroke-dasharray="3 3"/><line x1="${f1(cx-Math.cos(a)*30)}" y1="${f1(cy-Math.sin(a)*30)}" x2="${f1(cx+Math.cos(a)*30)}" y2="${f1(cy+Math.sin(a)*30)}" stroke="var(--acc-ink)" stroke-width="3"/>`+T(cx,cy+48,lbl,'font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="700"');};
+  if(n){g+=T(0,20,'Le sel racémique : deux sortes de cristaux','font-size="13" font-weight="700" fill="var(--ink)"');g+=cryst(90,80,32,1)+cryst(270,80,32,-1)+`<line x1="180" y1="40" x2="180" y2="124" stroke="var(--ink3)" stroke-dasharray="4 4"/>`+T(90,140,'« droit »','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(270,140,'« gauche »','font-size="12" text-anchor="middle" fill="var(--ink2)"');
+    g+=T(0,180,'Dissous à part, puis dans un polarimètre','font-size="13" font-weight="700" fill="var(--ink)"');g+=pol(60,240,20,'droit : +α')+pol(180,240,-20,'gauche : −α')+pol(300,240,0,'mélange : 0');
+    g+=small(0,330,"Le tri à la pince sépare deux formes")+small(0,350,"qui font tourner la lumière polarisée du")+small(0,370,"même angle, en sens opposés. Mélangées")+small(0,390,"à parts égales, elles s'annulent.")+small(0,420,"Pasteur en déduit que la dissymétrie")+small(0,440,"est dans les molécules elles-mêmes.");}
+  else{g+=T(40,30,'Le sel racémique : deux sortes de cristaux','font-size="13.5" font-weight="700" fill="var(--ink)"');g+=cryst(110,120,42,1)+cryst(290,120,42,-1)+`<line x1="200" y1="66" x2="200" y2="176" stroke="var(--ink3)" stroke-dasharray="4 4"/>`+T(110,194,'cristal « droit »','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(290,194,'cristal « gauche »','font-size="12" text-anchor="middle" fill="var(--ink2)"');
+    g+=arrow(370,120,440,120,'var(--ink3)',1.6)+T(480,30,'Dissous, puis dans un polarimètre','font-size="13.5" font-weight="700" fill="var(--ink)"');g+=pol(510,110,20,'droit : +α')+pol(650,110,-20,'gauche : −α')+pol(790,110,0,'mélange : 0');
+    g+=small(40,236,"Pasteur trie à la pince les cristaux d'un sel de l'acide racémique (1848). Les deux tas font tourner la lumière polarisée")+small(40,256,"du même angle, en sens opposés ; mélangés à parts égales, ils s'annulent. Il en conclut que la dissymétrie se trouve")+small(40,276,"dans les molécules elles-mêmes.");}
+  return svg(W,Hh,"L'expérience de Pasteur : cristaux droits et gauches et rotation de la lumière polarisée",g);};
+
+FIG['ch7-isomers']=n=>{
+  const W=n?360:900,Hh=n?560:320;let g='';
+  const bx=(x,y,w,h,t,s,hl)=>`<rect class="pop" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${hl?'var(--acc)':'var(--card)'}" stroke="var(--ink)"/>`+T(x+w/2,y+24,esc(t),`font-size="13.5" text-anchor="middle" font-weight="700" fill="${hl?'#13240A':'var(--ink)'}"`)+(s||[]).map((l,i)=>T(x+w/2,y+44+i*17,esc(l),`font-size="11.5" text-anchor="middle" fill="${hl?'#13240A':'var(--ink2)'}"`)).join('');
+  if(n){g+=bx(80,10,200,56,'Isomères',['même formule brute'],true);g+=arrow(140,70,90,104,'var(--ink3)')+arrow(220,70,270,104,'var(--ink3)');
+    g+=bx(0,108,170,100,'De constitution',['atomes enchaînés','autrement : éthanol','et méthoxyméthane']);g+=bx(190,108,170,100,'Stéréo-isomères',['même enchaînement,','autre disposition','dans l\'espace']);
+    g+=arrow(240,212,180,248,'var(--ink3)')+arrow(310,212,310,248,'var(--ink3)');g+=bx(60,252,160,100,'Énantiomères',['images miroir :','(R)- et (S)-carvone'],true)+bx(230,252,130,100,'Diastéréo-',['isomères','non miroir : cis-','et trans-but-2-ène']);
+    g+=small(0,390,"Seuls les énantiomères ont des")+small(0,408,"propriétés physiques identiques ; les")+small(0,426,"autres isomères diffèrent par leur")+small(0,444,"température de fusion, leur solubilité…");}
+  else{g+=bx(350,10,200,56,'Isomères',['même formule brute'],true);g+=arrow(380,70,190,108,'var(--ink3)')+arrow(520,70,650,108,'var(--ink3)');
+    g+=bx(60,112,250,90,'De constitution',['les atomes sont enchaînés autrement :','éthanol et méthoxyméthane (C₂H₆O)']);g+=bx(520,112,260,90,'Stéréo-isomères',['même enchaînement,','autre disposition dans l\'espace']);
+    g+=arrow(600,206,500,240,'var(--ink3)')+arrow(700,206,760,240,'var(--ink3)');g+=bx(380,244,230,64,'Énantiomères',['images miroir : (R)/(S)-carvone'],true)+bx(630,244,250,64,'Diastéréo-isomères',['non miroir : cis/trans-but-2-ène']);
+    g+=small(60,240,"Seuls les énantiomères ont des")+small(60,260,"propriétés physiques identiques ;")+small(60,280,"les autres isomères diffèrent par leur")+small(60,300,"fusion, leur solubilité, leur réactivité.");}
+  return svg(W,Hh,"Classification des isomères : constitution, énantiomères, diastéréo-isomères",g);};
+
+FIG['ch7-pairs']=n=>{
+  const D=[['Carvone','(R) : menthe verte','(S) : carvi','Nos récepteurs olfactifs sont chiraux.'],['Asparagine','D : goût sucré','L : sans goût sucré','Observé par Arnaldo Piutti en 1886.'],['Ibuprofène','(S) : anti-inflammatoire','(R) : peu actif','Le corps convertit en partie R en S.'],['Thalidomide','(R) et (S)','s\'interconvertissent','Une forme pure ne protège pas.']];
+  const W=n?360:900,Hh=n?600:300;let g='';
+  D.forEach(([t,a,b,d],i)=>{const c=n?0:i%2,r=n?i:Math.floor(i/2),x=c*450,y=10+r*(n?142:140),w=n?W:430,h=n?128:126;
+    g+=`<rect class="pop" style="animation-delay:${f1(i*.1)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(x+18,y+28,esc(t),'font-size="14.5" font-weight="700" fill="var(--ink)"');
+    g+=`<circle cx="${x+24}" cy="${y+52}" r="6" fill="${QC[0]}"/><circle cx="${x+24}" cy="${y+76}" r="6" fill="${QC[1]}"/>`+T(x+38,y+56,esc(a),'font-size="12.5" fill="var(--ink)"')+T(x+38,y+80,esc(b),'font-size="12.5" fill="var(--ink)"')+T(x+18,y+108,esc(d),'font-size="12" fill="var(--ink2)"');});
+  return svg(W,Hh,"Quatre paires d'énantiomères et leurs effets",g);};
+
+/* ---------- 3.2 États et matériaux ---------- */
+SC.scenes.ch8=(r,W,Hh)=>{let g='';const rr=R(H('ch8sc'));for(let i=0;i<7;i++)for(let j=0;j<7;j++){const t=i/6;const x=640+i*80+(rr()-.5)*t*90,y=80+j*40+(rr()-.5)*t*t*160;g+=`<circle class="pop" style="animation-delay:${f1(i*.06)}s" cx="${f1(x)}" cy="${f1(y)}" r="${f1(9-t*3)}" fill="${t<.3?'var(--acc)':'#fff'}" opacity="${f1(.9-t*.45)}"/>`;}return g;};
+
+/* Point intermédiaire de vaporisation : ébullition normale de l'eau ; CO₂ à −23 °C (1,785 MPa). Interpolation linéaire de ln P en 1/T. */
+const PH={w:{Tt:273.16,Pt:611.657,Php:2.099e8,Thp:251.165,Tm:373.15,Pm:101325,Tc:647.1,Pc:22.064e6,Ls:51.06,mslope:-13.5e6,nom:'eau'},c:{Tt:216.58,Pt:518e3,Tm:250,Pm:1.785e6,Tc:304.13,Pc:7.377e6,Ls:26.1,mslope:4.0e6,nom:'CO₂'}};
+const phCurves=k=>{const S=PH[k],Rg=8.314e-3;const seg=(T,Ta,Pa,Tb,Pb)=>Math.exp(Math.log(Pa)+(1/T-1/Ta)/(1/Tb-1/Ta)*(Math.log(Pb)-Math.log(Pa)));return {S,sub:T=>S.Pt*Math.exp(-S.Ls/Rg*(1/T-1/S.Tt)),vap:T=>T<=S.Tm?seg(T,S.Tt,S.Pt,S.Tm,S.Pm):seg(T,S.Tm,S.Pm,S.Tc,S.Pc),melt:T=>S.Pt+S.mslope*(T-S.Tt)};};
+window.PHCURVES=phCurves;window.PHDATA=PH;
+FIG['ch8-phases']=n=>{
+  const W=n?360:900,Hh=n?600:340;let g='';const C=phCurves('w'),S=C.S;
+  const ox=n?44:60,oy=16,gw=n?300:470,gh=n?300:270,T0=200,T1=700,lp0=1,lp1=9,X=t=>ox+(t-T0)/(T1-T0)*gw,Y=p=>oy+gh-(Math.log10(p)-lp0)/(lp1-lp0)*gh;
+  const path=(f,a,b)=>{let d='';for(let i=0;i<=80;i++){const t=a+(b-a)*i/80,p=f(t);if(p<=10||p>1e9)continue;d+=(d?' L':'M')+f1(X(t))+' '+f1(Y(p));}return d;};
+  g+=`<rect x="${ox}" y="${oy}" width="${gw}" height="${gh}" fill="var(--card)" stroke="var(--line)"/>`;
+  for(let k=1;k<=9;k+=2)g+=`<line x1="${ox}" y1="${f1(Y(Math.pow(10,k)))}" x2="${ox+gw}" y2="${f1(Y(Math.pow(10,k)))}" stroke="var(--line)"/>`+T(ox-6,f1(Y(Math.pow(10,k))+4),['10 Pa','1 kPa','100 kPa','10 MPa','1 GPa'][(k-1)/2],'font-size="10.5" text-anchor="end" fill="var(--ink2)"');
+  [200,300,400,500,600,700].forEach(t=>g+=T(f1(X(t)),oy+gh+16,(t-273)+' °C','font-size="10.5" text-anchor="middle" fill="var(--ink2)"'));
+  /* melting line: from triple point up (water: towards lower T) */
+  let dm=`M${f1(X(S.Tt))} ${f1(Y(S.Pt))}`;for(let p=2;p<=8.32;p+=.1){const P=Math.pow(10,p);if(P<S.Pt)continue;const t=S.Tt+(P-S.Pt)/S.mslope;dm+=` L${f1(X(t))} ${f1(Y(P))}`;}dm+=` L${f1(X(S.Thp))} ${f1(Y(S.Php))}`;let dh='';for(let p=Math.log10(S.Php);p<=9;p+=.05){const P=Math.pow(10,p),t=S.Thp+(P-S.Php)/(1e9-S.Php)*(300-S.Thp);dh+=(dh?' L':'M')+f1(X(t))+' '+f1(Y(P));}
+  g+=`<path class="dr" d="${path(C.sub,T0,S.Tt)}" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path class="dr" d="${path(C.vap,S.Tt,S.Tc)}" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path class="dr" d="${dm}" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="${dh}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 4"/>`+T(f1(X(300)+8),f1(Y(1.5e8)),'autres glaces','font-size="10.5" fill="var(--ink2)"');
+  g+=`<line x1="${f1(X(S.Tc))}" y1="${f1(Y(S.Pc))}" x2="${f1(X(S.Tc))}" y2="${oy}" stroke="var(--ink3)" stroke-dasharray="3 3"/><line x1="${f1(X(S.Tc))}" y1="${f1(Y(S.Pc))}" x2="${ox+gw}" y2="${f1(Y(S.Pc))}" stroke="var(--ink3)" stroke-dasharray="3 3"/>`;
+  g+=`<line x1="${ox}" y1="${f1(Y(101325))}" x2="${ox+gw}" y2="${f1(Y(101325))}" stroke="var(--acc-ink)" stroke-dasharray="6 4" opacity=".7"/>`+T(ox+gw-4,f1(Y(101325)-5),'1 atm','font-size="10.5" text-anchor="end" fill="var(--acc-ink)"');
+  g+=`<circle class="pop" cx="${f1(X(S.Tt))}" cy="${f1(Y(S.Pt))}" r="6" fill="var(--acc)" stroke="var(--ink)"/><circle class="pop" cx="${f1(X(S.Tc))}" cy="${f1(Y(S.Pc))}" r="6" fill="var(--acc2)" stroke="var(--ink)"/>`;
+  g+=T(f1(X(S.Tt)+8),f1(Y(S.Pt)+16),'point triple','font-size="11" fill="var(--ink)" font-weight="700"')+T(f1(X(S.Tc)-8),f1(Y(S.Pc)-10),'point critique','font-size="11" text-anchor="end" fill="var(--ink)" font-weight="700"');
+  g+=T(f1(X(212)),f1(Y(1e5)),'SOLIDE','font-size="13" font-weight="700" fill="var(--ink2)" letter-spacing="1"')+T(f1(X(420)),f1(Y(3e6)),'LIQUIDE','font-size="13" font-weight="700" fill="var(--ink2)" letter-spacing="1" text-anchor="middle"')+T(f1(X(520)),f1(Y(300)),'GAZ','font-size="13" font-weight="700" fill="var(--ink2)" letter-spacing="1" text-anchor="middle"')+T(f1(X(680)),f1(Y(3e8)),'SUPERCRITIQUE','font-size="11" font-weight="700" fill="var(--ink2)" text-anchor="end"');
+  const tx=n?0:580,ty=n?oy+gh+50:40;g+=lab(tx,ty,"Le diagramme de phases de l'eau");
+  const L=n?["Pression en échelle logarithmique.","La ligne de fusion penche vers la gauche :","sous pression, la glace fond (jusqu'à −22 °C).","Point triple : 0,01 °C, 611,657 Pa.","Point critique : 374 °C, 220 bar ;","au-delà, liquide et gaz se confondent."]:["Pression en échelle logarithmique.","","La ligne de fusion penche vers la gauche :","la glace, moins dense que l'eau, fond sous","pression. Au-delà de 2 100 bar, d'autres","formes de glace apparaissent (pointillés).","","Point triple : 0,01 °C et 611,657 Pa.","Point critique : 374 °C et 220 bar ; au-delà,","liquide et gaz ne se distinguent plus.","","Courbes interpolées entre points mesurés,","approximatives."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Diagramme de phases de l'eau",g);};
+
+FIG['ch8-order']=n=>{
+  const W=n?360:900,Hh=n?520:280;let g='';const rr=R(H('order'));const pw=n?170:200,ph=n?170:180;
+  const panels=[['Cristal','ordre périodique'],['Verre','désordre figé'],['Cristal liquide','orientation commune'],['Polymère','longues chaînes']];
+  panels.forEach(([t,s],i)=>{const x=n?(i%2)*190:i*225,y=n?Math.floor(i/2)*250:10;g+=`<rect x="${x}" y="${y}" width="${pw}" height="${ph}" rx="8" fill="var(--card)" stroke="var(--line)"/>`;let k='';
+    if(i===0)for(let a=0;a<7;a++)for(let b=0;b<7;b++)k+=`<circle cx="${f1(x+18+a*(pw-36)/6)}" cy="${f1(y+18+b*(ph-36)/6)}" r="7" fill="var(--acc)" stroke="var(--ink)" stroke-width=".8"/>`;
+    if(i===1){const pts=[];let tries=0;while(pts.length<44&&tries<3000){tries++;const p=[x+12+rr()*(pw-24),y+12+rr()*(ph-24)];if(pts.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>17))pts.push(p);}pts.forEach(p=>k+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="7" fill="var(--acc)" stroke="var(--ink)" stroke-width=".8"/>`);}
+    if(i===2){for(let m=0;m<34;m++){const cx=x+14+rr()*(pw-28),cy=y+16+rr()*(ph-32),a=-1.2+(rr()-.5)*.35;k+=`<line x1="${f1(cx-Math.cos(a)*10)}" y1="${f1(cy-Math.sin(a)*10)}" x2="${f1(cx+Math.cos(a)*10)}" y2="${f1(cy+Math.sin(a)*10)}" stroke="var(--acc-ink)" stroke-width="5" stroke-linecap="round"/>`;}}
+    if(i===3){for(let c=0;c<4;c++){let px=x+20+rr()*(pw-40),py=y+20+rr()*(ph-40),a=rr()*6.28,d=`M${f1(px)} ${f1(py)}`;for(let st=0;st<26;st++){a+=(rr()-.5)*1.2;let nx=px+Math.cos(a)*9,ny=py+Math.sin(a)*9;if(nx<x+8||nx>x+pw-8){a=Math.PI-a;nx=px+Math.cos(a)*9;}if(ny<y+8||ny>y+ph-8){a=-a;ny=py+Math.sin(a)*9;}px=nx;py=ny;d+=` L${f1(px)} ${f1(py)}`;}k+=`<path d="${d}" fill="none" stroke="${['var(--acc-ink)','var(--ink)','var(--acc2)','var(--ink3)'][c]}" stroke-width="2.4" stroke-linejoin="round"/>`;}}
+    g+=`<g class="pop" style="animation-delay:${f1(i*.12)}s">${k}</g>`+T(x,y+ph+22,t,'font-size="13.5" font-weight="700" fill="var(--ink)"')+T(x,y+ph+40,s,'font-size="12" fill="var(--ink2)"');});
+  return svg(W,Hh,"Quatre arrangements de la matière : cristal, verre, cristal liquide, polymère",g);};
+
+FIG['ch8-carbon']=n=>{
+  const W=n?360:900,Hh=n?640:300;let g='';
+  const hexNet=(x0,y0,cols,rows,s,clip)=>{let d='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const cx=x0+c*s*1.732+(r%2)*s*.866,cy=y0+r*s*1.5;if(clip&&!clip(cx,cy))continue;d+=hexP(cx,cy,s)+' ';}return d;};
+  const P=[['Diamant','réseau 3D de tétraèdres ; le plus dur'],['Graphite','feuillets qui glissent ; la mine de crayon'],['Graphène','un seul feuillet (2004) ; Nobel 2010'],['Fullerène C₆₀','sphère de 60 atomes (1985)'],['Nanotube','feuillet enroulé en cylindre (1991)']];
+  P.forEach(([t,s],i)=>{const x=n?(i%2)*185:i*180,y=n?Math.floor(i/2)*210:10,w=n?170:165,h=130,cx=x+w/2,cy=y+h/2;g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--card)" stroke="var(--line)"/>`;let k='';
+    if(i===0){const pts=[];for(let a=0;a<4;a++)for(let b=0;b<3;b++){const px=x+24+a*38+(b%2)*19,py=y+26+b*38;pts.push([px,py]);}pts.forEach((p,j)=>pts.forEach((q,l)=>{if(l>j&&Math.hypot(p[0]-q[0],p[1]-q[1])<44)k+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--ink)" stroke-width="1.6"/>`;}));pts.forEach(p=>k+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--acc)" stroke="var(--ink)"/>`);}
+    if(i===1)[0,1,2].forEach(l=>{k+=`<path d="${hexNet(x+14+l*8,y+22+l*36,5,1,11)}" fill="none" stroke="${l===1?'var(--acc-ink)':'var(--ink)'}" stroke-width="1.4" transform="translate(0 0) skewX(-20) translate(${f1((y+22+l*36)*0.364)} 0)"/>`;});
+    if(i===2)k+=`<path d="${hexNet(x+16,y+18,5,6,11,(px,py)=>px<x+w-10&&py<y+h-10)}" fill="none" stroke="var(--acc-ink)" stroke-width="1.6"/>`;
+    if(i===3){k+=`<circle cx="${cx}" cy="${cy}" r="48" fill="var(--acc)" opacity=".2" stroke="var(--ink)"/>`+`<path d="${hexP(cx,cy,14,0)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;for(let a=0;a<5;a++){const an=a*1.2566-1.57,px=cx+Math.cos(an)*30,py=cy+Math.sin(an)*30;let d='';for(let j=0;j<=5;j++){const b=an+j*1.2566;d+=(j?' L':'M')+f1(px+Math.cos(b)*11)+' '+f1(py+Math.sin(b)*11);}k+=`<path d="${d}" fill="var(--acc2)" opacity=".7" stroke="var(--ink)" stroke-width="1.2"/>`;}}
+    if(i===4){k+=`<ellipse cx="${x+24}" cy="${cy}" rx="12" ry="40" fill="none" stroke="var(--ink)" stroke-width="1.5"/><line x1="${x+24}" y1="${cy-40}" x2="${x+w-24}" y2="${cy-40}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${x+24}" y1="${cy+40}" x2="${x+w-24}" y2="${cy+40}" stroke="var(--ink)" stroke-width="1.5"/><ellipse cx="${x+w-24}" cy="${cy}" rx="12" ry="40" fill="var(--acc)" opacity=".3" stroke="var(--ink)" stroke-width="1.5"/>`;k+=`<path d="${hexNet(x+30,y+h/2-34,5,5,8,(px,py)=>px<x+w-34&&Math.abs(py-cy)<34)}" fill="none" stroke="var(--acc-ink)" stroke-width="1.1"/>`;}
+    g+=`<g class="pop" style="animation-delay:${f1(i*.1)}s">${k}</g>`+T(x,y+h+20,esc(t),'font-size="13.5" font-weight="700" fill="var(--ink)"');const sw=s.split(' ; ');sw.forEach((l,j)=>g+=T(x,y+h+38+j*16,esc(l),'font-size="11.5" fill="var(--ink2)"'));});
+  if(n)g+=small(185,500,"Un seul élément,")+small(185,518,"cinq architectures,")+small(185,536,"des propriétés")+small(185,554,"opposées.");
+  return svg(W,Hh,"Cinq formes du carbone : diamant, graphite, graphène, fullerène, nanotube",g);};
+
+FIG['ch8-frise']=n=>{
+  const ev=[[1869,'Andrews','point critique',0],[1873,'Van der Waals','équation d\'état',1],[1888,'Reinitzer','cristaux liquides',2],[1908,'Onnes','hélium liquide',0],[1912,'Laue, Bragg','rayons X',3],[1920,'Staudinger','macromolécules',1],[1982,'Shechtman','quasi-cristaux',0],[1985,'Kroto, Curl, Smalley','fullerènes',3],[2004,'Geim, Novoselov','graphène',1],[2025,'Nobel des MOF','réseaux poreux',2]];
+  if(n){const W=360,Hh=40+ev.length*60;let g=`<line x1="20" y1="20" x2="20" y2="${Hh-24}" stroke="var(--ink3)" stroke-width="1.5"/>`;
+    ev.forEach(([y,t,d],i)=>{const yy=34+i*60;g+=`<circle class="pop" cx="20" cy="${yy}" r="7" fill="var(--acc)" stroke="var(--ink)"/>`+T(40,yy-6,String(y),'font-size="12" fill="var(--acc-ink)" font-weight="700"')+T(40,yy+12,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(40,yy+30,d,'font-size="12.5"');});
+    return svg(W,Hh,"Frise des états de la matière et des matériaux",g);}
+  const W=900,Hh=340,x=y=>y<1940?50+(y-1865)/75*470:560+(y-1975)/55*300;let g=`<line x1="30" y1="170" x2="880" y2="170" stroke="var(--ink3)" stroke-width="1.5"/><path d="M536 160 l6 20 M544 160 l6 20" stroke="var(--ink3)"/>`;
+  [1870,1890,1910,1930,1980,2000,2020].forEach(y=>g+=`<line x1="${f1(x(y))}" y1="165" x2="${f1(x(y))}" y2="175" stroke="var(--ink3)"/>`+T(f1(x(y)),192,String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  ev.forEach(([y,t,d,lv],i)=>{const X=x(y),Y=[100,236,58,282][lv],dn=lv%2===1;g+=`<line x1="${f1(X)}" y1="170" x2="${f1(X)}" y2="${dn?Y-16:Y+26}" stroke="var(--acc-ink)" stroke-dasharray="2 3"/><circle class="pop" style="animation-delay:${f1(i*.08)}s" cx="${f1(X)}" cy="170" r="6.5" fill="var(--acc)" stroke="var(--ink)"/>`;
+    const anc=i===0?'start':(i===ev.length-1?'end':'middle'),dx=i===0?-8:(i===ev.length-1?8:0);
+    g+=T(f1(X+dx),Y-18,String(y),`font-size="11.5" fill="var(--acc-ink)" font-weight="700" text-anchor="${anc}"`)+T(f1(X+dx),Y,esc(t),`font-size="13" font-weight="700" fill="var(--ink)" text-anchor="${anc}"`)+T(f1(X+dx),Y+17,esc(d),`font-size="11.5" fill="var(--ink2)" text-anchor="${anc}"`);});
+  g+=small(30,16,"Du point critique aux matériaux conçus atome par atome.");
+  return svg(W,Hh,"Frise des états de la matière et des matériaux",g);};
+
+Object.assign(META,{
+ 'ch7-mirror':{k:'Chiralité',t:'Deux mains moléculaires',c:"Un carbone portant quatre groupes différents n'est pas superposable à son image dans un miroir.",s:"Van 't Hoff et Le Bel (1874)"},
+ 'ch7-pasteur':{k:'Expérience',t:"Le tri de Pasteur",c:"Deux sortes de cristaux, images miroir, font tourner la lumière polarisée en sens opposés.",s:"L. Pasteur, Annales de chimie et de physique (1848)"},
+ 'ch7-isomers':{k:'Classification',t:'Les familles d\'isomères',c:"Même formule, structures différentes : par l'enchaînement des atomes ou par leur disposition dans l'espace.",s:"Nomenclature usuelle (IUPAC)"},
+ 'ch7-pairs':{k:'Vivant',t:'Le vivant distingue la gauche de la droite',c:"Odeur, goût, effet d'un médicament : les énantiomères n'agissent pas de la même façon sur des récepteurs chiraux.",s:"Sources du chapitre ; Vargesson (2015)"},
+ 'ch8-phases':{k:'Diagramme',t:"Les états de l'eau",c:"Solide, liquide, gaz et fluide supercritique selon la température et la pression.",s:"Point triple et point critique : valeurs de référence (IAPWS)"},
+ 'ch8-order':{k:'Structure',t:"Quatre façons de s'arranger",c:"Cristal ordonné, verre désordonné, cristal liquide orienté, polymère en chaînes.",s:"Schéma de la plateforme"},
+ 'ch8-carbon':{k:'Allotropie',t:'Un élément, cinq architectures',c:"Le carbone seul donne le minéral le plus dur, un lubrifiant, un feuillet d'un atome d'épaisseur, des cages et des tubes.",s:"Schéma de la plateforme"},
+ 'ch8-frise':{k:'Chronologie',t:'De la liquéfaction aux matériaux sur mesure',c:"Un siècle et demi de découvertes sur les états de la matière.",s:"Sources du chapitre"}
+});
+
 })();

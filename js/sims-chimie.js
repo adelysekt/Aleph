@@ -1,4 +1,4 @@
-/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg, ck, ca. */
+/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg, ck, ca, cx, cf. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -194,5 +194,85 @@ window.SIMS.titrage={html:()=>box('simCA','Simulation','Verse la soude goutte à
 document.addEventListener('input',e=>{if(e.target.id==='caV'){CA.v=+e.target.value;caDraw();}});
 document.addEventListener('change',e=>{if(e.target.id==='caA'){CA.acid=e.target.value;caDraw();}if(e.target.id==='caI')caDraw();});
 window.addEventListener('resize',()=>{if(document.getElementById('caCv'))caDraw();});
+
+
+/* ---------- 3.1 : la molécule et son miroir ---------- */
+/* Tétraèdre régulier ; B est l'image miroir (x → −x) de A, que l'on fait tourner librement.
+   L'écart est la somme des distances entre groupes de même couleur (au mieux des permutations pour les groupes identiques). */
+const CX={ax:0,ay:0,az:0,same:false};
+const CXV=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(x=>x/Math.sqrt(3)));
+const CXC=()=>CX.same?['#FF6B6B','#6FA8FF','#9BE36B','#9BE36B']:['#FF6B6B','#6FA8FF','#9BE36B','#F2F2F2'];
+const cxRot=(v,ax,ay,az)=>{let [x,y,z]=v,c,s;c=Math.cos(ax);s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(ay);s=Math.sin(ay);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(az);s=Math.sin(az);[x,y]=[x*c-y*s,x*s+y*c];return [x,y,z];};
+const cxB=(ax,ay,az)=>CXV.map(v=>cxRot([-v[0],v[1],v[2]],ax,ay,az));
+const cxErr=B=>{const d=(i,j)=>Math.hypot(B[i][0]-CXV[j][0],B[i][1]-CXV[j][1],B[i][2]-CXV[j][2]);let e=d(0,0)+d(1,1);e+=CX.same?Math.min(d(2,2)+d(3,3),d(2,3)+d(3,2)):d(2,2)+d(3,3);return e;};
+function cxDraw(){const cv=document.getElementById('cxCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.62:.4);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const col=CXC(),s=Math.min(w*.17,h*.34);
+  c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([6,5]);c.beginPath();c.moveTo(w/2,12);c.lineTo(w/2,h-12);c.stroke();c.setLineDash([]);
+  const mol=(P,cx,cy)=>{const pr=p=>{const k=3/(3+p[2]);return [cx+p[0]*s*k,cy-p[1]*s*k,k];};const items=P.map((p,i)=>({p,i,z:p[2]}));items.sort((a,b)=>b.z-a.z);
+    const back=items.filter(o=>o.z>0),front=items.filter(o=>o.z<=0);const bond=o=>{const q=pr(o.p);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=3;c.beginPath();c.moveTo(cx,cy);c.lineTo(q[0],q[1]);c.stroke();};
+    const ball=o=>{const q=pr(o.p);c.beginPath();c.arc(q[0],q[1],s*.22*q[2],0,7);c.fillStyle=col[o.i];c.fill();c.strokeStyle='#111';c.lineWidth=1.2;c.stroke();};
+    back.forEach(o=>{bond(o);ball(o);});c.beginPath();c.arc(cx,cy,s*.17,0,7);c.fillStyle='#4A4A4A';c.fill();c.strokeStyle='#fff';c.stroke();c.fillStyle='#fff';c.font='bold 12px system-ui';c.textAlign='center';c.fillText('C',cx,cy+4);front.forEach(o=>{bond(o);ball(o);});};
+  mol(CXV,w*.25,h*.52);const B=cxB(CX.ax,CX.ay,CX.az);mol(B,w*.75,h*.52);
+  c.fillStyle='rgba(255,255,255,.75)';c.font='12px system-ui';c.textAlign='center';c.fillText('molécule',w*.25,18);c.fillText('son image, que tu fais tourner',w*.75,18);
+  const e=cxErr(B),ok=e<.12;const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};set('cxEv',nf(e,2));
+  const n=document.getElementById('cxN');if(n){n.textContent=ok?(CX.same?'Superposées : avec deux groupes identiques, la molécule est sa propre image. Elle n\'est pas chirale.':'Superposées.'):(CX.same?'Pas encore superposées. Cherche, ou lance la recherche automatique : ici, c\'est possible.':'Pas superposées. Essaie toutes les rotations : avec quatre groupes différents, l\'écart ne descend jamais à zéro.');n.style.color=ok?css('--acc'):'';}}
+function cxSearch(){let best=[1e9,0,0,0];const st=Math.PI/12;for(let a=0;a<24;a++)for(let b=0;b<24;b++)for(let d=0;d<24;d++){const e=cxErr(cxB(a*st,b*st,d*st));if(e<best[0])best=[e,a*st,b*st,d*st];}
+  [CX.ax,CX.ay,CX.az]=best.slice(1);['cxX','cxY','cxZ'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.value=Math.round(best[i+1]*180/Math.PI);});cxDraw();
+  const m=document.getElementById('cxM');if(m)m.textContent='Meilleure rotation trouvée parmi 13 824 essais : écart '+nf(best[0],2)+'.';}
+window.SIMS.miroir={html:()=>box('simCX','Simulation','Essaie de superposer une molécule et son image',`<canvas id="cxCv" aria-label="Une molécule tétraédrique et son image miroir, que l'on peut faire tourner"></canvas>
+<div class="ctrls"><label>Rotation autour de x <input type="range" id="cxX" min="0" max="360" step="1" value="0"></label><label>autour de y <input type="range" id="cxY" min="0" max="360" step="1" value="0"></label><label>autour de z <input type="range" id="cxZ" min="0" max="360" step="1" value="0"></label></div>
+<div class="ctrls"><label style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="cxS" style="width:22px;height:22px"> Rendre deux groupes identiques</label><button class="btn" id="cxB" type="button">Chercher la meilleure superposition</button></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">Écart entre les deux</span><br><span class="readout" id="cxEv"></span></span></div>
+<p class="note" style="margin-top:8px" id="cxN"></p><p class="note" id="cxM"></p>
+<p class="note" style="margin-top:10px">L'écart additionne les distances entre groupes de même couleur (rayon des liaisons = 1). Avec quatre groupes différents, il ne descend jamais sous 3,2 environ : la molécule est chirale. La recherche automatique teste toutes les rotations par pas de 15°.</p>`),init:()=>{CX.ax=CX.ay=CX.az=0;CX.same=false;cxDraw();}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='cxX'||id==='cxY'||id==='cxZ'){CX[{cxX:'ax',cxY:'ay',cxZ:'az'}[id]]=+e.target.value*Math.PI/180;const m=document.getElementById('cxM');if(m)m.textContent='';cxDraw();}});
+document.addEventListener('change',e=>{if(e.target.id==='cxS'){CX.same=e.target.checked;cxDraw();}});
+document.addEventListener('click',e=>{if(e.target.id==='cxB')cxSearch();});
+window.addEventListener('resize',()=>{if(document.getElementById('cxCv'))cxDraw();});
+
+/* ---------- 3.2 : diagramme de phases ---------- */
+/* Lignes approchées à partir de points mesurés (voir schemas-chimie.js) ; ligne de fusion linéaire (pente de Clapeyron).
+   Les formes de glace haute pression ne sont pas représentées. */
+const CF={sub:'w',T:298,lp:5.0057,raf:0,parts:[]};
+function cfState(){const C=window.PHCURVES(CF.sub),S=C.S,T=CF.T,P=Math.pow(10,CF.lp);
+  if(T>=S.Tc&&P>=S.Pc)return 'supercritique';
+  const Pm=C.melt(T);
+  if(S.Php&&P>S.Php)return T<S.Thp+(P-S.Php)/(1e9-S.Php)*(300-S.Thp)?'solide':(T>=S.Tc?'supercritique':'liquide');
+  if(T<S.Tt){if(P<C.sub(T))return 'gaz';return (S.mslope<0&&P>Pm)?'liquide':'solide';}
+  if(S.mslope>0&&P>Pm)return 'solide';
+  if(T<S.Tc&&P>C.vap(T))return 'liquide';
+  if(T>=S.Tc)return 'gaz';return 'gaz';}
+function cfDraw(ts){const cv=document.getElementById('cfCv');if(!cv){cancelAnimationFrame(CF.raf);CF.raf=0;return;}
+  const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?1.05:.45);c.fillStyle=css('--scene');c.fillRect(0,0,w,h);
+  const C=window.PHCURVES(CF.sub),S=C.S;const gx=46,gy=12,gw=(narrow?w:w*.64)-gx-10,gh=(narrow?h*.6:h)-gy-30;const T0=150,T1=750,X=t=>gx+(t-T0)/(T1-T0)*gw,Y=lp=>gy+gh-(lp-1)/8*gh;
+  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;c.fillStyle='rgba(255,255,255,.65)';c.font='10.5px system-ui';
+  for(let k=1;k<=9;k+=2){c.beginPath();c.moveTo(gx,Y(k));c.lineTo(gx+gw,Y(k));c.stroke();c.textAlign='right';c.fillText(['10 Pa','1 kPa','100 kPa','10 MPa','1 GPa'][(k-1)/2],gx-4,Y(k)+4);}
+  c.textAlign='center';for(let t=200;t<=700;t+=100)c.fillText((t-273)+' °C',X(t),gy+gh+16);
+  const line=(f,a,b)=>{c.beginPath();let st=false;for(let i=0;i<=120;i++){const t=a+(b-a)*i/120,p=f(t);if(!(p>10&&p<1e9))continue;const x=X(t),y=Y(Math.log10(p));st?c.lineTo(x,y):c.moveTo(x,y);st=true;}c.strokeStyle='#fff';c.lineWidth=2;c.stroke();};
+  line(C.sub,T0,S.Tt);line(C.vap,S.Tt,S.Tc);c.beginPath();c.moveTo(X(S.Tt),Y(Math.log10(S.Pt)));const lpm=S.Php?Math.log10(S.Php):9;for(let lp=Math.log10(S.Pt);lp<=lpm+1e-9;lp+=.05){const P=Math.pow(10,Math.min(lp,lpm)),t=S.Tt+(P-S.Pt)/S.mslope;if(t<T0||t>T1)break;c.lineTo(X(t),Y(Math.log10(P)));}if(S.Php){c.lineTo(X(S.Thp),Y(lpm));c.stroke();c.setLineDash([4,4]);c.beginPath();for(let lp=lpm;lp<=9;lp+=.02){const P=Math.pow(10,lp),t=S.Thp+(P-S.Php)/(1e9-S.Php)*(300-S.Thp);lp===lpm?c.moveTo(X(t),Y(lp)):c.lineTo(X(t),Y(lp));}}c.stroke();c.setLineDash([]);
+  c.fillStyle=css('--acc2');c.beginPath();c.arc(X(S.Tc),Y(Math.log10(S.Pc)),5,0,7);c.fill();c.fillStyle=css('--acc');c.beginPath();c.arc(X(S.Tt),Y(Math.log10(S.Pt)),5,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.4)';c.setLineDash([4,4]);c.beginPath();c.moveTo(gx,Y(5.0057));c.lineTo(gx+gw,Y(5.0057));c.stroke();c.setLineDash([]);c.fillStyle='rgba(255,255,255,.6)';c.textAlign='right';c.fillText('1 atm',gx+gw-4,Y(5.0057)-4);
+  const px=X(CF.T),py=Y(CF.lp);c.beginPath();c.arc(px,py,8,0,7);c.fillStyle=css('--acc');c.fill();c.strokeStyle='#111';c.stroke();
+  /* boîte de particules */
+  const st=cfState();const bx=narrow?w*.2:w*.68,by=narrow?h*.66:h*.12,bw=narrow?w*.6:w*.28,bh=narrow?h*.24:h*.6;
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;c.strokeRect(bx,by,bw,bh);
+  const N=36;if(CF.parts.length!==N)CF.parts=Array.from({length:N},(_,i)=>({x:Math.random(),y:Math.random(),vx:0,vy:0}));
+  const sp={solide:0,liquide:.004,gaz:.018,supercritique:.009}[st];
+  CF.parts.forEach((p,i)=>{if(st==='solide'){const tx=.12+(i%6)*.152,ty=.12+Math.floor(i/6)*.152;p.x+=(tx-p.x)*.12+(Math.random()-.5)*.006;p.y+=(ty-p.y)*.12+(Math.random()-.5)*.006;p.vx=p.vy=0;}
+    else{p.vx+=(Math.random()-.5)*sp*.6;p.vy+=(Math.random()-.5)*sp*.6;const v=Math.hypot(p.vx,p.vy)||1e-9;p.vx*=sp/v;p.vy*=sp/v;p.x+=p.vx;p.y+=p.vy;const ymin=st==='liquide'?.38:.04;
+      if(p.x<.04){p.x=.04;p.vx=Math.abs(p.vx);}if(p.x>.96){p.x=.96;p.vx=-Math.abs(p.vx);}if(p.y<ymin){p.y+=(ymin-p.y)*.2;p.vy=Math.abs(p.vy);}if(p.y>.96){p.y=.96;p.vy=-Math.abs(p.vy);}}
+    c.beginPath();c.arc(bx+p.x*bw,by+p.y*bh,Math.min(bw,bh)*(narrow?.05:.034),0,7);c.fillStyle=st==='solide'?css('--acc'):'#fff';c.globalAlpha=st==='gaz'?.8:1;c.fill();c.globalAlpha=1;});
+  c.fillStyle='#fff';c.font='bold 15px system-ui';c.textAlign='center';c.fillText(st.toUpperCase(),bx+bw/2,by+bh+22);
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};const P=Math.pow(10,CF.lp);
+  set('cfTv',Math.round(CF.T-273.15)+' °C');set('cfPv',P>=1e8?nf(P/1e9,2)+' GPa':P>=1e5?nf(P/1e5,P>=1e6?0:2)+' bar':P>=1e3?nf(P/1e3,1)+' kPa':nf(P,0)+' Pa');set('cfSv',st);
+  CF.raf=requestAnimationFrame(cfDraw);}
+const CFPRE={amb:['Conditions ambiantes','w',298,101325],eve:["Eau au sommet de l'Everest (bout vers 70 °C)",'w',343,33700],coc:['Cocotte-minute (≈ 2 bar)','w',393,2e5],mars:['Eau sur Mars (≈ 600 Pa)','w',250,600],crit:["Au-delà du point critique de l'eau",'w',680,3e7],gla:['Glace carbonique à 1 atm','c',195,101325],sc:['CO₂ supercritique (décaféination)','c',313,1e7]};
+window.SIMS.phases={html:()=>box('simCF','Simulation','Change la température et la pression',`<canvas id="cfCv" aria-label="Diagramme de phases et état de la matière"></canvas>
+<div class="ctrls"><label>Substance ${sel('cfSub',[['w','Eau'],['c','Dioxyde de carbone']])}</label><label>Exemples ${sel('cfPre',[['','Choisir…']].concat(Object.entries(CFPRE).map(([k,v])=>[k,v[0]])))}</label></div>
+<div class="ctrls"><label>Température <input type="range" id="cfT" min="150" max="750" step="1" value="298"></label><label>Pression (échelle log) <input type="range" id="cfP" min="1" max="9" step="0.01" value="5.01"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">Température</span><br><span class="readout" id="cfTv"></span></span><span><span class="note">Pression</span><br><span class="readout" id="cfPv"></span></span><span><span class="note">État</span><br><span class="readout" id="cfSv"></span></span></div>
+<p class="note" style="margin-top:10px">Lignes approchées à partir de valeurs mesurées : point triple (vert), point critique (jaune) et un point intermédiaire de vaporisation. Au-dessus de 2 100 bar, d'autres formes de glace apparaissent (pointillés, très schématiques). Sous 1 atm, le CO₂ n'est jamais liquide : la glace carbonique se sublime directement.</p>`),init:()=>{CF.sub='w';CF.T=298;CF.lp=5.0057;if(!CF.raf)CF.raf=requestAnimationFrame(cfDraw);}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='cfT')CF.T=+e.target.value;if(id==='cfP')CF.lp=+e.target.value;});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='cfSub')CF.sub=e.target.value;if(id==='cfPre'&&CFPRE[e.target.value]){const v=CFPRE[e.target.value];CF.sub=v[1];CF.T=v[2];CF.lp=Math.log10(v[3]);const q=k=>document.getElementById(k);if(q('cfSub'))q('cfSub').value=v[1];if(q('cfT'))q('cfT').value=v[2];if(q('cfP'))q('cfP').value=CF.lp.toFixed(2);}});
 
 })();

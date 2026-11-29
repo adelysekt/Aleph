@@ -463,8 +463,155 @@ window.MODULES.push({
     {k:'Institution',t:'Ocean acidification',s:'NOAA',url:'https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification'},
     {k:'Lien',t:'Écologie et climat',s:'Voir le module 9 (à venir)'}
    ]},
-  {id:'ch7',p:3,num:'3.1',titre:"Les molécules",titreAcc:'dans l\'espace',accroche:"Deux molécules faites des mêmes atomes peuvent être images l'une de l'autre dans un miroir, comme nos mains, et avoir des effets opposés. Pasteur découvre la chiralité ; la thalidomide en révèle le danger.",soon:true},
-  {id:'ch8',p:3,num:'3.2',titre:"États",titreAcc:'et matériaux',accroche:"Cristaux, verres, liquides, polymères : les mêmes atomes donnent des matériaux très différents selon leur arrangement. Du graphène aux plastiques, la chimie conçoit des matériaux sur mesure.",soon:true},
+  {id:'ch7',p:3,num:'3.1',titre:"Les molécules",titreAcc:'dans l\'espace',
+   accroche:"Certaines molécules existent en deux versions, images l'une de l'autre dans un miroir, comme une main gauche et une main droite. Elles ont la même formule, presque les mêmes propriétés, mais notre nez et nos cellules les distinguent. De Pasteur au drame de la thalidomide, la chiralité montre que la forme d'une molécule compte autant que sa composition.",
+   chiffres:[{v:'1848',u:'',l:"Pasteur sépare à la pince les cristaux « droits » et « gauches » d'un sel de l'acide tartrique"},{v:'1874',u:'',l:"Van 't Hoff et Le Bel proposent, chacun de leur côté, le carbone tétraédrique"},{v:'> 10 000',u:'',l:"Enfants nés avec de graves malformations après la prise de thalidomide par leur mère, vers 1957-1962"},{v:'19 / 20',u:'',l:"Acides aminés des protéines qui sont chiraux, tous de la même forme « gauche » (L) dans le vivant"}],
+   synthese:[
+    "En 1815, le physicien Jean-Baptiste Biot observe que certaines substances organiques, comme le sucre ou l'essence de térébenthine, font tourner le plan de polarisation de la lumière, même en solution. Cette activité optique ne peut donc pas venir de l'arrangement d'un cristal : elle appartient aux molécules elles-mêmes. Certaines la font tourner vers la droite, d'autres vers la gauche.",
+    "En 1848, Louis Pasteur, alors jeune chimiste à l'École normale supérieure, examine des cristaux d'un sel de l'acide racémique, une forme de l'acide tartrique du vin qui ne fait pas tourner la lumière. Il remarque deux sortes de cristaux, images l'une de l'autre dans un miroir, et les trie patiemment à la pince. Dissous séparément, les deux tas font tourner la lumière du même angle, en sens opposés ; mélangés à parts égales, ils s'annulent. Pasteur en conclut que les molécules elles-mêmes doivent être dissymétriques.",
+    "Il faut attendre 1874 pour en comprendre la raison. Le Néerlandais Jacobus van 't Hoff et le Français Joseph Le Bel proposent indépendamment que les quatre liaisons du carbone pointent vers les sommets d'un tétraèdre. Un carbone qui porte quatre groupes différents peut alors exister sous deux formes non superposables. L'idée est d'abord raillée par le chimiste Hermann Kolbe, qui y voit une spéculation sans fondement ; elle fonde pourtant la stéréochimie, et van 't Hoff reçoit en 1901 le premier prix Nobel de chimie, pour d'autres travaux.",
+    "Lord Kelvin nomme cette propriété chiralité, du grec kheir, la main : un objet est chiral s'il n'est pas superposable à son image dans un miroir. Les deux formes d'une molécule chirale s'appellent des énantiomères. Elles ont les mêmes températures de fusion, la même solubilité, la même énergie. Elles ne diffèrent que dans leurs interactions avec d'autres objets chiraux : la lumière polarisée, et surtout les molécules du vivant, elles-mêmes chirales.",
+    "Car le vivant a choisi un côté. Les acides aminés des protéines sont presque tous de la forme L, les sucres de l'ADN et de l'ARN de la forme D. Une enzyme ou un récepteur reconnaît une molécule comme une main reconnaît un gant. Le même composé, la carvone, sent la menthe verte sous une forme et le carvi sous l'autre. Pour un médicament, un énantiomère peut être actif, l'autre inactif ou toxique. Pourquoi la vie est-elle homochirale ? La question reste ouverte.",
+    "La thalidomide en a donné la leçon la plus tragique. Commercialisée à partir de 1957 en Allemagne comme sédatif, prescrite contre les nausées de la grossesse, elle provoque plus de dix mille naissances d'enfants aux membres gravement atteints avant son retrait en 1961-1962. On répète souvent qu'un seul énantiomère était dangereux et qu'il aurait suffi de vendre l'autre. C'est inexact : les deux formes de la thalidomide se convertissent rapidement l'une en l'autre dans l'organisme. Le drame tient surtout à l'absence de tests sur la grossesse.",
+    "Le drame a transformé la réglementation du médicament dans le monde, aux États-Unis où Frances Kelsey, de la FDA, avait refusé l'autorisation, comme en Europe. Il a aussi stimulé l'art de fabriquer un seul énantiomère. Les prix Nobel 2001 (Knowles, Noyori, Sharpless) récompensent la catalyse asymétrique par des métaux, ceux de 2021 (List, MacMillan) l'organocatalyse. Une petite quantité de catalyseur chiral suffit pour orienter la fabrication de grandes quantités d'une seule forme.",
+    "La forme compte au-delà de la chiralité. Deux molécules de même formule peuvent différer par l'enchaînement de leurs atomes, ou seulement par leur disposition dans l'espace : c'est l'isomérie. Les molécules ne sont pas figées non plus : elles vibrent, tournent autour de leurs liaisons simples, changent de conformation. Les protéines, en se repliant, tirent de cette géométrie leurs fonctions ; c'est le sujet du chapitre 4.1."
+   ],
+   textes:[
+    {p:2,t:"En 1848, Pasteur, observant des cristaux de tartrate double de sodium et d'ammonium, remarque qu'il y en a deux sortes, images l'une de l'autre, et les sépare à la pince.",ref:"McGill Office for Science and Society, « The Chemical Legacy of Louis Pasteur »",url:'https://mcgill.ca/x/5ez'},
+    {p:2,t:"Le mélange de départ, à parts égales, est optiquement inactif ; les solutions de chaque tas font tourner la lumière du même angle, en sens opposés.",ref:"OpenStax, Organic Chemistry, 5.4",url:'https://openstax.org/books/organic-chemistry/pages/5-4-pasteurs-discovery-of-enantiomers'},
+    {p:2,t:"Pasteur : « Recherches sur les relations qui peuvent exister entre la forme cristalline, la composition chimique et le sens de la polarisation rotatoire » (1848).",ref:"BibNum, « Pasteur and Molecular Chirality », A. Sevin",url:'https://journals.openedition.org/bibnum/459'},
+    {p:3,t:"La structure tétraédrique asymétrique du carbone est proposée par van 't Hoff et Le Bel en 1874.",ref:"Chirality 33 (2021), « Pasteur and chirality »",url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9291139'},
+    {p:6,t:"Les deux énantiomères de la thalidomide s'interconvertissent rapidement (racémisation) dans les fluides et les tissus du corps.",ref:"N. Vargesson, Birth Defects Research C (2015)",url:'https://pmc.ncbi.nlm.nih.gov/articles/4737249'},
+    {p:6,t:"Le nombre total d'enfants gravement atteints est estimé à plus de 10 000 ; le médicament est retiré du marché européen en 1961.",ref:"Wikipédia, « Thalidomide »",url:'https://en.wikipedia.org/wiki/Thalidomide'}
+   ],
+   figs:['ch7-mirror','ch7-pasteur','ch7-isomers','ch7-pairs'],
+   sim:'miroir',
+   formules:[{f:'C*(a, b, c, d)  ⟹  deux énantiomères',d:"Un carbone portant quatre groupes différents est un centre chiral (dit asymétrique) : la molécule et son image ne se superposent pas."},{f:'α = [α] · l · c',d:"Loi de Biot : l'angle de rotation de la lumière polarisée est proportionnel à la longueur traversée l et à la concentration c ; [α] est le pouvoir rotatoire."},{f:'2ⁿ stéréo-isomères au plus',d:"Une molécule à n centres chiraux a au plus 2ⁿ stéréo-isomères : le glucose, avec 4 centres dans sa forme ouverte, en a 16."}],
+   experiences:[
+    {y:'1815',t:'Biot',d:"L'activité optique des solutions.",ref:'OpenStax, Organic Chemistry',url:'https://openstax.org/books/organic-chemistry/pages/5-4-pasteurs-discovery-of-enantiomers'},
+    {y:'1848',t:'Pasteur',d:"Les cristaux droits et gauches.",ref:'Annales de chimie et de physique',url:'https://journals.openedition.org/bibnum/459'},
+    {y:'1874',t:"Van 't Hoff et Le Bel",d:"Le carbone tétraédrique.",ref:'Archives néerlandaises ; Bulletin de la Société chimique',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9291139'},
+    {y:'1961',t:'Thalidomide',d:"Le retrait du marché.",ref:'Vargesson (2015)',url:'https://pmc.ncbi.nlm.nih.gov/articles/4737249'},
+    {y:'2001',t:'Knowles, Noyori, Sharpless',d:"La catalyse asymétrique.",ref:'Prix Nobel',url:'https://www.nobelprize.org/prizes/chemistry/2001/summary/'},
+    {y:'2021',t:'List et MacMillan',d:"L'organocatalyse asymétrique.",ref:'Prix Nobel',url:'https://www.nobelprize.org/prizes/chemistry/2021/summary/'}
+   ],
+   debats:[
+    {t:"Pourquoi le vivant n'utilise-t-il qu'une seule forme ?",statut:'debattu',d:"L'homochiralité est nécessaire au fonctionnement des protéines et de l'ADN, mais l'origine du choix est discutée : hasard amplifié, lumière polarisée dans l'espace, petits excès d'acides aminés L trouvés dans certaines météorites, effets magnétiques. Aucune hypothèse ne fait consensus."},
+    {t:"Un seul énantiomère aurait-il évité le drame de la thalidomide ?",statut:'etabli',d:"Non : les deux formes s'interconvertissent dans le corps. L'idée, encore répandue dans les manuels, est un mythe ; la leçon principale porte sur les tests de toxicité pendant la grossesse."},
+    {t:"Faut-il vendre les médicaments sous une seule forme ?",statut:'probable',d:"Les agences encouragent depuis les années 1990 l'étude séparée des deux énantiomères. Le passage à une forme unique améliore parfois l'effet ; il sert aussi à prolonger des brevets, avec un bénéfice parfois discuté."}
+   ],
+   notions:[
+    {t:'Chiralité',d:"Propriété d'un objet non superposable à son image dans un miroir, comme une main."},
+    {t:'Énantiomères',d:"Les deux formes, images miroir l'une de l'autre, d'une molécule chirale."},
+    {t:'Carbone asymétrique',d:"Carbone lié à quatre groupes différents ; centre de chiralité le plus courant."},
+    {t:'Activité optique',d:"Capacité d'une substance chirale à faire tourner le plan de polarisation de la lumière."},
+    {t:'Mélange racémique',d:"Mélange à parts égales des deux énantiomères, sans activité optique."},
+    {t:'Isomères',d:"Molécules de même formule brute mais de structures différentes."},
+    {t:'Stéréochimie',d:"Étude de l'arrangement des atomes des molécules dans l'espace."},
+    {t:'Homochiralité',d:"Usage par le vivant d'une seule forme des molécules chirales (acides aminés L, sucres D)."},
+    {t:'Catalyse asymétrique',d:"Fabrication sélective d'un seul énantiomère grâce à un catalyseur chiral."}
+   ],
+   auteurs:[
+    {a:'Jean-Baptiste Biot (1774-1862)',d:"Découvre l'activité optique des solutions (1815)."},
+    {a:'Louis Pasteur (1822-1895)',d:"Sépare les deux formes de l'acide tartrique (1848) et relie activité optique et dissymétrie moléculaire."},
+    {a:"Jacobus van 't Hoff (1852-1911)",d:"Propose le carbone tétraédrique (1874) ; premier Nobel de chimie (1901)."},
+    {a:'Joseph Achille Le Bel (1847-1930)',d:"Propose indépendamment la même idée en 1874."},
+    {a:'Frances Kelsey (1914-2015)',d:"À la FDA, refuse d'autoriser la thalidomide aux États-Unis."},
+    {a:'Ryōji Noyori (né en 1938)',d:"Catalyse asymétrique d'hydrogénation ; Nobel 2001 avec Knowles et Sharpless."}
+   ],
+   etrange:"Deux énantiomères sont aussi semblables que deux molécules peuvent l'être : même formule, même énergie, mêmes températures de fusion. Pourtant la (R)-carvone sent la menthe verte et la (S)-carvone le carvi, parce que les récepteurs de notre nez sont eux-mêmes chiraux.",
+   retenir:["Une molécule chirale n'est pas superposable à son image dans un miroir ; ses deux formes sont des énantiomères.","Pasteur sépare en 1848 les deux formes d'un sel de l'acide tartrique ; van 't Hoff et Le Bel expliquent le phénomène en 1874 par le carbone tétraédrique.","Les énantiomères ne diffèrent que face à d'autres objets chiraux : lumière polarisée, enzymes, récepteurs.","Le vivant est homochiral ; l'origine de ce choix reste débattue.","Le drame de la thalidomide tient surtout à l'absence de tests, car ses deux formes s'interconvertissent dans le corps."],
+   quiz:[
+    {q:"Qu'est-ce qu'une molécule chirale ?",c:["Une molécule qui contient du carbone","Une molécule non superposable à son image dans un miroir","Une molécule qui absorbe la lumière","Une molécule symétrique"],r:1,e:"Comme une main droite et une main gauche ; le mot vient du grec kheir, la main."},
+    {q:"Qu'a observé Pasteur en 1848 ?",c:["La structure de l'ADN","Deux sortes de cristaux, images miroir l'une de l'autre, qu'il a séparées à la pince","La fermentation","Le carbone tétraédrique"],r:1,e:"Les deux tas, dissous, font tourner la lumière en sens opposés."},
+    {q:"Pourquoi le carbone tétraédrique explique-t-il la chiralité ?",c:["Parce qu'il est plat","Parce qu'avec quatre groupes différents, deux dispositions non superposables sont possibles","Parce qu'il est radioactif","Parce qu'il forme des doubles liaisons"],r:1,e:"Une molécule plane serait toujours superposable à son image ; un tétraèdre à quatre sommets différents ne l'est pas."},
+    {q:"En quoi deux énantiomères diffèrent-ils ?",c:["Par leur formule","Par leur température de fusion","Par leur action sur la lumière polarisée et sur les molécules chirales du vivant","Par leur masse"],r:2,e:"Face à un environnement non chiral, ils se comportent de la même façon."},
+    {q:"Pourquoi vendre un seul énantiomère de la thalidomide n'aurait-il pas suffi ?",c:["Parce qu'il était trop cher","Parce que les deux formes se convertissent l'une en l'autre dans l'organisme","Parce que les deux formes sont identiques","Parce que la chiralité était inconnue"],r:1,e:"La racémisation in vivo reconstitue le mélange ; l'idée inverse est un mythe des manuels."},
+    {q:"Que montre la carvone ?",c:["Que les énantiomères ont la même odeur","Que nos récepteurs olfactifs, chiraux, distinguent les deux formes","Que les odeurs ne sont pas chimiques","Que la menthe contient du carvi"],r:1,e:"Une forme sent la menthe verte, l'autre le carvi."}
+   ],
+   plus:[
+    {k:'Source',t:'Pasteur and Molecular Chirality',s:'A. Sevin, BibNum (texte de Pasteur commenté)',url:'https://journals.openedition.org/bibnum/459'},
+    {k:'Article',t:'Pasteur and chirality',s:'Chirality (2021)',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9291139'},
+    {k:'Article',t:'Thalidomide-induced teratogenesis',s:'N. Vargesson, Birth Defects Research C (2015)',url:'https://pmc.ncbi.nlm.nih.gov/articles/4737249'},
+    {k:'Livre',t:"L'Univers ambidextre",s:'M. Gardner, sur la symétrie et la chiralité, de la physique au vivant'},
+    {k:'Lien',t:'Symétries et structures',s:'Voir le chapitre 2.3 du module Maths'}
+   ]},
+  {id:'ch8',p:3,num:'3.2',titre:"États",titreAcc:'et matériaux',
+   accroche:"Solide, liquide, gaz : ces trois états dépendent de la température et de la pression, et la frontière entre eux peut s'effacer. Au-delà, la matière prend des formes plus étranges, cristaux liquides, verres, polymères, quasi-cristaux. Comprendre l'arrangement des atomes a permis de concevoir les matériaux qui font notre monde.",
+   chiffres:[{v:'0,01',u:'°C',l:"Point triple de l'eau : glace, eau liquide et vapeur coexistent, sous 611,657 Pa"},{v:'374',u:'°C',l:"Point critique de l'eau (sous 220 bar) : au-delà, plus de différence entre liquide et gaz"},{v:'4,2',u:'K',l:"Température d'ébullition de l'hélium, liquéfié pour la première fois en 1908"},{v:'1982',u:'',l:"Shechtman observe un cristal à symétrie d'ordre 5, jugée impossible"}],
+   synthese:[
+    "Qu'une même substance soit glace, eau ou vapeur dépend de deux grandeurs : la température et la pression. Un diagramme de phases montre quel état est stable selon ces conditions. Les frontières sont des lignes de coexistence, qui se rejoignent au point triple, où les trois états coexistent. Pour l'eau, il se trouve à 0,01 °C sous une pression de 611,657 pascals, soit environ 0,6 % de la pression atmosphérique ; il a longtemps servi à définir le kelvin.",
+    "La ligne entre liquide et gaz s'arrête en un point critique, découvert par Cagniard de la Tour en 1822 et étudié par Thomas Andrews en 1869 pour le dioxyde de carbone. Au-delà, on passe continûment du liquide au gaz sans ébullition : c'est un fluide supercritique. En 1873, dans sa thèse, Johannes van der Waals propose une équation qui tient compte du volume des molécules et de leurs attractions ; elle explique l'existence du point critique et la liquéfaction des gaz. Il reçoit le prix Nobel de physique en 1910.",
+    "L'eau a des propriétés singulières. Sa glace est moins dense que le liquide et flotte, parce que les liaisons hydrogène imposent un réseau ouvert. Sa ligne de fusion penche donc vers la gauche : une pression assez forte fait fondre la glace. Ces liaisons hydrogène expliquent aussi sa température d'ébullition élevée pour une si petite molécule. La glace elle-même a une vingtaine de formes cristallines connues, la plupart sous haute pression.",
+    "La liquéfaction des gaz devient une course au froid. Après l'oxygène et l'azote (1877-1883), puis l'hydrogène liquéfié par Dewar en 1898, Heike Kamerlingh Onnes liquéfie l'hélium à Leyde le 10 juillet 1908, à 4,2 kelvins. En 1911, il découvre que la résistance électrique du mercure disparaît brusquement sous cette température : la supraconductivité. Il reçoit le prix Nobel de physique en 1913. Aux très basses températures, la matière révèle des comportements quantiques, superfluidité ou condensats.",
+    "Pour voir l'arrangement des atomes dans un solide, il fallait une lumière de longueur d'onde comparable aux distances atomiques. En 1912, Max von Laue montre que les cristaux diffractent les rayons X ; William Henry et William Lawrence Bragg en tirent dès 1913 une méthode pour déterminer les structures. La cristallographie révèle le sel, le diamant, puis les protéines et l'ADN. Un cristal est un motif répété périodiquement ; un verre, un solide désordonné comme un liquide figé.",
+    "En 1982, Dan Shechtman observe au microscope électronique un alliage d'aluminium et de manganèse dont la figure de diffraction a une symétrie d'ordre dix, interdite pour un cristal périodique. Il est longtemps moqué : Linus Pauling affirme qu'il n'y a pas de quasi-cristaux, seulement des « quasi-scientifiques ». Ces solides ordonnés mais non périodiques, analogues aux pavages de Penrose, sont pourtant réels ; Shechtman reçoit le prix Nobel de chimie en 2011, et la définition officielle du cristal a été changée.",
+    "D'autres états intermédiaires abondent. Les cristaux liquides, découverts en 1888 par Friedrich Reinitzer, coulent comme des liquides mais orientent leurs molécules ; ils font fonctionner nos écrans. Les polymères sont de très longues chaînes : en 1920, Hermann Staudinger affirme que le caoutchouc, la cellulose et les protéines sont des macromolécules, et non des agrégats de petites molécules. L'idée est combattue pendant dix ans ; Staudinger reçoit le prix Nobel en 1953, quand les plastiques ont déjà envahi le monde.",
+    "La science des matériaux conçoit désormais des solides à la carte. Le carbone seul donne le diamant, le graphite, les fullerènes (1985), les nanotubes et le graphène, isolé en 2004. Les réseaux métallo-organiques, faits d'ions métalliques reliés par des molécules organiques, contiennent d'immenses cavités qui captent l'eau de l'air du désert ou le CO₂ : ils ont valu le prix Nobel de chimie 2025 à Susumu Kitagawa, Richard Robson et Omar Yaghi. La structure, plus que la composition, fait la propriété."
+   ],
+   textes:[
+    {p:2,t:"Van der Waals propose en 1873 une équation d'état pour les gaz et les liquides ; il reçoit le prix Nobel de physique en 1910.",ref:"NobelPrize.org, « Johannes Diderik van der Waals »",url:'https://www.nobelprize.org/prizes/physics/1910/summary/'},
+    {p:4,t:"Le 10 juillet 1908, à l'université de Leyde, Kamerlingh Onnes liquéfie l'hélium pour la première fois.",ref:"D. van Delft et P. Kes, Physics Today (2010)",url:'https://physicstoday.aip.org/features/the-discovery-of-superconductivity'},
+    {p:4,t:"En 1911, il découvre que la résistance électrique du mercure disparaît complètement à quelques degrés au-dessus du zéro absolu.",ref:"NobelPrize.org, « Heike Kamerlingh Onnes »",url:'https://nobelprize.org/laureate/18'},
+    {p:6,t:"Le 8 avril 1982, Shechtman observe une figure de diffraction à symétrie d'ordre dix ; le terme quasi-cristal est forgé peu après par Levine et Steinhardt.",ref:"Physics Today (2011)",url:'https://physicstoday.aip.org/news/nobel-prize-in-chemistry-honors-the-discovery-of-quasicrystals'},
+    {p:6,t:"Pauling : « There is no such thing as quasicrystals, only quasi-scientists. »",ref:"Britannica, « Dan Shechtman »",url:'https://www.britannica.com/print/article/539368'},
+    {p:7,t:"En 1920, Staudinger propose dans « Über Polymerisation » que le caoutchouc et d'autres matériaux sont faits de molécules de très haute masse.",ref:"American Chemical Society, National Historic Chemical Landmark",url:'https://acs.org/education/whatischemistry/landmarks/staudingerpolymerscience.html'},
+    {p:8,t:"Le prix Nobel de chimie 2025 récompense Kitagawa, Robson et Yaghi « pour le développement des réseaux métallo-organiques ».",ref:"NobelPrize.org, communiqué du 8 octobre 2025",url:'https://www.nobelprize.org/prizes/chemistry/2025/press-release/'}
+   ],
+   figs:['ch8-phases','ch8-order','ch8-carbon','ch8-frise'],
+   sim:'phases',
+   formules:[{f:'(P + a n²/V²)(V − n b) = n R T',d:"Équation de van der Waals : b corrige le volume propre des molécules, a leurs attractions mutuelles."},{f:'dP / dT = L / (T ΔV)',d:"Relation de Clapeyron : la pente d'une ligne de changement d'état dépend de la chaleur latente L et de la variation de volume ΔV. Pour l'eau, ΔV < 0 à la fusion : la pente est négative."},{f:'n λ = 2 d sin θ',d:"Loi de Bragg (1913) : les rayons X de longueur d'onde λ se renforcent pour les angles θ liés à l'espacement d des plans atomiques."}],
+   experiences:[
+    {y:'1869',t:'Andrews',d:"Le point critique du CO₂.",ref:'Philosophical Transactions',url:'https://en.wikipedia.org/wiki/Thomas_Andrews_(scientist)'},
+    {y:'1888',t:'Reinitzer',d:"Les cristaux liquides.",ref:'Monatshefte für Chemie',url:'https://en.wikipedia.org/wiki/Liquid_crystal'},
+    {y:'1908',t:'Kamerlingh Onnes',d:"L'hélium liquide.",ref:'Leyde',url:'https://physicstoday.aip.org/features/the-discovery-of-superconductivity'},
+    {y:'1912',t:'Laue, puis les Bragg',d:"La diffraction des rayons X.",ref:'Prix Nobel 1914 et 1915',url:'https://www.nobelprize.org/prizes/physics/1915/summary/'},
+    {y:'1920',t:'Staudinger',d:"Les macromolécules.",ref:'Berichte',url:'https://www.sciencehistory.org/historical-profile/hermann-staudinger'},
+    {y:'1982',t:'Shechtman',d:"Les quasi-cristaux.",ref:'Physical Review Letters (1984)',url:'https://physicstoday.aip.org/news/nobel-prize-in-chemistry-honors-the-discovery-of-quasicrystals'}
+   ],
+   debats:[
+    {t:"Le verre est-il un liquide qui coule très lentement ?",statut:'etabli',d:"Non : les vitraux plus épais en bas s'expliquent par leur fabrication. Le verre est un solide amorphe ; sa viscosité à température ambiante est si grande qu'aucun écoulement ne serait visible en des milliards d'années. La nature exacte de la transition vitreuse reste en revanche un problème ouvert de physique."},
+    {t:"Existe-t-il un supraconducteur à température ambiante ?",statut:'speculatif',d:"Plusieurs annonces récentes (2020, 2023) ont été rétractées ou réfutées. Les records confirmés concernent des hydrures sous des pressions énormes, ou des cuprates à environ −140 °C à pression ordinaire."},
+    {t:"Combien d'états de la matière ?",statut:'debattu',d:"Au-delà des trois états usuels, on compte plasmas, cristaux liquides, superfluides, condensats, phases topologiques… La notion de « phase », définie par les symétries et l'ordre, est plus précise que celle d'« état »."}
+   ],
+   notions:[
+    {t:'Diagramme de phases',d:"Carte des états stables d'une substance selon la température et la pression."},
+    {t:'Point triple',d:"Conditions uniques où solide, liquide et gaz coexistent."},
+    {t:'Point critique',d:"Fin de la ligne liquide-gaz ; au-delà, le fluide est supercritique."},
+    {t:'Liaison hydrogène',d:"Attraction entre un hydrogène lié à un atome électronégatif et un autre atome électronégatif ; elle structure l'eau et la glace."},
+    {t:'Cristal',d:"Solide dont les atomes forment un motif ordonné ; périodique, sauf pour les quasi-cristaux."},
+    {t:'Solide amorphe',d:"Solide sans ordre à longue distance, comme le verre."},
+    {t:'Quasi-cristal',d:"Solide ordonné mais non périodique, aux symétries interdites aux cristaux ordinaires."},
+    {t:'Cristal liquide',d:"Phase fluide dont les molécules gardent une orientation commune."},
+    {t:'Polymère',d:"Macromolécule formée par la répétition d'un motif, naturelle (cellulose) ou synthétique (plastiques)."},
+    {t:'Supraconductivité',d:"Disparition de la résistance électrique d'un matériau sous une température critique."},
+    {t:'Allotropie',d:"Existence d'un même élément sous plusieurs structures : diamant, graphite, graphène pour le carbone."}
+   ],
+   auteurs:[
+    {a:'Johannes van der Waals (1837-1923)',d:"Équation d'état des fluides (1873) ; Nobel de physique 1910."},
+    {a:'Heike Kamerlingh Onnes (1853-1926)',d:"Liquéfie l'hélium (1908), découvre la supraconductivité (1911) ; Nobel 1913."},
+    {a:'William Henry (1862-1942) et William Lawrence Bragg (1890-1971)',d:"Fondent la cristallographie aux rayons X ; Nobel 1915."},
+    {a:'Hermann Staudinger (1881-1965)',d:"Fonde la chimie des macromolécules (1920) ; Nobel 1953."},
+    {a:'Dan Shechtman (né en 1941)',d:"Découvre les quasi-cristaux (1982) ; Nobel 2011."},
+    {a:'Omar Yaghi (né en 1965)',d:"Conçoit les réseaux métallo-organiques ; Nobel 2025 avec Kitagawa et Robson."}
+   ],
+   etrange:"Au-dessus de 374 °C et 220 bar, l'eau n'est ni liquide ni gaz. On peut faire passer de l'eau liquide à l'état de vapeur sans jamais la voir bouillir, en contournant le point critique.",
+   retenir:["L'état d'une substance dépend de la température et de la pression, résumées dans un diagramme de phases.","Au-delà du point critique, liquide et gaz ne se distinguent plus (Andrews, van der Waals).","La diffraction des rayons X (Laue, Bragg, 1912-1913) révèle l'arrangement des atomes dans les solides.","Quasi-cristaux, verres, cristaux liquides et polymères montrent des formes d'ordre intermédiaires.","Les propriétés d'un matériau tiennent à sa structure : le carbone donne le diamant comme le graphène."],
+   quiz:[
+    {q:"Que représente le point triple de l'eau ?",c:["La température d'ébullition","Les conditions où glace, eau et vapeur coexistent","Le point où l'eau est la plus dense","La température de la glace la plus froide"],r:1,e:"0,01 °C sous 611,657 Pa."},
+    {q:"Que se passe-t-il au-delà du point critique ?",c:["La matière devient solide","Il n'y a plus de différence entre liquide et gaz","L'eau se décompose","La pression devient nulle"],r:1,e:"On parle de fluide supercritique."},
+    {q:"Pourquoi la glace flotte-t-elle ?",c:["Parce qu'elle contient de l'air","Parce que les liaisons hydrogène imposent un réseau ouvert, moins dense que le liquide","Parce qu'elle est plus chaude","Parce que l'eau de mer est salée"],r:1,e:"C'est aussi pourquoi la ligne de fusion de l'eau a une pente négative."},
+    {q:"Qu'a découvert Kamerlingh Onnes en 1911 ?",c:["L'hélium","La supraconductivité du mercure","Les rayons X","Le point critique"],r:1,e:"La résistance du mercure disparaît sous 4,2 K."},
+    {q:"Pourquoi la découverte des quasi-cristaux a-t-elle été contestée ?",c:["Parce que l'expérience était truquée","Parce qu'une symétrie d'ordre cinq semblait incompatible avec un cristal périodique","Parce que Shechtman n'était pas chimiste","Parce que l'alliage n'existait pas"],r:1,e:"On ne peut pas paver le plan avec des pentagones ; les quasi-cristaux sont ordonnés sans être périodiques."},
+    {q:"Que soutenait Staudinger en 1920 ?",c:["Que les polymères sont des agrégats de petites molécules","Que le caoutchouc et la cellulose sont de très grandes molécules","Que les plastiques sont des métaux","Que les cristaux liquides n'existent pas"],r:1,e:"L'hypothèse des macromolécules, longtemps combattue, est couronnée par le Nobel 1953."}
+   ],
+   plus:[
+    {k:'Article',t:'The discovery of superconductivity',s:'D. van Delft et P. Kes, Physics Today (2010)',url:'https://physicstoday.aip.org/features/the-discovery-of-superconductivity'},
+    {k:'Source',t:'Hermann Staudinger and the Foundation of Polymer Science',s:'American Chemical Society',url:'https://acs.org/education/whatischemistry/landmarks/staudingerpolymerscience.html'},
+    {k:'Source',t:'Nobel Prize in Chemistry 2025',s:'NobelPrize.org',url:'https://www.nobelprize.org/prizes/chemistry/2025/press-release/'},
+    {k:'Article',t:'Quasicrystals Nobel',s:'Physics Today (2011)',url:'https://physicstoday.aip.org/news/nobel-prize-in-chemistry-honors-the-discovery-of-quasicrystals'},
+    {k:'Lien',t:'Le quantique dans la matière',s:'Voir le module 1, Quantique'}
+   ]},
   {id:'ch9',p:3,num:'3.3',titre:"La chimie",titreAcc:'du carbone',accroche:"En 1828, Wöhler synthétise l'urée sans organisme vivant. La chimie organique apprend à construire des millions de molécules, des colorants aux médicaments, grâce à la capacité unique du carbone à former des chaînes.",soon:true},
   {id:'ch10',p:4,num:'4.1',titre:"La chimie",titreAcc:'du vivant',accroche:"Protéines, ADN, membranes : la vie est une chimie d'une complexité vertigineuse. Comment une chaîne d'acides aminés se replie-t-elle en machine moléculaire ? AlphaFold a changé la donne en 2020.",soon:true},
   {id:'ch11',p:4,num:'4.2',titre:"Chimie",titreAcc:'et environnement',accroche:"Les CFC ont percé la couche d'ozone, les plastiques et les PFAS s'accumulent partout. Mais le protocole de Montréal montre qu'une action collective fondée sur la chimie peut réparer. Vers une chimie verte ?",soon:true},
