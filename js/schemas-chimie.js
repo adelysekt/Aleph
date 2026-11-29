@@ -263,4 +263,116 @@ Object.assign(META,{
  'ch4-quadrant':{k:'Gibbs',t:'Quatre cas de spontanéité',c:"Selon les signes de ΔH et ΔS, une réaction est toujours, jamais, ou seulement à certaines températures spontanée.",s:"J. W. Gibbs (1876)"}
 });
 
+/* ---------- 2.2 Vitesse et catalyse ---------- */
+SC.scenes.ch5=(r,W,Hh)=>{let g='';const Y=(t,h)=>{const base=t<.3?260:t>.7?320:260+(t-.3)/.4*60;return base-h*Math.exp(-Math.pow((t-.5)/.11,2));};
+  [[190,'#fff',2.4],[90,'var(--acc)',2.8]].forEach(([h,c,w],k)=>{let d='';for(let i=0;i<=120;i++){const t=i/120;d+=(i?' L':'M')+f1(580+t*600)+' '+f1(Y(t,h));}g+=`<path class="dr" style="animation-delay:${k*.3}s" d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${k?'':'stroke-dasharray="6 5"'} opacity="${k?1:.6}"/>`;});
+  g+=`<circle class="pop" cx="${f1(580+.5*600)}" cy="${f1(Y(.5,90)-14)}" r="11" fill="var(--acc2)"/>`;return g;};
+
+FIG['ch5-maxwell']=n=>{
+  const W=n?360:900,Hh=n?520:320;let g='';const ox=n?30:40,oy=20,gw=n?310:480,gh=n?220:240,X=e=>ox+e/10*gw;
+  const mb=(e,T)=>Math.sqrt(e)*Math.exp(-e/T)/Math.pow(T,1.5);const ymax=mb(0.5*1,1)*1.15,Y=v=>oy+gh-v/ymax*gh;
+  const Ea=5;[[1,'var(--ink3)','25 °C'],[1.35,'var(--acc-ink)','+ chaud']].forEach(([Tk,c,l],k)=>{let d='',a=`M${X(Ea)} ${oy+gh}`;for(let e=0;e<=10;e+=.05){d+=(e?' L':'M')+f1(X(e))+' '+f1(Y(mb(e,Tk)));if(e>=Ea)a+=` L${f1(X(e))} ${f1(Y(mb(e,Tk)))}`;}a+=` L${X(10)} ${oy+gh}Z`;g+=`<path d="${a}" fill="${c}" opacity="${k?.35:.2}"/><path class="dr" d="${d}" fill="none" stroke="${c}" stroke-width="2.2"/>`;g+=T(f1(X(Tk*.5)+(k?40:-6)),f1(Y(mb(Tk*.5,Tk))-8),l,`font-size="12" fill="${c}" font-weight="700" text-anchor="middle"`);});
+  g+=`<line x1="${X(Ea)}" y1="${oy}" x2="${X(Ea)}" y2="${oy+gh}" stroke="var(--acc2)" stroke-width="2"/>`+T(X(Ea)+6,oy+14,'Eₐ','font-size="13" fill="var(--ink)" font-weight="700"')+`<line x1="${ox}" y1="${oy+gh}" x2="${ox+gw}" y2="${oy+gh}" stroke="var(--ink)"/>`+T(ox+gw/2,oy+gh+18,'énergie des molécules','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+T(ox+gw*.64,oy+8,'nombre de molécules','font-size="11" fill="var(--ink2)"');
+  const tx=n?0:570,ty=n?oy+gh+50:50;g+=lab(tx,ty,'Pourquoi la chaleur accélère');
+  const L=n?["Seules les molécules qui dépassent","l'énergie d'activation (à droite du trait)","peuvent réagir. En chauffant, la courbe","s'étale et cette fraction augmente","beaucoup : c'est l'effet exponentiel","décrit par Arrhenius (1889)."]:["Seules les molécules dont l'énergie dépasse","l'énergie d'activation Eₐ (à droite du trait)","peuvent réagir.","","Quand on chauffe, la distribution s'étale vers","les hautes énergies : la fraction qui dépasse Eₐ","augmente bien plus que la température.","C'est l'effet exponentiel de l'équation","d'Arrhenius (1889)."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Distribution des énergies moléculaires à deux températures et fraction au-dessus de l'énergie d'activation",g);};
+
+FIG['ch5-catalyst']=n=>{
+  const W=n?360:900,Hh=n?500:300;let g='';const ox=n?20:40,oy=30,w=n?320:480,h=n?200:210,Y=e=>oy+h*(1-e);
+  const pr=(peak,c,dash)=>{let d='';for(let i=0;i<=80;i++){const t=i/80;const base=.3+(t<.25?0:t>.75?-.18:-(t-.25)/.5*.18);const b=peak*Math.exp(-Math.pow((t-.5)/.12,2));d+=(i?' L':'M')+f1(ox+t*w)+' '+f1(Y(base+b));}return `<path class="dr" d="${d}" fill="none" stroke="${c}" stroke-width="2.4" ${dash?'stroke-dasharray="6 5"':''}/>`;};
+  g+=pr(.62,'var(--ink3)',true)+pr(.3,'var(--acc-ink)',false);
+  g+=T(ox+w*.5,Y(.92)-6,'sans catalyseur','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(ox+w*.7,Y(.45),'avec catalyseur','font-size="12" text-anchor="start" fill="var(--acc-ink)" font-weight="700"');
+  g+=T(ox+w*.08,Y(.3)-8,'réactifs','font-size="11.5" fill="var(--ink2)"')+T(ox+w*.92,Y(.12)-8,'produits','font-size="11.5" text-anchor="end" fill="var(--ink2)"');
+  g+=`<line x1="${ox+w*.2}" y1="${Y(.3)}" x2="${ox+w*.2}" y2="${Y(.88)}" stroke="var(--ink3)" stroke-dasharray="2 3"/>`;
+  const tx=n?0:560,ty=n?oy+h+50:50;g+=lab(tx,ty,'Un autre chemin, un col plus bas');
+  const L=n?["Le catalyseur ne change ni le départ ni","l'arrivée : l'équilibre reste le même. Il","ouvre un chemin dont la barrière est","plus basse, franchie par beaucoup plus","de molécules. Il ressort intact."]:["Le catalyseur ne change ni les réactifs ni les","produits, donc ni la chaleur de réaction ni","l'équilibre final.","","Il ouvre un chemin dont la barrière est plus","basse, que beaucoup plus de molécules peuvent","franchir. Il accélère l'aller comme le retour,","et ressort intact (Ostwald)."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Profil d'énergie d'une réaction avec et sans catalyseur",g);};
+
+FIG['ch5-haber']=n=>{
+  const W=n?360:900,Hh=n?560:330;let g='';
+  const bx=(x,y,w,h,t,s,col)=>`<rect class="pop" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${col||'var(--card)'}" stroke="var(--ink)"/>`+T(x+w/2,y+h/2-(s?4:-4),esc(t),`font-size="13" text-anchor="middle" font-weight="700" fill="${col?'#13240A':'var(--ink)'}"`)+(s?T(x+w/2,y+h/2+14,esc(s),`font-size="11" text-anchor="middle" fill="${col?'#13240A':'var(--ink2)'}"`):'');
+  if(n){g+=bx(10,20,150,50,'Air → N₂','78 % de l\'air')+bx(200,20,150,50,'Méthane → H₂','vaporeformage')+arrow(85,74,150,120,'var(--ink3)',1.6)+arrow(275,74,210,120,'var(--ink3)',1.6);
+    g+=bx(60,124,240,80,'Réacteur','fer catalyseur · 400-500 °C · 150-300 bar','var(--acc)');g+=arrow(180,208,180,240,'var(--ink3)',1.6)+bx(60,244,240,50,'Refroidissement','l\'ammoniac se condense');g+=arrow(180,298,180,330,'var(--acc-ink)',2)+bx(60,334,240,50,'NH₃ → engrais','~ 180 Mt d\'ammoniac par an','var(--acc2)');
+    g+=small(0,420,"Les gaz qui n'ont pas réagi sont recyclés")+small(0,438,"(environ 15 % de conversion par passage).")+small(0,462,"Le procédé consomme 1 à 2 % de l'énergie")+small(0,480,"mondiale et émet beaucoup de CO₂, par")+small(0,498,"l'hydrogène tiré du gaz naturel.");}
+  else{g+=bx(20,40,170,56,'Air → N₂','78 % de l\'air')+bx(20,200,170,56,'Méthane → H₂','vaporeformage')+arrow(194,68,270,120,'var(--ink3)',1.6)+arrow(194,228,270,170,'var(--ink3)',1.6);
+    g+=bx(274,100,230,90,'Réacteur','fer · 400-500 °C · 150-300 bar','var(--acc)')+arrow(508,145,560,145,'var(--ink3)',1.6)+bx(564,115,150,60,'Refroidissement','NH₃ se condense')+arrow(718,145,760,145,'var(--acc-ink)',2)+bx(764,115,120,60,'Engrais','NH₃, nitrates','var(--acc2)');
+    g+=`<path d="M640 180 Q 640 240 390 240 L 390 196" fill="none" stroke="var(--ink3)" stroke-dasharray="5 4" stroke-width="1.6"/>`+arrow(390,206,390,194,'var(--ink3)',1.4)+T(520,256,'gaz non transformés recyclés','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+    g+=small(20,288,"Haute pression : favorise NH₃ (moins de molécules de gaz). Température élevée : compromis entre vitesse et rendement.")+small(20,308,"Le procédé consomme 1 à 2 % de l'énergie mondiale.");}
+  return svg(W,Hh,"Schéma du procédé Haber-Bosch de synthèse de l'ammoniac",g);};
+
+FIG['ch5-enzymes']=n=>{
+  const D=[['OMP décarboxylase','78 millions d\'années',16.3],['Nucléase staphylococcique','130 000 ans',12.7],['Carboxypeptidase A','7,3 ans',8.4],['Triose phosphate isomérase','1,9 jour',5.2],['Anhydrase carbonique','5 secondes',0.7]];
+  const W=n?360:900,Hh=n?520:320;let g='';const ox=n?0:20,bw=n?330:420,lx=n?0:20;
+  g+=T(lx,20,'Demi-vie de la réaction sans enzyme, dans l\'eau à 25 °C','font-size="12.5" fill="var(--ink2)"');
+  D.forEach(([t,v,lg],i)=>{const y=(n?44:44)+i*(n?62:46);const w=lg/17*bw;g+=T(lx,y+12,esc(t),'font-size="12.5" font-weight="700" fill="var(--ink)"')+`<rect class="pop" style="animation-delay:${f1(i*.08)}s" x="${n?0:220}" y="${y+(n?18:0)}" width="${f1(Math.max(4,w))}" height="16" rx="3" fill="var(--acc)" opacity=".7"/>`+T((n?0:220)+Math.max(4,w)+8,y+(n?31:13),esc(v),'font-size="12" fill="var(--ink)"');});
+  const tx=n?0:20,ty=n?380:280;g+=small(tx,ty,n?"Échelle logarithmique. Avec l'enzyme, toutes":"Échelle logarithmique des demi-vies sans catalyseur. Avec leur enzyme, ces réactions se font toutes en quelques millisecondes :")+small(tx,ty+18,n?"se font en quelques millisecondes : jusqu'à":"l'accélération atteint 10¹⁷ pour la première (Radzicka et Wolfenden, 1995).");
+  if(n)g+=small(tx,ty+36,"10¹⁷ fois plus vite (Wolfenden, 1995).");
+  return svg(W,Hh,"Demi-vies de réactions biologiques sans enzyme",g);};
+
+/* ---------- 2.3 Acides, bases et électrons ---------- */
+SC.scenes.ch6=(r,W,Hh)=>{let g='';for(let i=0;i<15;i++){const x=620+i*36,hue=i/14;g+=`<rect class="pop" style="animation-delay:${f1(i*.04)}s" x="${x}" y="110" width="32" height="180" rx="6" fill="hsl(${Math.round(0+hue*280)} 70% 58%)" opacity=".75"/>`;}
+  g+=T(636,320,'0','font-size="16" fill="#fff" text-anchor="middle"')+T(870,320,'7','font-size="16" fill="#fff" text-anchor="middle"')+T(1124,320,'14','font-size="16" fill="#fff" text-anchor="middle"');return g;};
+
+FIG['ch6-scale']=n=>{
+  const S=[[1.5,'suc gastrique'],[2.2,'citron'],[2.9,'vinaigre'],[4.5,'tomate'],[5,'café'],[7,'eau pure'],[7.4,'sang'],[8.1,'eau de mer'],[8.3,'bicarbonate'],[10,'savon'],[11.6,'ammoniaque'],[12.5,'eau de Javel']];
+  const W=n?360:900,Hh=n?600:330;let g='';
+  if(n){const x0=30,y0=20,h=540;for(let p=0;p<14;p++)g+=`<rect x="${x0}" y="${f1(y0+p/14*h)}" width="30" height="${f1(h/14+.5)}" fill="hsl(${Math.round(p/13*280)} 70% 58%)"/>`;
+    for(let p=0;p<=14;p+=1)g+=T(x0-6,f1(y0+p/14*h+4),String(p),'font-size="10.5" text-anchor="end" fill="var(--ink2)"');
+    let last=-99;S.forEach(([v,t],i)=>{const y=y0+v/14*h,ly=Math.max(y,last+15);last=ly;g+=`<path d="M${x0+30} ${f1(y)} L${x0+42} ${f1(y)} L${x0+48} ${f1(ly)}" fill="none" stroke="var(--ink)"/>`+T(x0+54,f1(ly+4),esc(t)+' · '+String(v).replace('.',','),'font-size="12" fill="var(--ink)"');});
+    return svg(W,Hh,"L'échelle de pH et des exemples courants",g);}
+  const x0=40,y0=120,w=820;for(let p=0;p<14;p++)g+=`<rect x="${f1(x0+p/14*w)}" y="${y0}" width="${f1(w/14+.5)}" height="34" fill="hsl(${Math.round(p/13*280)} 70% 58%)"/>`;
+  for(let p=0;p<=14;p++)g+=T(f1(x0+p/14*w),y0+52,String(p),'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  S.forEach(([v,t],i)=>{const x=x0+v/14*w,up=i%2===0;const y=up?y0-12-(i%4===0?28:0):y0+70+(i%4===1?26:0);g+=`<line x1="${f1(x)}" y1="${up?y0:y0+36}" x2="${f1(x)}" y2="${up?y+4:y-14}" stroke="var(--ink3)"/>`+T(f1(x),y,esc(t),'font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700"');});
+  g+=T(x0,y0+150,'acide','font-size="13" fill="var(--ink)" font-weight="700"')+T(x0+w/2,y0+150,'neutre','font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="700"')+T(x0+w,y0+150,'basique','font-size="13" text-anchor="end" fill="var(--ink)" font-weight="700"');
+  g+=small(x0,y0+176,"Chaque unité de pH correspond à un facteur dix dans la concentration en ions hydrogène :")+small(x0,y0+196,"le citron (pH 2) en contient 100 000 fois plus que l'eau pure (pH 7).");
+  return svg(W,Hh,"L'échelle de pH et des exemples courants",g);};
+
+FIG['ch6-proton']=n=>{
+  const W=n?360:900,Hh=n?520:330;let g='';const s=n?13:15;
+  const mol=(x,y,parts)=>parts.map(([dx,dy,el,r])=>atom(x+dx*s,y+dy*s,r*s,el==='H'?'#F2F2F2':(el==='O'?'#FF6B6B':(el==='N'?'#6FA8FF':'#9BE3B0')),el==='Cl'?'Cl':el,el==='H'?'#111':'#fff')).join('');
+  const HCl=[[0,0,'Cl',1],[1.4,0,'H',.6]],H2O=[[0,0,'O',.9],[-.9,.7,'H',.55],[.9,.7,'H',.55]],H3O=[[0,0,'O',.9],[-.9,.7,'H',.55],[.9,.7,'H',.55],[0,-1.2,'H',.55]],Cl=[[0,0,'Cl',1.1]];
+  const row=(y,a,b,c,d,la,lb,lc,ld)=>{const xs=n?[40,130,230,320]:[90,250,500,680];let t=mol(xs[0],y,a)+T(xs[0]+(n?30:50),y+4,'+','font-size="18" fill="var(--ink)"')+mol(xs[1],y,b)+arrow(xs[1]+(n?26:60),y,xs[2]-(n?30:60),y,'var(--acc-ink)',2)+mol(xs[2],y,c)+T(xs[2]+(n?30:50),y+4,'+','font-size="18" fill="var(--ink)"')+mol(xs[3],y,d);
+    [[la,0],[lb,1],[lc,2],[ld,3]].forEach(([l,i])=>t+=T(xs[i],y+(n?36:42),esc(l),`font-size="${n?10:11.5}" text-anchor="middle" fill="var(--ink2)"`));return t;};
+  g+=T(n?0:40,28,'Un acide cède un proton à l\'eau','font-size="13.5" font-weight="700" fill="var(--ink)"');
+  g+=row(n?80:90,HCl,H2O,H3O,Cl,'HCl, acide','H₂O, base','H₃O⁺','Cl⁻');
+  const NH3=[[0,0,'N',.95],[-.9,.7,'H',.55],[.9,.7,'H',.55],[0,-1.2,'H',.55]],NH4=[[0,0,'N',.95],[-.9,.7,'H',.55],[.9,.7,'H',.55],[0,-1.2,'H',.55],[1.1,-.6,'H',.55]],OH=[[0,0,'O',.9],[.9,.7,'H',.55]];
+  const y2=n?220:230;g+=T(n?0:40,y2-62,'Une base accepte un proton de l\'eau','font-size="13.5" font-weight="700" fill="var(--ink)"');
+  g+=row(y2,NH3,H2O,NH4,OH,'NH₃, base','H₂O, acide','NH₄⁺','OH⁻');
+  const ty=n?310:300;g+=small(n?0:40,ty,n?"L'eau joue tour à tour les deux rôles.":"L'eau joue tour à tour le rôle de base et d'acide. Chaque acide a sa base conjuguée (HCl / Cl⁻, NH₄⁺ / NH₃) : Brønsted et Lowry, 1923.");
+  if(n)g+=small(0,ty+20,"Chaque acide a sa base conjuguée :")+small(0,ty+40,"HCl / Cl⁻, NH₄⁺ / NH₃ (Brønsted et Lowry).");
+  return svg(W,Hh,"Transferts de proton selon Brønsted et Lowry : l'acide chlorhydrique et l'ammoniac dans l'eau",g);};
+
+FIG['ch6-pile']=n=>{
+  const W=n?360:900,Hh=n?580:370;let g='';const ox=n?20:40,oy=n?110:110,bw=n?120:150,bh=n?130:150,gap=n?80:140;
+  const beaker=(x,col,metal,ion)=>`<path d="M${x} ${oy} L${x} ${oy+bh} L${x+bw} ${oy+bh} L${x+bw} ${oy}" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="${x+2}" y="${oy+30}" width="${bw-4}" height="${bh-32}" fill="${col}" opacity=".35"/><rect x="${x+bw/2-12}" y="${oy-30}" width="24" height="${bh-10}" fill="${metal==='Zn'?'#B9C2CC':'#D9915A'}" stroke="var(--ink)"/>`+T(x+bw/2,oy-38,metal,'font-size="14" text-anchor="middle" font-weight="700" fill="var(--ink)"')+T(x+bw/2,oy+bh-12,ion,'font-size="12" text-anchor="middle" fill="var(--ink)"');
+  const x1=ox,x2=ox+bw+gap;g+=beaker(x1,'#C9D3DD','Zn','Zn²⁺')+beaker(x2,'#6FA8FF','Cu','Cu²⁺');
+  g+=`<path d="M${x1+bw-20} ${oy+50} L${x1+bw-20} ${oy+10} L${x2+20} ${oy+10} L${x2+20} ${oy+50}" fill="none" stroke="var(--ink3)" stroke-width="10" stroke-linejoin="round" opacity=".5"/>`+T((x1+bw+x2)/2,oy+4,'pont salin','font-size="11" text-anchor="middle" fill="var(--ink2)"');
+  const wy=oy-70;g+=`<path d="M${x1+bw/2} ${oy-30} L${x1+bw/2} ${wy} L${x2+bw/2} ${wy} L${x2+bw/2} ${oy-30}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${(x1+x2+bw)/2}" cy="${wy}" r="16" fill="var(--card)" stroke="var(--ink)"/>`+T((x1+x2+bw)/2,wy+5,'1,1 V','font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700"');
+  g+=arrow(x1+bw/2+30,wy-10,x1+bw/2+80,wy-10,'var(--acc-ink)',1.8)+T(x1+bw/2+55,wy-18,'électrons','font-size="11" text-anchor="middle" fill="var(--acc-ink)"');
+  g+=T(x1+bw/2,oy+bh+22,'oxydation','font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--acc-ink)"')+T(x1+bw/2,oy+bh+40,'Zn → Zn²⁺ + 2 e⁻','font-size="11.5" text-anchor="middle" fill="var(--ink)"')+T(x2+bw/2,oy+bh+22,'réduction','font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--acc-ink)"')+T(x2+bw/2,oy+bh+40,'Cu²⁺ + 2 e⁻ → Cu','font-size="11.5" text-anchor="middle" fill="var(--ink)"');
+  const tx=n?0:540,ty=n?oy+bh+80:50;g+=lab(tx,ty,'La pile Daniell (1836)');
+  const L=n?["Le zinc cède des électrons, les ions","cuivre en captent. Séparées, les deux","réactions forcent les électrons à passer","dans le fil : un courant d'environ 1,1 V.","Le pont salin ferme le circuit."]:["Le zinc cède ses électrons, les ions cuivre en","captent. Si l'on mettait le zinc directement","dans la solution de cuivre, l'échange se ferait","sur place, en chaleur.","","Séparées dans deux récipients, les deux moitiés","forcent les électrons à passer dans le fil :","environ 1,1 volt. Le pont salin laisse passer","les ions et ferme le circuit."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Pile Daniell zinc-cuivre : oxydation, réduction et circulation des électrons",g);};
+
+FIG['ch6-redox']=n=>{
+  const R2=[['Rouille','4 Fe + 3 O₂ → 2 Fe₂O₃','le fer cède des électrons à l\'oxygène'],['Respiration','glucose + 6 O₂ → 6 CO₂ + 6 H₂O','oxydation lente, en une trentaine d\'étapes'],['Photosynthèse','6 CO₂ + 6 H₂O → glucose + 6 O₂','la lumière force la réaction inverse'],['Batterie lithium-ion','Li⁺ + e⁻ ⇄ Li dans le graphite','les ions vont et viennent entre les électrodes']];
+  const W=n?360:900,Hh=n?560:300;let g='';
+  R2.forEach(([t,e,d],i)=>{const c=n?0:i%2,r=n?i:Math.floor(i/2),x=c*450,y=10+r*(n?132:130),w=n?W:430,h=n?118:116;
+    g+=`<rect class="pop" style="animation-delay:${f1(i*.1)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card)" stroke="var(--line)"/><rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="${i===2?'var(--acc2)':'var(--acc)'}"/>`+T(x+18,y+28,esc(t),'font-size="14.5" font-weight="700" fill="var(--ink)"')+T(x+18,y+56,esc(e),`font-size="${n?12.5:13.5}" fill="var(--acc-ink)" font-weight="700"`)+T(x+18,y+84,esc(d),'font-size="12" fill="var(--ink2)"');});
+  return svg(W,Hh,"Quatre réactions d'oxydoréduction : rouille, respiration, photosynthèse et batterie",g);};
+
+Object.assign(META,{
+ 'ch5-maxwell':{k:'Cinétique',t:"L'énergie des molécules",c:"Seules les molécules qui dépassent l'énergie d'activation réagissent ; en chauffant, leur proportion augmente fortement.",s:"Maxwell-Boltzmann ; S. Arrhenius (1889)"},
+ 'ch5-catalyst':{k:'Catalyse',t:'Un col plus bas',c:"Un catalyseur ouvre un chemin de plus faible énergie d'activation, sans modifier l'équilibre final.",s:"W. Ostwald ; schéma de la plateforme"},
+ 'ch5-haber':{k:'Procédé',t:'Le procédé Haber-Bosch',c:"Azote de l'air et hydrogène se combinent sur un catalyseur au fer, sous haute pression : la base des engrais azotés.",s:"Science History Institute ; données industrielles usuelles"},
+ 'ch5-enzymes':{k:'Enzymes',t:'Des réactions lentes, rendues rapides',c:"Sans enzyme, certaines réactions du vivant prendraient des millions d'années ; avec elle, quelques millisecondes.",s:"Radzicka et Wolfenden, Science (1995)"},
+ 'ch6-scale':{k:'Mesure',t:"L'échelle de pH",c:"Du suc gastrique à l'eau de Javel, le pH couvre de nombreux ordres de grandeur d'acidité ; chaque unité est un facteur dix.",s:"S. Sørensen (1909) ; valeurs usuelles"},
+ 'ch6-proton':{k:'Brønsted-Lowry',t:'Le transfert de proton',c:"Un acide cède un proton, une base l'accepte ; l'eau peut jouer les deux rôles.",s:"Brønsted et Lowry (1923)"},
+ 'ch6-pile':{k:'Électrochimie',t:'La pile Daniell',c:"En séparant oxydation du zinc et réduction du cuivre, on force les électrons à circuler dans un fil.",s:"J. F. Daniell (1836)"},
+ 'ch6-redox':{k:'Oxydoréduction',t:"Des électrons qui changent de mains",c:"Rouille, respiration, photosynthèse et batteries reposent sur des transferts d'électrons.",s:"Schéma de la plateforme"}
+});
+
 })();

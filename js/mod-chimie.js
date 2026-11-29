@@ -314,8 +314,155 @@ window.MODULES.push({
     {k:'Lien',t:'Vitesse et catalyse',s:'Voir le chapitre 2.2'},
     {k:'Lien',t:'La flèche du temps',s:'Voir le module 2, astrophysique'}
    ]},
-  {id:'ch5',p:2,num:'2.2',titre:"Vitesse",titreAcc:'et catalyse',accroche:"Un diamant devrait se transformer en graphite, mais il faudrait des milliards d'années. La cinétique étudie la vitesse des réactions ; les catalyseurs, du procédé Haber-Bosch aux enzymes, les accélèrent sans être consommés.",soon:true},
-  {id:'ch6',p:2,num:'2.3',titre:"Acides, bases",titreAcc:'et électrons',accroche:"Du vinaigre à la pile électrique, deux grandes familles de réactions échangent des protons ou des électrons. Elles expliquent la corrosion, la respiration cellulaire et les batteries de nos téléphones.",soon:true},
+  {id:'ch5',p:2,num:'2.2',titre:"Vitesse",titreAcc:'et catalyse',
+   accroche:"Le diamant devrait se transformer en graphite, et notre corps brûler dans l'oxygène de l'air. Rien de tel n'arrive, parce que les réactions doivent franchir une barrière d'énergie. La cinétique étudie la vitesse des réactions ; les catalyseurs, des pots d'échappement aux enzymes, abaissent ces barrières sans être consommés.",
+   chiffres:[{v:'×2',u:'',l:"Ordre de grandeur de l'accélération de nombreuses réactions pour 10 °C de plus"},{v:'10¹⁷',u:'',l:"Facteur d'accélération d'une réaction par une enzyme, l'orotidine-phosphate décarboxylase"},{v:'78',u:'Ma',l:"Demi-vie de cette même réaction sans enzyme, dans l'eau à température ambiante"},{v:'~ 50 %',u:'',l:"Part de l'humanité nourrie grâce aux engrais du procédé Haber-Bosch, selon les estimations"}],
+   synthese:[
+    "Savoir qu'une réaction est possible ne dit pas si elle se produira en une seconde ou en un milliard d'années. Les premières mesures de vitesse datent du milieu du XIXᵉ siècle : en 1850, Ludwig Wilhelmy suit l'hydrolyse du sucre et constate que sa vitesse est proportionnelle à la quantité de sucre restante. Guldberg et Waage énoncent en 1864 la loi d'action de masse, qui relie la vitesse aux concentrations des réactifs. La cinétique chimique devient une science quantitative.",
+    "Pourquoi la vitesse augmente-t-elle si fortement avec la température ? En 1889, Svante Arrhenius propose que seules les molécules dont l'énergie dépasse un seuil, l'énergie d'activation, peuvent réagir. Or la proportion de molécules assez énergétiques croît exponentiellement avec la température. C'est pourquoi la cuisson accélère, pourquoi les aliments se conservent au froid, et pourquoi beaucoup de réactions vont environ deux fois plus vite pour dix degrés de plus.",
+    "Le seuil correspond à un état de transition, une configuration instable où les anciennes liaisons sont à moitié rompues et les nouvelles à moitié formées. Dans les années 1930, Eyring, Evans et Polanyi en font la théorie. Le chemin d'une réaction ressemble à un col de montagne entre deux vallées : la thermodynamique compare l'altitude des vallées, la cinétique mesure la hauteur du col. Le diamant est dans une vallée plus haute que le graphite, mais le col qui les sépare est infranchissable à température ambiante.",
+    "En 1835, le chimiste suédois Berzelius nomme catalyse le phénomène par lequel certaines substances accélèrent une réaction sans être consommées. Wilhelm Ostwald, prix Nobel 1909, en donne la définition moderne : un catalyseur ouvre un autre chemin, au col plus bas. Il ne change pas l'équilibre final, seulement la vitesse pour l'atteindre. La plupart des procédés industriels reposent aujourd'hui sur des catalyseurs, des raffineries aux pots catalytiques des voitures, qui transforment les gaz toxiques en gaz inoffensifs.",
+    "L'exemple le plus marquant est la synthèse de l'ammoniac. L'azote forme 78 % de l'air, mais sa molécule N₂, à liaison triple, est très inerte. Vers 1909, Fritz Haber parvient à combiner l'azote et l'hydrogène sous haute pression avec un catalyseur ; Carl Bosch, chez BASF, industrialise le procédé, avec un catalyseur au fer mis au point par Alwin Mittasch au terme de milliers d'essais. Les engrais azotés qui en sont issus nourrissent aujourd'hui près de la moitié de l'humanité, selon des estimations largement citées.",
+    "Le procédé a une autre face. Pendant la Première Guerre mondiale, il permet à l'Allemagne de produire les nitrates des explosifs, malgré le blocus. Haber dirige en outre le programme allemand d'armes chimiques et supervise la première attaque au chlore, à Ypres en 1915. Son prix Nobel de 1918 suscite des protestations. Aujourd'hui, le procédé consomme environ 1 à 2 % de l'énergie mondiale, et l'excès d'azote épandu pollue les rivières et les côtes : la chimie la plus utile pose aussi les problèmes les plus vastes.",
+    "Les catalyseurs les plus extraordinaires sont biologiques. Les enzymes, des protéines, accélèrent les réactions du vivant de façon prodigieuse. Richard Wolfenden a mesuré qu'une réaction de la fabrication des nucléotides, les briques de l'ADN et de l'ARN, qui prendrait 78 millions d'années pour se faire à moitié dans l'eau, se fait en quelques millisecondes avec l'enzyme adaptée : un facteur de 10¹⁷. Les enzymes y parviennent en épousant la forme de l'état de transition et en l'immobilisant, ce que Pauling avait suggéré dès 1946.",
+    "Ce décalage entre possible et rapide est au cœur de la vie. Une cellule contient d'innombrables molécules qui pourraient réagir ; seules réagissent celles dont une enzyme abaisse la barrière, au moment où elle est présente. Contrôler les enzymes, c'est contrôler la chimie de la cellule. De nombreux médicaments sont des inhibiteurs d'enzymes, et la recherche conçoit aujourd'hui des enzymes artificielles, prix Nobel 2018 pour l'évolution dirigée de Frances Arnold."
+   ],
+   textes:[
+    {p:2,t:"L'équation d'Arrhenius relie la vitesse des réactions à la température ; elle est la première description quantitative de la catalyse.",ref:"Lindau Nobel Laureate Meetings, « Catalysis »",url:'https://mediatheque.lindau-nobel.org/topics/catalysis'},
+    {p:4,t:"Ostwald, « père de la catalyse », reçoit le prix Nobel de chimie en 1909 pour ses travaux sur la catalyse.",ref:"Lindau Nobel Laureate Meetings",url:'https://mediatheque.lindau-nobel.org/topics/catalysis'},
+    {p:5,t:"Haber parvient à fixer l'azote de l'air sous haute pression, avec un catalyseur ; Carl Bosch, chez BASF, industrialise le procédé, considéré comme l'une des avancées techniques majeures du XXᵉ siècle.",ref:"Science History Institute, « Fritz Haber »",url:'https://sciencehistory.org/historical-profile/fritz-haber'},
+    {p:5,t:"On estime qu'un tiers de la production alimentaire mondiale utilise l'ammoniac du procédé Haber-Bosch, qui fait vivre près de la moitié de la population mondiale.",ref:"Wikipédia, « Fritz Haber »",url:'https://www.wikipedia.com/wiki/Fritz_Haber'},
+    {p:6,t:"Pendant la Première Guerre mondiale, l'Allemagne s'appuie sur le procédé pour fabriquer explosifs et munitions ; Haber se consacre aussi aux armes chimiques.",ref:"Karlsruher Institut für Technologie (2025)",url:'https://www.kit.edu/kit/english/202506-200-years-of-pioneering-spirit-scientific-progress-and-ethical-responsibility.php'},
+    {p:7,t:"L'orotidine 5′-phosphate décarboxylase accélère sa réaction d'un facteur 10¹⁷.",ref:"A. Radzicka et R. Wolfenden, Science 267 (1995)",url:'https://cir.nii.ac.jp/crid/1363670319537338368'},
+    {p:7,t:"Sans enzyme, la décarboxylation de l'acide orotique a une demi-vie de 78 millions d'années dans l'eau neutre à température ambiante.",ref:"A. Radzicka et R. Wolfenden, « A Proficient Enzyme »",url:'https://ui.adsabs.harvard.edu/abs/1995Sci...267...90R/abstract'}
+   ],
+   figs:['ch5-maxwell','ch5-catalyst','ch5-haber','ch5-enzymes'],
+   sim:'cinetique',
+   formules:[{f:'k = A e^(−Eₐ / RT)',d:"Équation d'Arrhenius : la constante de vitesse k dépend exponentiellement de l'énergie d'activation Eₐ et de la température T."},{f:'v = k [A]ᵃ [B]ᵇ',d:"Loi de vitesse : la vitesse dépend des concentrations des réactifs, avec des exposants déterminés par l'expérience."},{f:'N₂ + 3 H₂ ⇌ 2 NH₃   (Fe, ~450 °C, ~200 bar)',d:"Procédé Haber-Bosch : la haute pression favorise l'ammoniac (Le Chatelier), le catalyseur au fer rend la réaction assez rapide."}],
+   experiences:[
+    {y:'1835',t:'Berzelius',d:"Le mot « catalyse ».",ref:'Jahresbericht',url:'https://mediatheque.lindau-nobel.org/topics/catalysis'},
+    {y:'1864',t:'Guldberg et Waage',d:"La loi d'action de masse.",ref:'Études sur les affinités chimiques',url:'https://mediatheque.lindau-nobel.org/topics/catalysis'},
+    {y:'1889',t:'Arrhenius',d:"L'énergie d'activation.",ref:'Zeitschrift für physikalische Chemie',url:'https://mediatheque.lindau-nobel.org/topics/catalysis'},
+    {y:'1909',t:'Haber',d:"L'ammoniac à partir de l'air.",ref:'BASF',url:'https://sciencehistory.org/historical-profile/fritz-haber'},
+    {y:'1913',t:'Michaelis et Menten',d:"La cinétique des enzymes.",ref:'Biochemische Zeitschrift',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4215203'},
+    {y:'1995',t:'Wolfenden',d:"Une enzyme qui accélère 10¹⁷ fois.",ref:'Science',url:'https://ui.adsabs.harvard.edu/abs/1995Sci...267...90R/abstract'}
+   ],
+   debats:[
+    {t:"Haber : bienfaiteur ou criminel de guerre ?",statut:'debattu',d:"Son procédé nourrit des milliards de personnes ; il a aussi conçu et dirigé l'usage des gaz de combat. Son cas reste un exemple central dans les débats sur la responsabilité des scientifiques."},
+    {t:"Peut-on fixer l'azote sans le procédé Haber-Bosch ?",statut:'probable',d:"Des recherches visent des catalyseurs fonctionnant à température ambiante, inspirés de l'enzyme nitrogénase des bactéries, ou des procédés électrochimiques alimentés par l'électricité renouvelable. Aucun n'est encore industriel à grande échelle."},
+    {t:"Comment les enzymes sont-elles si efficaces ?",statut:'debattu',d:"La stabilisation de l'état de transition est admise. La part d'autres effets, comme la dynamique de la protéine ou l'effet tunnel quantique pour certains transferts d'hydrogène, est encore discutée."}
+   ],
+   notions:[
+    {t:'Cinétique chimique',d:"Étude de la vitesse des réactions et de leurs mécanismes."},
+    {t:'Énergie d\'activation',d:"Énergie minimale que doivent posséder les réactifs pour réagir ; hauteur du « col » à franchir."},
+    {t:'État de transition',d:"Configuration instable de plus haute énergie sur le chemin d'une réaction."},
+    {t:"Équation d'Arrhenius",d:"Relation exponentielle entre constante de vitesse, énergie d'activation et température."},
+    {t:'Catalyseur',d:"Substance qui accélère une réaction en ouvrant un chemin de plus basse énergie, sans être consommée ni changer l'équilibre."},
+    {t:'Enzyme',d:"Catalyseur biologique, le plus souvent une protéine, d'une efficacité et d'une spécificité remarquables."},
+    {t:'Procédé Haber-Bosch',d:"Synthèse industrielle de l'ammoniac à partir de l'azote de l'air et d'hydrogène, sous pression, avec un catalyseur au fer."},
+    {t:'Métastabilité',d:"État qui n'est pas le plus stable mais persiste parce que la barrière vers l'état stable est trop haute (le diamant)."}
+   ],
+   auteurs:[
+    {a:'Jöns Jacob Berzelius (1779-1848)',d:"Nomme et décrit la catalyse (1835)."},
+    {a:'Svante Arrhenius (1859-1927)',d:"Introduit l'énergie d'activation (1889) ; Nobel 1903."},
+    {a:'Wilhelm Ostwald (1853-1932)',d:"Définit la catalyse moderne ; Nobel 1909."},
+    {a:'Fritz Haber (1868-1934)',d:"Synthèse de l'ammoniac ; dirige aussi le programme allemand d'armes chimiques. Nobel 1918."},
+    {a:'Carl Bosch (1874-1940)',d:"Industrialise la synthèse de l'ammoniac chez BASF ; Nobel 1931."},
+    {a:'Maud Menten (1879-1960)',d:"Avec Leonor Michaelis, fonde la cinétique enzymatique (1913)."},
+    {a:'Frances Arnold (née en 1956)',d:"Crée des enzymes nouvelles par évolution dirigée ; Nobel 2018."}
+   ],
+   etrange:"Une réaction qui mettrait 78 millions d'années à se faire à moitié dans l'eau se fait en 18 millisecondes avec l'enzyme adaptée. Sans cette accélération, la cellule ne pourrait pas fabriquer les briques de son ADN.",
+   retenir:["La thermodynamique dit si une réaction est possible ; la cinétique, à quelle vitesse elle se fait.","Arrhenius (1889) : seules les molécules assez énergétiques franchissent la barrière d'activation, d'où l'effet fort de la température.","Un catalyseur ouvre un chemin de barrière plus basse sans changer l'équilibre.","Le procédé Haber-Bosch fixe l'azote de l'air et nourrit environ la moitié de l'humanité, mais a aussi servi à la guerre.","Les enzymes accélèrent les réactions du vivant jusqu'à 10¹⁷ fois en stabilisant l'état de transition."],
+   quiz:[
+    {q:"Pourquoi le diamant ne se transforme-t-il pas en graphite ?",c:["Parce qu'il est plus stable","Parce que la barrière d'énergie entre les deux est trop haute à température ambiante","Parce qu'il est trop dur","Parce que la réaction est endothermique"],r:1,e:"Le graphite est plus stable, mais la transformation est infiniment lente : le diamant est métastable."},
+    {q:"Que propose Arrhenius en 1889 ?",c:["Que toutes les molécules réagissent","Que seules les molécules dépassant une énergie seuil réagissent","Que la vitesse ne dépend pas de la température","Que les catalyseurs sont consommés"],r:1,e:"La fraction de molécules assez énergétiques augmente exponentiellement avec la température."},
+    {q:"Que fait un catalyseur ?",c:["Il déplace l'équilibre","Il ouvre un chemin de plus basse énergie d'activation, sans être consommé","Il fournit de l'énergie","Il rend possible une réaction impossible"],r:1,e:"Il accélère l'aller et le retour de la même façon ; l'équilibre final est inchangé."},
+    {q:"Pourquoi l'azote de l'air est-il difficile à utiliser ?",c:["Il est rare","Sa molécule N₂, à liaison triple, est très peu réactive","Il est toxique","Il est solide"],r:1,e:"Il faut haute pression, haute température et catalyseur pour le combiner à l'hydrogène."},
+    {q:"Comment une enzyme accélère-t-elle une réaction ?",c:["En chauffant la cellule","En se liant fortement à l'état de transition, ce qui abaisse la barrière","En changeant l'équilibre","En consommant les réactifs"],r:1,e:"Pauling l'avait suggéré dès 1946 ; les mesures de Wolfenden en montrent l'ampleur."},
+    {q:"Quelle leçon morale le cas Haber illustre-t-il ?",c:["La chimie est toujours bénéfique","Une même science peut nourrir des milliards de personnes et servir à tuer","Les prix Nobel sont toujours justes","La guerre n'a pas besoin de science"],r:1,e:"Le procédé Haber-Bosch a soutenu à la fois l'agriculture et la production d'explosifs ; Haber a dirigé les gaz de combat."}
+   ],
+   plus:[
+    {k:'Source',t:'Fritz Haber',s:'Science History Institute',url:'https://sciencehistory.org/historical-profile/fritz-haber'},
+    {k:'Article',t:'A Proficient Enzyme',s:'A. Radzicka et R. Wolfenden, Science (1995)',url:'https://ui.adsabs.harvard.edu/abs/1995Sci...267...90R/abstract'},
+    {k:'Source',t:'Catalysis',s:'Lindau Nobel Laureate Meetings, médiathèque',url:'https://mediatheque.lindau-nobel.org/topics/catalysis'},
+    {k:'Livre',t:'Enriching the Earth',s:'V. Smil (2001), sur l\'histoire et l\'impact du procédé Haber-Bosch'},
+    {k:'Lien',t:'La chimie du vivant',s:'Voir le chapitre 4.1'}
+   ]},
+  {id:'ch6',p:2,num:'2.3',titre:"Acides, bases",titreAcc:'et électrons',
+   accroche:"Du vinaigre à l'eau de Javel, du sang aux océans, l'acidité règle une grande partie de la chimie. Et de la rouille à la respiration, de la pile de Volta aux batteries de nos téléphones, d'innombrables réactions consistent à faire passer des électrons d'un atome à un autre. Deux grandes familles de réactions, qui échangent des protons ou des électrons.",
+   chiffres:[{v:'1800',u:'',l:"Volta décrit sa pile, première source de courant électrique continu"},{v:'1909',u:'',l:"Sørensen invente l'échelle de pH au laboratoire de la brasserie Carlsberg"},{v:'7,4',u:'',l:"pH du sang humain, maintenu dans une fourchette très étroite"},{v:'2019',u:'',l:"Prix Nobel de chimie pour les batteries lithium-ion"}],
+   synthese:[
+    "Depuis l'Antiquité, on reconnaît les acides à leur goût aigre et à leur capacité d'attaquer les métaux, les bases à leur toucher savonneux, et l'on sait qu'ils se neutralisent l'un l'autre. Lavoisier croit que tous les acides contiennent de l'oxygène, d'où son nom, « qui engendre l'acide » ; Davy montre en 1810 que l'acide chlorhydrique n'en contient pas, et Liebig propose que l'hydrogène est l'élément commun aux acides.",
+    "En 1884, Svante Arrhenius soutient une thèse audacieuse, accueillie avec une note à peine passable : dissous dans l'eau, les sels, les acides et les bases se séparent en ions. Un acide libère des ions hydrogène H⁺, une base des ions hydroxyde OH⁻, et la neutralisation forme de l'eau. Cette théorie de la dissociation ionique lui vaut le prix Nobel en 1903. Elle est pourtant limitée à l'eau, et n'explique pas pourquoi l'ammoniac, qui ne contient pas d'OH, est une base.",
+    "En 1923, le Danois Johannes Brønsted et l'Anglais Thomas Lowry proposent indépendamment une définition plus générale : un acide est un donneur de proton, une base un accepteur de proton. Une réaction acide-base est un transfert de proton. L'eau peut jouer les deux rôles, et chaque acide a sa base conjuguée. La même année, Lewis élargit encore la notion : une base cède une paire d'électrons, un acide l'accepte. Les trois définitions coexistent, chacune adaptée à un usage.",
+    "Pour mesurer l'acidité, le chimiste danois Søren Sørensen, qui étudie les protéines au laboratoire Carlsberg, introduit en 1909 le pH : le logarithme négatif de la concentration en ions hydrogène. L'échelle va en général de 0 à 14 ; 7 est neutre à 25 °C. Chaque unité correspond à un facteur dix. Le jus de citron a un pH de 2 environ, le sang de 7,4, l'eau de Javel de 12 à 13. Les organismes tiennent leur pH dans des fourchettes étroites grâce à des solutions tampons, qui absorbent les ajouts d'acide ou de base.",
+    "La seconde grande famille de réactions échange des électrons : ce sont les réactions d'oxydoréduction. Le mot « oxydation » vient de la combinaison avec l'oxygène étudiée par Lavoisier ; on l'étend aujourd'hui à toute perte d'électrons, la réduction étant le gain. Le fer qui rouille cède des électrons à l'oxygène ; le glucose de nos cellules aussi, au terme d'une longue chaîne d'étapes : la respiration est une combustion lente, contrôlée par des enzymes.",
+    "Si l'on sépare dans l'espace l'oxydation et la réduction, les électrons doivent passer par un fil : on obtient un courant électrique. C'est le principe de la pile, inventée par Alessandro Volta en 1800 en empilant des disques de zinc et de cuivre séparés par du carton imbibé de saumure, à la suite d'une controverse avec Galvani sur l'« électricité animale ». En 1834, Faraday établit les lois de l'électrolyse : la quantité de matière transformée est proportionnelle à l'électricité qui passe.",
+    "L'électrochimie est partout. L'électrolyse produit l'aluminium, le chlore et l'hydrogène ; la corrosion coûte chaque année plusieurs pour cent du produit intérieur brut des pays industrialisés. Les batteries lithium-ion, développées par Whittingham dans les années 1970, puis Goodenough et Yoshino, commercialisées en 1991, alimentent téléphones, ordinateurs et voitures électriques ; elles ont reçu le prix Nobel de chimie 2019. Le stockage de l'électricité renouvelable dépend largement de leurs successeurs.",
+    "Ces deux chimies se rejoignent à l'échelle de la planète. Les océans absorbent une partie du CO₂ que nous émettons ; il y forme de l'acide carbonique, qui abaisse le pH. Depuis le début de l'ère industrielle, le pH moyen de surface est passé d'environ 8,2 à 8,1, soit une hausse d'environ 30 % de la concentration en ions hydrogène. Cette acidification gêne les organismes qui construisent des coquilles et des squelettes calcaires, comme les coraux et certains planctons."
+   ],
+   textes:[
+    {p:2,t:"Arrhenius présente ces idées en 1884 dans sa thèse, qui rencontre des résistances : ses examinateurs lui attribuent la plus basse note admissible.",ref:"Oklahoma State University, « Acids and bases: history »",url:'https://intro.chem.okstate.edu/ChemSource/Acidandbase/acidHistandhumor.html'},
+    {p:3,t:"En 1923, Brønsted propose que les acides cèdent un proton et que les bases en acceptent ; Lowry propose indépendamment la même définition.",ref:"Oklahoma State University, ibid.",url:'https://intro.chem.okstate.edu/ChemSource/Acidandbase/acidHistandhumor.html'},
+    {p:3,t:"Lewis, la même année, définit un acide comme une substance capable de recevoir une paire d'électrons.",ref:"« Acids and bases », chronologie, CORE",url:'https://core.ac.uk/download/189162663.pdf'},
+    {p:4,t:"En 1909, Sørensen, biochimiste danois et directeur de recherche, introduit le concept de pH, mesure de l'acidité et de la basicité.",ref:"M. F. Camões, Chemistry International (2010)",url:'https://www.degruyterbrill.com/document/doi/10.1515/ci.2010.32.2.3/pdf'},
+    {p:4,t:"Après son introduction par Sørensen en 1909, le pH s'impose en une à deux décennies en physiologie, biochimie, médecine et chimie industrielle.",ref:"Foundations of Chemistry (2025)",url:'https://link.springer.com/article/10.1007/s10698-025-09532-6'},
+    {p:7,t:"Goodenough et Yoshino s'appuient sur les travaux de Whittingham des années 1970 ; les batteries lithium-ion arrivent sur le marché en 1991.",ref:"MRS Bulletin (2019)",url:'https://resolve.cambridge.org/core/journals/mrs-bulletin/news/2019-nobel-prize-in-chemistry-goes-to-inventors-of-lithium-ion-batteries'},
+    {p:7,t:"Le prix Nobel 2019 récompense Goodenough, Whittingham et Yoshino « pour le développement des batteries lithium-ion ».",ref:"APS Physics",url:'https://physics.aps.org/2019-nobel-prize-in-chemistry'}
+   ],
+   figs:['ch6-scale','ch6-proton','ch6-pile','ch6-redox'],
+   sim:'titrage',
+   formules:[{f:'pH = − log₁₀ [H₃O⁺]',d:"Définition de Sørensen : un pH de 3 correspond à 10⁻³ mole d'ions hydrogène par litre ; chaque unité est un facteur dix."},{f:'HA + H₂O ⇌ A⁻ + H₃O⁺',d:"Selon Brønsted et Lowry, un acide cède un proton à l'eau ; A⁻ est sa base conjuguée. Ka mesure la force de l'acide."},{f:'Zn + Cu²⁺ → Zn²⁺ + Cu   (≈ 1,1 V)',d:"Pile Daniell : le zinc s'oxyde, les ions cuivre se réduisent. Séparées par un pont, les deux moitiés poussent les électrons dans un fil."}],
+   experiences:[
+    {y:'1800',t:'Volta',d:"La pile électrique.",ref:'Philosophical Transactions',url:'https://ocw.uca.es/mod/resource/view.php?id=1896'},
+    {y:'1834',t:'Faraday',d:"Les lois de l'électrolyse.",ref:'Philosophical Transactions',url:'https://ocw.uca.es/mod/resource/view.php?id=1896'},
+    {y:'1884',t:'Arrhenius',d:"Les ions en solution.",ref:'Thèse, Uppsala',url:'https://intro.chem.okstate.edu/ChemSource/Acidandbase/acidHistandhumor.html'},
+    {y:'1909',t:'Sørensen',d:"L'échelle de pH.",ref:'Comptes rendus du laboratoire Carlsberg',url:'https://www.degruyterbrill.com/document/doi/10.1515/ci.2010.32.2.3/pdf'},
+    {y:'1923',t:'Brønsted et Lowry',d:"L'acide, donneur de proton.",ref:'Recueil des travaux chimiques des Pays-Bas',url:'https://chemistryviews.org/?p=88191'},
+    {y:'1991',t:'Lithium-ion',d:"Les batteries arrivent sur le marché.",ref:'Sony, Asahi Kasei',url:'https://resolve.cambridge.org/core/journals/mrs-bulletin/news/2019-nobel-prize-in-chemistry-goes-to-inventors-of-lithium-ion-batteries'}
+   ],
+   debats:[
+    {t:"Quelle est la bonne définition d'un acide ?",statut:'etabli',d:"Arrhenius, Brønsted-Lowry et Lewis donnent des définitions emboîtées, de la plus étroite à la plus large. Elles ne s'opposent pas : chacune est adaptée à un domaine."},
+    {t:"Quelles conséquences aura l'acidification des océans ?",statut:'probable',d:"La baisse du pH est mesurée et son origine établie. Ses effets sur les écosystèmes marins, documentés pour certains coraux, mollusques et planctons, sont plus incertains selon les espèces et les régions (module 9)."},
+    {t:"Quelle batterie après le lithium-ion ?",statut:'debattu',d:"Batteries solides, sodium-ion, lithium-soufre, flux : plusieurs voies sont explorées pour la sécurité, le coût et la disponibilité des matériaux. Aucune ne s'est encore imposée à grande échelle."}
+   ],
+   notions:[
+    {t:'Acide (Brønsted)',d:"Espèce qui cède un proton H⁺."},
+    {t:'Base (Brønsted)',d:"Espèce qui accepte un proton H⁺."},
+    {t:'Acide et base de Lewis',d:"Accepteur et donneur d'une paire d'électrons ; définition la plus générale."},
+    {t:'pH',d:"Mesure de l'acidité : moins le logarithme décimal de la concentration en ions hydrogène."},
+    {t:'Solution tampon',d:"Solution dont le pH varie peu malgré l'ajout d'acide ou de base ; le sang en est une."},
+    {t:'Neutralisation',d:"Réaction d'un acide et d'une base, qui forme de l'eau et un sel."},
+    {t:'Oxydation',d:"Perte d'électrons par une espèce chimique."},
+    {t:'Réduction',d:"Gain d'électrons par une espèce chimique."},
+    {t:'Pile électrochimique',d:"Dispositif où une réaction d'oxydoréduction, séparée en deux moitiés, produit un courant."},
+    {t:'Électrolyse',d:"Réaction d'oxydoréduction forcée par un courant électrique, comme la production d'aluminium."}
+   ],
+   auteurs:[
+    {a:'Alessandro Volta (1745-1827)',d:"Invente la pile électrique (1800)."},
+    {a:'Michael Faraday (1791-1867)',d:"Établit les lois de l'électrolyse (1834) et en crée le vocabulaire : électrode, ion, anode, cathode."},
+    {a:'Svante Arrhenius (1859-1927)',d:"Théorie de la dissociation ionique (1884) ; Nobel 1903."},
+    {a:'Søren Sørensen (1868-1939)',d:"Invente le pH (1909)."},
+    {a:'Johannes Brønsted (1879-1947) et Thomas Lowry (1874-1936)',d:"Définissent l'acide comme donneur de proton (1923)."},
+    {a:'John Goodenough (1922-2023)',d:"Cathode à l'oxyde de cobalt des batteries lithium-ion ; Nobel 2019, à 97 ans."}
+   ],
+   etrange:"Notre respiration et la rouille d'un clou sont la même réaction de fond : des électrons qui passent à l'oxygène. La cellule le fait en une trentaine d'étapes, chacune contrôlée par une enzyme, pour récupérer l'énergie par petites quantités au lieu de la perdre en chaleur d'un coup.",
+   retenir:["Arrhenius (1884) explique acides et bases par les ions en solution ; Brønsted et Lowry (1923) par le transfert de proton.","Le pH, introduit par Sørensen en 1909, mesure l'acidité sur une échelle logarithmique.","L'oxydoréduction est un transfert d'électrons : corrosion, combustion, respiration.","Une pile sépare oxydation et réduction pour faire passer les électrons dans un circuit (Volta, 1800).","Les batteries lithium-ion (Nobel 2019) et l'acidification des océans montrent l'enjeu actuel de ces réactions."],
+   quiz:[
+    {q:"Selon Brønsted et Lowry, qu'est-ce qu'un acide ?",c:["Une substance qui contient de l'oxygène","Un donneur de proton","Un accepteur de proton","Un donneur d'électrons"],r:1,e:"Une réaction acide-base est un transfert de proton H⁺."},
+    {q:"Combien de fois plus d'ions hydrogène contient une solution à pH 3 qu'une solution à pH 6 ?",c:["2 fois","3 fois","1 000 fois","30 fois"],r:2,e:"Chaque unité de pH correspond à un facteur dix : 10³ = 1 000."},
+    {q:"Qu'est-ce qu'une oxydation ?",c:["Un gain d'oxygène uniquement","Une perte d'électrons","Un gain de protons","Une baisse du pH"],r:1,e:"La définition s'est étendue de la combinaison avec l'oxygène à toute perte d'électrons."},
+    {q:"Quel est le principe d'une pile ?",c:["Stocker de l'électricité statique","Séparer oxydation et réduction pour faire circuler les électrons dans un fil","Chauffer un métal","Transformer la lumière en courant"],r:1,e:"Volta empile zinc et cuivre séparés par un électrolyte ; Daniell perfectionne le dispositif en 1836."},
+    {q:"Pourquoi l'ammoniac posait-il problème à la théorie d'Arrhenius ?",c:["Parce qu'il est acide","Parce qu'il est basique sans contenir d'ions OH⁻","Parce qu'il est gazeux","Parce qu'il est toxique"],r:1,e:"Selon Brønsted, l'ammoniac est une base car il accepte un proton de l'eau."},
+    {q:"Pourquoi l'acidification des océans menace-t-elle les coraux ?",c:["Parce que l'eau devient trop chaude","Parce que la baisse du pH gêne la formation des squelettes calcaires","Parce que les coraux respirent du CO₂","Parce que le sel disparaît"],r:1,e:"Le CO₂ dissous forme de l'acide carbonique ; le pH de surface a baissé d'environ 0,1 depuis l'ère préindustrielle."}
+   ],
+   plus:[
+    {k:'Source',t:'History of acids and bases',s:'Oklahoma State University',url:'https://intro.chem.okstate.edu/ChemSource/Acidandbase/acidHistandhumor.html'},
+    {k:'Article',t:'Centenary of the pH concept',s:'M. F. Camões, Chemistry International (2010)',url:'https://www.degruyterbrill.com/document/doi/10.1515/ci.2010.32.2.3/pdf'},
+    {k:'Source',t:'2019 Nobel Prize in Chemistry',s:'APS Physics',url:'https://physics.aps.org/2019-nobel-prize-in-chemistry'},
+    {k:'Institution',t:'Ocean acidification',s:'NOAA',url:'https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification'},
+    {k:'Lien',t:'Écologie et climat',s:'Voir le module 9 (à venir)'}
+   ]},
   {id:'ch7',p:3,num:'3.1',titre:"Les molécules",titreAcc:'dans l\'espace',accroche:"Deux molécules faites des mêmes atomes peuvent être images l'une de l'autre dans un miroir, comme nos mains, et avoir des effets opposés. Pasteur découvre la chiralité ; la thalidomide en révèle le danger.",soon:true},
   {id:'ch8',p:3,num:'3.2',titre:"États",titreAcc:'et matériaux',accroche:"Cristaux, verres, liquides, polymères : les mêmes atomes donnent des matériaux très différents selon leur arrangement. Du graphène aux plastiques, la chimie conçoit des matériaux sur mesure.",soon:true},
   {id:'ch9',p:3,num:'3.3',titre:"La chimie",titreAcc:'du carbone',accroche:"En 1828, Wöhler synthétise l'urée sans organisme vivant. La chimie organique apprend à construire des millions de molécules, des colorants aux médicaments, grâce à la capacité unique du carbone à former des chaînes.",soon:true},

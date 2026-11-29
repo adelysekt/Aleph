@@ -1,5 +1,5 @@
-/* Service worker d'Aleph : lecture hors ligne. Version 0af189845c */
-const V='aleph-0af189845c';
+/* Service worker d'Aleph : lecture hors ligne. Version eedeab1063 */
+const V='aleph-eedeab1063';
 const CORE=["./", "index.html", "config.js", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "css/style.css", "js/actu.js", "js/app.js", "js/mod-astro.js", "js/mod-chimie.js", "js/mod-maths.js", "js/mod-quantique.js", "js/mod-relat.js", "js/schemas-astro.js", "js/schemas-chimie.js", "js/schemas-maths.js", "js/schemas-p1.js", "js/schemas-p23.js", "js/schemas-p4.js", "js/schemas-p5.js", "js/schemas-p6.js", "js/schemas-relat.js", "js/schemas.js", "js/sims-astro.js", "js/sims-chimie.js", "js/sims-maths.js", "js/sims-p1.js", "js/sims-p23.js", "js/sims-p4.js", "js/sims-p5.js", "js/sims-p6.js", "js/sims-relat.js", "js/sims.js", "js/sync.js"];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('aleph-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });

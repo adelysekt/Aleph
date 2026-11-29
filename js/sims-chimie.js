@@ -1,4 +1,4 @@
-/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg. */
+/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg, ck, ca. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -129,5 +129,70 @@ window.SIMS.gibbs={html:()=>box('simCG','Simulation','Joue avec ΔH, ΔS et la t
 document.addEventListener('input',e=>{const id=e.target.id;if(id==='cgT'){CG.T=+e.target.value;cgDraw();}if(id==='cgH'){CG.dH=+e.target.value;cgDraw();}if(id==='cgS'){CG.dS=+e.target.value;cgDraw();}});
 document.addEventListener('change',e=>{if(e.target.id==='cgP'){const v=PRE[e.target.value];CG.dH=v[1];CG.dS=v[2];const h=document.getElementById('cgH'),s=document.getElementById('cgS');if(h)h.value=Math.max(-300,Math.min(300,v[1]));if(s)s.value=Math.max(-300,Math.min(300,v[2]));cgDraw();}});
 window.addEventListener('resize',()=>{if(document.getElementById('cgCv'))cgDraw();});
+
+
+/* ---------- 2.2 : cinétique et catalyse ---------- */
+/* Réaction du premier ordre, k = A exp(−Ea/RT), A = 1e13 s⁻¹ (ordre de grandeur usuel).
+   Le catalyseur abaisse Ea d'un tiers. Demi-vie t½ = ln2 / k. */
+const CK={Ea:100,T:298,cat:false};
+const ckFmt=s=>{if(s<1e-3)return nf(s*1e6,1)+' µs';if(s<1)return nf(s*1e3,1)+' ms';if(s<120)return nf(s,1)+' s';if(s<7200)return nf(s/60,1)+' min';if(s<172800)return nf(s/3600,1)+' h';if(s<3.15e7*2)return nf(s/86400,1)+' jours';const y=s/3.156e7;if(y<1e6)return Math.round(y).toLocaleString('fr-FR')+' ans';if(y<1e9)return nf(y/1e6,1)+' millions d\'années';return nf(y/1e9,1)+' milliards d\'années';};
+function ckDraw(){const cv=document.getElementById('ckCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.7:.42);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const R=8.314e-3,Ea=CK.cat?CK.Ea*2/3:CK.Ea;
+  const ox=36,oy=18,gw=w-ox-16,gh=h-oy-40,Emax=Math.max(60,CK.Ea*1.25),X=e=>ox+e/Emax*gw;
+  const RT=R*CK.T,f=e=>Math.sqrt(e)*Math.exp(-e/RT)/Math.pow(RT,1.5),RT0=R*298,peak=f(RT0/2)*1.1,Y=v=>oy+gh-Math.min(1.05,v/peak)*gh;
+  c.beginPath();c.moveTo(X(Ea),oy+gh);for(let e=Ea;e<=Emax;e+=Emax/400)c.lineTo(X(e),Y(f(e)));c.lineTo(X(Emax),oy+gh);c.closePath();c.fillStyle=css('--acc');c.globalAlpha=.45;c.fill();c.globalAlpha=1;
+  c.beginPath();for(let e=0;e<=Emax;e+=Emax/400){const x=X(e),y=Y(f(e));e?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+  [[CK.Ea,'rgba(255,255,255,.5)','Eₐ'],...(CK.cat?[[Ea,css('--acc2'),'Eₐ catalysée']]:[])].forEach(([e,col,l],i)=>{c.strokeStyle=col;c.setLineDash(i?[]:[5,4]);c.beginPath();c.moveTo(X(e),oy);c.lineTo(X(e),oy+gh);c.stroke();c.setLineDash([]);c.fillStyle=col;c.font='12px system-ui';c.textAlign=i?'right':'left';c.fillText(l,X(e)+(i?-5:5),oy+12+i*16);});
+  c.strokeStyle='rgba(255,255,255,.6)';c.beginPath();c.moveTo(ox,oy+gh);c.lineTo(ox+gw,oy+gh);c.stroke();c.fillStyle='rgba(255,255,255,.75)';c.textAlign='center';c.font='12px system-ui';c.fillText('énergie des molécules (kJ/mol)',ox+gw/2,h-12);
+  c.textAlign='left';for(let e=0;e<=Emax;e+=Emax>150?50:20){c.fillText(String(e),X(e)-6,oy+gh+14);}
+  const k=1e13*Math.exp(-Ea/RT),k0=1e13*Math.exp(-CK.Ea/RT0),t=Math.LN2/k;
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  set('ckTv',Math.round(CK.T)+' K ('+Math.round(CK.T-273.15)+' °C)');set('ckEv',nf(Ea,0)+' kJ/mol');set('ckHv',ckFmt(t));
+  const ratio=k/k0;set('ckRv',ratio>=1e4||ratio<1e-3?'× 10^'+nf(Math.log10(ratio),1):'× '+nf(ratio,ratio<10?2:0));
+  const r10=Math.exp(Ea/R*(1/CK.T-1/(CK.T+10)));set('ckN',`À cette température, 10 °C de plus multiplient la vitesse par ${nf(r10,1)}. La zone colorée représente les molécules assez énergétiques pour réagir.`);}
+window.SIMS.cinetique={html:()=>box('simCK','Simulation','Chauffe, abaisse la barrière, ajoute un catalyseur',`<canvas id="ckCv" aria-label="Distribution des énergies moléculaires et énergie d'activation"></canvas>
+<div class="ctrls"><label>Énergie d'activation <input type="range" id="ckE" min="20" max="180" step="1" value="100"></label><label>Température <input type="range" id="ckT" min="200" max="900" step="1" value="298"></label></div>
+<div class="ctrls"><label style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="ckC" style="width:22px;height:22px"> Catalyseur (barrière abaissée d'un tiers)</label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">Température</span><br><span class="readout" id="ckTv"></span></span><span><span class="note">Eₐ effective</span><br><span class="readout" id="ckEv"></span></span><span><span class="note">Demi-vie</span><br><span class="readout" id="ckHv"></span></span><span><span class="note">Vitesse / 25 °C sans catalyseur</span><br><span class="readout" id="ckRv"></span></span></div>
+<p class="note" style="margin-top:8px" id="ckN"></p>
+<p class="note" style="margin-top:10px">Modèle simplifié : réaction du premier ordre, k = A·e^(−Eₐ/RT) avec un facteur A de 10¹³ par seconde, ordre de grandeur courant. Les valeurs sont indicatives. Avec 100 kJ/mol, la demi-vie à 25 °C est de quelques heures ; à 130 kJ/mol, de plus d'un siècle ; à 150 kJ/mol, de centaines de milliers d'années.</p>`),init:()=>{CK.Ea=100;CK.T=298;CK.cat=false;ckDraw();}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='ckE'){CK.Ea=+e.target.value;ckDraw();}if(id==='ckT'){CK.T=+e.target.value;ckDraw();}});
+document.addEventListener('change',e=>{if(e.target.id==='ckC'){CK.cat=e.target.checked;ckDraw();}});
+window.addEventListener('resize',()=>{if(document.getElementById('ckCv'))ckDraw();});
+
+/* ---------- 2.3 : dosage acide-base ---------- */
+/* 20 mL d'acide à 0,1 mol/L dosés par la soude à 0,1 mol/L. pH obtenu en résolvant l'électroneutralité
+   [H⁺] + [Na⁺] = [OH⁻] + [A⁻], avec [A⁻] = Ca·Ka/(Ka + [H⁺]), par dichotomie sur log[H⁺]. */
+const CA={acid:'hcl',v:0};
+const ACIDS={hcl:['Acide chlorhydrique (fort)',1e3],ac:['Acide acétique, vinaigre (pKa 4,76)',Math.pow(10,-4.76)],nh:['Ion ammonium (pKa 9,25)',Math.pow(10,-9.25)]};
+const IND=[['Hélianthine',3.1,4.4,'#E8432E','#F2C14E'],['Bleu de bromothymol',6.0,7.6,'#F2D14E','#3B6FD6'],['Phénolphtaléine',8.2,10,'rgba(255,255,255,.15)','#E04FB0']];
+function caPH(v,Ka){const Va=20,C=.1,Ct=Va*C/(Va+v),Na=v*C/(Va+v),Kw=1e-14;let lo=-15,hi=1;for(let i=0;i<80;i++){const m=(lo+hi)/2,H=Math.pow(10,m);const g=H+Na-Kw/H-Ct*Ka/(Ka+H);if(g>0)hi=m;else lo=m;}return -(lo+hi)/2;}
+function caDraw(){const cv=document.getElementById('caCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.78:.42);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const Ka=ACIDS[CA.acid][1];
+  const gx0=36,gy0=14,gw=(narrow?w:w*.68)-gx0-12,gh=(narrow?h*.62:h)-gy0-34,X=v=>gx0+v/40*gw,Y=p=>gy0+gh-p/14*gh;
+  c.strokeStyle='rgba(255,255,255,.15)';c.lineWidth=1;for(let p=0;p<=14;p+=2){c.beginPath();c.moveTo(gx0,Y(p));c.lineTo(gx0+gw,Y(p));c.stroke();}
+  c.fillStyle='rgba(255,255,255,.7)';c.font='11px system-ui';c.textAlign='right';for(let p=0;p<=14;p+=2)c.fillText(String(p),gx0-6,Y(p)+4);c.textAlign='center';for(let v=0;v<=40;v+=10)c.fillText(v+' mL',X(v),gy0+gh+16);
+  c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([4,4]);c.beginPath();c.moveTo(X(20),gy0);c.lineTo(X(20),gy0+gh);c.stroke();c.setLineDash([]);c.fillText('équivalence',X(20),gy0+10);
+  c.beginPath();for(let v=0;v<=40;v+=.1){const x=X(v),y=Y(caPH(v,Ka));v?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+  const pH=caPH(CA.v,Ka);c.beginPath();c.arc(X(CA.v),Y(pH),7,0,7);c.fillStyle=css('--acc');c.fill();
+  /* bécher */
+  const bx=narrow?w*.12:w*.74,by=narrow?h*.7:h*.22,bw=narrow?w*.3:w*.2,bh=narrow?h*.26:h*.6;
+  const ind=IND[+document.getElementById('caI')?.value||0];const tt=Math.max(0,Math.min(1,(pH-ind[1])/(ind[2]-ind[1])));
+  const mix=(a,b)=>{const ctx=document.createElement('canvas').getContext('2d');ctx.fillStyle=a;const A=ctx.fillStyle;ctx.fillStyle=b;const B=ctx.fillStyle;const p=s=>s.startsWith('#')?[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)).concat(1):s.match(/[\d.]+/g).map(Number);const pa=p(A),pb=p(B);return `rgba(${pa.slice(0,3).map((x,i)=>Math.round(x+(pb[i]-x)*tt)).join(',')},${(pa[3]??1)+((pb[3]??1)-(pa[3]??1))*tt})`;};
+  const lvl=bh*(.35+.4*CA.v/40);c.fillStyle=mix(ind[3],ind[4]);c.fillRect(bx+2,by+bh-lvl,bw-4,lvl-2);c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(bx,by);c.lineTo(bx,by+bh);c.lineTo(bx+bw,by+bh);c.lineTo(bx+bw,by);c.stroke();
+  c.fillStyle='rgba(255,255,255,.8)';c.textAlign='left';c.font='12px system-ui';const tx=narrow?bx+bw+16:bx;const ty=narrow?by+16:by+bh+20;c.fillText(ind[0],tx,ty);c.fillText('virage : pH '+nf(ind[1],1)+' à '+nf(ind[2],1),tx,ty+16);
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};set('caVv',nf(CA.v,1)+' mL');set('caPv',nf(pH,2));
+  const Hc=Math.pow(10,-pH);set('caHv',Hc>=1e-3?nf(Hc*1e3,2)+' mmol/L':'10^−'+nf(pH,1)+' mol/L');
+  let n;if(CA.v<.05)n='Avant tout ajout : seul l\'acide est présent.';else if(Math.abs(CA.v-20)<.3)n='Équivalence : toute la quantité d\'acide a réagi avec la soude.'+(CA.acid==='hcl'?' Le pH vaut 7.':' Le pH n\'est pas 7 : la base conjuguée formée réagit avec l\'eau.');else if(CA.v<20)n=CA.acid==='hcl'?'La soude neutralise peu à peu l\'acide ; le pH monte lentement, puis brusquement près de l\'équivalence.':(Math.abs(CA.v-10)<.6?'Demi-équivalence : pH = pKa. Le mélange acide / base conjuguée forme une solution tampon.':'Zone tampon : le pH varie peu, car acide et base conjuguée coexistent.');else n='Au-delà de l\'équivalence, l\'excès de soude fixe le pH.';
+  set('caN',n);}
+window.SIMS.titrage={html:()=>box('simCA','Simulation','Verse la soude goutte à goutte',`<canvas id="caCv" aria-label="Courbe de dosage acide-base et couleur de l'indicateur"></canvas>
+<div class="ctrls"><label>Acide dosé ${sel('caA',Object.entries(ACIDS).map(([k,v])=>[k,v[0]]))}</label><label>Indicateur coloré ${sel('caI',IND.map((x,i)=>[i,x[0]]))}</label></div>
+<div class="ctrls"><label>Soude versée <input type="range" id="caV" min="0" max="40" step="0.1" value="0"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">Volume de soude</span><br><span class="readout" id="caVv"></span></span><span><span class="note">pH</span><br><span class="readout" id="caPv"></span></span><span><span class="note">[H₃O⁺]</span><br><span class="readout" id="caHv"></span></span></div>
+<p class="note" style="margin-top:8px" id="caN"></p>
+<p class="note" style="margin-top:10px">20 mL d'acide à 0,1 mol/L, dosés par de la soude (NaOH) à 0,1 mol/L, à 25 °C. Le pH est calculé exactement à partir de l'électroneutralité de la solution, sans approximation. Le bon indicateur est celui qui change de couleur dans le saut de pH.</p>`),init:()=>{CA.acid='hcl';CA.v=0;caDraw();}};
+document.addEventListener('input',e=>{if(e.target.id==='caV'){CA.v=+e.target.value;caDraw();}});
+document.addEventListener('change',e=>{if(e.target.id==='caA'){CA.acid=e.target.value;caDraw();}if(e.target.id==='caI')caDraw();});
+window.addEventListener('resize',()=>{if(document.getElementById('caCv'))caDraw();});
 
 })();
