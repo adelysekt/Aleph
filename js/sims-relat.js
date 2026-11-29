@@ -165,4 +165,51 @@ window.SIMS.energie={html:()=>box('simEN','Simulation','Accélère une particule
 document.addEventListener('input',e=>{if(e.target.id==='enR'){EN.lk=+e.target.value;enUpd();}});
 document.addEventListener('change',e=>{if(e.target.id==='enP'){EN.p=e.target.value;enUpd();}});
 window.addEventListener('resize',()=>{if(document.getElementById('enCv'))enDraw();});
+
+/* ---------- 3.1 : la cabine d'Einstein ---------- */
+const AS={k:'terre',t0:0,raf:0,mys:null};
+const ASS={terre:['Posée sur la Terre',1],fusee:['Fusée qui accélère dans l\'espace',1],chute:['En chute libre près de la Terre',0],espace:['Immobile loin de toute masse',0]};
+function asDraw(ts){const cv=document.getElementById('asCv');if(!cv){cancelAnimationFrame(AS.raf);return;}const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.4);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const k=AS.k==='mystere'?AS.mys:AS.k,heavy=ASS[k][1];
+  if(!AS.t0)AS.t0=ts||0;const t=((((ts||0)-AS.t0)/1000)%3.2)/1.6;const tt=Math.min(t,1);
+  const bx=w*.15,by=h*.1,bw=w*.7,bh=h*.78;c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(bx,by,bw,bh);c.lineWidth=1;
+  /* bille lâchée au milieu */
+  const yb=heavy?by+bh*.25+(bh*.7-12)*Math.min(1,tt*tt):by+bh*.25;c.fillStyle=css('--acc2');c.beginPath();c.arc(bx+bw*.5,yb,10,0,7);c.fill();
+  /* rayon lumineux horizontal, courbure exagérée */
+  c.strokeStyle='#FFE08A';c.lineWidth=2.4;c.beginPath();for(let i=0;i<=40;i++){const f=i/40*tt;const x=bx+bw*f,y=by+bh*.12+(heavy?bh*.35*f*f:0);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.lineWidth=1;
+  c.fillStyle='rgba(255,255,255,.8)';c.font='12px Inter, sans-serif';c.textAlign='left';c.fillText('vue de l\'intérieur de la cabine (courbure de la lumière très exagérée)',12,h-10);
+  AS.raf=requestAnimationFrame(asDraw);}
+function asUpd(){const myst=AS.k==='mystere';if(myst&&!AS.mys){const ks=Object.keys(ASS);AS.mys=ks[Math.floor(Math.random()*4)];}const k=myst?AS.mys:AS.k,heavy=ASS[k][1];
+  document.getElementById('asSv').textContent=myst?'?':ASS[k][0];document.getElementById('asBv').textContent=heavy?'tombe vers le plancher':'flotte';document.getElementById('asLv').textContent=heavy?'s\'incurve vers le bas':'va en ligne droite';
+  document.getElementById('asN').textContent=myst?(heavy?"La bille tombe et la lumière s'incurve. Êtes-vous posé sur la Terre ou dans une fusée qui accélère ? Aucune expérience faite dans la cabine ne permet de le savoir : c'est le principe d'équivalence.":"Tout flotte et la lumière va droit. Êtes-vous en chute libre près de la Terre ou loin de toute masse ? Impossible de le savoir de l'intérieur."):heavy?"Comparez avec l'autre situation où l'on sent son poids : la cabine se comporte exactement de la même façon.":"Comparez avec l'autre situation où l'on flotte : rien ne permet de les distinguer, tant que la cabine est petite.";}
+window.SIMS.ascenseur={html:()=>box('simAS','Simulation','La cabine d’Einstein',`<canvas id="asCv" aria-label="Bille et rayon lumineux dans une cabine fermée"></canvas>
+<div class="ctrls"><label>Situation ${sel('asK',[...Object.keys(ASS).map(k=>[k,ASS[k][0]]),['mystere','Situation mystère']])}</label><button type="button" class="btn" id="asM" style="min-height:40px">Nouvelle situation mystère</button></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">situation</span><br><span class="readout" id="asSv" style="font-size:20px"></span></span><span><span class="note">la bille lâchée</span><br><span class="readout" id="asBv" style="font-size:20px"></span></span><span><span class="note">le rayon lumineux</span><br><span class="readout" id="asLv" style="font-size:20px"></span></span></div>
+<p class="note" style="margin-top:8px" id="asN"></p>
+<p class="note" style="margin-top:10px">Cabine petite et fermée, sans fenêtre. Dans une grande cabine, les effets de marée finiraient par trahir la présence de la Terre (chapitre 3.2). La déviation réelle de la lumière sur quelques mètres est de l'ordre d'un millionième de milliardième de mètre.</p>`),init:()=>{AS.k='terre';AS.mys=null;AS.t0=0;cancelAnimationFrame(AS.raf);asUpd();AS.raf=requestAnimationFrame(asDraw);}};
+document.addEventListener('change',e=>{if(e.target.id==='asK'){AS.k=e.target.value;AS.mys=null;AS.t0=0;asUpd();}});
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='asM'){AS.k='mystere';AS.mys=null;AS.t0=0;const s=document.getElementById('asK');if(s)s.value='mystere';asUpd();}});
+
+/* ---------- 3.2 : deux voyageurs vers le nord ---------- */
+/* Sphère de rayon 6 371 km. Écart entre deux méridiens : d₀ cos(latitude). */
+const GL={d0:100,lat:0};
+function glDraw(){const cv=document.getElementById('glCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.42);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const cx=narrow?w*.5:w*.3,cy=h*.55,R=Math.min(w*(narrow?.4:.25),h*.42),tilt=.35;
+  c.fillStyle='rgba(79,134,198,.35)';c.beginPath();c.arc(cx,cy,R,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.3)';c.stroke();
+  const P=(lat,lon)=>{const x=Math.cos(lat)*Math.sin(lon),y=Math.sin(lat),z=Math.cos(lat)*Math.cos(lon);const y2=y*Math.cos(tilt)-z*Math.sin(tilt),z2=y*Math.sin(tilt)+z*Math.cos(tilt);return [cx+R*x,cy-R*y2,z2];};
+  c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([3,4]);c.beginPath();for(let i=0;i<=60;i++){const [x,y,z]=P(0,-Math.PI/2+i/60*Math.PI);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.setLineDash([]);
+  const dl=Math.max(GL.d0/6371,.02)*(GL.d0<300?6:1);const L=GL.lat*Math.PI/180;
+  [[-dl/2,css('--acc')],[dl/2,css('--acc2')]].forEach(([lon,col])=>{c.strokeStyle=col;c.lineWidth=2.6;c.beginPath();for(let i=0;i<=40;i++){const la=L*i/40,[x,y]=P(la,lon);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.lineWidth=1;const [x,y]=P(L,lon);c.fillStyle=col;c.beginPath();c.arc(x,y,6,0,7);c.fill();});
+  const [px,py]=P(Math.PI/2,0);c.fillStyle='#fff';c.beginPath();c.arc(px,py,3,0,7);c.fill();c.font='12px Inter, sans-serif';c.textAlign='left';c.fillText('pôle Nord',px+6,py-4);
+  c.fillStyle='rgba(255,255,255,.7)';c.fillText(GL.d0<300?'écart de départ agrandi pour être visible':'',12,h-10);}
+function glUpd(){const d=GL.d0*Math.cos(GL.lat*Math.PI/180),km=6371*GL.lat*Math.PI/180;document.getElementById('glDv').textContent=nf(km,0)+' km';document.getElementById('glLv').textContent=nf(GL.lat,0)+'° N';
+  document.getElementById('glSv').textContent=(d<1?nf(d*1000,0)+' m':nf(d,d<10?1:0)+' km');document.getElementById('glN').textContent=GL.lat>=89.9?"Les deux voyageurs se retrouvent au pôle, sans avoir jamais tourné ni subi la moindre force.":"Chacun avance tout droit, sans jamais tourner. Pourtant leur écart a diminué de "+nf(100*(1-Math.cos(GL.lat*Math.PI/180)),0)+" % : c'est l'effet de la courbure de la Terre, comme les effets de marée sont celui de la courbure de l'espace-temps.";glDraw();}
+window.SIMS.globe={html:()=>box('simGL','Simulation','Deux voyageurs vers le nord',`<canvas id="glCv" aria-label="Deux voyageurs partis de l'équateur vers le nord sur un globe"></canvas>
+<div class="ctrls"><label>Écart au départ ${sel('glS',[['100','100 km'],['1000','1 000 km'],['10','10 km']])}</label><label>Distance parcourue vers le nord <input type="range" id="glR" min="0" max="90" step="0.5" value="0"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">distance parcourue</span><br><span class="readout" id="glDv"></span></span><span><span class="note">latitude atteinte</span><br><span class="readout" id="glLv"></span></span><span><span class="note">écart entre les deux</span><br><span class="readout" id="glSv"></span></span></div>
+<p class="note" style="margin-top:8px" id="glN"></p>
+<p class="note" style="margin-top:10px">Terre sphérique de 6 371 km de rayon ; l'écart entre deux méridiens vaut l'écart à l'équateur multiplié par le cosinus de la latitude. Analogie : en relativité générale, ce sont des trajectoires dans l'espace-temps, et non à la surface d'une sphère, qui convergent.</p>`),init:()=>{GL.d0=100;GL.lat=0;glUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='glR'){GL.lat=+e.target.value;glUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='glS'){GL.d0=+e.target.value;glUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('glCv'))glDraw();});
 })();

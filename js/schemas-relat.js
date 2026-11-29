@@ -396,4 +396,115 @@ Object.assign(META,{
  'rg6-cone':{k:'Géométrie',t:'Le cône de lumière',c:"Le cône de lumière découpe l'espace-temps autour de chaque événement en passé, futur et « ailleurs ». C'est la structure causale de la relativité.",s:"Minkowski (1908) ; schéma"},
  'rg6-worldlines':{k:'Géométrie',t:'Le chemin le plus long',c:"Dans l'espace-temps, le jumeau qui ne bouge pas suit la ligne droite et vieillit le plus. Le paradoxe devient une question de géométrie.",s:"Schéma de la plateforme ; γ = 5/3 à 0,8 c"}
 });
+
+/* ---------- 3.1 Le principe d'équivalence ---------- */
+SC.scenes.rg7=(r,W,Hh)=>{let g='';const x=860;
+  g+=`<rect x="${x-90}" y="40" width="180" height="230" rx="10" fill="none" stroke="var(--acc)" stroke-width="2.4"/><line x1="${x}" y1="0" x2="${x}" y2="40" stroke="#fff" stroke-dasharray="4 5" opacity=".6"/>`;
+  [[x-40,120],[x+30,170],[x-10,210]].forEach(([a,b],i)=>{g+=`<circle class="pop" style="animation-delay:${(.3+i*.15).toFixed(2)}s" cx="${a}" cy="${b}" r="${8+i*3}" fill="${i===1?'var(--acc2)':'#fff'}" opacity=".9"/>`;});
+  for(let k=0;k<4;k++)g+=`<line class="dr" style="animation-delay:${(.2+k*.1).toFixed(1)}s" x1="${x-70+k*45}" y1="290" x2="${x-70+k*45}" y2="350" stroke="#fff" opacity=".35"/>`;return g;};
+
+FIG['rg7-fall']=n=>{
+  const W=n?360:900,Hh=n?420:300;let g='';const y0=40,y1=n?240:250;
+  const col=(x,t,objs)=>{let s=T(x,y0-14,t,'font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"');for(let k=0;k<5;k++){const y=y0+(y1-y0)*(k/4)**2;objs.forEach(([dx,dr,c])=>{s+=`<circle cx="${x+dx}" cy="${f1(y)}" r="${dr}" fill="${c}" opacity="${f1(.3+k*.17)}"/>`;});}return s;};
+  g+=col(n?90:120,'plume et marteau',[[-22,5,'#C8C8C8'],[22,9,'#7A6A55']])+col(n?260:330,'bois et plomb',[[-22,10,'#C89B5A'],[22,10,'#6B7280']]);
+  g+=`<line x1="${n?20:40}" y1="${y1+14}" x2="${n?W-10:420}" y2="${y1+14}" stroke="var(--ink)" stroke-width="2"/>`;
+  if(!n)g+=lab(480,60,'Tous les corps tombent pareil')+small(480,84,'Sans air, une plume et un marteau, du bois et')+small(480,102,'du plomb parcourent les mêmes distances dans')+small(480,120,'les mêmes temps. Apollo 15 l\'a montré sur')+small(480,138,'la Lune le 2 août 1971.')+T(480,176,'m_inertielle × a = m_grave × g','font-size="13.5" font-weight="700" fill="var(--acc-ink)"')+small(480,202,'Les deux masses étant égales, a = g pour tous.')+small(480,238,'Chez Newton : une coïncidence.')+small(480,256,'Chez Einstein : un principe.')+small(20,Hh-8,'Positions à intervalles de temps égaux ; distances croissantes comme le carré du temps.');
+  else g+=small(0,Hh-82,'Sans air, tous les corps tombent avec')+small(0,Hh-64,'la même accélération : masse inertielle')+small(0,Hh-46,'et masse gravitationnelle sont égales.')+small(0,Hh-20,'Apollo 15, 1971.');
+  return svg(W,Hh,"Chute libre de corps de masses et de matières différentes",g);};
+
+FIG['rg7-elevator']=n=>{
+  const W=n?360:900,Hh=n?600:330;let g='';
+  const cab=(x,y,t,sub,ball,arrowUp,earth,stars)=>{const w=n?150:180,h=n?150:170;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+    s+=`<circle cx="${x+w/2-20}" cy="${y+h-14}" r="9" fill="var(--acc2)" opacity="${ball==='floor'?1:0}"/><circle cx="${x+w/2+10}" cy="${y+h/2}" r="9" fill="var(--acc2)" opacity="${ball==='float'?1:0}"/>`;
+    s+=`<rect x="${x+w/2-6}" y="${y+h-58}" width="12" height="44" rx="5" fill="var(--ink)" opacity="${ball==='floor'?.8:0}"/><rect x="${x+w/2-30}" y="${y+h/2-40}" width="12" height="44" rx="5" fill="var(--ink)" opacity="${ball==='float'?.8:0}" transform="rotate(30 ${x+w/2-24} ${y+h/2-18})"/>`;
+    if(arrowUp)s+=arrow(x+w+14,y+h,x+w+14,y+h-50,'var(--acc-ink)',2)+T(x+w+20,y+h-22,'a','font-size="12" fill="var(--acc-ink)"');
+    if(earth)s+=`<path d="M${x-10} ${y+h+30} Q ${x+w/2} ${y+h+10} ${x+w+10} ${y+h+30}" fill="none" stroke="#4F86C6" stroke-width="5"/>`;
+    if(earth==='fall')s+=arrow(x-14,y+20,x-14,y+70,'var(--acc2-ink)',2);
+    if(stars)for(let k=0;k<4;k++)s+=`<circle cx="${x+15+k*45}" cy="${y-12-(k%2)*6}" r="1.6" fill="var(--ink3)"/>`;
+    s+=T(x,y+h+(earth?52:26),t,'font-size="12.5" font-weight="700" fill="var(--ink)"')+T(x,y+h+(earth?68:42),sub,'font-size="11.5" fill="var(--ink2)"');return s;};
+  if(!n){g+=cab(20,30,'Posée sur Terre','pesanteur g','floor',false,'rest',false)+cab(240,30,'Fusée dans l\'espace','accélération a = g','floor',true,false,true);
+    g+=cab(480,30,'En chute libre sur Terre','on flotte','float',false,'fall',false)+cab(700,30,'Dans l\'espace','loin de toute masse','float',false,false,true);
+    g+=`<rect x="10" y="20" width="450" height="${Hh-30}" rx="10" fill="none" stroke="var(--acc-ink)" stroke-dasharray="5 5"/><rect x="470" y="20" width="420" height="${Hh-30}" rx="10" fill="none" stroke="var(--acc2-ink)" stroke-dasharray="5 5"/>`;}
+  else{g+=cab(10,20,'Sur Terre','pesanteur g','floor',false,'rest',false)+cab(190,20,'Fusée','a = g','floor',true,false,true);g+=cab(10,320,'Chute libre','on flotte','float',false,'fall',false)+cab(190,320,'Espace vide','loin de tout','float',false,false,true);}
+  return svg(W,Hh,"Quatre cabines : la gravité et l'accélération sont indiscernables de l'intérieur",g);};
+
+FIG['rg7-light']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';
+  const x0=n?20:40,dx=n?110:130,y=40,h=n?180:190;
+  [0,1,2].forEach(k=>{const yy=y-k*20;g+=`<rect x="${x0+k*dx}" y="${yy+k*k*8}" width="${n?100:120}" height="${h}" fill="none" stroke="var(--ink3)" opacity="${f1(.35+k*.3)}" stroke-width="${k===2?2:1}"/>`;});
+  let d='';for(let i=0;i<=20;i++){const t=i/20,x=x0+t*2*dx+t*(n?100:120),yy=y+60+t*t*50;d+=(i?' L':'M')+f1(x)+' '+f1(yy);}g+=`<path class="dr" d="${d}" fill="none" stroke="#E0A800" stroke-width="2.6"/>`;
+  g+=arrow(x0+2*dx+(n?110:130),y+h-20,x0+2*dx+(n?110:130),y+h-80,'var(--acc-ink)',2)+T(x0,y+h+30,'La fusée accélère vers le haut pendant que la lumière la traverse.','font-size="11.5" fill="var(--ink2)"'.replace('',''));
+  if(!n)g+=lab(520,60,'La gravité courbe la lumière')+small(520,84,'Dans une fusée qui accélère, un rayon envoyé')+small(520,102,'horizontalement arrive plus bas sur la paroi')+small(520,120,'opposée : vu de l\'intérieur, sa trajectoire')+small(520,138,'est courbée.')+small(520,174,'Par le principe d\'équivalence, il doit en')+small(520,192,'être de même dans un champ de gravité.')+small(520,228,'Einstein, 1911 : 0,87″ au bord du Soleil.')+small(520,246,'Relativité générale, 1915 : 1,75″.')+small(20,Hh-8,'Courbure fortement exagérée.');
+  else g+=small(0,Hh-82,'Dans une fusée qui accélère, la lumière')+small(0,Hh-64,'semble courbée. Par équivalence, la')+small(0,Hh-46,'gravité doit courber la lumière.')+small(0,Hh-20,'Courbure exagérée.');
+  return svg(W,Hh,"Un rayon de lumière traversant une fusée qui accélère",g).replace('La fusée accélère vers le haut pendant que la lumière la traverse.',n?'La fusée accélère vers le haut.':'La fusée accélère vers le haut pendant que la lumière la traverse.');};
+
+FIG['rg7-tests']=n=>{
+  const W=n?360:900,Hh=n?460:320;let g='';
+  const D=[[1687,-3,'Newton'],[1832,-4.7,'Bessel'],[1890,-7.3,'Eötvös'],[1922,-8.3,'Eötvös et al.'],[1964,-10.5,'Dicke'],[1972,-11.9,'Braginsky'],[2008,-12.7,'Eöt-Wash'],[2022,-14.6,'MICROSCOPE']];
+  const x0=n?44:80,x1=n?W-14:600,yt=30,yb=n?300:260,X=y=>x0+(x1-x0)*(y-1680)/350,Y=e=>yt+(yb-yt)*(-e-2)/14;
+  g+=`<line x1="${x0}" y1="${yt}" x2="${x0}" y2="${yb}" stroke="var(--ink)"/><line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="var(--ink)"/>`;
+  [-3,-6,-9,-12,-15].forEach(e=>{g+=T(x0-6,f1(Y(e)+4),'10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]),'font-size="11.5" text-anchor="end" fill="var(--ink3)"');});
+  [1700,1800,1900,2000].forEach(y=>{g+=T(f1(X(y)),yb+16,String(y),'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  let d='';D.forEach(([y,e],i)=>{d+=(i?' L':'M')+f1(X(y))+' '+f1(Y(e));});g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="1.8"/>`;
+  D.forEach(([y,e,t],i)=>{g+=`<circle cx="${f1(X(y))}" cy="${f1(Y(e))}" r="5" fill="var(--acc2)" stroke="var(--ink)"/>`;if(!n||[0,2,4,7].includes(i))g+=T(f1(X(y)+(i>=5?-8:8)),f1(Y(e)+(i===5?16:-8)),t,`font-size="11.5" ${i>=5?'text-anchor="end"':''} fill="var(--ink)"`);});
+  g+=T(x0,yt-12,'écart relatif maximal entre deux matières','font-size="11.5" fill="var(--ink2)"');
+  if(!n)g+=lab(640,60,'Trois siècles de chute')+small(640,84,'Chaque point : la plus petite différence')+small(640,102,'de chute qu\'une expérience aurait pu')+small(640,120,'voir. Aucune n\'a jamais été détectée.')+small(640,156,'De Newton à MICROSCOPE, la précision')+small(640,174,'gagne douze ordres de grandeur.')+small(20,Hh-8,'Valeurs arrondies, d\'après les synthèses de Nobili et al. (arXiv 1709.02768) et Touboul et al. (2022).');
+  else g+=small(0,Hh-46,'Plus petite différence détectable : aucune')+small(0,Hh-28,'n\'a été vue en trois siècles.')+small(0,Hh-8,'Valeurs arrondies.');
+  return svg(W,Hh,"Précision des tests de l'universalité de la chute libre au cours du temps",g);};
+
+/* ---------- 3.2 La gravitation comme courbure ---------- */
+SC.scenes.rg8=(r,W,Hh)=>{let g='';const cx=880,cy=180;
+  for(let k=0;k<10;k++){let d='';const z=cy-120+k*26;for(let x=cx-260;x<=cx+260;x+=10){const dd=Math.hypot(x-cx,(z-cy)*2);d+=(x===cx-260?'M':' L')+x+' '+f1(z+90*Math.exp(-dd*dd/22000));}g+=`<path class="dr" style="animation-delay:${(k*.05).toFixed(2)}s" d="${d}" fill="none" stroke="var(--acc)" opacity="${f1(.3+.05*k)}"/>`;}
+  g+=`<circle class="pop" cx="${cx}" cy="${cy+80}" r="26" fill="#FFE08A"/>`;return g;};
+
+FIG['rg8-sphere']=n=>{
+  const W=n?360:900,Hh=n?440:330;let g='';const cx=n?180:200,cy=n?190:170,R=n?140:140;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#4F86C6" opacity=".15" stroke="var(--ink)"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy+R*.2}" rx="${R}" ry="${f1(R*.25)}" fill="none" stroke="var(--ink3)" stroke-dasharray="4 4"/>`+(n?T(cx+R-6,cy+R*.2+22,'équateur','font-size="11.5" text-anchor="end" fill="var(--ink3)"'):T(cx+R+6,cy+R*.2+4,'équateur','font-size="11.5" fill="var(--ink3)"'));
+  const py=cy+R*.2-R*.98;[-.22,.22].forEach((a,i)=>{const sx=cx+R*Math.sin(a),sy=cy+R*.2+R*.06,col=i?'var(--acc2-ink)':'var(--acc-ink)';
+    g+=`<path class="dr" d="M${f1(sx)} ${f1(sy)} Q ${f1(sx+(cx-sx)*.15)} ${f1(py+R*.15)} ${cx} ${f1(py)}" fill="none" stroke="${col}" stroke-width="2.6"/><circle cx="${f1(sx)}" cy="${f1(sy)}" r="5" fill="${col}"/>`;});
+  g+=`<circle cx="${cx}" cy="${f1(py)}" r="5" fill="var(--ink)"/>`+T(cx+10,f1(py-4),'pôle','font-size="11.5" fill="var(--ink)"');
+  if(!n)g+=lab(440,60,'Deux lignes droites qui se rejoignent')+small(440,84,'Deux voyageurs partent de l\'équateur et vont')+small(440,102,'plein nord, chacun en ligne droite.')+small(440,138,'Ils se rapprochent pourtant, et se rejoignent')+small(440,156,'au pôle. Aucune force ne les attire : c\'est la')+small(440,174,'courbure de la surface.')+small(440,210,'Dans la relativité générale, les corps en chute')+small(440,228,'libre suivent ainsi les lignes les plus droites')+small(440,246,'d\'un espace-temps courbe.');
+  else g+=small(0,Hh-64,'Deux lignes droites vers le nord se')+small(0,Hh-46,'rejoignent au pôle, sans force :')+small(0,Hh-28,'c\'est la courbure.');
+  return svg(W,Hh,"Deux méridiens qui partent parallèles de l'équateur et se rejoignent au pôle",g);};
+
+FIG['rg8-tides']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';const cx=n?180:200,ER=n?150:170,ecy=Hh-60+ER;
+  g+=`<path d="M${cx-ER} ${Hh} A ${ER} ${ER} 0 0 1 ${cx+ER} ${Hh}" fill="#4F86C6" opacity=".3" stroke="var(--ink)"/>`+T(cx,Hh-30,'Terre','font-size="12" text-anchor="middle" fill="var(--ink)"');
+  for(let k=0;k<4;k++){const y=(n?80:50)+k*45,sep=60*(1-k*.18);[-1,1].forEach(s2=>{g+=`<circle cx="${f1(cx+s2*sep/2)}" cy="${y}" r="7" fill="var(--acc2)" opacity="${f1(.35+k*.2)}"/>`;});if(k<3)[-1,1].forEach(s2=>{g+=arrow(cx+s2*60*(1-k*.18)/2,y+9,cx+s2*60*(1-(k+1)*.18)/2,y+36,'var(--ink3)',1);});}
+  [-1,1].forEach(s2=>{const x0=cx+s2*30,y0=n?80:50,t=(Hh-62-y0)/(ecy-y0);g+=`<line x1="${x0}" y1="${y0}" x2="${f1(x0+(cx-x0)*t)}" y2="${Hh-62}" stroke="var(--ink3)" stroke-dasharray="3 5" opacity=".6"/>`;});
+  if(!n)g+=lab(440,60,'Ce que la chute libre ne cache pas')+small(440,84,'Deux billes lâchées côte à côte tombent chacune')+small(440,102,'vers le centre de la Terre : elles se rapprochent.')+small(440,138,'Dans une cabine en chute libre, on ne sent pas')+small(440,156,'son poids, mais ce rapprochement trahit la gravité.')+small(440,192,'C\'est l\'effet de marée. Pour Einstein, c\'est la')+small(440,210,'manifestation directe de la courbure de')+small(440,228,'l\'espace-temps : des géodésiques qui convergent.')+small(20,Hh-8,'Rapprochement fortement exagéré.');
+  else g+=small(0,24,'Deux billes qui tombent se rapprochent :')+small(0,42,'la courbure se voit même en chute libre.');
+  return svg(W,Hh,"Effet de marée : deux billes en chute libre se rapprochent",g);};
+
+FIG['rg8-sheet']=n=>{
+  const W=n?360:900,Hh=n?420:320;let g='';const cx=n?180:230,cy=n?140:150;
+  const well=(x,z)=>{const d=Math.hypot(x-cx,(z-cy)*2.2);return (n?60:75)*Math.exp(-(d*d)/(n?7000:12000));};
+  const sp=n?150:200;for(let k=0;k<9;k++){let d='';const z=cy-(n?80:95)+k*(n?20:24);for(let x=cx-sp;x<=cx+sp;x+=8)d+=(x===cx-sp?'M':' L')+f1(x)+' '+f1(z+well(x,z));g+=`<path d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="1" opacity=".55"/>`;}
+  for(let k=0;k<11;k++){let d='';const x=cx-sp+k*sp/5;for(let z=cy-(n?80:95);z<=cy+(n?80:97);z+=6)d+=(z===cy-(n?80:95)?'M':' L')+f1(x)+' '+f1(z+well(x,z));g+=`<path d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="1" opacity=".55"/>`;}
+  g+=`<circle cx="${cx}" cy="${cy+(n?62:76)}" r="${n?16:20}" fill="#FFC94A" stroke="var(--ink)"/>`;
+  let o='';for(let t=0;t<=6.3;t+=.05)o+=(t?' L':'M')+f1(cx+Math.cos(t)*(n?95:130))+' '+f1(cy+40+Math.sin(t)*(n?26:34));g+=`<path class="dr" d="${o}" fill="none" stroke="var(--acc2-ink)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  if(!n)g+=lab(480,60,'L\'image du drap tendu')+small(480,84,'Une masse creuse l\'espace-temps, et les corps')+small(480,102,'voisins suivent cette courbure : c\'est l\'image')+small(480,120,'la plus répandue de la relativité générale.')+T(480,160,'Ses limites','font-size="13.5" font-weight="700" fill="var(--acc2-ink)"')+small(480,184,'Elle utilise la pesanteur pour expliquer')+small(480,202,'la pesanteur, et ne montre que l\'espace.')+small(480,238,'Près de la Terre, c\'est surtout la courbure')+small(480,256,'du temps qui fait tomber les objets.')+small(20,Hh-8,'Image à prendre comme une métaphore, pas comme une représentation fidèle.');
+  else g+=small(0,Hh-64,'Image répandue, mais limitée : elle ne')+small(0,Hh-46,'montre que l\'espace, alors que la chute')+small(0,Hh-28,'vient surtout de la courbure du temps.');
+  return svg(W,Hh,"La métaphore du drap tendu et ses limites",g);};
+
+FIG['rg8-nov1915']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';
+  const E=[['4 nov.','Einstein','équations encore incomplètes','e'],['11 nov.','Einstein','nouvelle version des équations','e'],['18 nov.','Einstein','les 43″ de Mercure ; déviation de la lumière 1,75″','e'],['20 nov.','Hilbert','«\u00a0Les fondements de la physique\u00a0», à Göttingen','h'],['25 nov.','Einstein','les équations de champ définitives','e']];
+  if(!n){const y=140,X=d=>60+(W-120)*(d-3)/23;g+=`<line x1="40" y1="${y}" x2="${W-40}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`+T(40,y+30,'Novembre 1915','font-size="12" fill="var(--ink3)"');
+    E.forEach(([d,w,t,k],i)=>{const day=parseInt(d),x=X(day),up=k==='e',yy=up?y-40-(i%2)*36:y+50;const col=k==='e'?'var(--acc-ink)':'var(--acc2-ink)';g+=`<circle cx="${f1(x)}" cy="${y}" r="7" fill="${col}"/><line x1="${f1(x)}" y1="${y}" x2="${f1(x)}" y2="${up?yy+6:yy-14}" stroke="var(--ink3)"/>`+T(f1(x),yy-(up?16:0),d+' · '+w,`font-size="12.5" font-weight="700" text-anchor="middle" fill="${col}"`);const words=t.length>32?[t.slice(0,t.lastIndexOf(' ',32)),t.slice(t.lastIndexOf(' ',32)+1)]:[t];words.forEach((l,j)=>{g+=T(f1(x),yy+(up?0:16)+j*15,esc(l),'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');});});
+    g+=small(40,Hh-10,'Communications à l\'Académie de Prusse (Einstein, Berlin) et à la Société royale des sciences de Göttingen (Hilbert).');}
+  else{g+=`<line x1="20" y1="20" x2="20" y2="${Hh-40}" stroke="var(--ink)" stroke-width="2"/>`;E.forEach(([d,w,t,k],i)=>{const y=34+i*92,col=k==='e'?'var(--acc-ink)':'var(--acc2-ink)';g+=`<circle cx="20" cy="${y}" r="6" fill="${col}"/>`+T(34,y+4,d+' 1915 · '+w,`font-size="12.5" font-weight="700" fill="${col}"`);const words=t.length>40?[t.slice(0,t.lastIndexOf(' ',40)),t.slice(t.lastIndexOf(' ',40)+1)]:[t];words.forEach((l,j)=>{g+=T(34,y+22+j*16,esc(l),'font-size="12" fill="var(--ink2)"');});});}
+  return svg(W,Hh,"Chronologie de novembre 1915 : Einstein et Hilbert",g);};
+
+Object.assign(META,{
+ 'rg7-fall':{k:'Fait',t:'La même chute pour tous',c:"Depuis Galilée, on sait que tous les corps tombent avec la même accélération dans le vide. Einstein y voit l'indice que la gravité n'est pas une force comme les autres.",s:"Galilée (1638) ; Apollo 15 (1971)"},
+ 'rg7-elevator':{k:'Expérience de pensée',t:'Quatre cabines, deux situations',c:"À gauche, deux cabines où l'on sent son poids ; à droite, deux cabines où l'on flotte. Dans chaque paire, aucune expérience locale ne permet de savoir dans laquelle on se trouve.",s:"Einstein (1907) ; schéma de la plateforme"},
+ 'rg7-light':{k:'Conséquence',t:'La lumière qui tombe',c:"Le principe d'équivalence suffit à prévoir que la lumière est déviée par la gravité. La valeur exacte demandera la théorie complète.",s:"Einstein (1911, 1915) ; schéma"},
+ 'rg7-tests':{k:'Mesures',t:'Trois siècles de précision',c:"L'égalité des masses inertielle et gravitationnelle a été vérifiée avec une précision multipliée par mille milliards en trois siècles.",s:"Nobili et al. (2017) ; Touboul et al. (2022)"},
+ 'rg8-sphere':{k:'Analogie',t:'Des droites qui convergent',c:"Sur une surface courbe, des lignes parfaitement droites peuvent se rapprocher. C'est ainsi que la relativité générale décrit l'attraction gravitationnelle.",s:"Schéma de la plateforme"},
+ 'rg8-tides':{k:'Effet',t:'Les marées trahissent la courbure',c:"La chute libre efface la gravité localement, mais pas les différences entre points voisins. Ces effets de marée mesurent la courbure de l'espace-temps.",s:"Schéma de la plateforme"},
+ 'rg8-sheet':{k:'Métaphore',t:'Le drap tendu',c:"La représentation la plus courante de la relativité générale aide à visualiser une orbite, mais elle déforme l'idée : elle oublie le temps.",s:"Schéma de la plateforme"},
+ 'rg8-nov1915':{k:'Chronologie',t:'Novembre 1915',c:"Quatre communications en quatre semaines, et un mathématicien qui arrive à des équations équivalentes au même moment : la naissance précipitée de la relativité générale.",s:"Janssen et Renn (2015) ; MacTutor"}
+});
 })();
