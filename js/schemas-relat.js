@@ -612,4 +612,116 @@ Object.assign(META,{
  'rg10-history':{k:'Chronologie',t:'Cent ans pour une onde',c:"De la prédiction d'Einstein aux catalogues de centaines de signaux, en passant par les doutes, les fausses détections et une preuve indirecte.",s:"Synthèse de la plateforme"},
  'rg10-gw170817':{k:'Événement',t:'Voir et entendre une fusion',c:"La fusion de deux étoiles à neutrons a été suivie en ondes gravitationnelles puis dans toute la gamme de la lumière : la naissance de l'astronomie multimessager.",s:"LIGO, Virgo, Fermi, INTEGRAL (2017)"}
 });
+
+/* ---------- 4.2 Les limites de la relativité générale ---------- */
+SC.scenes.rg11=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  for(let k=0;k<12;k++){const a=k/12*6.283;g+=`<path class="dr" style="animation-delay:${(k*.05).toFixed(2)}s" d="M${f1(cx+Math.cos(a)*40)} ${f1(cy+Math.sin(a)*40)} Q ${f1(cx+Math.cos(a+.4)*140)} ${f1(cy+Math.sin(a+.4)*140)} ${f1(cx+Math.cos(a+.9)*250)} ${f1(cy+Math.sin(a+.9)*170)}" fill="none" stroke="var(--acc)" opacity=".5"/>`;}
+  for(let i=0;i<40;i++){const x=cx-260+r()*520,y=cy-160+r()*320;g+=`<rect x="${f1(x)}" y="${f1(y)}" width="4" height="4" fill="#fff" opacity="${f1(.2+r()*.5)}"/>`;}
+  g+=`<circle class="pop" cx="${cx}" cy="${cy}" r="14" fill="#fff"/>`;return g;};
+
+FIG['rg11-domains']=n=>{
+  const W=n?360:900,Hh=n?440:330;let g='';const x0=n?40:70,x1=n?W-10:560,yt=20,yb=n?300:280;
+  g+=`<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="var(--ink)"/><line x1="${x0}" y1="${yt}" x2="${x0}" y2="${yb}" stroke="var(--ink)"/>`;
+  g+=T(f1((x0+x1)/2),yb+18,'taille →','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+`<text transform="translate(${x0-12} ${(yt+yb)/2}) rotate(-90)" font-size="11.5" text-anchor="middle" fill="var(--ink2)">gravité plus intense →</text>`;
+  const R=(x,y,w,h,c,t,s)=>`<rect class="pop" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10" fill="${c}" opacity=".28"/>`+T(f1(x+w/2),f1(y+h/2-2),t,'font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(f1(x+w/2),f1(y+h/2+14),s,'font-size="11" text-anchor="middle" fill="var(--ink2)"');
+  const w=x1-x0,h=yb-yt;
+  g+=R(x0+w*.02,yt+h*.55,w*.32,h*.42,'#7FB2FF','physique quantique','atomes, particules');
+  g+=R(x0+w*.38,yt+h*.6,w*.3,h*.37,'#9AA6B8','Newton','vie courante');
+  g+=R(x0+w*.4,yt+h*.08,w*.58,h*.48,'var(--acc-ink)','relativité générale','étoiles, trous noirs, univers');
+  g+=R(x0+w*.02,yt+h*.03,w*.34,h*.45,'var(--acc2)','gravité quantique ?',n?'Big Bang, trous noirs':'Big Bang, centre des trous noirs');
+  g+=R(x0+w*.72,yt+h*.6,w*.26,h*.37,'#6B7280','matière noire ?','galaxies, univers');
+  if(!n)g+=lab(600,60,'Les domaines des théories')+small(600,84,'Chaque théorie vaut dans un domaine.')+small(600,102,'Newton est le cas limite de la')+small(600,120,'relativité pour des vitesses faibles et')+small(600,138,'une gravité faible.')+small(600,174,'Là où gravité intense et petites')+small(600,192,'échelles se rencontrent, aucune théorie')+small(600,210,'établie ne s\'applique : c\'est le domaine')+small(600,228,'d\'une gravité quantique encore à trouver.')+small(20,Hh-8,'Carte qualitative : les frontières entre domaines ne sont pas tranchées.');
+  else g+=small(0,Hh-46,'Là où gravité intense et petites échelles')+small(0,Hh-28,'se rencontrent, aucune théorie établie.')+small(0,Hh-8,'Carte qualitative.');
+  return svg(W,Hh,"Carte qualitative des domaines de validité des théories physiques",g);};
+
+FIG['rg11-rotation']=n=>{
+  const W=n?360:900,Hh=n?420:300;let g='';const x0=n?40:70,x1=n?W-14:560,yb=n?280:250,yt=30,X=r=>x0+(x1-x0)*r/30,Y=v=>yb-(yb-yt)*v/280;
+  g+=`<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="var(--ink)"/><line x1="${x0}" y1="${yt}" x2="${x0}" y2="${yb}" stroke="var(--ink)"/>`;
+  [0,10,20,30].forEach(r=>{g+=T(f1(X(r)),yb+16,r+(r?' kpc':''),'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});[100,200].forEach(v=>{g+=T(x0-6,f1(Y(v)+4),String(v),'font-size="11.5" text-anchor="end" fill="var(--ink3)"');});
+  let d='',e='';for(let i=1;i<=120;i++){const r=i/4,vis=230*Math.sqrt((1-Math.exp(-r/3)*(1+r/3))/(r/3))*Math.min(1,1);const obs=225*(1-Math.exp(-r/2.2));d+=(i>1?' L':'M')+f1(X(r))+' '+f1(Y(vis*.95));e+=(i>1?' L':'M')+f1(X(r))+' '+f1(Y(obs));}
+  g+=`<path d="${d}" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-dasharray="6 4"/><path class="dr" d="${e}" fill="none" stroke="var(--acc-ink)" stroke-width="2.6"/>`;
+  const rnd=R(H('rubin'));for(let k=1;k<=14;k++){const r=k*2,v=225*(1-Math.exp(-r/2.2))+(rnd()-.5)*14;g+=`<circle cx="${f1(X(r))}" cy="${f1(Y(v))}" r="3.5" fill="var(--acc2)" stroke="var(--ink)" stroke-width=".6"/>`;}
+  g+=T(x0,yt-12,'vitesse de rotation (km/s)','font-size="11.5" fill="var(--ink2)"');
+  if(!n)g+=lab(600,60,'Des galaxies qui tournent trop vite')+T(600,86,'— — attendu avec la matière visible','font-size="13" fill="var(--ink3)"')+T(600,106,'— observé (points : mesures)','font-size="13" fill="var(--acc-ink)"')+small(600,142,'Loin du centre, les étoiles devraient')+small(600,160,'ralentir, comme les planètes loin du')+small(600,178,'Soleil. Elles gardent la même vitesse.')+small(600,214,'Interprétation la plus admise : un halo')+small(600,232,'de matière noire entoure chaque galaxie.')+small(20,Hh-8,'Courbes schématiques inspirées des mesures de Rubin et Ford ; 1 kpc ≈ 3 260 années-lumière.');
+  else g+=small(0,Hh-64,'Pointillés : attendu avec la matière visible.')+small(0,Hh-46,'Trait : observé. Les étoiles lointaines')+small(0,Hh-28,'tournent trop vite : matière noire ?');
+  return svg(W,Hh,"Courbe de rotation d'une galaxie spirale : attendue et observée",g);};
+
+FIG['rg11-bullet']=n=>{
+  const W=n?360:900,Hh=n?400:300;let g='';const cy=n?150:150,cx=n?180:250,dx=n?90:120;
+  [[-1,'#B794FF'],[1,'#B794FF']].forEach(([s,c])=>{g+=`<ellipse cx="${cx+s*dx}" cy="${cy}" rx="${n?55:70}" ry="${n?50:60}" fill="${c}" opacity=".28" stroke="var(--acc-ink)" stroke-dasharray="4 4"/>`;});
+  g+=`<ellipse cx="${cx-dx*.3}" cy="${cy}" rx="${n?38:48}" ry="${n?30:36}" fill="#FF6F5E" opacity=".55"/><path d="M${cx+dx*.15} ${cy-24} q 30 24 0 48 q 10 -24 0 -48z" fill="#FF6F5E" opacity=".7"/>`;
+  const rnd=R(H('bullet'));for(let k=0;k<26;k++){const s=k%2?1:-1,x=cx+s*dx+(rnd()-.5)*80,y=cy+(rnd()-.5)*70;g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" fill="var(--ink)" opacity=".7"/>`;}
+  g+=arrow(cx-dx-80,cy+90,cx-dx-30,cy+90,'var(--ink3)',1.4)+arrow(cx+dx+80,cy+90,cx+dx+30,cy+90,'var(--ink3)',1.4);
+  g+=T(cx,cy+(n?110:120),'deux amas qui se sont traversés','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  if(!n)g+=lab(560,60,'L\'amas de la Balle, 2006')+T(560,86,'rouge : gaz chaud (rayons X)','font-size="13" fill="#D0503F"')+T(560,106,'violet : masse (lentille gravitationnelle)','font-size="13" fill="var(--acc-ink)"')+T(560,126,'points : galaxies','font-size="13" fill="var(--ink)"')+small(560,162,'Le gaz, qui contient l\'essentiel de la')+small(560,180,'matière ordinaire, a été freiné au centre.')+small(560,198,'La masse, elle, a suivi les galaxies.')+small(560,234,'Argument fort pour une matière noire')+small(560,252,'qui interagit très peu.')+small(20,Hh-8,'Schéma d\'après Clowe et al., ApJ 648, L109 (2006).');
+  else g+=small(0,Hh-64,'Rouge : gaz ; violet : masse mesurée.')+small(0,Hh-46,'La masse ne suit pas le gaz : argument')+small(0,Hh-28,'fort pour la matière noire.')+small(0,Hh-8,'D\'après Clowe et al. (2006).');
+  return svg(W,Hh,"Schéma de l'amas de la Balle",g);};
+
+FIG['rg11-budget']=n=>{
+  const W=n?360:900,Hh=n?400:300;let g='';const cx=n?180:180,cy=n?150:150,R=n?110:120;
+  const P=[['énergie noire',68.3,'#6B7280'],['matière noire',26.8,'var(--acc-ink)'],['matière ordinaire',4.9,'#FFC94A']];let a0=-Math.PI/2;
+  P.forEach(([t,p,c])=>{const a1=a0+p/100*2*Math.PI,large=p>50?1:0;g+=`<path class="pop" d="M${cx} ${cy} L${f1(cx+R*Math.cos(a0))} ${f1(cy+R*Math.sin(a0))} A ${R} ${R} 0 ${large} 1 ${f1(cx+R*Math.cos(a1))} ${f1(cy+R*Math.sin(a1))}Z" fill="${c}" opacity=".85" stroke="var(--card)" stroke-width="2"/>`;a0=a1;});
+  if(!n){P.forEach(([t,p,c],i)=>{const y=80+i*50;g+=`<rect x="360" y="${y-14}" width="18" height="18" fill="${c}"/>`+T(388,y,String(p).replace('.',',')+' % · '+t,'font-size="14" font-weight="700" fill="var(--ink)"');});
+    g+=small(360,250,'Seuls 5 % du contenu de l\'univers sont faits de la matière')+small(360,268,'que nous connaissons. Le reste n\'est connu que par')+small(360,286,'ses effets gravitationnels.');}
+  else P.forEach(([t,p,c],i)=>{const y=Hh-84+i*24;g+=`<rect x="0" y="${y-12}" width="14" height="14" fill="${c}"/>`+T(22,y,String(p).replace('.',',')+' % · '+t,'font-size="12.5" fill="var(--ink)"');});
+  return svg(W,Hh,"Contenu de l'univers selon le modèle standard de la cosmologie",g);};
+
+/* ---------- 4.3 Synthèse ---------- */
+SC.scenes.rg12=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  for(let k=0;k<3;k++){const x=cx-220+k*220;g+=`<rect class="pop" style="animation-delay:${(k*.2).toFixed(1)}s" x="${x-70}" y="${cy-70}" width="140" height="140" fill="none" stroke="var(--acc)" stroke-width="2" opacity=".8"/>`;}
+  let d='';for(let x=cx-290;x<=cx+290;x+=8)d+=(x===cx-290?'M':' L')+x+' '+f1(cy+40*Math.exp(-((x-cx-220)**2)/2000));g+=`<path class="dr" d="${d}" fill="none" stroke="#fff" opacity=".7"/>`;
+  g+=`<line class="dr" x1="${cx-220-60}" y1="${cy}" x2="${cx-220+60}" y2="${cy}" stroke="#fff"/><line class="dr" x1="${cx-60}" y1="${cy+60}" x2="${cx+60}" y2="${cy-60}" stroke="#fff"/>`;return g;};
+
+FIG['rg12-three']=n=>{
+  const W=n?360:900,Hh=n?640:330;let g='';
+  const C=[['Newton','1687',['Espace et temps absolus','Temps commun à tous','Gravité : force à distance','Vitesses qui s\'additionnent']],['Relativité restreinte','1905',['Espace-temps plat','Durées et distances relatives','Vitesse de la lumière invariante','E = mc²']],['Relativité générale','1915',['Espace-temps courbe','Le temps ralentit près des masses','Gravité : courbure','Ondes gravitationnelles']]];
+  C.forEach(([t,y,L],i)=>{const x=n?0:20+i*290,yy=n?10+i*205:30,w=n?360:270,h=n?190:260;
+    g+=`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="12" fill="var(--card)" stroke="${i===2?'var(--acc-ink)':'var(--ink3)'}" stroke-width="${i===2?2.4:1.4}"/>`+T(x+18,yy+32,esc(t),'font-size="15" font-weight="700" fill="var(--ink)"')+T(x+w-18,yy+32,y,'font-size="13" font-weight="700" text-anchor="end" fill="var(--acc-ink)"');
+    const ix=x+w-56,iy=n?yy+96:yy+h-48;if(i===0){g+=`<rect x="${ix-34}" y="${iy-34}" width="68" height="68" fill="none" stroke="var(--ink3)"/>`;for(let k=1;k<4;k++)g+=`<line x1="${ix-34+k*17}" y1="${iy-34}" x2="${ix-34+k*17}" y2="${iy+34}" stroke="var(--ink3)" opacity=".5"/><line x1="${ix-34}" y1="${iy-34+k*17}" x2="${ix+34}" y2="${iy-34+k*17}" stroke="var(--ink3)" opacity=".5"/>`;}
+    else if(i===1){g+=`<path d="M${ix-34} ${iy+34} L${ix} ${iy} L${ix+34} ${iy+34}" fill="none" stroke="var(--acc-ink)"/><path d="M${ix-34} ${iy-34} L${ix} ${iy} L${ix+34} ${iy-34}" fill="none" stroke="var(--acc-ink)"/><circle cx="${ix}" cy="${iy}" r="3" fill="var(--ink)"/>`;}
+    else{for(let k=0;k<5;k++){let d='';const z=iy-30+k*15;for(let xx=ix-36;xx<=ix+36;xx+=4)d+=(xx===ix-36?'M':' L')+xx+' '+f1(z+14*Math.exp(-((xx-ix)**2+(z-iy)**2*2)/500));g+=`<path d="${d}" fill="none" stroke="var(--acc-ink)" opacity=".7"/>`;}g+=`<circle cx="${ix}" cy="${iy+12}" r="6" fill="#FFC94A"/>`;}
+    L.forEach((l,k)=>{g+=T(x+18,yy+(n?62:66)+k*(n?28:34),'· '+esc(l),'font-size="12.5" fill="var(--ink2)"');});});
+  return svg(W,Hh,"Trois conceptions de l'espace et du temps : Newton, relativité restreinte, relativité générale",g);};
+
+FIG['rg12-dates']=n=>{
+  const D=[['1632','Galilée : le navire','1.1'],['1687','Newton : les Principia','1.2'],['1846','Neptune trouvée par le calcul','1.2'],['1887','Michelson et Morley','1.3'],['1905','Relativité restreinte','2.1'],['1908','Minkowski : l\'espace-temps','2.3'],['1915','Relativité générale','3.2'],['1919','L\'éclipse','3.3'],['1971','Horloges en avion','2.2'],['2015','Ondes gravitationnelles','4.1']];
+  const W=n?360:900;let g='';
+  if(!n){const Hh=380,y=190,X=yr=>40+(W-80)*(yr-1620)/410;g+=`<line x1="30" y1="${y}" x2="${W-30}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`;
+    const LV=[[1,0],[0,0],[1,1],[0,0],[1,0],[0,1],[1,2],[0,2],[1,0],[0,0]];
+    D.forEach(([yr,t,ch],i)=>{const x=X(+yr),up=LV[i][0]===1,col=+yr>=1905?'var(--acc-ink)':'var(--acc2)';g+=`<circle cx="${f1(x)}" cy="${y}" r="5" fill="${col}" stroke="var(--ink)"/>`;
+      if(up){const yb=y-18-LV[i][1]*46;g+=`<line x1="${f1(x)}" y1="${y}" x2="${f1(x)}" y2="${yb+4}" stroke="var(--ink3)"/>`+T(f1(x),yb,esc(t),'font-size="11.5" text-anchor="middle" fill="var(--ink)"')+T(f1(x),yb-15,yr+' · '+ch,'font-size="12" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"');}
+      else{const yy=y+30+LV[i][1]*46;g+=`<line x1="${f1(x)}" y1="${y}" x2="${f1(x)}" y2="${yy-12}" stroke="var(--ink3)"/>`+T(f1(x),yy,yr+' · '+ch,'font-size="12" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"')+T(f1(x),yy+15,esc(t),'font-size="11.5" text-anchor="middle" fill="var(--ink)"');}});
+    return svg(W,Hh,"Frise des grandes dates du module",g);}
+  const Hh=30+D.length*44;g+=`<line x1="44" y1="16" x2="44" y2="${Hh-16}" stroke="var(--ink)" stroke-width="2"/>`;D.forEach(([yr,t,ch],i)=>{const y=30+i*44;g+=`<circle cx="44" cy="${y}" r="5" fill="${+yr>=1905?'var(--acc-ink)':'var(--acc2)'}" stroke="var(--ink)"/>`+T(0,y+4,yr,'font-size="11.5" font-weight="700" fill="var(--acc-ink)"')+T(58,y+4,esc(t)+' · '+ch,'font-size="12" fill="var(--ink)"');});
+  return svg(W,Hh,"Frise des grandes dates du module",g);};
+
+FIG['rg12-map']=n=>{
+  const C=[['1.1','Mouvement relatif',1],['1.2','Gravitation',1],['1.3','Lumière et éther',1],['2.1','1905',2],['2.2','Temps qui ralentit',2],['2.3','E = mc²',2],['3.1','Équivalence',3],['3.2','Courbure',3],['3.3','Épreuves',3],['4.1','Ondes',4],['4.2','Limites',4]];
+  const E=[['1.1','2.1'],['1.3','2.1'],['2.1','2.2'],['2.1','2.3'],['1.2','3.1'],['3.1','3.2'],['2.3','3.2'],['3.2','3.3'],['3.2','4.1'],['3.2','4.2'],['1.2','3.3'],['2.2','3.3'],['1.1','3.2']];
+  const W=n?360:900,Hh=n?560:340;let g='';const P={};const cols={1:[],2:[],3:[],4:[]};C.forEach(c=>cols[c[2]].push(c));
+  const PL={1:"L'espace et le temps de Newton",2:'La relativité restreinte',3:'La relativité générale',4:'Aux frontières'};
+  Object.keys(cols).forEach(p=>{cols[p].forEach((c,i)=>{const k=cols[p].length;let x,y;if(!n){x=110+(p-1)*226;y=80+(i+.5)*(220/k)+(k===2?20:0);}else{x=i%2?250:105;y=40+(p-1)*132+Math.floor(i/2)*52+20;}P[c[0]]=[x,y];});
+    if(!n)g+=T(110+(p-1)*226,40,PL[p],'font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"');else g+=T(0,30+(p-1)*132,PL[p],'font-size="12.5" font-weight="700" fill="var(--acc-ink)"');});
+  E.forEach(([a,b])=>{const [x1,y1]=P[a],[x2,y2]=P[b];g+=`<path class="dr" d="M${x1} ${y1} Q ${f1((x1+x2)/2)} ${f1((y1+y2)/2-20)} ${x2} ${y2}" fill="none" stroke="var(--ink3)" stroke-width="1.2" opacity=".6"/>`;});
+  C.forEach(([id,t])=>{const [x,y]=P[id],w=n?132:170;g+=`<g class="pop"><rect x="${f1(x-w/2)}" y="${y-15}" width="${w}" height="30" rx="15" fill="var(--card)" stroke="var(--ink)"/>`+T(x,y+5,id+' '+esc(t),`font-size="${n?11.5:12.5}" text-anchor="middle" fill="var(--ink)"`)+'</g>';});
+  if(!n)g+=small(20,Hh-10,'Les liens indiquent les chapitres qui s\'appuient l\'un sur l\'autre.');
+  return svg(W,Hh,"Carte des chapitres du module et de leurs liens",g);};
+
+FIG['rg12-questions']=n=>{
+  const W=n?360:900,Hh=n?560:300;let g='';
+  const Q=[["L'espace-temps est-il réel ?","Substance ou réseau de relations : Newton et Leibniz, revus par la relativité générale."],["Le temps passe-t-il ?","Univers bloc ou devenir réel : la relativité de la simultanéité ne tranche pas seule."],["Pourquoi une flèche du temps ?","Les lois sont presque symétriques ; l'entropie et l'état initial de l'univers fixent la direction."],["L'espace-temps est-il fondamental ?","Plusieurs pistes de gravité quantique le font émerger d'autre chose ; spéculatif."]];
+  Q.forEach(([t,d],i)=>{const x=n?0:20+(i%2)*440,y=n?10+i*134:20+Math.floor(i/2)*135,w=n?360:420,h=n?120:120;g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--card)" stroke="var(--acc-ink)" stroke-width="1.6"/>`+T(x+18,y+32,esc(t),'font-size="15" font-weight="700" fill="var(--ink)"');
+    const words=d.split(' ');let line='',k=0;const max=n?48:58;words.forEach(wd=>{if((line+' '+wd).trim().length>max){g+=T(x+18,y+60+k*18,esc(line.trim()),'font-size="12.5" fill="var(--ink2)"');k++;line=wd;}else line+=' '+wd;});g+=T(x+18,y+60+k*18,esc(line.trim()),'font-size="12.5" fill="var(--ink2)"');});
+  return svg(W,Hh,"Quatre questions ouvertes sur l'espace et le temps",g);};
+
+Object.assign(META,{
+ 'rg11-domains':{k:'Carte',t:'Où chaque théorie s\'applique',c:"La physique dispose de théories excellentes dans leurs domaines. Le coin où gravité intense et très petites échelles se croisent reste sans théorie établie.",s:"Carte qualitative de la plateforme"},
+ 'rg11-rotation':{k:'Observation',t:'Les galaxies trop rapides',c:"La vitesse des étoiles reste constante loin du centre des galaxies. Avec la seule matière visible, elle devrait diminuer.",s:"D'après Rubin et Ford (1970-1980) ; schéma"},
+ 'rg11-bullet':{k:'Observation',t:"L'amas de la Balle",c:"Après la collision de deux amas, la masse mesurée par effet de lentille ne coïncide pas avec le gaz chaud : un argument fort pour une matière noire.",s:"Clowe et al. (2006) ; schéma"},
+ 'rg11-budget':{k:'Bilan',t:"Le contenu de l'univers",c:"Dans le modèle standard de la cosmologie, la matière connue ne représente qu'environ 5 % du total. Le reste est déduit de ses effets gravitationnels.",s:"Collaboration Planck (2018) ; valeurs arrondies"},
+ 'rg12-three':{k:'Synthèse',t:"Trois idées de l'espace et du temps",c:"De Newton à Einstein, l'espace et le temps passent du décor fixe à l'acteur dynamique. Chaque théorie contient la précédente comme cas limite.",s:"Synthèse de la plateforme"},
+ 'rg12-dates':{k:'Repères',t:'Trois siècles et demi',c:"Du navire de Galilée aux ondes gravitationnelles, les étapes du module.",s:"Synthèse de la plateforme"},
+ 'rg12-map':{k:'Carte',t:'Le module en un coup d’œil',c:"Les chapitres forment un réseau : le principe de relativité traverse tout le module, et la courbure de l'espace-temps en est le cœur.",s:"Synthèse de la plateforme"},
+ 'rg12-questions':{k:'Questions ouvertes',t:'Ce que la physique laisse ouvert',c:"Quatre questions sur la nature de l'espace et du temps, à la frontière de la physique et de la philosophie.",s:"Stanford Encyclopedia of Philosophy ; synthèse"}
+});
 })();

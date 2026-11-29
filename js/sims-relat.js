@@ -256,4 +256,51 @@ window.SIMS.onde={html:()=>box('simGW','Simulation','Le passage d’une onde gra
 <p class="note" style="margin-top:10px">ΔL = h × L pour un bras de 4 km ; diamètre d'un proton : environ 1,7 × 10⁻¹⁵ m. L'onde se propage perpendiculairement à l'écran. Les deux polarisations diffèrent par une rotation de 45°.</p>`),init:()=>{GW.lh=-21;GW.pol='plus';cancelAnimationFrame(GW.raf);gwUpd();GW.raf=requestAnimationFrame(gwDraw);}};
 document.addEventListener('input',e=>{if(e.target.id==='gwR'){GW.lh=+e.target.value;gwUpd();}});
 document.addEventListener('change',e=>{if(e.target.id==='gwP'){GW.pol=e.target.value;}});
+
+/* ---------- 4.2 : la courbe de rotation d'une galaxie ---------- */
+/* Disque visible : v_d(r) ≈ v₀ √((1 − e^(−x)(1 + x)) / x), x = r/a (masse concentrée vers le centre) ;
+   halo de matière noire « isotherme » : v_h(r) = v_h∞ √(1 − (r_c/r) arctan(r/r_c)). Points : courbe plate schématique. */
+const RO={vh:0};
+const roVis=r=>{const x=r/3;return 260*Math.sqrt((1-Math.exp(-x)*(1+x))/x);};
+const roHal=(r,vh)=>vh*Math.sqrt(Math.max(0,1-(4/r)*Math.atan(r/4)));
+const roObs=[2,4,6,8,10,12,15,18,21,24,27,30].map(r=>[r,220*(1-Math.exp(-r/2.2))+((r*7)%5-2)*2]);
+function roDraw(){const cv=document.getElementById('roCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.7:.4);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const x0=46,x1=w-14,yt=16,yb=h-34,X=r=>x0+(x1-x0)*r/30,Y=v=>yb-(yb-yt)*v/300;
+  c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(x0,yt);c.lineTo(x0,yb);c.lineTo(x1,yb);c.stroke();
+  c.fillStyle='rgba(255,255,255,.6)';c.font='11px Inter, sans-serif';c.textAlign='center';[0,10,20,30].forEach(r=>c.fillText(r+' kpc',X(r),yb+15));c.textAlign='right';[100,200,300].forEach(v=>c.fillText(String(v),x0-5,Y(v)+4));
+  const plot=(fn,col,dash,wd)=>{c.strokeStyle=col;c.lineWidth=wd;c.setLineDash(dash);c.beginPath();for(let i=1;i<=150;i++){const r=i/5,v=fn(r);i>1?c.lineTo(X(r),Y(v)):c.moveTo(X(r),Y(v));}c.stroke();c.setLineDash([]);c.lineWidth=1;};
+  plot(roVis,'rgba(255,255,255,.6)',[5,4],1.6);if(RO.vh>0)plot(r=>roHal(r,RO.vh),css('--acc2'),[2,4],1.6);plot(r=>Math.hypot(roVis(r),roHal(r,RO.vh)),css('--acc'),[],2.6);
+  roObs.forEach(([r,v])=>{c.fillStyle='#fff';c.beginPath();c.arc(X(r),Y(v),3.5,0,7);c.fill();});
+  c.textAlign='left';c.font='12px Inter, sans-serif';c.fillStyle='rgba(255,255,255,.75)';c.fillText(narrow?'points : mesures ; trait : total':'points : mesures ; tirets : matière visible ; trait : total',x0+8,yt+12);}
+function roUpd(){const res=Math.sqrt(roObs.reduce((s,[r,v])=>s+(Math.hypot(roVis(r),roHal(r,RO.vh))-v)**2,0)/roObs.length);
+  const Mvis=1,Mh=RO.vh?(RO.vh*RO.vh*30)/(260*260*3*.3):0;document.getElementById('roHv').textContent=nf(RO.vh,0)+' km/s';document.getElementById('roEv').textContent=nf(res,0)+' km/s';
+  document.getElementById('roN').textContent=RO.vh<60?"Avec la seule matière visible, la vitesse devrait baisser loin du centre, comme pour les planètes du système solaire. Les mesures disent le contraire.":res<15?"Le halo invisible rend la courbe plate et reproduit les mesures. Il contient alors plusieurs fois plus de masse que les étoiles et le gaz : c'est l'hypothèse de la matière noire.":"Le halo améliore l'accord, mais pas encore assez : ajustez sa vitesse caractéristique.";roDraw();}
+window.SIMS.rotation={html:()=>box('simRO','Simulation','Ajoute un halo de matière noire',`<canvas id="roCv" aria-label="Courbe de rotation d'une galaxie avec et sans halo de matière noire"></canvas>
+<div class="ctrls"><label>Halo de matière noire <input type="range" id="roR" min="0" max="250" step="1" value="0"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">vitesse caractéristique du halo</span><br><span class="readout" id="roHv"></span></span><span><span class="note">écart moyen avec les mesures</span><br><span class="readout" id="roEv"></span></span></div>
+<p class="note" style="margin-top:8px" id="roN"></p>
+<p class="note" style="margin-top:10px">Modèle simplifié : disque visible concentré vers le centre et halo sphérique « isotherme », dont la masse croît proportionnellement à la distance. Les points imitent une courbe de rotation plate typique, comme celles mesurées par Vera Rubin et Kent Ford. La gravité modifiée (MOND) propose une autre façon d'obtenir ce résultat.</p>`),init:()=>{RO.vh=0;const r=document.getElementById('roR');if(r)r.value=0;roUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='roR'){RO.vh=+e.target.value;roUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('roCv'))roDraw();});
+
+/* ---------- 4.3 : le bilan relativiste d'une horloge ---------- */
+/* Par rapport à une horloge au sol : gravité +GM/c² (1/R − 1/(R+h)), vitesse −v²/2c² (rotation du sol négligée). */
+const HL={k:'gps'};const HLO={everest:["Sommet de l'Everest",8849,0],avion:['Avion de ligne',10000,250],iss:['Station spatiale',400e3,7660],gps:['Satellite GPS',20200e3,3874],geo:['Satellite géostationnaire',35786e3,3075],lune:['Distance de la Lune',384000e3,1022]};
+function hlCalc(){const [,hh,v]=HLO[HL.k],GM=3.986e14,R=6.371e6,c2=299792458**2;const gr=GM/c2*(1/R-1/(R+hh)),sr=-v*v/(2*c2);return {gr,sr,tot:gr+sr};}
+const hlFmt=x=>{const d=x*86400;const a=Math.abs(d);return (d<0?'−':'+')+(a>=1e-6?nf(a*1e6,a*1e6<10?1:0)+' μs':nf(a*1e9,a*1e9<10?1:0)+' ns')+'/jour';};
+function hlDraw(){const cv=document.getElementById('hlCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.6:.28);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const r=hlCalc(),m=Math.max(Math.abs(r.gr),Math.abs(r.sr),Math.abs(r.tot),1e-16),cx=w*.5,sc=(w*.42)/m;
+  c.strokeStyle='rgba(255,255,255,.4)';c.beginPath();c.moveTo(cx,10);c.lineTo(cx,h-10);c.stroke();
+  [['altitude (gravité)',r.gr,css('--acc')],['vitesse',r.sr,css('--acc2')],['bilan',r.tot,'#fff']].forEach(([t,v,col],i)=>{const y=h*(.2+i*.28);c.fillStyle=col;c.globalAlpha=i===2?.9:.75;c.fillRect(Math.min(cx,cx+v*sc),y-10,Math.abs(v*sc),20);c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.85)';c.font='12px Inter, sans-serif';c.textAlign=v>=0?'right':'left';c.fillText(t,cx+(v>=0?-6:6),y+4);});
+  c.textAlign='left';c.fillStyle='rgba(255,255,255,.6)';c.fillText('← retarde',8,h-8);c.textAlign='right';c.fillText('avance →',w-8,h-8);}
+function hlUpd(){const r=hlCalc(),[,hh,v]=HLO[HL.k];document.getElementById('hlAv').textContent=hh>=1e6?nf(hh/1e3,0)+' km':nf(hh,0)+' m';document.getElementById('hlVv').textContent=v>=1000?nf(v/1000,2)+' km/s':nf(v,0)+' m/s';
+  document.getElementById('hlGv').textContent=hlFmt(r.gr);document.getElementById('hlSv').textContent=hlFmt(r.sr);document.getElementById('hlTv').textContent=hlFmt(r.tot);
+  document.getElementById('hlN').textContent=HL.k==='iss'?"Dans la Station spatiale, la vitesse l'emporte : les astronautes vieillissent un peu moins vite que nous, d'environ 5 millièmes de seconde en six mois.":HL.k==='gps'?"Pour le GPS, l'altitude l'emporte : les horloges avancent de 38 microsecondes par jour, que le système corrige en permanence.":HL.k==='everest'?"Au sommet de l'Everest, le temps passe un peu plus vite qu'au niveau de la mer : environ 80 nanosecondes par jour.":"Selon l'altitude et la vitesse, la relativité restreinte et la relativité générale se combinent ou se compensent.";hlDraw();}
+window.SIMS.horloges={html:()=>box('simHL','Simulation','Le bilan relativiste d’une horloge',`<canvas id="hlCv" aria-label="Avance ou retard d'une horloge selon son altitude et sa vitesse"></canvas>
+<div class="ctrls"><label>Horloge ${sel('hlK',Object.keys(HLO).map(k=>[k,HLO[k][0]]))}</label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">altitude</span><br><span class="readout" id="hlAv"></span></span><span><span class="note">vitesse</span><br><span class="readout" id="hlVv"></span></span><span><span class="note">effet de l'altitude</span><br><span class="readout" id="hlGv"></span></span><span><span class="note">effet de la vitesse</span><br><span class="readout" id="hlSv"></span></span><span><span class="note">bilan par rapport au sol</span><br><span class="readout" id="hlTv"></span></span></div>
+<p class="note" style="margin-top:8px" id="hlN"></p>
+<p class="note" style="margin-top:10px">Effet de la gravité : GM/c² × (1/R − 1/(R + h)) ; effet de la vitesse : −v²/2c². Comparaison avec une horloge immobile au niveau de la mer, rotation de la Terre négligée. Valeurs proches de celles des chapitres 2.2 et 3.3.</p>`),init:()=>{HL.k='gps';const s=document.getElementById('hlK');if(s)s.value='gps';hlUpd();}};
+document.addEventListener('change',e=>{if(e.target.id==='hlK'){HL.k=e.target.value;hlUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('hlCv'))hlDraw();});
 })();
