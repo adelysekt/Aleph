@@ -143,4 +143,124 @@ Object.assign(META,{
  'ch2-predict':{k:'Prédiction',t:'Les cases vides de Mendeleïev',c:"Les propriétés prédites pour l'éka-aluminium et l'éka-silicium correspondent à celles du gallium et du germanium découverts ensuite.",s:"Mendeleïev (1871) ; Purdue University, Science News"},
  'ch2-blocks':{k:'Structure',t:'Le tableau moderne',c:"Le tableau compte 118 éléments. Sa forme reflète le remplissage des sous-couches électroniques prévu par la mécanique quantique.",s:"IUPAC ; schéma de la plateforme"}
 });
+/* ---------- 1.3 La liaison chimique ---------- */
+SC.scenes.ch3=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  g+=`<ellipse class="pop" cx="${cx}" cy="${cy}" rx="150" ry="80" fill="var(--acc)" opacity=".18"/>`;
+  [[-70,'#fff'],[70,'#fff']].forEach(([dx,c])=>{g+=`<circle cx="${cx+dx}" cy="${cy}" r="26" fill="${c}" opacity=".85"/>`;for(let k=1;k<4;k++)g+=`<circle class="dr" cx="${cx+dx}" cy="${cy}" r="${26+k*22}" fill="none" stroke="var(--acc)" stroke-width="1" opacity="${f1(.6-k*.15)}"/>`;});
+  g+=`<circle class="pop" cx="${cx-8}" cy="${cy-6}" r="7" fill="var(--acc2)"/><circle class="pop" style="animation-delay:.2s" cx="${cx+8}" cy="${cy+6}" r="7" fill="var(--acc2)"/>`;return g;};
+
+FIG['ch3-lewis']=n=>{
+  const W=n?360:900,Hh=n?540:300;let g='';
+  const dot=(x,y)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" fill="var(--acc-ink)"/>`;
+  const pair=(x,y,vert)=>vert?dot(x,y-5)+dot(x,y+5):dot(x-5,y)+dot(x+5,y);
+  const sym=(x,y,s)=>T(x,y+8,s,'font-size="24" text-anchor="middle" font-weight="700" fill="var(--ink)" font-family="Georgia, serif"');
+  const bond=(x1,x2,y,k)=>{let t='';for(let i=0;i<k;i++){const yy=y+(i-(k-1)/2)*7;t+=`<line x1="${x1}" y1="${yy}" x2="${x2}" y2="${yy}" stroke="var(--ink)" stroke-width="2"/>`;}return t;};
+  const M=[['H₂','2 électrons partagés',x=>sym(x-26,0,'H')+bond(x-14,x+14,0,1)+sym(x+26,0,'H')],
+   ['H₂O','2 liaisons, 2 paires libres',x=>sym(x,0,'O')+bond(x-42,x-14,0,1)+sym(x-54,0,'H')+bond(x+14,x+42,0,1)+sym(x+54,0,'H')+pair(x,-20,false)+pair(x,20,false)],
+   ['CO₂','2 liaisons doubles',x=>sym(x-56,0,'O')+bond(x-42,x-14,0,2)+sym(x,0,'C')+bond(x+14,x+42,0,2)+sym(x+56,0,'O')+pair(x-56,-20,false)+pair(x-56,20,false)+pair(x+56,-20,false)+pair(x+56,20,false)],
+   ['N₂','1 liaison triple',x=>sym(x-26,0,'N')+bond(x-14,x+14,0,3)+sym(x+26,0,'N')+pair(x-46,0,true)+pair(x+46,0,true)]];
+  M.forEach(([t,d,f],i)=>{const cx=n?(i%2)*180+90:110+i*225,cy=n?70+Math.floor(i/2)*150:90;g+=`<g transform="translate(0 ${cy})">${f(cx)}</g>`+T(cx,cy+50,t,'font-size="15" text-anchor="middle" font-weight="700" fill="var(--acc-ink)"')+T(cx,cy+68,esc(d),'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');});
+  const ty=n?370:210;g+=lab(n?0:20,ty,'Structures de Lewis (1916)');g+=small(n?0:20,ty+26,n?"Un trait = une paire d'électrons partagée.":"Un trait représente une paire d'électrons partagée ; les points, des paires non liantes. Chaque atome (sauf H) s'entoure de huit électrons.")+small(n?0:20,ty+46,n?"Les points : paires non liantes. Chaque":"Les liaisons doubles et triples sont plus courtes et plus fortes : 74 pm pour H–H, 110 pm pour N≡N, la liaison la plus solide de l'air.");
+  if(n)g+=small(0,ty+66,"atome, sauf H, s'entoure de huit électrons.");
+  return svg(W,Hh,"Structures de Lewis de H₂, H₂O, CO₂ et N₂",g);};
+
+FIG['ch3-ionic']=n=>{
+  const W=n?360:900,Hh=n?560:320;let g='';
+  const ion=(x,y,r,col,t)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${col}" stroke="var(--ink)"/>`+T(f1(x),f1(y+4),t,'font-size="11" text-anchor="middle" font-weight="700" fill="#111"');
+  const ox=n?30:40,oy=n?50:60;g+=ion(ox+20,oy,18,'#B9A6FF','Na')+T(ox+60,oy+5,'+','font-size="20" fill="var(--ink)"')+ion(ox+100,oy,24,'#9BE3B0','Cl');
+  g+=`<circle cx="${ox+38}" cy="${oy-14}" r="4" fill="var(--acc2)"/><path class="dr" d="M${ox+40} ${oy-18} Q ${ox+60} ${oy-50} ${ox+92} ${oy-26}" fill="none" stroke="var(--acc-ink)" stroke-width="1.6"/>`+arrow(ox+88,oy-30,ox+96,oy-24,'var(--acc-ink)',1.4)+T(ox+64,oy-46,'un électron passe','font-size="11" text-anchor="middle" fill="var(--acc-ink)"');
+  g+=arrow(ox+140,oy,ox+180,oy,'var(--ink3)',1.6)+ion(ox+205,oy,13,'#B9A6FF','Na⁺')+ion(ox+250,oy,27,'#9BE3B0','Cl⁻');
+  const lx=n?60:520,ly=n?150:60,c=n?40:44;for(let i=0;i<5;i++)for(let j=0;j<5;j++){const na=(i+j)%2===0;g+=`<g class="pop" style="animation-delay:${f1((i+j)*.04)}s">${ion(lx+i*c,ly+j*c,na?11:17,na?'#B9A6FF':'#9BE3B0','')}</g>`;}
+  for(let i=0;i<5;i++){g+=`<line x1="${lx}" y1="${ly+i*c}" x2="${lx+4*c}" y2="${ly+i*c}" stroke="var(--ink3)" stroke-width=".6"/><line x1="${lx+i*c}" y1="${ly}" x2="${lx+i*c}" y2="${ly+4*c}" stroke="var(--ink3)" stroke-width=".6"/>`;}
+  const tx=n?0:40,ty=n?ly+4*c+50:140;g+=lab(tx,ty,'La liaison ionique (Kossel, 1916)');
+  const L=n?["Le sodium cède son électron externe au","chlore : les deux ions ont une couche","complète. Leur attraction électrique, sans","direction privilégiée, empile les ions en","un cristal cubique : le sel de cuisine."]:["Le sodium cède son électron externe au chlore : les deux ions","obtiennent une couche complète, comme les gaz nobles.","","Leur attraction électrostatique agit dans toutes les directions.","Les ions s'empilent en un réseau cubique alterné (à droite) :","il n'y a pas de « molécule » de sel, mais un cristal."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Transfert d'un électron du sodium au chlore et cristal de sel",g);};
+
+FIG['ch3-h2']=n=>{
+  const W=n?360:900,Hh=n?520:320;let g='';const ox=n?40:60,oy=n?20:30,gw=n?300:440,gh=n?220:240;
+  const X=r=>ox+(r-30)/270*gw,Y=E=>oy+gh*.25-E/500*gh*.75;
+  g+=`<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy+gh}" stroke="var(--ink)"/><line x1="${ox}" y1="${Y(0)}" x2="${ox+gw}" y2="${Y(0)}" stroke="var(--ink3)" stroke-dasharray="3 3"/>`;
+  const De=436,a=0.0194,re=74;let d='';for(let r=42;r<=300;r+=2){const E=De*(Math.pow(1-Math.exp(-a*(r-re)),2)-1);if(Y(E)<oy)continue;d+=(d?' L':'M')+f1(X(r))+' '+f1(Y(E));}
+  g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.6"/>`;
+  g+=`<line x1="${X(74)}" y1="${Y(0)}" x2="${X(74)}" y2="${Y(-436)}" stroke="var(--acc2)" stroke-width="2"/>`+T(X(74)+8,Y(-218),'436 kJ/mol','font-size="12" fill="var(--ink)" font-weight="700"')+`<circle cx="${X(74)}" cy="${Y(-436)}" r="5" fill="var(--acc2)" stroke="var(--ink)"/>`+T(X(74),Y(-436)+20,'74 pm','font-size="11.5" text-anchor="middle" fill="var(--ink)"');
+  g+=T(ox+gw,Y(0)-6,'atomes séparés','font-size="11" text-anchor="end" fill="var(--ink2)"')+T(ox+gw/2,oy+gh+18,'distance entre les noyaux (pm)','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+T(ox+8,oy+12,'énergie','font-size="11.5" fill="var(--ink2)"')+T(X(48),oy+30,'répulsion','font-size="11" fill="var(--ink2)"');
+  const tx=n?0:560,ty=n?oy+gh+56:50;g+=lab(tx,ty,'La liaison, un creux d\'énergie');
+  const L=n?["Deux atomes d'hydrogène qui s'approchent","voient leur énergie baisser jusqu'à un","minimum à 74 pm : c'est la liaison. Plus","près, les noyaux se repoussent. Heitler","et London (1927) montrent que ce creux","vient du partage quantique des électrons."]:["Quand deux atomes d'hydrogène s'approchent,","l'énergie baisse jusqu'à un minimum, à 74 pm :","c'est la longueur de la liaison. Plus près, les","noyaux se repoussent.","","Il faut fournir 436 kJ par mole pour séparer","les atomes. Heitler et London (1927) montrent","que ce creux vient du partage quantique des","électrons de spins opposés."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Courbe d'énergie de la molécule d'hydrogène en fonction de la distance entre noyaux",g);};
+
+FIG['ch3-polar']=n=>{
+  const W=n?360:900,Hh=n?540:310;let g='';
+  const B=[['H–H',0,'covalente pure'],['C–H',.35,'peu polaire'],['O–H',1.24,'polaire'],['H–F',1.78,'très polaire'],['Na–Cl',2.23,'ionique']];
+  const ox=n?10:40,w=n?340:820,y=n?60:70;let d=`<defs><linearGradient id="chpol${n?1:0}" x1="0" x2="1"><stop offset="0" stop-color="#9BE3B0"/><stop offset=".55" stop-color="#FFD36B"/><stop offset="1" stop-color="#FF9E8A"/></linearGradient></defs>`;
+  g+=d+`<rect x="${ox}" y="${y}" width="${w}" height="16" rx="8" fill="url(#chpol${n?1:0})"/>`;
+  B.forEach(([t,v,l],i)=>{const x=ox+v/2.6*w;const up=n?i%2===0:true;g+=`<line x1="${f1(x)}" y1="${y-6}" x2="${f1(x)}" y2="${y+22}" stroke="var(--ink)" stroke-width="1.4"/>`+T(f1(x),up?y-14:y+40,t,`font-size="${n?12:14}" text-anchor="${i===0?'start':(i===4?'end':'middle')}" font-weight="700" fill="var(--ink)"`)+T(f1(x),up?y+40-(n?0:0)+(n?0:0)+(up?0:16):y+56,(n?'':'Δχ = ')+String(v).replace('.',','),`font-size="11" text-anchor="${i===0?'start':(i===4?'end':'middle')}" fill="var(--ink2)"`);});
+  g+=T(ox,y+(n?80:74),'partage égal','font-size="11.5" fill="var(--ink2)"')+T(ox+w,y+(n?80:74),'transfert d\'électron','font-size="11.5" text-anchor="end" fill="var(--ink2)"');
+  const wx=n?100:180,wy=n?250:210,s=n?1:1.1;g+=`<g transform="translate(${wx} ${wy}) scale(${s})"><ellipse cx="0" cy="0" rx="40" ry="34" fill="#FF6B6B" opacity=".35"/><circle cx="0" cy="0" r="22" fill="#FF6B6B" stroke="var(--ink)"/><text x="0" y="6" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">O</text><circle cx="-34" cy="26" r="13" fill="#eee" stroke="var(--ink)"/><text x="-34" y="31" font-size="12" text-anchor="middle" fill="#111" font-weight="700">H</text><circle cx="34" cy="26" r="13" fill="#eee" stroke="var(--ink)"/><text x="34" y="31" font-size="12" text-anchor="middle" fill="#111" font-weight="700">H</text><text x="0" y="-40" font-size="15" text-anchor="middle" fill="var(--acc-ink)" font-weight="700">δ−</text><text x="-50" y="52" font-size="14" text-anchor="middle" fill="var(--acc-ink)" font-weight="700">δ+</text><text x="50" y="52" font-size="14" text-anchor="middle" fill="var(--acc-ink)" font-weight="700">δ+</text></g>`;
+  const tx=n?0:330,ty=n?340:170;g+=lab(tx,ty,'Une molécule polaire : l\'eau');
+  const L=n?["L'oxygène, très électronégatif, attire les","électrons : il porte une charge partielle","négative, les hydrogènes une charge","positive. Les molécules d'eau s'attirent","par liaisons hydrogène, d'où un point","d'ébullition très élevé pour sa taille."]:["L'oxygène, très électronégatif (3,44 contre 2,20 pour l'hydrogène),","attire les électrons des liaisons : il porte une charge partielle","négative, les hydrogènes une charge partielle positive.","Les molécules d'eau s'attirent par liaisons hydrogène : l'eau bout à","100 °C, alors que des molécules de taille voisine sont gazeuses."];
+  L.forEach((t,i)=>g+=small(tx,ty+28+i*20,t));
+  return svg(W,Hh,"De la liaison covalente à la liaison ionique selon la différence d'électronégativité, et la polarité de l'eau",g);};
+
+/* ---------- 2.1 Énergie et spontanéité ---------- */
+SC.scenes.ch4=(r,W,Hh)=>{let g='';const Y=t=>{const base=t<.3?150:t>.7?320:150+(t-.3)/.4*170;return base-130*Math.exp(-Math.pow((t-.5)/.1,2));};let d='';
+  for(let i=0;i<=120;i++){const t=i/120;d+=(i?' L':'M')+f1(580+t*600)+' '+f1(Y(t));}
+  g+=`<path class="dr" d="${d}" fill="none" stroke="#fff" stroke-width="2.6"/><circle class="pop" cx="640" cy="${f1(Y(.1)-14)}" r="13" fill="var(--acc)"/>`;
+  for(let i=0;i<10;i++)g+=`<path class="pop" style="animation-delay:${f1(.3+i*.07)}s" d="M${f1(1040+r()*120)} ${f1(300-r()*20)} q 6 -18 0 -36" stroke="var(--acc2)" fill="none" stroke-width="1.6" opacity=".7"/>`;return g;};
+
+FIG['ch4-profile']=n=>{
+  const W=n?360:900,Hh=n?560:310;let g='';
+  const prof=(ox,oy,w,h,e1,e2,ttl,lbl)=>{let s=T(ox,oy,esc(ttl),'font-size="13.5" font-weight="700" fill="var(--ink)"');const Y=e=>oy+20+h*(1-e);let d='';for(let i=0;i<=60;i++){const t=i/60;const base=e1+(e2-e1)*(t<.3?0:t>.7?1:(t-.3)/.4);const bump=.35*Math.exp(-Math.pow((t-.5)/.12,2));d+=(i?' L':'M')+f1(ox+t*w)+' '+f1(Y(base+bump));}
+    s+=`<line x1="${ox}" y1="${oy+20}" x2="${ox}" y2="${oy+20+h}" stroke="var(--ink3)"/><path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.4"/>`;
+    s+=T(ox+w*.12,Y(e1)-8,'réactifs','font-size="11" text-anchor="middle" fill="var(--ink2)"')+T(ox+w*.88,Y(e2)-8,'produits','font-size="11" text-anchor="middle" fill="var(--ink2)"');
+    s+=`<line x1="${f1(ox+w*.95)}" y1="${f1(Y(e1))}" x2="${f1(ox+w*.95)}" y2="${f1(Y(e2))}" stroke="var(--acc2)" stroke-width="2"/>`+T(f1(ox+w*.97),f1((Y(e1)+Y(e2))/2+4),esc(lbl),'font-size="11.5" fill="var(--ink)" font-weight="700"');
+    s+=T(ox+w*.5,Y(Math.max(e1,e2)+.36)-6,"barrière d'activation",'font-size="10.5" text-anchor="middle" fill="var(--ink3)"');return s;};
+  if(n){g+=prof(10,20,240,150,.55,.1,'Exothermique (combustion)','ΔH < 0')+prof(10,230,240,150,.15,.5,'Endothermique (glace qui fond)','ΔH > 0');g+=small(0,440,"La chaleur échangée est la différence")+small(0,458,"entre réactifs et produits. La bosse")+small(0,476,"centrale règle la vitesse (chapitre 2.2).");}
+  else{g+=prof(20,30,330,170,.55,.1,'Réaction exothermique (combustion)','ΔH < 0')+prof(450,30,330,170,.15,.5,'Réaction endothermique (fusion de la glace)','ΔH > 0');
+    g+=small(20,262,"ΔH est la différence d'énergie entre réactifs et produits. La barrière d'activation ne change pas ce bilan : elle règle la vitesse")+small(20,282,"de la réaction (chapitre 2.2). Une réaction endothermique peut être spontanée si l'entropie augmente assez.");}
+  return svg(W,Hh,"Profils d'énergie d'une réaction exothermique et d'une réaction endothermique",g);};
+
+FIG['ch4-hess']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';
+  const lv=(x,y,w,t,col)=>`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="${col||'var(--ink)'}" stroke-width="3"/>`+T(x+w+8,y+4,esc(t),'font-size="13" fill="var(--ink)" font-weight="700"');
+  const ox=n?20:60,Y=e=>(n?40:40)+(-e)/400*(n?260:200);
+  g+=lv(ox,Y(0),n?90:120,'C + O₂')+lv(ox+(n?120:200),Y(-110.5),n?70:110,'CO + ½ O₂')+lv(ox,Y(-393.5),n?90:120,'CO₂');
+  g+=arrow(ox+20,Y(0)+4,ox+20,Y(-393.5)-4,'var(--acc-ink)',2.2)+T(ox+28,Y(-200),'− 393,5 kJ','font-size="12.5" fill="var(--acc-ink)" font-weight="700"');
+  const bx=ox+(n?150:250);g+=arrow(bx,Y(0)+4,bx,Y(-110.5)-4,'var(--ink3)',1.8)+T(bx+8,Y(-55),'− 110,5','font-size="12" fill="var(--ink2)"')+arrow(bx,Y(-110.5)+4,bx-(n?40:60),Y(-393.5)-4,'var(--ink3)',1.8)+T(bx+4,Y(-260),'− 283,0','font-size="12" fill="var(--ink2)"');
+  const tx=n?0:520,ty=n?Y(-393.5)+40:50;g+=lab(tx,ty,'La loi de Hess (1840)');
+  const L=n?["Brûler le carbone en une étape ou en","deux (par le monoxyde) libère la même","chaleur : − 110,5 − 283,0 = − 393,5 kJ.","On peut ainsi calculer des chaleurs","impossibles à mesurer directement."]:["Brûler du carbone directement en CO₂, ou en deux","étapes en passant par le monoxyde CO, libère","exactement la même chaleur :","− 110,5 − 283,0 = − 393,5 kJ par mole.","","La première étape seule est impossible à mesurer","proprement (on obtient un mélange) : la loi de Hess","permet de la calculer par différence."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Cycle de Hess pour la combustion du carbone",g);};
+
+FIG['ch4-micro']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';
+  const boxes=(ox,oy,N,lab2,sub)=>{const bw=n?150:170,bh=n?110:130;let s=`<rect x="${ox}" y="${oy}" width="${bw*2+6}" height="${bh}" rx="6" fill="var(--card)" stroke="var(--ink)"/><line x1="${ox+bw+3}" y1="${oy}" x2="${ox+bw+3}" y2="${oy+bh}" stroke="var(--ink)" stroke-width="2" ${N==='all'?'stroke-dasharray="6 6"':''}/>`;
+    const r=R(H('m'+N+ox));for(let i=0;i<14;i++){const left=N==='left'||i%2===0;const x=ox+(left?8+r()*(bw-16):bw+11+r()*(bw-16)),y=oy+8+r()*(bh-16);s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="var(--acc)" stroke="var(--ink)" stroke-width=".8"/>`;}
+    s+=T(ox,oy+bh+20,esc(lab2),'font-size="13" font-weight="700" fill="var(--ink)"')+T(ox,oy+bh+38,esc(sub),'font-size="11.5" fill="var(--ink2)"');return s;};
+  if(n){g+=boxes(20,20,'left','Toutes à gauche','1 configuration sur 2¹⁴ = 16 384')+boxes(20,220,'all','Réparties des deux côtés','des milliers de configurations');g+=small(0,440,"Le gaz se répand parce que les états")+small(0,458,"répartis sont incomparablement plus")+small(0,476,"nombreux : S = k ln W augmente.");}
+  else{g+=boxes(20,30,'left','Toutes les molécules à gauche','une seule configuration parmi 2¹⁴ = 16 384')+boxes(400,30,'all','Réparties des deux côtés','3 432 configurations pour un partage 7-7');
+    g+=arrow(370,95,395,95,'var(--acc-ink)',2);g+=small(20,250,"Avec 14 molécules, le partage 7-7 est 3 432 fois plus probable que « toutes à gauche ». Avec 10²³ molécules, le retour vers")+small(20,270,"un seul côté est si improbable qu'il n'est jamais observé : S = k ln W augmente, et le processus est irréversible en pratique.");}
+  return svg(W,Hh,"L'entropie comme nombre de configurations : un gaz qui se répand",g);};
+
+FIG['ch4-quadrant']=n=>{
+  const W=n?360:900,Hh=n?440:400;let g='';const ox=n?40:60,oy=n?30:30,s=n?140:175;
+  const Q=[['ΔH < 0, ΔS > 0','toujours spontanée','combustion',0,0,.45],['ΔH > 0, ΔS > 0','spontanée à haute T','fusion de la glace',1,0,.25],['ΔH < 0, ΔS < 0','spontanée à basse T','synthèse de l\'ammoniac',0,1,.25],['ΔH > 0, ΔS < 0','jamais spontanée','glucose sans lumière',1,1,.08]];
+  Q.forEach(([a,b,c,i,j,op])=>{const x=ox+i*s,y=oy+j*s;g+=`<rect class="pop" x="${x}" y="${y}" width="${s-4}" height="${s-4}" rx="8" fill="var(--acc)" fill-opacity="${op}" stroke="var(--ink3)"/>`+T(x+10,y+24,a,`font-size="${n?11:13}" font-weight="700" fill="var(--ink)"`)+T(x+10,y+(n?46:52),esc(b),`font-size="${n?11:13}" fill="var(--acc-ink)" font-weight="700"`)+T(x+10,y+(n?66:78),esc(c),`font-size="${n?10.5:12}" fill="var(--ink2)"`);});
+  g+=T(ox+s,oy+2*s+20,'enthalpie : exothermique ← → endothermique','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  if(!n){g+=lab(560,60,'ΔG = ΔH − T ΔS');["Le signe de ΔG décide de la spontanéité.","Quand ΔH et ΔS sont de même signe,","la température tranche : la glace fond","au-dessus de 0 °C, l'ammoniac se forme","plus favorablement à basse température.","","Dans le dernier cas, il faut un apport","d'énergie extérieur : la lumière pour","la photosynthèse, l'électricité pour","l'électrolyse de l'eau."].forEach((t,i)=>{if(t)g+=small(560,88+i*20,t);});}
+  else g+=small(0,oy+2*s+44,"ΔG = ΔH − TΔS : la température tranche")+small(0,oy+2*s+62,"quand ΔH et ΔS ont le même signe.");
+  return svg(W,Hh,"Les quatre cas de spontanéité selon les signes de ΔH et ΔS",g);};
+
+Object.assign(META,{
+ 'ch3-lewis':{k:'Représentation',t:'Les structures de Lewis',c:"Traits pour les paires partagées, points pour les paires libres : une écriture simple qui prévoit liaisons simples, doubles et triples.",s:"G. N. Lewis, The Atom and the Molecule (1916)"},
+ 'ch3-ionic':{k:'Liaison ionique',t:'Du transfert au cristal',c:"Le sodium cède un électron au chlore ; les ions s'attirent dans toutes les directions et s'empilent en cristal cubique.",s:"W. Kossel (1916)"},
+ 'ch3-h2':{k:'Mécanique quantique',t:"Le creux d'énergie de H₂",c:"L'énergie de deux atomes d'hydrogène passe par un minimum à 74 pm : la liaison est un état de plus basse énergie, d'origine quantique.",s:"Heitler et London (1927) ; valeurs expérimentales"},
+ 'ch3-polar':{k:'Électronégativité',t:'Du partage au transfert',c:"Selon la différence d'électronégativité, une liaison va du partage égal au transfert d'électron. L'eau est une molécule polaire.",s:"Échelle de Pauling"},
+ 'ch4-profile':{k:'Énergie',t:'Exothermique et endothermique',c:"Une réaction libère ou absorbe de la chaleur selon l'énergie des produits par rapport aux réactifs ; la barrière d'activation règle la vitesse.",s:"Schéma de la plateforme"},
+ 'ch4-hess':{k:'Loi',t:'Le cycle de Hess',c:"La chaleur d'une réaction ne dépend pas du chemin : on peut calculer celle d'une étape impossible à isoler.",s:"G. Hess (1840) ; enthalpies standard"},
+ 'ch4-micro':{k:'Entropie',t:'Compter les configurations',c:"Un gaz se répand parce que les configurations réparties sont bien plus nombreuses : c'est le sens de S = k ln W.",s:"L. Boltzmann (1877)"},
+ 'ch4-quadrant':{k:'Gibbs',t:'Quatre cas de spontanéité',c:"Selon les signes de ΔH et ΔS, une réaction est toujours, jamais, ou seulement à certaines températures spontanée.",s:"J. W. Gibbs (1876)"}
+});
+
 })();

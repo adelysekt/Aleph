@@ -1,4 +1,4 @@
-/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp. */
+/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -72,4 +72,62 @@ document.addEventListener('input',e=>{if(e.target.id==='cpY'){CP.year=+e.target.
 document.addEventListener('change',e=>{if(e.target.id==='cpM'){CP.mode=e.target.value;cpDraw();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cpc');if(b){CP.sel=+b.dataset.z;cpDraw();}});
 window.addEventListener('resize',()=>{if(document.getElementById('clCv'))clDraw();});
+
+/* ---------- 1.3 : la forme des molécules (VSEPR) ---------- */
+const CV={k:'CH4',a:0,raf:0,drag:false,lx:0};
+const GEO={
+ CO2:{n:'CO₂',c:'C',l:'O',b:2,lp:0,geo:'linéaire',ang:'180°',v:[[1,0,0],[-1,0,0]]},
+ BF3:{n:'BF₃',c:'B',l:'F',b:3,lp:0,geo:'triangulaire plane',ang:'120°',v:[[1,0,0],[-.5,.866,0],[-.5,-.866,0]]},
+ CH4:{n:'CH₄',c:'C',l:'H',b:4,lp:0,geo:'tétraédrique',ang:'109,5°',v:[[0,1,0],[.943,-.333,0],[-.471,-.333,.816],[-.471,-.333,-.816]]},
+ NH3:{n:'NH₃',c:'N',l:'H',b:3,lp:1,geo:'pyramide trigonale',ang:'107°',v:[[.94,-.34,0],[-.47,-.34,.81],[-.47,-.34,-.81],[0,1,0]]},
+ H2O:{n:'H₂O',c:'O',l:'H',b:2,lp:2,geo:'coudée',ang:'104,5°',v:[[.79,-.61,0],[-.79,-.61,0],[0,.58,.82],[0,.58,-.82]]},
+ PCl5:{n:'PCl₅',c:'P',l:'Cl',b:5,lp:0,geo:'bipyramide trigonale',ang:'90° et 120°',v:[[0,1,0],[0,-1,0],[1,0,0],[-.5,0,.866],[-.5,0,-.866]]},
+ SF6:{n:'SF₆',c:'S',l:'F',b:6,lp:0,geo:'octaédrique',ang:'90°',v:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]}};
+const ACOL={C:'#555',B:'#F5B3D0',N:'#6FA8FF',O:'#FF6B6B',P:'#FFB86B',S:'#FFD36B',H:'#F2F2F2',F:'#9BE3B0',Cl:'#7ED957'};
+function cvDraw(){const cv=document.getElementById('cvCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.46);const G=GEO[CV.k];
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const cx=w/2,cy=h/2,L=Math.min(w,h)*.3,ca=Math.cos(CV.a),sa=Math.sin(CV.a),tilt=.35,ct=Math.cos(tilt),st=Math.sin(tilt);
+  const P=G.v.map((v,i)=>{let x=v[0]*ca+v[2]*sa,z=-v[0]*sa+v[2]*ca,y=v[1];const y2=y*ct-z*st,z2=y*st+z*ct;return {x:cx+x*L,y:cy-y2*L,z:z2,lp:i>=G.b};});
+  const items=P.map(p=>({...p})).concat([{x:cx,y:cy,z:0,center:true}]).sort((a,b)=>a.z-b.z);
+  P.filter(p=>!p.lp).forEach(p=>{c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=4*(1+p.z*.15);c.beginPath();c.moveTo(cx,cy);c.lineTo(p.x,p.y);c.stroke();});c.lineWidth=1;
+  items.forEach(p=>{if(p.center){c.fillStyle=ACOL[G.c];c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,L*.22,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font=`bold ${Math.round(L*.18)}px Inter, sans-serif`;c.textAlign='center';c.fillText(G.c,cx,cy+L*.06);return;}
+    const sc=1+p.z*.15;if(p.lp){c.fillStyle='rgba(182,240,74,.28)';c.strokeStyle=css('--acc');c.beginPath();c.ellipse(cx+(p.x-cx)*.62,cy+(p.y-cy)*.62,L*.2*sc,L*.12*sc,Math.atan2(p.y-cy,p.x-cx),0,7);c.fill();c.stroke();c.fillStyle=css('--acc');[-1,1].forEach(k=>{const a=Math.atan2(p.y-cy,p.x-cx)+Math.PI/2;c.beginPath();c.arc(cx+(p.x-cx)*.62+Math.cos(a)*k*5,cy+(p.y-cy)*.62+Math.sin(a)*k*5,3,0,7);c.fill();});return;}
+    const r=(G.l==='H'?L*.12:L*.16)*sc;c.fillStyle=ACOL[G.l];c.strokeStyle='#222';c.beginPath();c.arc(p.x,p.y,r,0,7);c.fill();c.stroke();c.fillStyle='#111';c.font=`bold ${Math.round(r*.9)}px Inter, sans-serif`;c.textAlign='center';c.fillText(G.l,p.x,p.y+r*.32);});
+  document.getElementById('cvG').textContent=G.geo;document.getElementById('cvA').textContent=G.ang;document.getElementById('cvP').textContent=`${G.b} liante${G.b>1?'s':''} + ${G.lp} libre${G.lp>1?'s':''}`;
+  document.getElementById('cvN').textContent=G.lp?`Les ${G.lp>1?'paires libres':'paire libre'} (en vert) occupent de la place sans être visibles dans la forme de la molécule : elles repoussent plus fortement les liaisons et réduisent l'angle sous 109,5°.`:`${G.b} paires d'électrons s'écartent au maximum autour de l'atome central : la forme est ${G.geo}.`;}
+function cvLoop(){if(!document.getElementById('cvCv'))return;if(!CV.drag)CV.a+=.008;cvDraw();CV.raf=requestAnimationFrame(cvLoop);}
+window.SIMS.vsepr={html:()=>box('simCV','Simulation','Fais tourner une molécule',`<canvas id="cvCv" aria-label="Molécule en trois dimensions selon le modèle VSEPR" style="touch-action:none;cursor:grab"></canvas>
+<div class="ctrls"><label>Molécule ${sel('cvK',Object.entries(GEO).map(([k,v])=>[k,v.n+' · '+v.geo]))}</label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">paires autour de l'atome central</span><br><span class="readout" id="cvP"></span></span><span><span class="note">forme</span><br><span class="readout" id="cvG"></span></span><span><span class="note">angle</span><br><span class="readout" id="cvA"></span></span></div>
+<p class="note" style="margin-top:8px" id="cvN"></p>
+<p class="note" style="margin-top:10px">Fais glisser la molécule pour la tourner. Le méthane, l'ammoniac et l'eau ont tous quatre paires d'électrons autour de l'atome central, disposées en tétraèdre ; seule change la part de paires libres, d'où trois formes différentes. Angles expérimentaux.</p>`),init:()=>{CV.k='CH4';CV.a=.3;const sk=document.getElementById('cvK');if(sk)sk.value='CH4';cancelAnimationFrame(CV.raf);CV.raf=requestAnimationFrame(cvLoop);}};
+document.addEventListener('change',e=>{if(e.target.id==='cvK'){CV.k=e.target.value;cvDraw();}});
+document.addEventListener('pointerdown',e=>{if(e.target.id==='cvCv'){CV.drag=true;CV.lx=e.clientX;}});
+document.addEventListener('pointermove',e=>{if(CV.drag){CV.a+=(e.clientX-CV.lx)*.01;CV.lx=e.clientX;}});
+document.addEventListener('pointerup',()=>{CV.drag=false;});
+
+/* ---------- 2.1 : l'énergie libre de Gibbs ---------- */
+const CG={dH:-92.2,dS:-198.7,T:298};
+const PRE={nh3:['Synthèse de l\'ammoniac : N₂ + 3 H₂ → 2 NH₃',-92.2,-198.7],ice:['Fusion de la glace',6.01,22.0],nitr:["Dissolution du nitrate d'ammonium",25.7,108.7],ch4:['Combustion du méthane',-890,-243],photo:['Glucose à partir de CO₂ et d\'eau',2803,-262]};
+function cgDraw(){const cv=document.getElementById('cgCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.7:.4);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const T0=0,T1=1500,G=T=>CG.dH-T*CG.dS/1000;const g0=G(T0),g1=G(T1);const gmax=Math.max(20,Math.abs(g0),Math.abs(g1))*1.1;
+  const pl=40,pb=24,X=T=>pl+(T-T0)/(T1-T0)*(w-pl-10),Y=gv=>(h-pb)/2-gv/gmax*((h-pb)/2-8);
+  c.fillStyle='rgba(182,240,74,.12)';c.fillRect(pl,Y(0),w-pl-10,(h-pb)-Y(0));c.fillStyle='rgba(255,255,255,.6)';c.font='11px Inter, sans-serif';c.textAlign='left';c.fillText('ΔG < 0 : spontanée',pl+6,h-pb-8);c.fillText('ΔG > 0 : non spontanée',pl+6,14);
+  c.strokeStyle='rgba(255,255,255,.4)';c.beginPath();c.moveTo(pl,Y(0));c.lineTo(w-10,Y(0));c.stroke();
+  c.textAlign='center';[0,300,600,900,1200,1500].forEach(t=>{c.fillText(t+' K',X(t),h-6);});
+  c.strokeStyle=css('--acc');c.lineWidth=2.6;c.beginPath();c.moveTo(X(T0),Y(g0));c.lineTo(X(T1),Y(g1));c.stroke();c.lineWidth=1;
+  const gT=G(CG.T);c.fillStyle=css('--acc2');c.beginPath();c.arc(X(CG.T),Y(gT),6,0,7);c.fill();
+  if(CG.dS!==0){const Tc=CG.dH*1000/CG.dS;if(Tc>0&&Tc<T1){c.setLineDash([4,4]);c.strokeStyle='rgba(255,255,255,.6)';c.beginPath();c.moveTo(X(Tc),8);c.lineTo(X(Tc),h-pb);c.stroke();c.setLineDash([]);c.fillStyle='#fff';c.fillText(Math.round(Tc)+' K',X(Tc),24);}}
+  document.getElementById('cgHv').textContent=nf(CG.dH,1)+' kJ';document.getElementById('cgSv').textContent=nf(CG.dS,1)+' J/K';document.getElementById('cgTv').textContent=CG.T+' K ('+Math.round(CG.T-273)+' °C)';
+  document.getElementById('cgGv').textContent=nf(gT,1)+' kJ';const Tc=CG.dS?CG.dH*1000/CG.dS:null;
+  document.getElementById('cgN').textContent=(gT<0?'Spontanée à cette température. ':'Non spontanée à cette température. ')+(CG.dH<0&&CG.dS>0?'Exothermique et entropie croissante : spontanée à toute température.':CG.dH>0&&CG.dS<0?"Endothermique et entropie décroissante : jamais spontanée, il faut un apport d'énergie extérieur.":CG.dH>0?`Le terme d'entropie l'emporte au-dessus de ${Math.round(Tc)} K (${Math.round(Tc-273)} °C).`:`Favorisée en dessous de ${Math.round(Tc)} K (${Math.round(Tc-273)} °C) ; au-delà, l'entropie l'emporte.`);}
+window.SIMS.gibbs={html:()=>box('simCG','Simulation','Joue avec ΔH, ΔS et la température',`<canvas id="cgCv" aria-label="Énergie libre en fonction de la température"></canvas>
+<div class="ctrls"><label>Réaction ${sel('cgP',Object.entries(PRE).map(([k,v])=>[k,v[0]]))}</label><label>Température <input type="range" id="cgT" min="0" max="1500" step="5" value="298"></label></div>
+<div class="ctrls"><label>ΔH (kJ) <input type="range" id="cgH" min="-300" max="300" step="1" value="-92"></label><label>ΔS (J/K) <input type="range" id="cgS" min="-300" max="300" step="1" value="-199"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">ΔH</span><br><span class="readout" id="cgHv"></span></span><span><span class="note">ΔS</span><br><span class="readout" id="cgSv"></span></span><span><span class="note">T</span><br><span class="readout" id="cgTv"></span></span><span><span class="note">ΔG = ΔH − TΔS</span><br><span class="readout" id="cgGv"></span></span></div>
+<p class="note" style="margin-top:8px" id="cgN"></p>
+<p class="note" style="margin-top:10px">Valeurs standard approchées, par mole de réaction, supposées indépendantes de la température. La droite coupe zéro à T = ΔH/ΔS : c'est la température où la réaction s'inverse (0 °C pour la glace). Être spontanée ne dit rien de la vitesse : l'ammoniac ne se forme pas à température ambiante sans catalyseur.</p>`),init:()=>{const v=PRE.nh3;CG.dH=v[1];CG.dS=v[2];CG.T=298;cgDraw();}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='cgT'){CG.T=+e.target.value;cgDraw();}if(id==='cgH'){CG.dH=+e.target.value;cgDraw();}if(id==='cgS'){CG.dS=+e.target.value;cgDraw();}});
+document.addEventListener('change',e=>{if(e.target.id==='cgP'){const v=PRE[e.target.value];CG.dH=v[1];CG.dS=v[2];const h=document.getElementById('cgH'),s=document.getElementById('cgS');if(h)h.value=Math.max(-300,Math.min(300,v[1]));if(s)s.value=Math.max(-300,Math.min(300,v[2]));cgDraw();}});
+window.addEventListener('resize',()=>{if(document.getElementById('cgCv'))cgDraw();});
+
 })();
