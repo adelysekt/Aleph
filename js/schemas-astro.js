@@ -687,4 +687,203 @@ Object.assign(META,{
  'as9-s2':{k:'Mesure',t:"L'étoile qui pèse un trou noir",c:"En suivant l'orbite de l'étoile S2 pendant plus de vingt-cinq ans, deux équipes ont montré que quatre millions de masses solaires sont concentrées au centre de la Voie lactée.",s:"Genzel, Ghez ; Académie royale des sciences de Suède (2020)"},
  'as9-chirp':{k:'Signal',t:'Entendre deux trous noirs fusionner',c:"Le signal du 14 septembre 2015 monte en fréquence pendant que les deux trous noirs spiralent, culmine à la fusion, puis s'éteint quand le trou noir final se stabilise.",s:"LIGO (2016) ; allure schématique"}
 });
+
+/* ---------- 4.1 Exoplanètes ---------- */
+SC.scenes.as10=(r,W,Hh)=>{let g='';const cx=900,cy=200;
+  g+=`<circle cx="${cx}" cy="${cy}" r="120" fill="#FFC94A" opacity=".9"/><circle cx="${cx}" cy="${cy}" r="150" fill="none" stroke="#FFC94A" opacity=".25" stroke-width="20"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="260" ry="60" fill="none" stroke="#fff" opacity=".35" stroke-dasharray="4 6"/><circle cx="${cx-60}" cy="${cy+50}" r="16" fill="#1E1505"/>`;
+  let d='M40 330';for(let x=40;x<=600;x+=4){const ph=(x-40)%140;d+=` L${x} ${ph>60&&ph<90?346:330}`;}g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.4"/>`;return g;};
+
+FIG['as10-wobble']=n=>{
+  const W=n?360:900,Hh=n?500:300;let g='';
+  const cx=n?90:120,cy=n?110:140;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="${n?70:90}" ry="${n?22:28}" fill="none" stroke="var(--ink3)" stroke-dasharray="4 4"/><circle cx="${cx+(n?70:90)}" cy="${cy}" r="6" fill="var(--ink)"/>`+T(cx+(n?70:90),cy-12,'planète','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="10" ry="3" fill="none" stroke="var(--acc-ink)" stroke-width="1.5"/><circle cx="${cx-10}" cy="${cy}" r="${n?20:24}" fill="#FFC94A" opacity=".9"/><circle cx="${cx}" cy="${cy}" r="2" fill="var(--ink)"/>`;
+  g+=T(cx-10,cy+(n?40:46),'étoile','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+arrow2(cx-10,cy+(n?60:70),cx-10,cy+(n?84:100),'var(--acc2-ink)',1.6)+T(cx-10,cy+(n?98:116),'vers nous','font-size="11.5" text-anchor="middle" fill="var(--acc2-ink)"');
+  /* courbe de vitesse de 51 Pegasi */
+  const x0=n?20:300,x1=n?W-10:620,yc=n?300:140,A=n?50:70;
+  g+=`<line x1="${x0}" y1="${yc}" x2="${x1}" y2="${yc}" stroke="var(--line)"/>`+T(x0,yc-A-10,'+56 m/s','font-size="11.5" fill="var(--ink3)"')+T(x0,yc+A+18,'−56 m/s','font-size="11.5" fill="var(--ink3)"');
+  let d='';for(let i=0;i<=200;i++){const t=i/200*2;d+=(i?' L':'M')+f1(x0+(x1-x0)*i/200)+' '+f1(yc-A*Math.sin(2*Math.PI*t));}g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.2"/>`;
+  const rnd=R(H('51peg'));for(let k=0;k<22;k++){const t=rnd()*2;g+=`<circle cx="${f1(x0+(x1-x0)*t/2)}" cy="${f1(yc-A*Math.sin(2*Math.PI*t)+(rnd()-.5)*12)}" r="3.5" fill="var(--acc2)" stroke="var(--ink)" stroke-width=".6"/>`;}
+  g+=T(f1(x0+(x1-x0)/2),yc+A+38,'4,2 jours','font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)"')+`<line x1="${x0}" y1="${yc+A+26}" x2="${f1(x0+(x1-x0)/2)}" y2="${yc+A+26}" stroke="var(--ink)"/>`;
+  if(!n)g+=lab(650,50,'51 Pegasi, 1995')+small(650,72,'La planète et l\'étoile tournent autour')+small(650,90,'de leur centre de masse commun.')+small(650,126,'L\'étoile se rapproche puis s\'éloigne de')+small(650,144,'nous : ses raies se décalent vers le bleu,')+small(650,162,'puis vers le rouge (effet Doppler).')+small(650,198,'Amplitude : 56 m/s, la vitesse d\'une')+small(650,216,'voiture sur autoroute, mesurée à')+small(650,234,'50 années-lumière.')+small(20,Hh-8,'Points : allure schématique des mesures ; courbe : orbite circulaire.');
+  else g+=lab(0,Hh-80,'51 Pegasi, 1995')+small(0,Hh-58,'L\'étoile avance et recule de 56 m/s')+small(0,Hh-40,'tous les 4,2 jours (effet Doppler).')+small(0,Hh-12,'Allure schématique des mesures.');
+  return svg(W,Hh,"Méthode des vitesses radiales : le va-et-vient de l'étoile 51 Pegasi",g);};
+
+FIG['as10-transit']=n=>{
+  const W=n?360:900,Hh=n?470:300;let g='';
+  const cx=n?180:160,cy=n?80:110,Rs=n?60:80;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${Rs}" fill="#FFC94A"/>`;
+  [-.75,-.25,.25,.75].forEach((f,i)=>{g+=`<circle cx="${f1(cx+f*Rs*1.4)}" cy="${f1(cy+Rs*.25)}" r="${n?9:11}" fill="var(--ink)" opacity="${i===1?1:.25}"/>`;});
+  g+=arrow2(cx-Rs*1.2,cy+Rs*.25+22,cx+Rs*1.2,cy+Rs*.25+22,'var(--ink3)',1.2);
+  const x0=n?20:320,x1=n?W-10:620,yt=n?210:70,yb=n?300:170;
+  g+=`<line x1="${x0}" y1="${yt}" x2="${x0}" y2="${yb+10}" stroke="var(--ink3)"/>`+T(x0+4,yt-6,'lumière reçue','font-size="11.5" fill="var(--ink3)"');
+  const a=x0+(x1-x0)*.35,b=x0+(x1-x0)*.65,dy=(yb-yt)*.6;
+  g+=`<path class="dr" d="M${x0} ${yt+10} L${f1(a-10)} ${yt+10} L${f1(a+12)} ${f1(yt+10+dy)} L${f1(b-12)} ${f1(yt+10+dy)} L${f1(b+10)} ${yt+10} L${x1} ${yt+10}" fill="none" stroke="var(--acc-ink)" stroke-width="2.4"/>`;
+  g+=`<line x1="${f1(b+20)}" y1="${yt+10}" x2="${f1(b+20)}" y2="${f1(yt+10+dy)}" stroke="var(--acc2-ink)" stroke-width="1.6"/>`+T(f1(b+26),f1(yt+14+dy/2),'(R_p / R★)²','font-size="12" font-weight="700" fill="var(--acc2-ink)"');
+  g+=T(f1((a+b)/2),f1(yt+30+dy),'durée du transit','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  if(!n){g+=lab(650,50,'Une éclipse minuscule')+small(650,72,'Jupiter devant le Soleil : 1 %.')+small(650,90,'La Terre devant le Soleil : 0,008 %.')+small(650,126,'La profondeur donne le rayon de la')+small(650,144,'planète, la répétition sa période.')+small(650,180,'Avec la masse (vitesses radiales),')+small(650,198,'on obtient la densité : roche, glace')+small(650,216,'ou gaz.')+small(20,Hh-8,'Profondeur fortement exagérée pour la lisibilité.');}
+  else g+=lab(0,Hh-100,'Une éclipse minuscule')+small(0,Hh-78,'Jupiter devant le Soleil : 1 % ;')+small(0,Hh-60,'la Terre : 0,008 %. La profondeur')+small(0,Hh-42,'donne le rayon de la planète.')+small(0,Hh-12,'Profondeur exagérée.');
+  return svg(W,Hh,"Méthode des transits : la baisse de lumière quand la planète passe devant son étoile",g);};
+
+FIG['as10-zoo']=n=>{
+  const W=n?360:900,Hh=n?470:360;let g='';
+  const L=n?44:70,Rr=n?W-10:580,Tp=20,B=n?300:300;
+  const X=p=>L+(Rr-L)*(Math.log10(p)-(-0.3))/(5.3),Y=m=>B-(B-Tp)*(Math.log10(m)-(-0.5))/4.5;
+  g+=`<rect x="${L}" y="${Tp}" width="${Rr-L}" height="${B-Tp}" fill="none" stroke="var(--line)"/>`;
+  [[1,'1 j'],[10,'10 j'],[365,'1 an'],[4332,'12 ans'],[60000,'']].forEach(([p,t])=>{if(t)g+=T(f1(X(p)),B+16,t,'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  [[1,'1'],[10,'10'],[100,'100'],[1000,'1 000']].forEach(([m,t])=>{g+=T(L-6,f1(Y(m)+4),t,'font-size="11.5" text-anchor="end" fill="var(--ink3)"');});
+  g+=T(f1((L+Rr)/2),B+34,'période orbitale','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(L,Tp-6,'masse (Terre = 1)','font-size="12" fill="var(--ink2)"');
+  const rnd=R(H('zoo'));const cl=(n0,pc,ps,mc,ms,col)=>{for(let i=0;i<n0;i++){const u=rnd(),v=rnd(),w=rnd(),z=rnd();const p=Math.pow(10,pc+ps*(u+v-1)),m=Math.pow(10,mc+ms*(w+z-1));const x=X(p),y=Y(m);if(x<L+3||x>Rr-3||y<Tp+3||y>B-3)continue;g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" fill="${col}" opacity=".55"/>`;}};
+  cl(n?70:110,.55,.5,2.65,.6,'var(--acc-ink)');cl(n?150:240,1.1,.9,.9,.7,'#E0785A');cl(n?60:90,2.9,.8,2.7,.8,'#6A8FD0');
+  const SS=[['Terre',365,1],['Vénus',225,.82],['Jupiter',4332,318],['Saturne',10759,95],['Neptune',60190,17]];
+  SS.forEach(([nm,p,m])=>{const x=X(p),y=Y(m);g+=`<rect x="${f1(x-5)}" y="${f1(y-5)}" width="10" height="10" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;if(!n||nm==='Terre'||nm==='Jupiter')g+=T(f1(x+(nm==='Neptune'||nm==='Vénus'?-8:8)),f1(y+(nm==='Vénus'?18:-8)),nm,`font-size="11.5" ${nm==='Neptune'||nm==='Vénus'?'text-anchor="end"':''} fill="var(--ink)"`);});
+  const px=X(4.23),py=Y(150);g+=`<circle cx="${f1(px)}" cy="${f1(py)}" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>`+T(f1(px+10),f1(py+20),'51 Peg b','font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3"');
+  if(!n){const lx=610;g+=lab(lx,50,'Un zoo inattendu')+T(lx,76,'● Jupiters chauds','font-size="13" fill="var(--acc-ink)"')+T(lx,96,'● super-Terres et mini-Neptunes','font-size="13" fill="#C0583A"')+T(lx,116,'● géantes lointaines','font-size="13" fill="#6A8FD0"')+T(lx,136,'□ planètes du système solaire','font-size="13" fill="var(--ink)"')+small(lx,172,'Les planètes les plus fréquentes,')+small(lx,190,'entre la Terre et Neptune, n\'ont')+small(lx,208,'pas d\'équivalent chez nous.')+small(lx,244,'Les Terres sur une orbite d\'un an')+small(lx,262,'sont encore hors de portée :')+small(lx,280,'la case de la Terre est presque vide.')+small(20,Hh-8,'Répartition schématique, inspirée du catalogue de la NASA ; elle reflète aussi les biais des méthodes de détection.');}
+  else g+=T(0,B+60,'● Jupiters chauds','font-size="12.5" fill="var(--acc-ink)"')+T(0,B+80,'● super-Terres, mini-Neptunes','font-size="12.5" fill="#C0583A"')+T(0,B+100,'● géantes lointaines   □ système solaire','font-size="12.5" fill="#6A8FD0"')+small(0,B+126,'Les plus fréquentes n\'ont pas')+small(0,B+144,'d\'équivalent chez nous.')+small(0,Hh-6,'Répartition schématique.');
+  return svg(W,Hh,"Répartition schématique des exoplanètes connues selon leur masse et leur période",g);};
+
+FIG['as10-zone']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';
+  const L=n?10:170,Rr=n?W-10:620,X=a=>L+(Rr-L)*(Math.log10(a)+2)/(Math.log10(3)+2);
+  const rows=[['Soleil',5772,.95,1.67,[['Vénus',.72],['Terre',1],['Mars',1.52]]],['Naine orange',4500,.42,.75,[]],['Proxima du Centaure',3040,.039,.069,[['b',.0485]]],['TRAPPIST-1',2560,.022,.039,[['d',.022],['e',.029],['f',.038],['g',.047]]]];
+  rows.forEach(([nm,Te,a1,a2,pl],i)=>{const y=n?50+i*78:50+i*56;
+    if(n)g+=T(0,y-16,nm,'font-size="12.5" font-weight="700" fill="var(--ink)"');else g+=T(L-12,y+5,nm,'font-size="13" font-weight="700" text-anchor="end" fill="var(--ink)"');
+    g+=`<line x1="${L}" y1="${y}" x2="${Rr}" y2="${y}" stroke="var(--line)"/><rect x="${f1(X(a1))}" y="${y-9}" width="${f1(X(a2)-X(a1))}" height="18" rx="9" fill="var(--acc2)" opacity=".35"/>`;
+    pl.forEach(([p,a],k)=>{const x=X(a);g+=`<circle cx="${f1(x)}" cy="${y}" r="5" fill="var(--ink)"/>`+T(f1(x),y+(k%2?22:-12),p,'font-size="11" text-anchor="middle" fill="var(--ink2)"');});});
+  const yb=n?50+3*78+34:50+3*56+30;[[.01,'0,01'],[.1,'0,1'],[1,'1'],[3,'3 UA']].forEach(([a,t])=>{g+=T(f1(X(a)),yb,t,'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  g+=T(f1((L+Rr)/2),yb+16,'distance à l\'étoile (1 UA = distance Terre-Soleil)','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  if(!n)g+=lab(650,50,'La zone habitable')+small(650,72,'Bande colorée : distances où une')+small(650,90,'planète rocheuse pourrait garder')+small(650,108,'de l\'eau liquide en surface.')+small(650,144,'Plus l\'étoile est froide, plus la')+small(650,162,'zone est proche : les planètes y')+small(650,180,'reçoivent alors de violentes')+small(650,198,'éruptions de leur étoile.')+small(20,Hh-8,'Limites approchées, d\'après les modèles de Kopparapu et al. (2013) ; échelle logarithmique.');
+  else g+=small(0,Hh-46,'Bande : là où l\'eau pourrait rester')+small(0,Hh-28,'liquide. Plus l\'étoile est froide,')+small(0,Hh-10,'plus la zone est proche.');
+  return svg(W,Hh,"Zone habitable autour d'étoiles de températures différentes",g);};
+
+/* ---------- 4.2 Le Grand Débat ---------- */
+SC.scenes.as11=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="250" ry="70" fill="#FFC94A" opacity=".12" transform="rotate(-28 ${cx} ${cy})"/><ellipse cx="${cx}" cy="${cy}" rx="160" ry="44" fill="#FFC94A" opacity=".2" transform="rotate(-28 ${cx} ${cy})"/><ellipse cx="${cx}" cy="${cy}" rx="60" ry="18" fill="#FFE08A" opacity=".75" transform="rotate(-28 ${cx} ${cy})"/>`;
+  for(let i=0;i<60;i++){const a=r()*6.283,d=r();const x=cx+Math.cos(a)*d*240,y=cy+Math.sin(a)*d*70;g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(.8+r()*1.4)}" fill="#fff" opacity="${f1(.3+r()*.6)}" transform="rotate(-28 ${cx} ${cy})"/>`;}
+  g+=`<circle cx="${cx+110}" cy="${cy-70}" r="22" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;return g;};
+
+FIG['as11-models']=n=>{
+  const W=n?360:900,Hh=n?560:330;let g='';
+  const panel=(ox,oy,w,title,who,R0,sun,inside,col)=>{let s=T(ox,oy,title,'font-size="14" font-weight="700" fill="var(--ink)"')+T(ox,oy+18,who,'font-size="12" fill="var(--ink3)"');
+    const cx=ox+w/2,cy=oy+(n?100:110);
+    s+=`<ellipse cx="${cx}" cy="${cy}" rx="${R0}" ry="${f1(R0*.22)}" fill="${col}" opacity=".35" stroke="var(--ink)"/>`;
+    s+=`<circle cx="${f1(cx+sun*R0)}" cy="${cy}" r="4.5" fill="var(--acc2)" stroke="var(--ink)"/>`+T(f1(cx+sun*R0),cy+(n?28:30),'Soleil','font-size="11.5" text-anchor="middle" fill="var(--acc2-ink)"');
+    const sp=(x,y,r)=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${r}" ry="${f1(r*.45)}" fill="none" stroke="var(--acc-ink)" stroke-width="1.5"/><circle cx="${f1(x)}" cy="${f1(y)}" r="1.6" fill="var(--acc-ink)"/>`;
+    if(inside)[[-.6,-.4],[-.05,-.6],[.22,.5],[-.35,.5]].forEach(([a,b])=>{s+=sp(cx+a*R0,cy+b*R0*.2,7);});
+    else[[-.42,-.55],[.36,-.6],[.44,.62],[-.3,.66]].forEach(([a,b])=>{s+=sp(cx+a*w*1,cy+b*(n?90:100),8);});
+    return s;};
+  if(!n){g+=panel(20,30,400,'Shapley : une seule immense galaxie','300 000 années-lumière ; les spirales sont dedans',170,.55,true,'var(--acc2)');
+    g+=panel(470,30,400,'Curtis : des univers-îles','30 000 années-lumière ; les spirales sont d\'autres galaxies',60,0,false,'var(--acc2)');
+    g+=small(20,Hh-30,'Aujourd\'hui : un disque d\'environ 100 000 années-lumière, le Soleil à 26 000 années-lumière du centre,')+small(20,Hh-12,'et des centaines de milliards de galaxies. Spirales : nébuleuses spirales (schéma, échelles indicatives).');}
+  else{g+=panel(0,24,360,'Shapley : une immense galaxie','300 000 a.-l., spirales dedans',150,.55,true,'var(--acc2)');
+    g+=panel(0,264,360,'Curtis : des univers-îles','30 000 a.-l., spirales dehors',55,0,false,'var(--acc2)');
+    g+=small(0,Hh-46,'Aujourd\'hui : 100 000 a.-l., Soleil à')+small(0,Hh-28,'26 000 a.-l. du centre, et des centaines')+small(0,Hh-10,'de milliards de galaxies.');}
+  return svg(W,Hh,"Les deux visions de l'univers défendues par Shapley et Curtis en 1920",g);};
+
+FIG['as11-scores']=n=>{
+  const W=n?360:900,Hh=n?500:300;let g='';
+  const Q=[['Taille de la Voie lactée','300 000 a.-l.','30 000 a.-l.','≈ 100 000 a.-l. : entre les deux',0],['Position du Soleil','loin du centre','près du centre','Shapley avait raison',1],['Nature des spirales','nuages proches','autres galaxies','Curtis avait raison',2],['Nova de 1885 dans Andromède','trop brillante si loin','—','c\'était une supernova',2],['Rotation des spirales (van Maanen)','preuve qu\'elles sont proches','mesure douteuse','erreur de mesure',2]];
+  const ok='<tspan fill="var(--acc-ink)" font-weight="700">✓ </tspan>';
+  if(!n){const cols=[20,290,490,680];['Question','Shapley','Curtis','Aujourd\'hui'].forEach((t,i)=>{g+=T(cols[i],34,t,'font-size="13" font-weight="700" fill="var(--ink)"');});
+    g+=`<line x1="20" y1="44" x2="${W-20}" y2="44" stroke="var(--ink)"/>`;
+    Q.forEach(([q,s,c,a,w],i)=>{const y=74+i*44;g+=T(cols[0],y,esc(q),'font-size="13" fill="var(--ink)"')+T(cols[1],y,(w===1?ok:'')+esc(s),'font-size="13" fill="var(--ink2)"')+T(cols[2],y,(w===2&&c!=='—'&&i!==4?ok:'')+esc(c),'font-size="13" fill="var(--ink2)"')+T(cols[3],y,esc(a),'font-size="13" fill="var(--ink2)"')+`<line x1="20" y1="${y+16}" x2="${W-20}" y2="${y+16}" stroke="var(--line)"/>`;});}
+  else Q.forEach(([q,s,c,a,w],i)=>{const y=26+i*94;g+=T(0,y,esc(q),'font-size="13" font-weight="700" fill="var(--ink)"')+T(0,y+20,(w===1?ok:'')+'Shapley : '+esc(s),'font-size="12.5" fill="var(--ink2)"')+T(0,y+38,(w===2&&c!=='—'&&i!==4?ok:'')+'Curtis : '+esc(c),'font-size="12.5" fill="var(--ink2)"')+T(0,y+56,'→ '+esc(a),'font-size="12.5" fill="var(--acc-ink)"');});
+  return svg(W,Hh,"Tableau des arguments du Grand Débat et de ce qu'on sait aujourd'hui",g);};
+
+FIG['as11-var']=n=>{
+  const W=n?360:900,Hh=n?470:300;let g='';
+  const px=n?20:30,py=24,pw=n?320:300,ph=n?190:230;
+  g+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#1A1A1A"/>`;
+  const rnd=R(H('m31plate'));for(let i=0;i<260;i++){const x=px+rnd()*pw,y=py+rnd()*ph;g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(.4+rnd()*1.1)}" fill="#fff" opacity="${f1(.25+rnd()*.6)}"/>`;}
+  g+=`<ellipse cx="${px+pw*.42}" cy="${py+ph*.55}" rx="${pw*.42}" ry="${ph*.16}" fill="#fff" opacity=".12" transform="rotate(-30 ${px+pw*.42} ${py+ph*.55})"/>`;
+  const sx=px+pw*.72,sy=py+ph*.28;g+=`<circle cx="${f1(sx)}" cy="${f1(sy)}" r="3" fill="#fff"/><line x1="${f1(sx+6)}" y1="${f1(sy-6)}" x2="${f1(sx+30)}" y2="${f1(sy-24)}" stroke="#fff"/>`;
+  g+=`<text x="${f1(sx+32)}" y="${f1(sy-26)}" font-size="20" fill="#E8E0C8" font-family="'Caveat','Comic Sans MS',cursive">N</text><line x1="${f1(sx+30)}" y1="${f1(sy-30)}" x2="${f1(sx+46)}" y2="${f1(sy-42)}" stroke="#E8E0C8" stroke-width="2"/><text x="${f1(sx+58)}" y="${f1(sy-26)}" font-size="20" fill="#E8E0C8" font-family="'Caveat','Comic Sans MS',cursive">VAR!</text>`;
+  /* courbe de lumière de V1 */
+  const x0=n?20:380,x1=n?W-10:620,yt=n?270:60,yb=n?370:190;
+  g+=`<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="var(--line)"/>`;let d='';for(let i=0;i<=200;i++){const t=i/200*2.2,p=t%1,l=p<.2?p/.2:1-(p-.2)/.8;d+=(i?' L':'M')+f1(x0+(x1-x0)*i/200)+' '+f1(yb-10-(yb-yt-20)*l);}
+  g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.2"/>`+T(f1(x0+(x1-x0)/2.2),yb+18,'31,4 jours','font-size="12" text-anchor="middle" font-weight="700" fill="var(--ink)"');
+  if(!n)g+=lab(650,50,'5-6 octobre 1923')+small(650,72,'Hubble prend V1 pour une nova.')+small(650,90,'En comparant avec des plaques plus')+small(650,108,'anciennes, il voit qu\'elle varie')+small(650,126,'régulièrement : une céphéide.')+small(650,162,'Il corrige l\'annotation à la main.')+small(650,198,'Sa période donne sa luminosité,')+small(650,216,'donc sa distance.')+small(20,Hh-8,'Reconstitution schématique de la plaque et de la courbe de lumière ; position de l\'étoile indicative.');
+  else g+=lab(0,Hh-64,'5-6 octobre 1923')+small(0,Hh-42,'La « nova » est une céphéide : sa')+small(0,Hh-24,'période donne sa distance.')+small(0,Hh-4,'Reconstitution schématique.');
+  return svg(W,Hh,"La plaque d'Andromède annotée par Hubble et la courbe de lumière de la céphéide V1",g);};
+
+FIG['as11-distance']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';
+  const D=[['Limite de la Voie lactée selon Shapley (1920)',.3,'var(--ink3)'],['Öpik (1922), par la rotation',1.5,'var(--acc2)'],['Hubble (1925), par les céphéides',.93,'var(--acc-ink)'],['Après la correction de Baade (1952)',2,'var(--acc-ink)'],['Aujourd\'hui',2.5,'var(--ink)']];
+  const L=n?0:330,Rr=n?W-60:760,X=v=>L+(Rr-L)*v/2.6;
+  D.forEach(([t,v,c],i)=>{const y=n?40+i*70:40+i*44;
+    if(n)g+=T(0,y-8,esc(t),'font-size="12.5" fill="var(--ink)"');else g+=T(L-12,y+14,esc(t),'font-size="13" text-anchor="end" fill="var(--ink)"');
+    g+=`<rect class="pop" x="${L}" y="${y}" width="${f1(X(v)-L)}" height="20" fill="${c}" opacity="${i===0?.45:.85}"/>`+T(f1(X(v)+6),y+15,nf2(v)+' M a.-l.','font-size="12.5" font-weight="700" fill="var(--ink)"');});
+  function nf2(v){return String(v).replace('.',',');}
+  if(!n)g+=small(20,Hh-30,'Distances d\'Andromède en millions d\'années-lumière. L\'estimation d\'Öpik, fondée sur la vitesse de rotation, était plus juste')+small(20,Hh-12,'que celle de Hubble, mais moins directe. Valeur de 1952 arrondie.');
+  else g+=small(0,Hh-28,'Distances d\'Andromède (millions')+small(0,Hh-10,'d\'années-lumière). Valeur 1952 arrondie.');
+  return svg(W,Hh,"Estimations successives de la distance d'Andromède",g);};
+
+/* ---------- 4.3 Synthèse ---------- */
+SC.scenes.as12=(r,W,Hh)=>{let g='';const cx=880,cy=200;const C=[['#FF9A6A',70],['#FFE08A',120],['#9DB4FF',170],['#B794FF',220]];
+  C.forEach(([c,rr],i)=>{g+=`<circle class="dr" cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 7" opacity=".7" style="animation-delay:${i*.15}s"/>`;const a=-.8+i*.9;g+=`<circle cx="${f1(cx+Math.cos(a)*rr)}" cy="${f1(cy+Math.sin(a)*rr)}" r="${6+i*2}" fill="${c}"/>`;});
+  g+=`<circle cx="${cx}" cy="${cy}" r="26" fill="#FFC94A"/>`;return g;};
+
+FIG['as12-paths']=n=>{
+  const W=n?360:900,Hh=n?600:380;let g='';
+  const rows=[['< 0,08 M☉',['naine brune'],'#8A6A55'],['0,08 à 0,5',['naine rouge','(très lentement)','naine blanche d\'hélium'],'#FF9A6A'],['0,5 à 8',['géante rouge','nébuleuse planétaire','naine blanche'],'#FFE08A'],['8 à ≈ 25',['supergéante','supernova','étoile à neutrons'],'#9DB4FF'],['> ≈ 25',['supergéante','supernova ou effondrement','trou noir'],'#B794FF']];
+  if(!n){g+=T(20,26,'masse initiale','font-size="12" fill="var(--ink3)"')+`<circle cx="190" cy="${40+2*66+14}" r="28" fill="#5A5A6A" opacity=".35"/>`+T(190,40+2*66+60,'nuage','font-size="12" text-anchor="middle" fill="var(--ink2)"');
+    rows.forEach(([m,st,c],i)=>{const y=40+i*66;g+=T(20,y+20,m,'font-size="13.5" font-weight="700" fill="var(--ink)"')+`<path d="M218 ${40+2*66+14} C 250 ${40+2*66+14} 250 ${y+14} 280 ${y+14}" fill="none" stroke="var(--ink3)"/>`;
+      st.forEach((s,k)=>{const x=290+k*205;g+=`<rect class="pop" x="${x}" y="${y}" width="185" height="30" rx="15" fill="${c}" opacity="${k===st.length-1?.9:.4}" style="animation-delay:${(i*.1+k*.15).toFixed(2)}s"/>`+T(x+92,y+20,esc(s),'font-size="12.5" text-anchor="middle"'+(k===st.length-1?' font-weight="700" fill="#1E1505"':' fill="var(--ink)"'));if(k)g+=arrow2(x-18,y+15,x-3,y+15,'var(--ink3)',1.3);});});
+    g+=small(20,Hh-12,'Seuils approximatifs ; celui des trous noirs, vers 20 à 25 masses solaires, dépend de la composition et de la perte de masse.');}
+  else{rows.forEach(([m,st,c],i)=>{const y=20+i*112;g+=T(0,y+14,m,'font-size="13.5" font-weight="700" fill="var(--ink)"');st.forEach((s,k)=>{const yy=y+24+k*26;g+=`<rect x="20" y="${yy}" width="300" height="22" rx="11" fill="${c}" opacity="${k===st.length-1?.9:.4}"/>`+T(170,yy+15,esc(s),'font-size="12" text-anchor="middle"'+(k===st.length-1?' font-weight="700" fill="#1E1505"':' fill="var(--ink)"'));});});
+    g+=small(0,Hh-8,'Seuils approximatifs.');}
+  return svg(W,Hh,"Les destins des étoiles selon leur masse initiale",g);};
+
+FIG['as12-cycle']=n=>{
+  const W=n?360:900,Hh=n?480:400;let g='';const cx=n?180:240,cy=n?190:180,Rr=n?120:130;
+  const S=[['nuage froid','gaz, poussière',-90,'#9AA6B8'],['étoiles et planètes','chapitres 2.1 et 4.1',0,'#FFC94A'],['fin de vie','vents, nébuleuses, supernovae',90,'#FF6F5E'],['milieu enrichi','C, O, Fe, Au…',180,'#7FB2FF']];
+  g+=`<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="var(--ink3)" stroke-width="1.4" stroke-dasharray="5 6"/>`;
+  for(let k=0;k<4;k++){const a=(-90+k*90+45)*Math.PI/180,x=cx+Math.cos(a)*Rr,y=cy+Math.sin(a)*Rr,t=a+Math.PI/2;g+=`<path d="M${f1(x-Math.cos(t)*8-Math.cos(a)*6)} ${f1(y-Math.sin(t)*8-Math.sin(a)*6)} L${f1(x+Math.cos(t)*4)} ${f1(y+Math.sin(t)*4)} L${f1(x-Math.cos(t)*8+Math.cos(a)*6)} ${f1(y-Math.sin(t)*8+Math.sin(a)*6)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;}
+  S.forEach(([t,d,a,c])=>{const r=a*Math.PI/180,x=cx+Math.cos(r)*Rr,y=cy+Math.sin(r)*Rr;g+=`<circle class="pop" cx="${f1(x)}" cy="${f1(y)}" r="${n?18:22}" fill="${c}"/>`;
+    const right=Math.cos(r)>.5,left=Math.cos(r)<-.5,an=right?'start':left?'end':'middle',dx=right?28:left?-28:0,dy=Math.sin(r)<-.5?-30:Math.sin(r)>.5?40:-4;
+    if(n&&(right||left)){const xx=right?W-4:4,a2=right?'end':'start',yy=y+38;g+=T(xx,yy,esc(t),`font-size="12.5" font-weight="700" text-anchor="${a2}" fill="var(--ink)"`)+T(xx,yy+16,esc(d),`font-size="11.5" text-anchor="${a2}" fill="var(--ink2)"`);}
+    else g+=T(f1(x+dx),f1(y+dy),esc(t),`font-size="13" font-weight="700" text-anchor="${an}" fill="var(--ink)"`)+T(f1(x+dx),f1(y+dy+16),esc(d),`font-size="11.5" text-anchor="${an}" fill="var(--ink2)"`);});
+  if(!n)g+=lab(540,60,'Le grand recyclage')+small(540,84,'Chaque génération d\'étoiles enrichit')+small(540,102,'le gaz en éléments lourds.')+small(540,138,'Le Big Bang n\'a laissé que de')+small(540,156,'l\'hydrogène, de l\'hélium et un peu')+small(540,174,'de lithium. Le carbone, l\'oxygène')+small(540,192,'et le fer du système solaire ont')+small(540,210,'été fabriqués dans des étoiles')+small(540,228,'disparues avant le Soleil.')+small(20,Hh-10,'Schéma ; une partie de la matière reste piégée dans les naines blanches, étoiles à neutrons et trous noirs.');
+  else g+=lab(0,Hh-64,'Le grand recyclage')+small(0,Hh-42,'Chaque génération d\'étoiles enrichit')+small(0,Hh-24,'le gaz en éléments lourds.');
+  return svg(W,Hh,"Le cycle de la matière entre le gaz interstellaire et les étoiles",g);};
+
+FIG['as12-dates']=n=>{
+  const D=[['1838','Bessel : première distance d\'une étoile','1.1'],['1859','Kirchhoff et Bunsen : la spectroscopie','1.2'],['1913','Russell : le diagramme H-R','1.3'],['1930','Chandrasekhar : la masse limite','3.1'],['1938','Bethe : la fusion dans les étoiles','2.1'],['1957','B²FH : l\'origine des éléments','3.2'],['1967','Bell : le premier pulsar','3.3'],['1995','Mayor et Queloz : 51 Pegasi b','4.1'],['2015','LIGO : deux trous noirs fusionnent','3.4'],['2019','EHT : l\'ombre d\'un trou noir','3.4']];
+  const W=n?360:900;let g='';
+  if(!n){const Hh=330,y=150,X=yr=>40+(W-80)*(yr-1830)/195;g+=`<line x1="30" y1="${y}" x2="${W-30}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`;
+    D.forEach(([yr,t,ch],i)=>{const x=X(+yr),up=i%2===0,yy=up?y-24-(i%4===0?50:0):y+34+(i%4===1?50:0);g+=`<circle class="pop" cx="${f1(x)}" cy="${y}" r="5" fill="var(--acc2)" stroke="var(--ink)"/><line x1="${f1(x)}" y1="${y}" x2="${f1(x)}" y2="${up?yy+6:yy-16}" stroke="var(--ink3)"/>`;
+      const words=t.split(' : ');g+=T(f1(x),yy-(up?16:0),yr+' · '+ch,'font-size="12" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"')+T(f1(x),yy+(up?0:16),esc(words[0]),'font-size="12" text-anchor="middle" fill="var(--ink)"')+(words[1]?T(f1(x),yy+(up?16:32),esc(words[1]),'font-size="11.5" text-anchor="middle" fill="var(--ink2)"'):'');});
+    return svg(W,Hh,"Frise des grandes dates du module",g);}
+  const Hh=40+D.length*48;g+=`<line x1="40" y1="20" x2="40" y2="${Hh-20}" stroke="var(--ink)" stroke-width="2"/>`;
+  D.forEach(([yr,t,ch],i)=>{const y=34+i*48;g+=`<circle cx="40" cy="${y}" r="5" fill="var(--acc2)" stroke="var(--ink)"/>`+T(0,y+4,yr,'font-size="11.5" font-weight="700" fill="var(--acc-ink)"')+T(54,y,esc(t.split(' : ')[0])+' · '+ch,'font-size="12.5" font-weight="700" fill="var(--ink)"')+T(54,y+17,esc(t.split(' : ')[1]||''),'font-size="12" fill="var(--ink2)"');});
+  return svg(W,Hh,"Frise des grandes dates du module",g);};
+
+FIG['as12-map']=n=>{
+  const C=[['1.1','Distances',1],['1.2','Lumière',1],['1.3','Diagramme H-R',1],['2.1','Fusion',2],['2.2','Naissance',2],['3.1','Naines blanches',3],['3.2','Supernovae',3],['3.3','Pulsars',3],['3.4','Trous noirs',3],['4.1','Exoplanètes',4],['4.2','Grand Débat',4]];
+  const E=[['1.1','1.3'],['1.2','1.3'],['1.3','2.1'],['2.2','2.1'],['2.1','3.1'],['2.1','3.2'],['3.2','3.3'],['3.2','3.4'],['3.3','3.4'],['3.1','3.2'],['2.2','4.1'],['1.1','4.2'],['1.2','4.1'],['3.3','4.1']];
+  const W=n?360:900,Hh=n?560:340;let g='';const P={};
+  const cols={1:[],2:[],3:[],4:[]};C.forEach(c=>cols[c[2]].push(c));
+  const PL={1:'Mesurer et lire le ciel',2:'Le moteur des étoiles',3:'La mort des étoiles',4:'Planètes et galaxies'};
+  Object.keys(cols).forEach(p=>{cols[p].forEach((c,i)=>{const k=cols[p].length;let x,y;if(!n){x=110+(p-1)*226;y=80+(i+.5)*(220/k)+ (k===2?20:0);}else{x=i%2?250:105;y=40+(p-1)*132+Math.floor(i/2)*52+20;}P[c[0]]=[x,y];});
+    if(!n)g+=T(110+(p-1)*226,40,PL[p],'font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"');else g+=T(0,30+(p-1)*132,PL[p],'font-size="12.5" font-weight="700" fill="var(--acc-ink)"');});
+  E.forEach(([a,b])=>{const [x1,y1]=P[a],[x2,y2]=P[b];g+=`<path class="dr" d="M${x1} ${y1} Q ${f1((x1+x2)/2)} ${f1((y1+y2)/2-20)} ${x2} ${y2}" fill="none" stroke="var(--ink3)" stroke-width="1.2" opacity=".6"/>`;});
+  C.forEach(([id,t])=>{const [x,y]=P[id],w=n?132:150;g+=`<g class="pop"><rect x="${f1(x-w/2)}" y="${y-15}" width="${w}" height="30" rx="15" fill="var(--card)" stroke="var(--ink)"/>`+T(x,y+5,id+' '+esc(t),'font-size="12.5" text-anchor="middle" fill="var(--ink)"')+'</g>';});
+  if(!n)g+=small(20,Hh-10,'Les liens indiquent les chapitres qui s\'appuient l\'un sur l\'autre.');
+  return svg(W,Hh,"Carte des chapitres du module et de leurs liens",g);};
+
+Object.assign(META,{
+ 'as10-wobble':{k:'Méthode',t:"L'étoile qui danse",c:"Une planète invisible fait tourner son étoile autour de leur centre de masse commun. Le spectre de l'étoile se décale périodiquement, ce qui trahit la planète et donne une limite inférieure de sa masse.",s:"Mayor et Queloz (1995) ; allure schématique"},
+ 'as10-transit':{k:'Méthode',t:"L'ombre d'une planète",c:"Quand une planète passe devant son étoile, elle en masque une petite fraction. La méthode a fourni la majorité des exoplanètes connues, grâce à Kepler et TESS.",s:"Charbonneau et al. (2000) ; schéma de la plateforme"},
+ 'as10-zoo':{k:'Population',t:'Le zoo des exoplanètes',c:"Les planètes connues se répartissent en grandes familles. Le système solaire, avec ses géantes lointaines et sans super-Terre, n'est pas un modèle type.",s:"D'après le NASA Exoplanet Archive ; répartition schématique"},
+ 'as10-zone':{k:'Habitabilité',t:'La zone habitable',c:"La zone où l'eau pourrait rester liquide dépend de la luminosité de l'étoile. Autour des naines rouges, elle est si proche que les planètes ont probablement toujours la même face tournée vers l'étoile.",s:"Kopparapu et al. (2013) ; valeurs approchées"},
+ 'as11-models':{k:'Modèles',t:'Deux univers en 1920',c:"Shapley et Curtis disposaient des mêmes observations, mais ne leur accordaient pas le même poids. Chacun en tirait une image cohérente de l'univers.",s:"D'après APS News et Physics World ; schéma"},
+ 'as11-scores':{k:'Bilan',t:'Qui avait raison\u00a0?',c:"Le Grand Débat n'a pas de vainqueur net : chacun avait raison sur une question et tort sur une autre.",s:"Synthèse de la plateforme"},
+ 'as11-var':{k:'Découverte',t:'VAR\u00a0!',c:"Une seule étoile variable dans Andromède a suffi à changer l'échelle de l'univers. La plaque originale est conservée aux archives de l'observatoire Carnegie.",s:"AAVSO (2023) ; reconstitution schématique"},
+ 'as11-distance':{k:'Mesure',t:"La distance d'Andromède",c:"Chaque nouvelle méthode a repoussé Andromède. L'écart entre Hubble et la valeur actuelle vient de l'étalonnage des céphéides, corrigé par Baade en 1952.",s:"Space.com (2025) ; valeurs arrondies"},
+ 'as12-paths':{k:'Synthèse',t:'Cinq destins',c:"La masse initiale fixe toute la suite : naine brune, naine blanche, étoile à neutrons ou trou noir.",s:"Chapitres 2.2 à 3.4"},
+ 'as12-cycle':{k:'Synthèse',t:'Le grand recyclage',c:"Les étoiles naissent du gaz, le transforment et le rendent enrichi. Chaque génération d'étoiles et de planètes hérite de la précédente.",s:"Chapitres 2.2, 3.2 et 4.1"},
+ 'as12-dates':{k:'Repères',t:'Deux siècles de découvertes',c:"De la première distance d'étoile en 1838 à la première image d'un trou noir en 2019, les étapes du module.",s:"Synthèse de la plateforme"},
+ 'as12-map':{k:'Carte',t:'Le module en un coup d’œil',c:"Les chapitres forment un réseau : la lumière et les distances servent partout, la fusion explique la vie des étoiles, et leur mort produit les objets compacts et les éléments.",s:"Synthèse de la plateforme"}
+});
 })();

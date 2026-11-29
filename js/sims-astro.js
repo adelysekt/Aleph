@@ -269,4 +269,86 @@ window.SIMS.horizon={html:()=>box('simHZ','Simulation','Le temps au bord d’un 
 document.addEventListener('input',e=>{if(e.target.id==='hzX'){HZ.x=+e.target.value;hzUpd();}});
 document.addEventListener('change',e=>{if(e.target.id==='hzO'){HZ.k=e.target.value;hzUpd();}});
 window.addEventListener('resize',()=>{if(document.getElementById('hzCv'))hzDraw();});
+
+/* ---------- 4.1 : observer un transit ---------- */
+/* Profondeur (Rp/R*)², période de Kepler P = √(a³/M), durée ≈ P/π × R★/a, probabilité R★/a (orbite circulaire). */
+const TRS={sun:['Une étoile comme le Soleil',1,1,5772],k:['Une naine orange',.7,.7,4500],m:['Une naine rouge (type TRAPPIST-1)',.09,.12,2560]};
+const TRP={earth:['une Terre',1],sup:['une super-Terre (1,6 Terre)',1.6],nep:['un Neptune',3.9],jup:['un Jupiter',11.2]};
+const TR={s:'sun',p:'earth',lga:0,raf:0};
+function trCalc(){const [,M,Rst]=TRS[TR.s],rp=TRP[TR.p][1],a=Math.pow(10,TR.lga);const k=rp/(Rst*109.1),dep=k*k,P=Math.sqrt(a*a*a/M)*365.25,dur=P/Math.PI*(Rst*.00465)/a*24,pr=Rst*.00465/a;return {dep,P,dur,pr,k};}
+function trDraw(ts){const cv=document.getElementById('trCv');if(!cv){cancelAnimationFrame(TR.raf);return;}const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.36);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const r=trCalc(),Te=TRS[TR.s][3];
+  const cx=narrow?w*.5:w*.2,cy=narrow?h*.25:h*.45,Rs=narrow?h*.16:h*.3;const ph=(((ts||0)/1000)/4)%1;
+  const g=c.createRadialGradient(cx,cy,Rs*.2,cx,cy,Rs);const col=`rgb(${bbCol(Te)})`;g.addColorStop(0,'#fff');g.addColorStop(.6,col);g.addColorStop(1,col);c.fillStyle=g;c.beginPath();c.arc(cx,cy,Rs,0,7);c.fill();
+  const rp=Math.max(1.5,Rs*r.k*(r.k<.03?3:1)),px=cx-Rs*1.5+3*Rs*ph,py=cy+Rs*.2;c.fillStyle='#0a0a0a';c.beginPath();c.arc(px,py,rp,0,7);c.fill();
+  /* courbe de lumière */
+  const x0=narrow?16:w*.42,x1=w-16,yt=narrow?h*.55:h*.18,yb=narrow?h*.9:h*.8;c.strokeStyle='rgba(255,255,255,.25)';c.strokeRect(x0,yt,x1-x0,yb-yt);
+  const real=r.dep/0.03,dpx=(yb-yt)*.75*Math.min(1,Math.max(real,.25));c.strokeStyle=css('--acc');c.lineWidth=2.2;c.beginPath();
+  for(let i=0;i<=300;i++){const f=i/300,xp=-1.5+3*f,ins=Math.abs(xp)<1-r.k?1:Math.abs(xp)<1+r.k?(1+r.k-Math.abs(xp))/(2*r.k):0;const y=yt+(yb-yt)*.12+ins*dpx;const x=x0+(x1-x0)*f;i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.lineWidth=1;
+  const mx=x0+(x1-x0)*ph;c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.moveTo(mx,yt);c.lineTo(mx,yb);c.stroke();
+  c.fillStyle='rgba(255,255,255,.7)';c.font='12px Inter, sans-serif';c.textAlign='left';c.fillText(real<.25?'lumière reçue (baisse agrandie ×'+nf(.25/real,0)+')':'lumière reçue',x0+6,yb-8);
+  TR.raf=requestAnimationFrame(trDraw);}
+function trUpd(){const r=trCalc(),a=Math.pow(10,TR.lga);document.getElementById('trAv').textContent=nf(a,a<.1?3:2)+' UA';
+  document.getElementById('trDv').textContent=r.dep<1e-3?nf(r.dep*1e6,0)+' ppm':nf(r.dep*100,2)+' %';document.getElementById('trPv').textContent=r.P<2?nf(r.P*24,1)+' heures':r.P<800?nf(r.P,1)+' jours':nf(r.P/365.25,1)+' ans';
+  document.getElementById('trTv').textContent=nf(r.dur,1)+' h';document.getElementById('trXv').textContent=nf(r.pr*100,r.pr<.01?2:1)+' %';
+  document.getElementById('trN').textContent=r.dep<2e-4?"Une baisse de quelques dizaines de millionièmes : il faut un télescope spatial et de nombreux transits pour la distinguer du bruit de l'étoile.":r.dep<3e-3?"Accessible à Kepler ou TESS, à condition d'observer plusieurs transits.":"Une baisse visible même depuis le sol, avec un bon petit télescope : c'est ainsi qu'ont été trouvés les premiers Jupiters chauds en transit.";}
+window.SIMS.transit={html:()=>box('simTR','Simulation','Observe une planète passer devant son étoile',`<canvas id="trCv" aria-label="Planète passant devant son étoile et courbe de lumière"></canvas>
+<div class="ctrls"><label>Étoile ${sel('trS',Object.keys(TRS).map(k=>[k,TRS[k][0]]))}</label><label>Planète ${sel('trP',Object.keys(TRP).map(k=>[k,TRP[k][0]]))}</label><label>Distance à l'étoile <input type="range" id="trA" min="-2" max="0.7" step="0.01" value="0"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">distance</span><br><span class="readout" id="trAv"></span></span><span><span class="note">baisse de lumière</span><br><span class="readout" id="trDv"></span></span><span><span class="note">période</span><br><span class="readout" id="trPv"></span></span><span><span class="note">durée du transit</span><br><span class="readout" id="trTv"></span></span><span><span class="note">chance d'être aligné</span><br><span class="readout" id="trXv"></span></span></div>
+<p class="note" style="margin-top:8px" id="trN"></p>
+<p class="note" style="margin-top:10px">Profondeur = (R_planète / R_étoile)² ; période par la troisième loi de Kepler ; durée et probabilité d'alignement pour une orbite circulaire, transit central. Les petites planètes sont dessinées agrandies. ppm : parties par million.</p>`),init:()=>{TR.s='sun';TR.p='earth';TR.lga=0;cancelAnimationFrame(TR.raf);trUpd();TR.raf=requestAnimationFrame(trDraw);}};
+document.addEventListener('input',e=>{if(e.target.id==='trA'){TR.lga=+e.target.value;trUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='trS'){TR.s=e.target.value;trUpd();}else if(e.target.id==='trP'){TR.p=e.target.value;trUpd();}});
+
+/* ---------- 4.2 : refaire le calcul de Hubble ---------- */
+/* V1 : période 31,4 j, magnitude moyenne V ≈ 19,1 (illustratif). Loi actuelle : M = −2,43 (log P − 1) − 4,05.
+   Étalonnage « 1925 » : céphéides supposées 1,5 magnitude moins lumineuses (confusion des deux familles corrigée par Baade). */
+const AN={P:31.4,m:19.1,cal:'now'};
+function anDist(){const M=-2.43*(Math.log10(AN.P)-1)-4.05+(AN.cal==='old'?1.5:0);return Math.pow(10,(AN.m-M+5)/5)*3.2616/1e6;}
+function anDraw(){const cv=document.getElementById('anCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.55:.26);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const d=anDist(),x0=24,x1=w-24,X=v=>x0+(x1-x0)*v/3.2,y=h*.5;
+  c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();c.fillStyle='rgba(255,255,255,.6)';c.font='11px Inter, sans-serif';c.textAlign='center';
+  [0,1,2,3].forEach(v=>{c.fillText(v+(v?' M a.-l.':''),X(v),y+30);c.fillRect(X(v)-.5,y-4,1,8);});
+  c.fillStyle='rgba(255,201,74,.55)';c.beginPath();c.ellipse(X(0),y,Math.max(3,X(.05)-X(0)),6,0,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.55)';c.setLineDash([4,4]);c.beginPath();c.moveTo(X(.15),y-26);c.lineTo(X(.15),y+12);c.stroke();c.setLineDash([]);c.fillStyle='rgba(255,255,255,.75)';c.textAlign='left';c.fillText(narrow?'Shapley':'bord de la Voie lactée selon Shapley',X(.15)+4,y-30);
+  const ax=Math.min(X(d),x1-10);const g=c.createRadialGradient(ax,y,1,ax,y,22);g.addColorStop(0,'#fff');g.addColorStop(.4,css('--acc'));g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.ellipse(ax,y,26,10,-.4,0,7);c.fill();
+  c.fillStyle='#fff';c.textAlign='center';c.font='600 12px Inter, sans-serif';c.fillText('Andromède',ax,y-20);}
+function anUpd(){const d=anDist();document.getElementById('anPv').textContent=nf(AN.P,1)+' jours';document.getElementById('anMv').textContent=nf(AN.m,1);
+  document.getElementById('anDv').textContent=nf(d,2)+' millions a.-l.';document.getElementById('anR').textContent='× '+nf(d/.15,0);
+  document.getElementById('anN').textContent=AN.cal==='old'?"Avec l'étalonnage de l'époque, la distance tombe à environ la moitié de la valeur actuelle : c'est l'ordre de grandeur de l'erreur de Hubble. Mais même ainsi, Andromède est bien au-delà de la Voie lactée de Shapley.":"Avec l'étalonnage actuel, on retrouve à peu près les 2,5 millions d'années-lumière admis aujourd'hui.";anDraw();}
+window.SIMS.andromede={html:()=>box('simAN','Simulation','Refais le calcul de Hubble',`<canvas id="anCv" aria-label="Échelle des distances avec la Voie lactée et Andromède"></canvas>
+<div class="ctrls"><label>Étalonnage des céphéides ${sel('anC',[['now','actuel'],['old','de 1925 (avant Baade)']])}</label><label>Période mesurée <input type="range" id="anP" min="10" max="60" step="0.1" value="31.4"></label><label>Éclat apparent (magnitude) <input type="range" id="anM" min="17" max="21" step="0.1" value="19.1"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">période</span><br><span class="readout" id="anPv"></span></span><span><span class="note">magnitude apparente</span><br><span class="readout" id="anMv"></span></span><span><span class="note">distance calculée</span><br><span class="readout" id="anDv"></span></span><span><span class="note">par rapport au rayon de la Voie lactée de Shapley</span><br><span class="readout" id="anR"></span></span></div>
+<p class="note" style="margin-top:8px" id="anN"></p>
+<p class="note" style="margin-top:10px">Relation de Leavitt en bande V : M = −2,43 (log P − 1) − 4,05 (Benedict et al., 2007), puis d = 10^((m − M + 5)/5) parsecs. Valeurs de V1 illustratives ; la poussière est négligée. L'étalonnage « 1925 » décale les céphéides de 1,5 magnitude, l'ordre de grandeur de la correction de Baade.</p>`),init:()=>{AN.P=31.4;AN.m=19.1;AN.cal='now';anUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='anP'){AN.P=+e.target.value;anUpd();}else if(e.target.id==='anM'){AN.m=+e.target.value;anUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='anC'){AN.cal=e.target.value;anUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('anCv'))anDraw();});
+
+/* ---------- 4.3 : faire vieillir un amas d'étoiles ---------- */
+/* 500 étoiles tirées selon une loi de Salpeter (dN/dM ∝ M^−2,35, de 0,1 à 40 M☉). Durées de vie : deLife (chapitre 3.2).
+   Séquence principale : L ≈ M^3,5 (0,23 M^2,3 sous 0,43 M☉) ; température interpolée sur des valeurs typiques. */
+const AM={lg:7};
+const AMS=(()=>{let s=12345;const r=()=>{s=(Math.imul(s^s>>>15,2246822507)+0x9e3779b9)>>>0;return s/4294967296;};const a=-1.35,lo=Math.pow(.1,a),hi=Math.pow(40,a),out=[];for(let i=0;i<500;i++){out.push([Math.pow(lo+(hi-lo)*r(),1/a),r(),r()]);}return out;})();
+const amT=M=>{const t=[[.1,2900],[.5,3800],[1,5772],[2,9000],[5,15500],[10,25000],[20,33000],[40,42000]];for(let i=1;i<t.length;i++)if(M<=t[i][0]){const f=(Math.log(M)-Math.log(t[i-1][0]))/(Math.log(t[i][0])-Math.log(t[i-1][0]));return Math.exp(Math.log(t[i-1][1])+f*(Math.log(t[i][1])-Math.log(t[i-1][1])));}return 42000;};
+const amL=M=>M<.43?.23*Math.pow(M,2.3):Math.pow(M,3.5);
+function amState(){const age=Math.pow(10,AM.lg),st={ms:0,gi:0,wd:0,ns:0,bh:0,pts:[]};AMS.forEach(([M,u,v])=>{const t=deLife(M);if(age<.9*t){st.ms++;st.pts.push([amT(M)*(1+(u-.5)*.04),amL(M)*(1+(v-.5)*.3),0]);}else if(age<t){st.gi++;st.pts.push([M>8?4200:4600,amL(M)*(M>8?1.5:30),1]);}else if(M<8){st.wd++;st.pts.push([12000+u*14000,.0005+v*.004,2]);}else if(M<25)st.ns++;else st.bh++;});
+  let lo=.08,hi=40;for(let i=0;i<40;i++){const m=Math.sqrt(lo*hi);if(deLife(m)>age)lo=m;else hi=m;}st.to=lo;return st;}
+function amDraw(){const cv=document.getElementById('amCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.95:.48);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const x0=narrow?40:60,x1=w-16,y0=16,y1=h-40;
+  const X=T=>x0+(x1-x0)*(Math.log10(45000)-Math.log10(T))/(Math.log10(45000)-Math.log10(2600)),Y=L=>y1-(y1-y0)*(Math.log10(L)+4)/11;
+  c.strokeStyle='rgba(255,255,255,.25)';c.strokeRect(x0,y0,x1-x0,y1-y0);c.fillStyle='rgba(255,255,255,.55)';c.font='11px Inter, sans-serif';c.textAlign='center';
+  [30000,10000,5000,3000].forEach(T=>c.fillText(nf(T,0),X(T),y1+15));c.fillText('température (K)',(x0+x1)/2,y1+31);c.textAlign='right';[-4,-2,0,2,4,6].forEach(e=>c.fillText(e?'10^'+e:'1',x0-5,Y(Math.pow(10,e))+4));
+  const st=amState();st.pts.forEach(([T,L,k])=>{const x=X(T),y=Y(L);if(y<y0||y>y1||x<x0||x>x1)return;c.fillStyle=k===2?'rgba(220,230,255,.9)':`rgb(${bbCol(T)})`;c.beginPath();c.arc(x,y,k===1?3.6:k===2?1.8:2.2,0,7);c.fill();});
+  c.textAlign='left';c.fillStyle='rgba(255,255,255,.7)';const sx=X(5772),sy=Y(1);c.strokeStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(sx,sy,6,0,7);c.stroke();c.fillText('Soleil',sx+8,sy-6);}
+function amUpd(){const age=Math.pow(10,AM.lg),st=amState();document.getElementById('amAv').textContent=age>=1e9?nf(age/1e9,age<1e10?1:0)+' milliards d\'années':nf(Math.round(age/1e6),0)+' millions d\'années';
+  document.getElementById('amTv').textContent=nf(st.to,st.to<2?2:1)+' M☉';document.getElementById('amWv').textContent=st.wd;document.getElementById('amNv').textContent=st.ns;document.getElementById('amBv').textContent=st.bh;
+  document.getElementById('amN').textContent=age<2e7?"Un amas jeune : les étoiles bleues massives dominent ; les plus grosses ont déjà explosé en supernovae.":age<2e9?"Les étoiles bleues ont disparu : la séquence principale s'arrête plus bas, et les premières naines blanches apparaissent.":"Un amas vieux, comme les amas globulaires : seules restent sur la séquence principale les étoiles plus légères que le Soleil, et la bifurcation donne l'âge de l'amas.";amDraw();}
+window.SIMS.amas={html:()=>box('simAM','Simulation','Fais vieillir un amas d’étoiles',`<canvas id="amCv" aria-label="Diagramme de Hertzsprung-Russell d'un amas qui vieillit"></canvas>
+<div class="ctrls"><label>Âge de l'amas <input type="range" id="amR" min="6" max="10.14" step="0.01" value="7"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">âge</span><br><span class="readout" id="amAv"></span></span><span><span class="note">masse au point de bifurcation</span><br><span class="readout" id="amTv"></span></span><span><span class="note">naines blanches</span><br><span class="readout" id="amWv"></span></span><span><span class="note">étoiles à neutrons</span><br><span class="readout" id="amNv"></span></span><span><span class="note">trous noirs</span><br><span class="readout" id="amBv"></span></span></div>
+<p class="note" style="margin-top:8px" id="amN"></p>
+<p class="note" style="margin-top:10px">Cinq cents étoiles nées ensemble, avec plus de petites que de grandes (loi de Salpeter). Chacune quitte la séquence principale à la fin de sa durée de vie (chapitre 3.2), devient géante, puis naine blanche, étoile à neutrons ou trou noir selon sa masse. Modèle très simplifié : il montre comment les astronomes datent les amas.</p>`),init:()=>{AM.lg=7;const r=document.getElementById('amR');if(r)r.value=7;amUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='amR'){AM.lg=+e.target.value;amUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('amCv'))amDraw();});
 })();
