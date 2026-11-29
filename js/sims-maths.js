@@ -1,4 +1,4 @@
-/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md. */
+/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md, mt, ms. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -124,5 +124,53 @@ window.SIMS.derivee={html:()=>box('simMD','Simulation','Fais tendre h vers zéro
 document.addEventListener('input',e=>{const id=e.target.id;if(id==='mdA'){MD.a=+e.target.value;mdDraw();}if(id==='mdH'){MD.lh=+e.target.value;mdDraw();}});
 document.addEventListener('change',e=>{if(e.target.id==='mdF'){MD.f=e.target.value;mdDraw();}});
 window.addEventListener('resize',()=>{if(document.getElementById('mcCv'))mcDraw();if(document.getElementById('mdCv'))mdDraw();});
+
+
+/* ---------- 2.2 : la somme des angles d'un triangle selon la courbure ---------- */
+/* Triangle équilatéral de côté a sur une surface de courbure constante K.
+   K > 0 (sphère de rayon 1/√K) : cos A = (cos(a√K) − cos²(a√K)) / sin²(a√K)
+   K < 0 (hyperbolique) : cos A = (cosh²(a√−K) − cosh(a√−K)) / sinh²(a√−K)
+   Aire = (3A − π) / K (formule de Gauss-Bonnet). */
+const MT={k:0.5,a:1};
+const triAngle=(K,a)=>{if(Math.abs(K)<1e-6)return Math.PI/3;if(K>0){const x=a*Math.sqrt(K),c=Math.cos(x),s=Math.sin(x);return Math.acos(Math.max(-1,Math.min(1,(c-c*c)/(s*s))));}const x=a*Math.sqrt(-K),c=Math.cosh(x),s=Math.sinh(x);return Math.acos(Math.max(-1,Math.min(1,(c*c-c)/(s*s))));};
+function mtDraw(){const cv=document.getElementById('mtCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.46);
+  const K=MT.k,a=MT.a,A=triAngle(K,a),sum=3*A*180/Math.PI;c.fillStyle=css('--scene');c.fillRect(0,0,w,h);
+  const cx=w/2,cy=h*.56,L=Math.min(w*.32,h*.42)*(.55+a*.25);const P=[0,1,2].map(i=>{const t=-Math.PI/2+i*2*Math.PI/3;return [cx+L*Math.cos(t),cy+L*Math.sin(t)];});
+  const exc=(sum-180)/180;const bulge=Math.max(-.45,Math.min(.45,exc*1.1))*L*.55;
+  c.fillStyle=K>0?'rgba(255,211,107,.18)':(K<0?'rgba(255,122,198,.18)':'rgba(255,255,255,.1)');c.strokeStyle='#fff';c.lineWidth=2.4;c.beginPath();c.moveTo(...P[0]);
+  for(let i=0;i<3;i++){const p=P[i],q=P[(i+1)%3],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=mx-cx,dy=my-cy,dl=Math.hypot(dx,dy);c.quadraticCurveTo(mx+dx/dl*bulge*2,my+dy/dl*bulge*2,q[0],q[1]);}
+  c.fill();c.stroke();
+  c.fillStyle=css('--acc2');P.forEach(p=>{c.beginPath();c.arc(p[0],p[1],5,0,7);c.fill();});
+  c.fillStyle='rgba(255,255,255,.9)';c.font='13px Inter, sans-serif';c.textAlign='center';P.forEach((p,i)=>{const dx=p[0]-cx,dy=p[1]-cy,dl=Math.hypot(dx,dy);c.fillText(nfx(A*180/Math.PI,1)+'°',p[0]+dx/dl*24,p[1]+dy/dl*24+4);});
+  c.textAlign='left';c.fillText(K>0?'surface sphérique':(K<0?'surface hyperbolique':'plan euclidien'),10,18);
+  document.getElementById('mtKv').textContent=nfx(K,2);document.getElementById('mtAv').textContent=nfx(a,2);document.getElementById('mtSv').textContent=nfx(sum,1)+'°';
+  document.getElementById('mtEv').textContent=(sum>=180?'+':'−')+nfx(Math.abs(sum-180),1)+'°';
+  document.getElementById('mtN').textContent=Math.abs(K)<1e-6?"Courbure nulle : la somme vaut exactement 180°, quelle que soit la taille du triangle.":(K>0?`Sur une sphère, la somme dépasse 180°. L'excès est égal à la courbure multipliée par l'aire : agrandis le triangle pour le voir grandir.`:`Sur une surface hyperbolique, la somme est inférieure à 180°. Plus le triangle est grand, plus le défaut est fort ; il ne peut jamais dépasser 180°.`);}
+const nfx=(x,d)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+window.SIMS.triangles={html:()=>box('simMT','Simulation','Change la courbure de l\'espace',`<canvas id="mtCv" aria-label="Triangle équilatéral sur une surface courbe"></canvas>
+<div class="ctrls"><label>Courbure K <input type="range" id="mtK" min="-1" max="1" step="0.05" value="0.5"></label><label>Côté du triangle <input type="range" id="mtA" min="0.1" max="2.5" step="0.05" value="1"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">courbure</span><br><span class="readout" id="mtKv"></span></span><span><span class="note">côté</span><br><span class="readout" id="mtAv"></span></span><span><span class="note">somme des angles</span><br><span class="readout" id="mtSv"></span></span><span><span class="note">écart à 180°</span><br><span class="readout" id="mtEv"></span></span></div>
+<p class="note" style="margin-top:8px" id="mtN"></p>
+<p class="note" style="margin-top:10px">Triangle équilatéral dont les côtés sont des géodésiques. Les angles sont calculés exactement par la trigonométrie sphérique ou hyperbolique ; le dessin courbe les côtés pour suggérer l'écart. Avec un petit triangle, la somme reste proche de 180° quelle que soit la courbure : c'est pourquoi la géométrie d'Euclide marche si bien à notre échelle.</p>`),init:()=>{MT.k=.5;MT.a=1;mtDraw();}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='mtK'){MT.k=+e.target.value;if(MT.k>0&&MT.a*Math.sqrt(MT.k)>2.05){MT.a=2.05/Math.sqrt(MT.k);const r=document.getElementById('mtA');if(r)r.value=MT.a;}mtDraw();}if(id==='mtA'){MT.a=+e.target.value;if(MT.k>0&&MT.a*Math.sqrt(MT.k)>2.05){MT.a=2.05/Math.sqrt(MT.k);e.target.value=MT.a;}mtDraw();}});
+
+/* ---------- 2.3 : composer des symétries du carré ---------- */
+/* État = (k, f) : k quarts de tour, f = 1 si retourné. Élément noté r^k s^f.
+   Composer : appliquer s après r^k s^f donne r^(−k) s^(1−f) ; appliquer r donne r^(k+1) s^f (rotation appliquée en dernier). */
+const MS={k:0,f:0,hist:[]};
+const msName=(k,f)=>{const r=['','r','r²','r³'][((k%4)+4)%4];return (r+(f?'s':''))||'e';};
+function msApply(op){if(op==='r'){MS.k=(MS.k+1)%4;}else{MS.k=(4-MS.k)%4;MS.f=1-MS.f;}MS.hist.push(op);if(MS.hist.length>12)MS.hist.shift();msUpd();}
+function msUpd(){const el=document.getElementById('msG');if(!el)return;const tr=`rotate(${-90*MS.k}) ${MS.f?'scale(-1 1)':''}`;
+  el.setAttribute('transform',tr);document.getElementById('msE').textContent=msName(MS.k,MS.f);document.getElementById('msH').textContent=MS.hist.length?MS.hist.join(' puis '):'aucune';
+  document.getElementById('msN').textContent=MS.k===0&&MS.f===0&&MS.hist.length?"Retour à la position de départ : la suite d'opérations vaut l'identité e.":"Essaie « r puis s » puis, après réinitialisation, « s puis r » : les positions finales diffèrent. Le groupe des symétries du carré n'est pas commutatif.";}
+window.SIMS.symetries={html:()=>box('simMS','Simulation','Compose les symétries du carré',`<div style="display:flex;justify-content:center"><svg viewBox="-110 -110 220 220" style="width:min(320px,80%);height:auto;background:var(--scene);border-radius:10px" aria-label="Un carré portant la lettre F, que l'on tourne et retourne">
+<line x1="-100" y1="0" x2="100" y2="0" stroke="rgba(255,255,255,.2)"/><line x1="0" y1="-100" x2="0" y2="100" stroke="rgba(255,255,255,.2)"/>
+<g id="msG" style="transition:transform .45s ease"><rect x="-70" y="-70" width="140" height="140" fill="var(--acc)" opacity=".25" stroke="#fff" stroke-width="2"/><path d="M-28 46 L-28 -46 L32 -46 M-28 -4 L18 -4" fill="none" stroke="var(--acc2)" stroke-width="12" stroke-linecap="round"/><circle cx="-70" cy="-70" r="7" fill="#fff"/></g></svg></div>
+<div class="ctrls" style="justify-content:center"><button id="msR" class="btn" style="min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;cursor:pointer">r : quart de tour</button><button id="msS" class="btn" style="min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;cursor:pointer">s : miroir vertical</button><button id="msZ" class="btn" style="min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;cursor:pointer">Réinitialiser</button></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">élément obtenu</span><br><span class="readout" id="msE"></span></span><span style="flex:1;min-width:200px"><span class="note">opérations appliquées</span><br><span id="msH" style="font-weight:700"></span></span></div>
+<p class="note" style="margin-top:8px" id="msN"></p>
+<p class="note" style="margin-top:10px">Toute suite de quarts de tour et de retournements aboutit à l'une des huit positions du groupe D₄. Deux générateurs, r et s, suffisent à les obtenir toutes ; ils obéissent aux règles r⁴ = e, s² = e et s r = r³ s.</p>`),init:()=>{MS.k=0;MS.f=0;MS.hist=[];msUpd();}};
+document.addEventListener('click',e=>{const id=e.target&&e.target.id;if(id==='msR')msApply('r');if(id==='msS')msApply('s');if(id==='msZ'){MS.k=0;MS.f=0;MS.hist=[];msUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('mtCv'))mtDraw();});
 
 })();

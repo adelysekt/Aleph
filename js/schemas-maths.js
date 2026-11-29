@@ -303,4 +303,127 @@ Object.assign(META,{
  'ma4-frise':{k:'Frise',t:'Du calcul à l\'analyse',c:"Les méthodes infinitésimales précèdent de loin leurs fondements : il faut attendre Cauchy et Weierstrass, puis Robinson.",s:"D'après Wikipédia et Katz (2011)"}
 });
 
+/* ---------- 2.2 Géométries non euclidiennes ---------- */
+SC.scenes.ma5=(r,W,Hh)=>{let g='';const cx=880,cy=200,R=170;
+  g+=`<circle class="dr" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+  const geo=(a1,a2,col,del)=>{const p1=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)],p2=[cx+R*Math.cos(a2),cy+R*Math.sin(a2)];const da=(a2-a1)/2,rr=R*Math.tan(Math.abs(da));const sw=da>0?0:1;return `<path class="dr" style="animation-delay:${del}s" d="M${f1(p1[0])} ${f1(p1[1])} A ${f1(rr)} ${f1(rr)} 0 0 ${sw} ${f1(p2[0])} ${f1(p2[1])}" fill="none" stroke="${col}" stroke-width="2"/>`;};
+  for(let k=0;k<7;k++){const a=k*.9;g+=geo(a,a+1.6+.3*(k%3),k%2?'var(--acc)':'var(--acc2)',f1(k*.12));}return g;};
+
+FIG['ma5-three']=n=>{
+  const W=n?360:900,Hh=n?640:330;let g='';
+  const P=[['Euclidienne','une seule parallèle','angles = 180°','courbure nulle',0],['Sphérique','aucune parallèle','angles > 180°','courbure positive',1],['Hyperbolique','une infinité de parallèles','angles < 180°','courbure négative',-1]];
+  P.forEach(([t,a,b,c,k],i)=>{const ox=n?0:i*300,oy=n?i*210:0,cx=ox+(n?90:150),cy=oy+(n?96:120);
+    if(k===0)g+=`<path d="M${cx-80} ${cy+40} L${cx+60} ${cy+52} L${cx+80} ${cy-30} L${cx-60} ${cy-42}Z" fill="var(--acc)" opacity=".12" stroke="var(--ink3)"/>`;
+    if(k===1)g+=`<circle cx="${cx}" cy="${cy}" r="78" fill="var(--acc)" opacity=".12" stroke="var(--ink3)"/><ellipse cx="${cx}" cy="${cy}" rx="78" ry="22" fill="none" stroke="var(--ink3)" stroke-dasharray="3 4"/>`;
+    if(k===-1)g+=`<path d="M${cx-85} ${cy-40} Q ${cx} ${cy+20} ${cx+85} ${cy-40} L ${cx+85} ${cy+30} Q ${cx} ${cy+5} ${cx-85} ${cy+30}Z" fill="var(--acc)" opacity=".12" stroke="var(--ink3)"/><path d="M${cx-85} ${cy-40} Q ${cx-95} ${cy-5} ${cx-85} ${cy+30} M${cx+85} ${cy-40} Q ${cx+95} ${cy-5} ${cx+85} ${cy+30}" fill="none" stroke="var(--ink3)"/>`;
+    const A=[cx-48,cy+28],B=[cx+48,cy+28],C=[cx,cy-46],bulge=k*14;
+    const side=(p,q)=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L;const ccx=(A[0]+B[0]+C[0])/3,ccy=(A[1]+B[1]+C[1])/3;const s=((mx-ccx)*nx+(my-ccy)*ny)>0?1:-1;return ` Q ${f1(mx+nx*s*bulge)} ${f1(my+ny*s*bulge)} ${q[0]} ${q[1]}`;};
+    g+=`<path class="dr" style="animation-delay:${f1(i*.2)}s" d="M${A[0]} ${A[1]}${side(A,B)}${side(B,C)}${side(C,A)}Z" fill="var(--acc2)" opacity=".55" stroke="var(--acc-ink)" stroke-width="2"/>`;
+    const tx=n?ox+190:ox+20,ty=n?oy+40:oy+226;g+=T(tx,ty,esc(t),'font-size="15" font-weight="700" fill="var(--ink)"')+T(tx,ty+22,esc(a),'font-size="12.5" fill="var(--ink2)"')+T(tx,ty+42,esc(b),'font-size="13" font-weight="700" fill="var(--acc-ink)"')+T(tx,ty+62,esc(c),'font-size="12.5" fill="var(--ink2)"');});
+  return svg(W,Hh,"Trois géométries : euclidienne, sphérique et hyperbolique, avec leurs triangles",g);};
+
+FIG['ma5-disc']=n=>{
+  const W=n?360:900,Hh=n?600:340;let g='';const cx=n?180:180,cy=n?170:170,R=n?150:150;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+  const arc=(a1,a2,col,w,del)=>{const p1=[cx+R*Math.cos(a1),cy-R*Math.sin(a1)],p2=[cx+R*Math.cos(a2),cy-R*Math.sin(a2)];let da=a2-a1;const rr=R*Math.tan(Math.abs(da)/2);return `<path class="dr" style="animation-delay:${del}s" d="M${f1(p1[0])} ${f1(p1[1])} A ${f1(rr)} ${f1(rr)} 0 0 ${da>0?1:0} ${f1(p2[0])} ${f1(p2[1])}" fill="none" stroke="${col}" stroke-width="${w}"/>`;};
+  /* droite d (horizontale, un diamètre) et un point P au-dessus ; plusieurs droites par P ne coupant pas d */
+  /* une géodésique = arc d'un cercle orthogonal au bord ; on échantillonne ce cercle et on garde la partie intérieure */
+  const orth=(ox,oy,col,w,del)=>{const rr=Math.sqrt(ox*ox+oy*oy-1);let d='',pen=false;for(let k=0;k<=360;k++){const a=k*Math.PI/180,x=ox+rr*Math.cos(a),y=oy+rr*Math.sin(a);if(x*x+y*y>1.0005){pen=false;continue;}d+=(pen?' L':' M')+f1(cx+x*R)+' '+f1(cy-y*R);pen=true;}return `<path class="dr" style="animation-delay:${del}s" d="${d.trim()}" fill="none" stroke="${col}" stroke-width="${w}"/>`;};
+  g+=orth(0,-2.2,'var(--ink)',2.6,0);
+  const P=[cx,cy-40],py=40/R,my=(py+1/py)/2;
+  [-1.5,-0.6,0.6,1.5].forEach((t,i)=>g+=orth(t,my,i%2?'var(--acc-ink)':'var(--acc)',2,f1(.3+i*.15)));
+  g+=`<circle cx="${P[0]}" cy="${P[1]}" r="6" fill="var(--acc2)" stroke="var(--ink)"/>`+T(P[0]+10,P[1]-8,'P','font-size="14" font-weight="700" fill="var(--ink)"')+T(cx,cy+R*.38,'d','font-size="14" font-style="italic" fill="var(--ink)" text-anchor="middle"');
+  const tx=n?0:380,ty=n?cy+R+40:50;g+=lab(tx,ty,'Le disque de Poincaré');
+  const L=n?["Le plan hyperbolique tout entier tient","dans le disque. Les « droites » sont des","arcs de cercle perpendiculaires au bord.","Par le point P passent plusieurs droites","qui ne coupent jamais d : le postulat","des parallèles est faux. Le bord est à","une distance infinie."]:["Le plan hyperbolique tout entier tient dans le disque.","Les « droites » sont des arcs de cercle qui coupent le","bord à angle droit (et les diamètres).","","Par le point P passent plusieurs droites qui ne","rencontrent jamais la droite d : le postulat des","parallèles est faux, et pourtant aucune contradiction.","","Près du bord, les longueurs s'allongent sans fin :","le bord est à une distance infinie de tout point."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Le disque de Poincaré : plusieurs parallèles à une droite passent par un même point",g);};
+
+FIG['ma5-sphere']=n=>{
+  const W=n?360:900,Hh=n?540:320;let g='';const cx=n?180:170,cy=n?150:160,R=n?120:130;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--acc)" opacity=".1" stroke="var(--ink)" stroke-width="1.6"/>`;
+  const tilt=.35,pt=(lat,lon)=>{const x=Math.cos(lat)*Math.sin(lon),y=Math.sin(lat),z=Math.cos(lat)*Math.cos(lon);const y2=y*Math.cos(tilt)-z*Math.sin(tilt),z2=y*Math.sin(tilt)+z*Math.cos(tilt);return [cx+x*R,cy-y2*R,z2];};
+  const path=(f,t0,t1,col,w,dash)=>{let d='',pen=false;for(let t=t0;t<=t1+1e-9;t+=(t1-t0)/80){const p=f(t);if(p[2]<-.02){pen=false;continue;}d+=(pen?' L':' M')+f1(p[0])+' '+f1(p[1]);pen=true;}return `<path d="${d.trim()}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="3 4"':''}/>`;};
+  g+=path(t=>pt(0,t),-Math.PI,Math.PI,'var(--ink3)',1,true);
+  g+=path(t=>pt(t,-Math.PI/4),0,Math.PI/2,'var(--acc-ink)',3)+path(t=>pt(t,Math.PI/4),0,Math.PI/2,'var(--acc-ink)',3)+path(t=>pt(0,t),-Math.PI/4,Math.PI/4,'var(--acc-ink)',3);
+  const N=pt(Math.PI/2,0),A=pt(0,-Math.PI/4),B=pt(0,Math.PI/4);[N,A,B].forEach(p=>g+=`<circle class="pop" cx="${f1(p[0])}" cy="${f1(p[1])}" r="6" fill="var(--acc2)" stroke="var(--ink)"/>`);
+  g+=T(f1(N[0]),f1(N[1]-12),'pôle Nord','font-size="12" text-anchor="middle" fill="var(--ink)"')+T(f1(A[0]-8),f1(A[1]+20),'90°','font-size="12.5" text-anchor="end" fill="var(--acc-ink)" font-weight="700"')+T(f1(B[0]+8),f1(B[1]+20),'90°','font-size="12.5" fill="var(--acc-ink)" font-weight="700"')+T(f1(N[0]),f1(N[1]+26),'90°','font-size="12.5" text-anchor="middle" fill="var(--acc-ink)" font-weight="700"');
+  const tx=n?0:360,ty=n?cy+R+40:50;g+=lab(tx,ty,'Un triangle à trois angles droits');g+=T(tx,ty+32,'90° + 90° + 90° = 270°','font-size="17" font-weight="700" fill="var(--acc-ink)"');
+  const L=n?["Deux méridiens écartés de 90° et un quart","d'équateur forment un triangle. Chaque","côté est un arc de grand cercle, le plus","court chemin sur la sphère. Le triangle","couvre un huitième de la sphère : l'excès","de 90° est proportionnel à cette aire."]:["Deux méridiens écartés de 90° et un quart d'équateur","forment un triangle dont chaque côté est un arc de grand","cercle, le plus court chemin sur la sphère.","","Ce triangle couvre un huitième de la sphère. L'excès sur","180°, ici 90°, est proportionnel à son aire. Un petit","triangle, comme un champ, paraît euclidien : son excès","est imperceptible."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+62+i*20,t);});
+  return svg(W,Hh,"Un triangle tracé sur la sphère, avec trois angles droits",g);};
+
+FIG['ma5-frise']=n=>{
+  const ev=[[-300,'Euclide','5ᵉ postulat',0],[1733,'Saccheri','nier pour réfuter',1],[1829,'Lobatchevski','première publication',0],[1832,'Bolyai','Appendix',1],[1854,'Riemann','espaces courbes',2],[1868,'Beltrami','un modèle',3],[1899,'Hilbert','axiomes de la géométrie',0],[1915,'Einstein','relativité générale',1]];
+  if(n){const W=360,Hh=50+ev.length*64;let g=`<line x1="20" y1="20" x2="20" y2="${Hh-24}" stroke="var(--ink3)" stroke-width="1.5"/>`;
+    ev.forEach(([y,t,d],i)=>{const yy=36+i*64;g+=`<circle class="pop" cx="20" cy="${yy}" r="7" fill="var(--acc)" stroke="var(--ink)"/>`+T(40,yy-6,y<0?'vers 300 av. J.-C.':String(y),'font-size="12" fill="var(--acc-ink)" font-weight="700"')+T(40,yy+12,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(40,yy+30,d,'font-size="12.5"');});
+    return svg(W,Hh,"Frise des géométries non euclidiennes",g);}
+  const W=900,Hh=300,x=y=>y<0?70:150+(y-1720)/210*700;let g=`<line x1="40" y1="160" x2="870" y2="160" stroke="var(--ink3)" stroke-width="1.5"/><path d="M110 150 l6 20 M118 150 l6 20" stroke="var(--ink3)"/>`;
+  [1750,1800,1850,1900].forEach(y=>g+=`<line x1="${f1(x(y))}" y1="155" x2="${f1(x(y))}" y2="165" stroke="var(--ink3)"/>`+T(f1(x(y)),182,String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  ev.forEach(([y,t,d,lv],i)=>{const X=x(y),Y=[96,222,62,262][lv],dn=lv%2===1;g+=`<line x1="${f1(X)}" y1="160" x2="${f1(X)}" y2="${dn?Y-16:Y+26}" stroke="var(--acc-ink)" stroke-dasharray="2 3"/><circle class="pop" style="animation-delay:${f1(i*.1)}s" cx="${f1(X)}" cy="160" r="6.5" fill="var(--acc)" stroke="var(--ink)"/>`;
+    const anc=i===0?'start':(i===ev.length-1?'end':'middle'),dx=i===0?-8:(i===ev.length-1?8:0);
+    g+=T(f1(X+dx),Y-18,y<0?'≈ 300 av.':String(y),`font-size="11.5" fill="var(--acc-ink)" font-weight="700" text-anchor="${anc}"`)+T(f1(X+dx),Y,esc(t),`font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="${anc}"`)+T(f1(X+dx),Y+17,esc(d),`font-size="11.5" fill="var(--ink2)" text-anchor="${anc}"`);});
+  g+=small(40,16,"Deux mille ans d'efforts pour démontrer un postulat, puis un siècle pour s'en affranchir.");
+  return svg(W,Hh,"Frise des géométries non euclidiennes, d'Euclide à Einstein",g);};
+
+/* ---------- 2.3 Symétries et structures ---------- */
+SC.scenes.ma6=(r,W,Hh)=>{let g='';for(let i=0;i<6;i++)for(let j=0;j<4;j++){const x=620+i*95,y=40+j*95;g+=`<g transform="translate(${x} ${y}) rotate(${(i+j)%2?0:45} 40 40)"><path class="pop" style="animation-delay:${f1((i+j)*.06)}s" d="M40 6 L52 32 L80 40 L52 48 L40 74 L28 48 L0 40 L28 32Z" fill="${(i+j)%2?'var(--acc)':'var(--acc2)'}" opacity=".5"/></g>`;}return g;};
+
+const Fglyph=(x,y,s,tr,col)=>`<g transform="translate(${x} ${y}) ${tr}"><rect x="${-s}" y="${-s}" width="${2*s}" height="${2*s}" fill="none" stroke="var(--ink3)" stroke-width="1"/><path d="M${f1(-s*.4)} ${f1(s*.65)} L${f1(-s*.4)} ${f1(-s*.65)} L${f1(s*.45)} ${f1(-s*.65)} M${f1(-s*.4)} ${f1(-s*.05)} L${f1(s*.25)} ${f1(-s*.05)}" fill="none" stroke="${col}" stroke-width="${f1(s*.16)}" stroke-linecap="round"/></g>`;
+
+FIG['ma6-square']=n=>{
+  const W=n?360:900,Hh=n?560:330;let g='';
+  const E=[['e','identité',''],['r','rotation 90°','rotate(-90)'],['r²','rotation 180°','rotate(180)'],['r³','rotation 270°','rotate(90)'],['s','miroir vertical','scale(-1 1)'],['rs','miroir diagonal','rotate(-90) scale(-1 1)'],['r²s','miroir horizontal','rotate(180) scale(-1 1)'],['r³s','autre diagonale','rotate(90) scale(-1 1)']];
+  const cols=n?2:4,cw=n?180:200,ch=n?118:130,ox=n?0:40,oy=n?10:20;
+  E.forEach(([nm,d,tr],i)=>{const c=i%cols,rw=Math.floor(i/cols),x=ox+c*cw+(n?50:60),y=oy+rw*ch+48;g+=`<g class="pop" style="animation-delay:${f1(i*.08)}s">${Fglyph(x,y,30,tr,i<4?'var(--acc-ink)':'var(--ink)')}</g>`+T(x+44,y-6,nm,'font-size="16" font-weight="700" fill="var(--acc-ink)" font-family="Georgia, serif"')+T(x+44,y+14,esc(d),'font-size="11.5" fill="var(--ink2)"');});
+  const yb=oy+(E.length/cols)*ch+(n?16:4);g+=small(0,yb,n?"Quatre rotations, quatre réflexions :":"Quatre rotations (en couleur) et quatre réflexions laissent le carré inchangé. Composer deux d'entre elles en donne une troisième :")+small(0,yb+20,n?"le groupe D₄. Composer deux symétries":"c'est le groupe D₄. La lettre F, sans symétrie propre, montre l'effet de chaque opération.")+(n?small(0,yb+40,"en donne une troisième."):'');
+  return svg(W,Hh,"Les huit symétries du carré, montrées par l'effet sur une lettre F",g);};
+
+FIG['ma6-galois']=n=>{
+  const W=n?360:900,Hh=n?580:350;let g='';
+  const R=[['2','Babylone, Antiquité','2','oui'],['3','del Ferro, Tartaglia, Cardano (1545)','6','oui'],['4','Ferrari (1545)','24','oui'],['5','Ruffini (1799), Abel (1824)','120','non']];
+  const x0=n?0:20,cw=n?[50,0,70,60]:[90,380,170,140],y0=n?40:50,rh=n?84:52;
+  const hd=n?['Degré','','Permutations','Formule ?']:['Degré','Qui','Permutations des racines','Formule générale ?'];
+  let xx=x0;hd.forEach((h,i)=>{if(cw[i]){g+=T(xx,y0-14,esc(h),'font-size="12" font-weight="700" fill="var(--ink3)"');xx+=cw[i]+(n?40:0);}});
+  R.forEach(([d,w,p,o],i)=>{const y=y0+i*rh;g+=`<rect x="${x0-8}" y="${y}" width="${W-x0-8}" height="${rh-8}" rx="8" fill="${o==='non'?'var(--acc)':'var(--card)'}" opacity="${o==='non'?.22:1}" stroke="var(--line)"/>`;
+    let x=x0;g+=T(x+6,y+(n?30:28),d,'font-size="18" font-weight="700" fill="var(--ink)"');x+=cw[0]+(n?40:0);
+    if(!n){g+=T(x,y+28,esc(w),'font-size="12.5" fill="var(--ink2)"');x+=cw[1];}else g+=T(x0+6,y+(n?62:0),esc(w),'font-size="11.5" fill="var(--ink2)"');
+    g+=T(x,y+(n?30:28),p,'font-size="15" font-weight="700" fill="var(--acc-ink)"');x+=cw[2]+(n?40:0);g+=T(x,y+(n?30:28),o,`font-size="15" font-weight="700" fill="${o==='non'?'var(--acc-ink)':'var(--ink)'}"`);});
+  const ty=y0+4*rh+(n?20:24);g+=lab(0,ty,"L'idée de Galois (1830-1832)");
+  const L=n?["Le groupe des symétries des racines","décide de tout. Jusqu'au degré 4, il se","décompose en étapes simples (groupe","« résoluble »). À partir du degré 5, le","groupe des 120 permutations contient un","bloc indécomposable : pas de formule."]:["Le groupe des symétries des racines décide de tout. Jusqu'au degré 4, il se décompose en étapes","simples et commutatives (groupe « résoluble »), auxquelles correspondent des extractions de racines.","À partir du degré 5, le groupe des 120 permutations contient un bloc de 60 éléments indécomposable : pas de formule."];
+  L.forEach((t,i)=>g+=small(0,ty+26+i*20,t));
+  return svg(W,Hh,"Pourquoi il n'y a pas de formule générale au-delà du quatrième degré",g);};
+
+FIG['ma6-wallpaper']=n=>{
+  const W=n?360:900;let g='';
+  const motif=(tr,col)=>`<g transform="${tr}"><path d="M0 0 L14 0 L14 5 L5 5 L5 9 L11 9 L11 13 L5 13 L5 20 L0 20Z" fill="${col}"/></g>`;
+  const tiles=[['p1','translations seules',(i,j)=>''],['p2','demi-tours',(i,j)=>(i+j)%2?'rotate(180 7 10)':''],['pm','miroirs',(i,j)=>i%2?'translate(14 0) scale(-1 1)':''],['p4m','carré : rotations et miroirs',(i,j)=>{const k=(i%2)+2*(j%2);return ['','translate(14 0) scale(-1 1)','translate(0 20) scale(1 -1)','translate(14 20) scale(-1 -1)'][k];}]];
+  const cell=n?160:200,pw=n?170:215,ox=n?0:10,cs=36;let Hh=n?460:330;
+  tiles.forEach(([nm,d,f],k)=>{const c=n?k%2:k,rw=n?Math.floor(k/2):0,x0=ox+c*pw,y0=10+rw*210;
+    g+=`<rect x="${x0}" y="${y0}" width="${cell}" height="${cell-20}" rx="8" fill="var(--card)" stroke="var(--line)"/>`;
+    g+=`<clipPath id="wp${n?1:0}${k}"><rect x="${x0}" y="${y0}" width="${cell}" height="${cell-20}" rx="8"/></clipPath><g clip-path="url(#wp${n?1:0}${k})">`;
+    for(let i=0;i<6;i++)for(let j=0;j<5;j++)g+=`<g transform="translate(${x0+6+i*cs*.78} ${y0+6+j*cs*.78})">${motif(f(i,j),i%2===j%2?'var(--acc-ink)':'var(--acc)')}</g>`;
+    g+='</g>'+T(x0,y0+cell+2,nm,'font-size="15" font-weight="700" fill="var(--acc-ink)" font-family="Georgia, serif"')+T(x0+(nm.length*10+12),y0+cell+2,esc(d),'font-size="11.5" fill="var(--ink2)"');});
+  const ty=n?440:250;if(!n){g+=lab(10,ty+20,'4 des 17 groupes de papier peint')+small(10,ty+44,"Tout motif qui se répète dans deux directions du plan appartient à l'un des 17 types, définis par leurs symétries.")+small(10,ty+64,"Seules des rotations d'un demi, tiers, quart ou sixième de tour sont compatibles avec une répétition périodique.");}
+  else{Hh=520;g+=lab(0,ty,'4 des 17 papiers peints')+small(0,ty+24,"Tout motif périodique du plan appartient")+small(0,ty+42,"à l'un des 17 types possibles.");}
+  return svg(W,Hh,"Quatre des dix-sept groupes de papier peint, illustrés par un même motif",g);};
+
+FIG['ma6-noether']=n=>{
+  const W=n?360:900;const P=[['Les lois sont les mêmes à tout instant','translation dans le temps','énergie'],['Les lois sont les mêmes en tout lieu','translation dans l\'espace','quantité de mouvement'],['Les lois sont les mêmes dans toutes les directions','rotation','moment cinétique']];let g='';
+  const Hh=n?520:300;
+  P.forEach(([a,b,c],i)=>{if(n){const y=20+i*150;g+=`<rect x="0" y="${y}" width="${W}" height="56" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(12,y+22,'Symétrie : '+esc(b),'font-size="13" font-weight="700" fill="var(--ink)"')+T(12,y+42,esc(a),'font-size="11.5" fill="var(--ink2)"')+arrow(W/2,y+60,W/2,y+86,'var(--acc-ink)',2)+`<rect x="0" y="${y+90}" width="${W}" height="40" rx="10" fill="var(--acc)" opacity=".25" stroke="var(--ink)"/>`+T(12,y+115,'Conservation : '+esc(c),'font-size="13.5" font-weight="700" fill="var(--acc-ink)"');}
+    else{const y=30+i*80;g+=`<rect x="10" y="${y}" width="420" height="60" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(24,y+25,'Symétrie : '+esc(b),'font-size="14" font-weight="700" fill="var(--ink)"')+T(24,y+46,esc(a),'font-size="12" fill="var(--ink2)"')+arrow(440,y+30,520,y+30,'var(--acc-ink)',2.2)+`<rect x="530" y="${y+8}" width="350" height="44" rx="10" fill="var(--acc)" opacity=".25" stroke="var(--ink)"/>`+T(546,y+36,'Conservation : '+esc(c),'font-size="14" font-weight="700" fill="var(--acc-ink)"');}});
+  g+=small(n?0:10,Hh-12,n?"Emmy Noether, 1918.":"Emmy Noether, 1918 : à chaque symétrie continue des lois de la nature correspond une grandeur conservée.");
+  return svg(W,Hh,"Le théorème de Noether : trois symétries et les trois lois de conservation qui en découlent",g);};
+
+Object.assign(META,{
+ 'ma5-three':{k:'Comparaison',t:'Trois géométries',c:"Le nombre de parallèles par un point fixe la géométrie : une seule (Euclide), aucune (sphère), une infinité (hyperbolique). La somme des angles d'un triangle suit.",s:"Schéma de la plateforme"},
+ 'ma5-disc':{k:'Modèle',t:'Le disque de Poincaré',c:"Un modèle du plan hyperbolique, où les droites sont des arcs perpendiculaires au bord. Il prouve que nier le postulat des parallèles ne mène à aucune contradiction.",s:"D'après H. Poincaré (1882)"},
+ 'ma5-sphere':{k:'Géométrie sphérique',t:'Trois angles droits',c:"Sur la sphère, un triangle peut avoir trois angles droits. L'excès sur 180° est proportionnel à l'aire du triangle.",s:"Schéma de la plateforme"},
+ 'ma5-frise':{k:'Frise',t:'Du postulat à la courbure',c:"De la tentative de Saccheri à la relativité générale, la géométrie devient l'étude de tous les espaces possibles.",s:"D'après MacTutor et Reich et al."},
+ 'ma6-square':{k:'Groupe',t:'Les huit symétries du carré',c:"Quatre rotations et quatre réflexions forment un groupe : on peut les composer, chacune a un inverse, et l'identité ne change rien.",s:"Schéma de la plateforme"},
+ 'ma6-galois':{k:'Théorie de Galois',t:'Pourquoi pas de formule au degré 5',c:"La possibilité d'une formule dépend de la structure du groupe des permutations des racines, qui cesse d'être résoluble à partir du degré 5.",s:"D'après Britannica et la correspondance de Galois"},
+ 'ma6-wallpaper':{k:'Classification',t:'Les papiers peints',c:"Un même motif, répété avec des symétries différentes, donne des types de papier peint différents. Il en existe exactement 17.",s:"Fedorov (1891), Pólya (1924)"},
+ 'ma6-noether':{k:'Physique',t:'Le théorème de Noether',c:"Les grandes lois de conservation de la physique découlent de symétries des lois elles-mêmes.",s:"E. Noether, Invariante Variationsprobleme (1918)"}
+});
+
 })();

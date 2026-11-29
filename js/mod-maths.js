@@ -309,8 +309,157 @@ window.MODULES.push({
     {k:'Lien',t:'Newton et la gravitation universelle',s:'Voir le module 3, chapitre 1.2'},
     {k:'Lien',t:"L'infini de Cantor",s:'Voir le chapitre 4.1'}
    ]},
-  {id:'ma5',p:2,num:'2.2',titre:"Les géométries",titreAcc:'non euclidiennes',accroche:"En niant le postulat des parallèles, Lobatchevski, Bolyai et Gauss découvrent des géométries cohérentes où la somme des angles d'un triangle n'est plus 180°. Einstein s'en servira pour décrire la gravitation.",soon:true},
-  {id:'ma6',p:2,num:'2.3',titre:"Symétries",titreAcc:'et structures',accroche:"Avec Galois, les mathématiques passent des nombres aux structures. La théorie des groupes explique pourquoi certaines équations n'ont pas de formule, et le théorème de Noether relie symétries et lois de conservation.",soon:true},
+  {id:'ma5',p:2,num:'2.2',titre:"Les géométries",titreAcc:'non euclidiennes',
+   accroche:"Pendant deux mille ans, on a cherché à démontrer le postulat des parallèles. Au XIXᵉ siècle, trois mathématiciens font l'inverse : ils le nient, et découvrent un « monde étrange » parfaitement cohérent, où les triangles ont moins de 180°. La géométrie cesse d'être la science de l'espace réel pour devenir l'étude de tous les espaces possibles.",
+   chiffres:[{v:'1829',u:'',l:"Lobatchevski publie la première géométrie non euclidienne, dans une revue de Kazan"},{v:'24',u:'pages',l:"Longueur de l'Appendix de Bolyai, publié en 1832 dans un livre de son père"},{v:'1854',u:'',l:"Leçon de Riemann sur les hypothèses qui fondent la géométrie"},{v:'< 180°',u:'',l:"Somme des angles d'un triangle en géométrie hyperbolique"}],
+   synthese:[
+    "Le cinquième postulat d'Euclide dit, sous sa forme moderne, que par un point extérieur à une droite passe une seule parallèle. Il semblait moins évident que les autres, et de Ptolémée à Legendre, en passant par Ibn al-Haytham, Omar Khayyam et Nasir al-Din al-Tusi, on a tenté de le déduire des quatre premiers. Toutes ces tentatives contenaient, cachée, une hypothèse équivalente au postulat lui-même.",
+    "En 1733, le jésuite Girolamo Saccheri publie Euclide lavé de toute tache. Il suppose le postulat faux et cherche une contradiction. Il démontre en réalité, sans le savoir, de nombreux théorèmes de la géométrie non euclidienne, puis déclare l'hypothèse « répugnante à la nature de la ligne droite » sur un argument qui ne tient pas. Son travail ne sera reconnu comme précurseur qu'à la fin du XIXᵉ siècle, par Beltrami.",
+    "Au début du XIXᵉ siècle, trois hommes franchissent le pas en admettant qu'il puisse exister plusieurs parallèles. Gauss y réfléchit depuis des décennies mais ne publie rien, par crainte, écrit-il, des criailleries des esprits étroits. Nikolaï Lobatchevski, à Kazan, publie en 1829-1830 un long mémoire en russe que presque personne ne lit. János Bolyai, jeune officier hongrois, écrit à son père en 1823 qu'il a « créé un monde nouveau à partir de rien » ; son Appendix paraît en 1832.",
+    "Dans cette géométrie, dite hyperbolique, la somme des angles d'un triangle est toujours inférieure à 180°, et l'écart est proportionnel à l'aire du triangle. Il n'existe pas de triangles semblables de tailles différentes : la forme fixe la taille. Les longueurs ont une unité naturelle, liée à la courbure de l'espace. À petite échelle, tout ressemble à la géométrie d'Euclide, ce qui explique qu'on ne s'en soit pas aperçu.",
+    "Encore fallait-il prouver que cette géométrie ne mène jamais à une contradiction. En 1868, Eugenio Beltrami montre qu'on peut la représenter sur une surface de l'espace ordinaire, puis Klein et Poincaré en donnent des modèles dans un disque : dans le disque de Poincaré, les « droites » sont des arcs de cercle perpendiculaires au bord. Si la géométrie hyperbolique était contradictoire, celle d'Euclide le serait aussi. Les deux sont donc aussi cohérentes l'une que l'autre.",
+    "Il existe une troisième possibilité : aucune parallèle. C'est la géométrie de la sphère, où les « droites » sont des grands cercles, qui se coupent toujours, et où les triangles ont plus de 180°. Un triangle tracé du pôle Nord à deux points de l'équateur peut avoir trois angles droits. En 1854, dans sa leçon d'habilitation à Göttingen, Bernhard Riemann unifie tous ces cas : un espace peut avoir n dimensions et une courbure qui varie d'un point à l'autre, et la géométrie de l'espace réel est une question d'expérience.",
+    "Le contrecoup philosophique est considérable. Pour Kant, la géométrie d'Euclide exprimait la forme nécessaire de notre intuition de l'espace. Si d'autres géométries sont cohérentes, laquelle décrit le monde ? Poincaré répond que la question n'a pas de sens absolu : c'est une affaire de convention, on choisit la géométrie la plus commode. Une légende veut que Gauss ait mesuré un grand triangle entre trois sommets d'Allemagne pour tester la question ; les historiens discutent encore de ce qu'il cherchait vraiment.",
+    "La réponse physique vient en 1915. La relativité générale d'Einstein (module 3) utilise la géométrie de Riemann : l'espace-temps est courbé par la matière, et la lumière qui frôle le Soleil suit une géodésique de cet espace courbe. Les géométries non euclidiennes, nées d'une question de logique interne sur un postulat, se sont révélées être celles de l'Univers. L'axiomatique moderne, avec Hilbert, en tire la leçon : les axiomes ne sont pas des vérités évidentes, ce sont des choix qui définissent un domaine d'étude."
+   ],
+   textes:[
+    {p:2,t:"Saccheri, en 1733, n'a été reconnu comme précurseur de Lobatchevski qu'après que Beltrami a attiré l'attention sur son travail.",ref:"D. E. Smith, History of Modern Mathematics",url:'https://etc.usf.edu/lit2go/pdf/passage/1743/history-of-modern-mathematics-020-article-18-non-euclidean-geometry.pdf'},
+    {p:3,t:"En 1823, János Bolyai écrit à son père qu'il a découvert des choses si merveilleuses qu'il en est stupéfait ; il a « créé un monde nouveau et étrange » à partir de rien.",ref:"MacTutor, université de St Andrews, « Non-Euclidean geometry »",url:'https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry.html'},
+    {p:3,t:"Ni Bolyai ni Gauss ne connaissaient les travaux de Lobatchevski, publiés seulement en russe dans le Messager de Kazan.",ref:"MacTutor, ibid.",url:'https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry/'},
+    {p:3,t:"Lobatchevski publie en 1829, Bolyai en 1832 ; Gauss n'a jamais publié ses idées sur la géométrie non euclidienne.",ref:"Britannica, « Nikolay Ivanovich Lobachevsky »",url:'https://www.britannica.com/biography/Nikolay-Ivanovich-Lobachevsky'},
+    {p:5,t:"Le premier à placer la géométrie de Bolyai et Lobatchevski sur le même pied que celle d'Euclide est Eugenio Beltrami, en 1868.",ref:"MacTutor, ibid.",url:'https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry.html'},
+    {p:6,t:"Le 10 juin 1854, Riemann présente sa leçon « Sur les hypothèses qui servent de fondement à la géométrie » ; Gauss avait choisi ce sujet parmi les trois proposés.",ref:"MacTutor, « Bernhard Riemann »",url:'https://mathshistory.st-andrews.ac.uk/DSB/Riemann.pdf'},
+    {p:6,t:"La leçon de Riemann est généralement considérée comme la naissance de la géométrie différentielle moderne ; elle n'est publiée qu'en 1867.",ref:"K. Reich et al., « A Survey of the Development of Geometry up to 1870 », arXiv 1409.1140",url:'https://arxiv.org/pdf/1409.1140'},
+    {p:7,t:"On discute encore pour savoir si la mesure du triangle Brocken-Inselsberg-Hoher Hagen par Gauss était un test de la géométrie de l'espace physique.",ref:"Discussion historique, arXiv math/0409578",url:'https://ar5iv.labs.arxiv.org/html/math/0409578'}
+   ],
+   figs:['ma5-three','ma5-disc','ma5-sphere','ma5-frise'],
+   sim:'triangles',
+   formules:[{f:'α + β + γ = π + K × Aire',d:"Formule de Gauss-Bonnet pour un triangle : sur une surface de courbure K constante, l'écart à 180° est proportionnel à l'aire. K = 0 pour le plan, K > 0 pour la sphère, K < 0 pour l'hyperbolique."},{f:'Sphère : 3 angles droits ⟹ Aire = πR²/2',d:"Un triangle dont les sommets sont le pôle Nord et deux points de l'équateur à 90° d'écart couvre un huitième de la sphère."},{f:'ds² = (dx² + dy²) × 4 / (1 − x² − y²)²',d:"Mesure des longueurs dans le disque de Poincaré : près du bord, les distances deviennent infinies. Le disque contient un plan hyperbolique entier."}],
+   experiences:[
+    {y:'1733',t:'Saccheri',d:"Une géométrie non euclidienne, sans le savoir.",ref:'Euclides ab omni naevo vindicatus',url:'https://etc.usf.edu/lit2go/pdf/passage/1743/history-of-modern-mathematics-020-article-18-non-euclidean-geometry.pdf'},
+    {y:'1829',t:'Lobatchevski',d:"Première publication non euclidienne.",ref:'Messager de Kazan',url:'https://www.britannica.com/biography/Nikolay-Ivanovich-Lobachevsky'},
+    {y:'1832',t:'Bolyai',d:"L'Appendix, 24 pages.",ref:'Tentamen de Farkas Bolyai',url:'https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry.html'},
+    {y:'1854',t:'Riemann',d:"Espaces courbes à n dimensions.",ref:'Leçon d\'habilitation, Göttingen',url:'https://emis.univie.ac.at/classics/Riemann/Geom.pdf'},
+    {y:'1868',t:'Beltrami',d:"Un modèle prouve la cohérence.",ref:'Saggio di interpretazione',url:'https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry.html'},
+    {y:'1915',t:'Einstein',d:"L'espace-temps est courbe.",ref:'Relativité générale',url:'https://arxiv.org/pdf/1409.1140'}
+   ],
+   debats:[
+    {t:"Gauss a-t-il découvert la géométrie non euclidienne avant Bolyai et Lobatchevski ?",statut:'probable',d:"Ses lettres montrent qu'il en connaissait les principes, mais il n'a rien publié. Les historiens reconnaissent sa priorité d'idée tout en attribuant la découverte publique aux deux autres."},
+    {t:"Gauss a-t-il mesuré un triangle pour tester la géométrie de l'espace ?",statut:'debattu',d:"Il a bien mesuré le triangle Brocken-Inselsberg-Hoher Hagen pour ses travaux de géodésie. Qu'il ait voulu tester la courbure de l'espace est une interprétation contestée."},
+    {t:"La géométrie de l'espace est-elle une convention ou un fait ?",statut:'debattu',d:"Pour Poincaré, une convention commode ; pour Riemann puis Einstein, une question physique tranchée par la mesure. La relativité générale a donné un contenu empirique à la courbure, sans éteindre le débat philosophique."},
+    {t:"L'Univers est-il plat à grande échelle ?",statut:'probable',d:"Les mesures du fond diffus cosmologique indiquent une courbure spatiale globale très proche de zéro, à moins d'un pour cent près (module 2)."}
+   ],
+   notions:[
+    {t:'Postulat des parallèles',d:"Par un point extérieur à une droite passe exactement une parallèle à cette droite."},
+    {t:'Géométrie hyperbolique',d:"Géométrie où passent une infinité de parallèles ; les triangles ont moins de 180°."},
+    {t:'Géométrie sphérique',d:"Géométrie de la surface d'une sphère, sans parallèles ; les triangles ont plus de 180°."},
+    {t:'Géodésique',d:"Plus court chemin entre deux points d'un espace ; joue le rôle de la droite."},
+    {t:'Courbure',d:"Mesure de l'écart d'un espace à la géométrie euclidienne ; positive, nulle ou négative."},
+    {t:'Modèle',d:"Réalisation concrète d'un système d'axiomes, qui prouve sa cohérence relative."},
+    {t:'Disque de Poincaré',d:"Modèle du plan hyperbolique dans un disque, où les droites sont des arcs perpendiculaires au bord."},
+    {t:'Géométrie riemannienne',d:"Étude des espaces de dimension quelconque dont la courbure peut varier d'un point à l'autre."},
+    {t:'Conventionnalisme',d:"Position de Poincaré : le choix d'une géométrie pour décrire l'espace est une convention guidée par la commodité."}
+   ],
+   auteurs:[
+    {a:'Girolamo Saccheri (1667-1733)',d:"Jésuite, explore la négation du postulat sans en reconnaître la cohérence."},
+    {a:'Carl Friedrich Gauss (1777-1855)',d:"Conçoit la géométrie non euclidienne sans la publier."},
+    {a:'Nikolaï Lobatchevski (1792-1856)',d:"Publie le premier une géométrie non euclidienne, en 1829."},
+    {a:'János Bolyai (1802-1860)',d:"Officier hongrois, auteur de l'Appendix (1832)."},
+    {a:'Bernhard Riemann (1826-1866)',d:"Généralise la géométrie aux espaces courbes de dimension quelconque (1854)."},
+    {a:'Eugenio Beltrami (1835-1900)',d:"Donne en 1868 un modèle qui prouve la cohérence de la géométrie hyperbolique."},
+    {a:'Henri Poincaré (1854-1912)',d:"Modèle du disque et défense du conventionnalisme géométrique."}
+   ],
+   etrange:"Sur Terre, un triangle peut avoir trois angles droits : partez du pôle Nord vers le sud, tournez à angle droit sur l'équateur, faites un quart de tour de Terre, tournez encore à angle droit et remontez. Vous revenez au pôle après avoir tracé un triangle de 270°.",
+   retenir:["Toutes les tentatives de démontrer le postulat des parallèles ont échoué.","Lobatchevski (1829) et Bolyai (1832) construisent une géométrie cohérente où il passe plusieurs parallèles.","Les modèles de Beltrami, Klein et Poincaré prouvent qu'elle est aussi cohérente que celle d'Euclide.","Riemann (1854) conçoit des espaces courbes quelconques ; la géométrie du monde devient une question physique.","La relativité générale utilise cette géométrie : l'espace-temps est courbé par la matière."],
+   quiz:[
+    {q:"Que cherchait Saccheri en 1733 ?",c:["Une nouvelle géométrie","Une contradiction en niant le postulat, pour le démontrer par l'absurde","À mesurer la Terre","À réfuter Euclide"],r:1,e:"Il voulait « laver Euclide de toute tache » ; il a en fait démontré des théorèmes non euclidiens sans les reconnaître comme tels."},
+    {q:"Dans la géométrie hyperbolique, la somme des angles d'un triangle est :",c:["exactement 180°","supérieure à 180°","inférieure à 180°, d'autant plus que le triangle est grand","variable au hasard"],r:2,e:"L'écart à 180° est proportionnel à l'aire du triangle."},
+    {q:"Pourquoi le modèle de Beltrami est-il décisif ?",c:["Il prouve que l'espace est courbe","Il montre qu'une contradiction hyperbolique en entraînerait une chez Euclide","Il réfute Lobatchevski","Il mesure π"],r:1,e:"Il établit une cohérence relative : les deux géométries tiennent ou tombent ensemble."},
+    {q:"Que vaut la somme des angles du triangle pôle Nord, équateur 0°, équateur 90° E ?",c:["180°","270°","90°","360°"],r:1,e:"Trois angles droits : c'est une géométrie sphérique, sans parallèles."},
+    {q:"Que dit Riemann en 1854 sur la géométrie de l'espace réel ?",c:["Qu'elle est euclidienne par nécessité","Qu'elle relève de l'expérience, et que la courbure peut varier","Qu'elle est hyperbolique","Qu'elle n'existe pas"],r:1,e:"Les propriétés métriques de l'espace doivent être tirées de l'observation, idée reprise par Einstein."},
+    {q:"Quelle leçon l'axiomatique moderne tire-t-elle de cette histoire ?",c:["Les axiomes sont des évidences","Les axiomes sont des choix qui définissent une théorie, dont on étudie la cohérence","Il ne faut plus d'axiomes","Euclide s'était trompé"],r:1,e:"Les axiomes ne sont plus des vérités sur le monde mais les règles d'un jeu dont on examine les conséquences."}
+   ],
+   plus:[
+    {k:'Source',t:'Non-Euclidean geometry',s:'MacTutor, université de St Andrews',url:'https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry.html'},
+    {k:'Texte',t:'Über die Hypothesen, welche der Geometrie zu Grunde liegen',s:'B. Riemann (1854), texte allemand',url:'https://emis.univie.ac.at/classics/Riemann/Geom.pdf'},
+    {k:'Article',t:"Notes on Bolyai's 'Appendix'",s:'arXiv 2312.00213',url:'https://arxiv.org/pdf/2312.00213'},
+    {k:'Livre',t:'La Science et l\'Hypothèse',s:'H. Poincaré (1902), chapitres sur la géométrie'},
+    {k:'Lien',t:'La gravitation comme courbure',s:'Voir le module 3, chapitre 3.2'}
+   ]},
+  {id:'ma6',p:2,num:'2.3',titre:"Symétries",titreAcc:'et structures',
+   accroche:"Pourquoi n'existe-t-il pas de formule pour résoudre les équations du cinquième degré ? La réponse d'Évariste Galois, mort à vingt ans, déplace les mathématiques : on n'étudie plus seulement des nombres, mais les symétries qui les relient. La notion de groupe deviendra un outil central de la physique.",
+   chiffres:[{v:'1824',u:'',l:"Abel démontre qu'il n'existe pas de formule générale pour le cinquième degré"},{v:'20',u:'ans',l:"Âge de Galois à sa mort, après un duel, en 1832"},{v:'17',u:'',l:"Types de papiers peints possibles, classés par leur groupe de symétrie"},{v:'1918',u:'',l:"Emmy Noether relie symétries et lois de conservation"}],
+   synthese:[
+    "On savait depuis l'Antiquité résoudre les équations du second degré par une formule. Au XVIᵉ siècle, les Italiens trouvent des formules pour le troisième et le quatrième degré, en racines carrées et cubiques. Pendant près de trois siècles, on cherche en vain celle du cinquième. Vers 1770, Lagrange comprend que la clé tient à la manière dont les solutions peuvent être permutées entre elles sans changer les relations qui les lient.",
+    "En 1799, Paolo Ruffini affirme qu'aucune formule générale n'existe pour le cinquième degré ; sa démonstration comporte une lacune. Le Norvégien Niels Henrik Abel en publie une preuve correcte en 1824. Mais pourquoi certaines équations particulières du cinquième degré se résolvent-elles quand même ? C'est la question que pose et résout Évariste Galois.",
+    "Galois, né en 1811, associe à chaque équation un groupe : l'ensemble des permutations de ses solutions qui respectent toutes leurs relations algébriques. L'équation est résoluble par radicaux si et seulement si ce groupe a une structure particulière, qu'on appelle aujourd'hui « résoluble ». Pour le cinquième degré en général, le groupe des 120 permutations de cinq objets n'a pas cette structure. Ses mémoires, envoyés à l'Académie des sciences, sont perdus ou jugés incompréhensibles.",
+    "Militant républicain, emprisonné, Galois meurt le 31 mai 1832 des suites d'un duel dont les motifs restent obscurs. La veille, il écrit à son ami Auguste Chevalier une lettre qui résume ses résultats. La légende d'un génie rédigeant toute sa théorie en une nuit est exagérée : l'essentiel était déjà écrit. Joseph Liouville publie ses travaux en 1846, et il faudra encore des décennies pour qu'ils soient compris.",
+    "Un groupe est un ensemble d'opérations qui peuvent se composer, avec une opération neutre et la possibilité de défaire chacune. Les rotations d'un carré qui le laissent inchangé forment un groupe de quatre éléments ; ajoutées aux quatre réflexions, elles en forment un de huit. Cette définition abstraite s'applique à des objets très différents : permutations, rotations, transformations géométriques, opérations sur un Rubik's Cube. La même structure peut se retrouver dans des domaines qui n'ont rien à voir.",
+    "En 1872, Felix Klein propose de définir chaque géométrie par son groupe de transformations : la géométrie euclidienne étudie ce qui ne change pas par déplacement, la géométrie projective ce qui ne change pas par projection. En cristallographie, on montre en 1891 qu'il n'existe que 17 types de motifs périodiques plans, les « groupes de papier peint », et 230 types de symétries pour les cristaux. Le nombre des possibles est fixé par la structure mathématique, pas par l'imagination des artisans.",
+    "En 1918, Emmy Noether démontre un théorème qui relie symétrie et physique : à chaque symétrie continue des lois de la nature correspond une quantité conservée. Si les lois ne changent pas d'un instant à l'autre, l'énergie se conserve ; si elles ne changent pas d'un lieu à l'autre, la quantité de mouvement se conserve ; si elles ne dépendent pas de l'orientation, le moment cinétique se conserve. Ce que l'on tenait pour des lois empiriques devient une conséquence de la symétrie.",
+    "Au XXᵉ siècle, la physique des particules s'organise autour des groupes. En 1961, Gell-Mann et Ne'eman classent les particules selon le groupe SU(3), ce qui permet de prédire une particule inconnue, l'oméga moins, découverte en 1964. Le modèle standard est construit à partir de symétries de jauge. Les mathématiciens, eux, ont achevé au début des années 2000 la classification de tous les groupes finis simples, un travail de dizaines de milliers de pages. Galois cherchait pourquoi une formule n'existait pas ; il a ouvert l'étude des structures."
+   ],
+   textes:[
+    {p:2,t:"Ruffini tente en 1799 de prouver l'impossibilité de résoudre l'équation générale du cinquième degré par radicaux ; Abel en donne une preuve correcte en 1824.",ref:"Britannica, « Évariste Galois »",url:'https://britannica.com/biography/Evariste-Galois'},
+    {p:3,t:"Galois cherche les conditions nécessaires et suffisantes pour qu'une équation de degré quelconque soit résoluble par radicaux.",ref:"Britannica, ibid.",url:'https://britannica.com/biography/Evariste-Galois'},
+    {p:4,t:"La veille de sa mort, Galois résume ses idées dans une lettre à son ami Auguste Chevalier ; les motifs du duel restent obscurs.",ref:"J. Baez, « Galois' fatal duel », The n-Category Café (2023)",url:'https://classes.golem.ph.utexas.edu/category/2023/05/galois_fatal_duel.html'},
+    {p:4,t:"Les articles qu'il aurait écrits cette nuit-là avaient été rédigés bien avant, et certains publiés en 1829 et 1830.",ref:"Linda Hall Library, « Évariste Galois »",url:'https://www.lindahall.org/about/news/scientist-of-the-day/evariste-galois/'},
+    {p:4,t:"Les manuscrits de Galois, annotés par Liouville, paraissent en 1846 dans le Journal de mathématiques pures et appliquées.",ref:"Britannica",url:'https://britannica.com/print/article/224587'},
+    {p:6,t:"Il existe exactement 17 groupes de papier peint ; la première preuve est due à Fedorov en 1891, puis à Pólya en 1924. En trois dimensions, il y a 230 groupes d'espace.",ref:"O. Knill, « Some Fundamental Theorems in Mathematics », arXiv 1807.08416",url:'https://arxiv.org/pdf/1807.08416'},
+    {p:6,t:"La liste correcte des 230 groupes d'espace est établie en 1891-1892 par la correspondance entre Fedorov et Schönflies.",ref:"Wikipédia, « Space group »",url:'https://www.wikiwand.com/en/articles/Space_group'}
+   ],
+   figs:['ma6-square','ma6-galois','ma6-wallpaper','ma6-noether'],
+   sim:'symetries',
+   formules:[{f:'D₄ = {e, r, r², r³, s, rs, r²s, r³s}',d:"Les huit symétries du carré : quatre rotations (dont l'identité e) et quatre réflexions. Composer deux symétries donne encore une symétrie."},{f:'r ∘ s ≠ s ∘ r',d:"L'ordre compte : tourner puis retourner ne donne pas le même résultat que retourner puis tourner. Le groupe n'est pas commutatif."},{f:'Symétrie dans le temps ⟹ dE/dt = 0',d:"Théorème de Noether : si les lois ne dépendent pas du moment, l'énergie se conserve."}],
+   experiences:[
+    {y:'1770',t:'Lagrange',d:"Les permutations des racines comme clé.",ref:'Réflexions sur la résolution algébrique des équations',url:'https://en.Wikipedia.com/wiki/Galois_theory'},
+    {y:'1824',t:'Abel',d:"Pas de formule pour le cinquième degré.",ref:'Mémoire sur les équations algébriques',url:'https://britannica.com/biography/Evariste-Galois'},
+    {y:'1832',t:'Galois',d:"Lettre à Chevalier, veille du duel.",ref:'Publiée par Liouville en 1846',url:'https://classes.golem.ph.utexas.edu/category/2023/05/galois_fatal_duel.html'},
+    {y:'1872',t:'Klein',d:"Une géométrie = un groupe.",ref:"Programme d'Erlangen",url:'https://arxiv.org/pdf/1409.1140'},
+    {y:'1891',t:'Fedorov',d:"17 papiers peints, 230 cristaux.",ref:'Cristallographie',url:'https://arxiv.org/pdf/1807.08416'},
+    {y:'1918',t:'Noether',d:"Symétries et conservation.",ref:'Invariante Variationsprobleme',url:'https://en.wikipedia.org/wiki/Noether%27s_theorem'}
+   ],
+   debats:[
+    {t:"Pourquoi Galois s'est-il battu en duel ?",statut:'debattu',d:"Ses dernières lettres évoquent une affaire sentimentale ; on a aussi soupçonné un piège politique. Les sources ne permettent pas de trancher."},
+    {t:"Les symétries sont-elles le fondement des lois physiques ?",statut:'debattu',d:"Pour beaucoup de physiciens, les symétries sont plus fondamentales que les lois qu'elles imposent. D'autres y voient une manière puissante d'organiser les lois, sans priorité ontologique."},
+    {t:"La classification des groupes finis simples est-elle complète ?",statut:'probable',d:"Elle est considérée comme achevée depuis 2004 environ, mais sa démonstration est dispersée dans des milliers de pages ; une version révisée et unifiée est en cours de publication."}
+   ],
+   notions:[
+    {t:'Résolution par radicaux',d:"Expression des solutions d'une équation à partir de ses coefficients par les quatre opérations et des racines."},
+    {t:'Permutation',d:"Réarrangement d'un ensemble d'objets ; cinq objets admettent 120 permutations."},
+    {t:'Groupe',d:"Ensemble d'opérations composables, avec un élément neutre et un inverse pour chacune, la composition étant associative."},
+    {t:'Groupe de Galois',d:"Groupe des permutations des solutions d'une équation qui respectent leurs relations algébriques."},
+    {t:'Groupe résoluble',d:"Groupe qui se décompose en étapes simples commutatives ; une équation est résoluble par radicaux si son groupe l'est."},
+    {t:'Commutativité',d:"Propriété d'une opération dont le résultat ne dépend pas de l'ordre ; beaucoup de groupes ne l'ont pas."},
+    {t:'Groupe de papier peint',d:"Groupe des symétries d'un motif périodique du plan ; il en existe 17 types."},
+    {t:'Théorème de Noether',d:"À chaque symétrie continue des lois physiques correspond une grandeur conservée."},
+    {t:'Invariant',d:"Propriété qui ne change pas sous un groupe de transformations."}
+   ],
+   auteurs:[
+    {a:'Joseph-Louis Lagrange (1736-1813)',d:"Relie la résolution des équations aux permutations de leurs racines."},
+    {a:'Niels Henrik Abel (1802-1829)',d:"Démontre l'impossibilité d'une formule générale pour le cinquième degré."},
+    {a:'Évariste Galois (1811-1832)',d:"Fonde la théorie qui porte son nom et la notion de groupe."},
+    {a:'Felix Klein (1849-1925)',d:"Classe les géométries par leurs groupes de transformations (1872)."},
+    {a:'Evgraf Fedorov (1853-1919)',d:"Établit les 230 groupes d'espace et les 17 groupes plans."},
+    {a:'Emmy Noether (1882-1935)',d:"Démontre le lien entre symétries et lois de conservation (1918) ; fondatrice de l'algèbre moderne."}
+   ],
+   etrange:"Les artisans de l'Alhambra, les tisserands et les potiers de toutes les cultures ont inventé des milliers de motifs répétitifs. Pourtant, tous appartiennent à l'un des 17 types possibles : la créativité humaine bute sur un théorème.",
+   retenir:["Il n'existe pas de formule générale par radicaux pour le cinquième degré (Ruffini, Abel).","Galois relie la résolubilité d'une équation à la structure de son groupe de symétries.","Un groupe est un ensemble d'opérations composables et réversibles ; l'ordre peut compter.","Les symétries possibles sont limitées : 17 types de motifs plans, 230 de cristaux.","Noether : chaque symétrie continue des lois physiques entraîne une loi de conservation."],
+   quiz:[
+    {q:"Qu'a démontré Abel en 1824 ?",c:["Une formule pour le cinquième degré","Qu'aucune formule générale par radicaux n'existe pour le cinquième degré","Que toutes les équations sont résolubles","Le théorème de Pythagore"],r:1,e:"Mais certaines équations particulières du cinquième degré restent résolubles ; Galois explique lesquelles."},
+    {q:"À quoi Galois associe-t-il chaque équation ?",c:["À une courbe","Au groupe des permutations de ses solutions qui respectent leurs relations","À un nombre premier","À une fraction continue"],r:1,e:"La structure de ce groupe décide si l'équation est résoluble par radicaux."},
+    {q:"Combien de symétries a un carré ?",c:["4","6","8","16"],r:2,e:"Quatre rotations (0°, 90°, 180°, 270°) et quatre réflexions."},
+    {q:"Que montre la classification des papiers peints ?",c:["Qu'il en existe une infinité de types","Qu'il n'existe que 17 types de symétries pour un motif périodique plan","Que les motifs islamiques sont tous identiques","Que les cristaux n'ont pas de symétrie"],r:1,e:"La structure mathématique limite le nombre des possibles, quelle que soit l'ingéniosité des artisans."},
+    {q:"Selon le théorème de Noether, d'où vient la conservation de l'énergie ?",c:["D'une mesure expérimentale","De l'invariance des lois physiques dans le temps","De la gravitation","Du hasard"],r:1,e:"Si les lois sont les mêmes aujourd'hui et demain, l'énergie se conserve."},
+    {q:"Pourquoi la notion de groupe est-elle si féconde ?",c:["Parce qu'elle est facile à calculer","Parce qu'une même structure abstraite se retrouve dans des domaines très différents","Parce que Galois l'a appliquée à la physique","Parce qu'elle remplace les nombres"],r:1,e:"Équations, géométries, cristaux, particules : la même structure permet de transférer des résultats d'un domaine à l'autre."}
+   ],
+   plus:[
+    {k:'Article',t:"Galois' Fatal Duel",s:'J. Baez, The n-Category Café (2023)',url:'https://classes.golem.ph.utexas.edu/category/2023/05/galois_fatal_duel.html'},
+    {k:'Source',t:'Évariste Galois',s:'Linda Hall Library, Scientist of the Day',url:'https://www.lindahall.org/about/news/scientist-of-the-day/evariste-galois/'},
+    {k:'Livre',t:'Symétrie',s:'H. Weyl (1952), introduction classique'},
+    {k:'Lien',t:'Particules et symétries',s:'Voir le module 1, physique quantique'},
+    {k:'Lien',t:'Les cristaux',s:'Voir le module 5, chimie (à venir)'}
+   ]},
   {id:'ma7',p:3,num:'3.1',titre:"Le calcul",titreAcc:'des probabilités',accroche:"Une correspondance entre Pascal et Fermat en 1654, à propos d'une partie interrompue, fonde le calcul du hasard. Trois siècles plus tard, Kolmogorov lui donne des axiomes, sans trancher ce qu'est une probabilité.",soon:true},
   {id:'ma8',p:3,num:'3.2',titre:"Statistiques",titreAcc:'et inférence',accroche:"Comment tirer une conclusion générale d'un échantillon ? Loi des grands nombres, courbe en cloche, tests et valeurs p : des outils puissants, au cœur de la crise de reproductibilité.",soon:true},
   {id:'ma9',p:3,num:'3.3',titre:"Information",titreAcc:'et calcul',accroche:"En 1936, Turing définit ce qu'est un calcul et montre que certains problèmes n'ont pas de solution mécanique. En 1948, Shannon mesure l'information en bits. Deux idées sur lesquelles repose le monde numérique.",soon:true},
