@@ -223,4 +223,50 @@ window.SIMS.destin={html:()=>box('simDE','Simulation','Le destin d’une étoile
 <p class="note" style="margin-top:10px">Durées en ordre de grandeur : 10 milliards d'années pour le Soleil, et environ M^−2,5 en dessous de 10 masses solaires (chapitre 1.3) ; les étoiles les plus massives ne vivent que quelques millions d'années. Seuils approximatifs : 0,08 masse solaire pour la fusion de l'hydrogène, environ 8 pour une supernova ; le seuil des trous noirs, autour de 20 à 25, est incertain.</p>`),init:()=>{DE.lg=0;const r=document.getElementById('deR');if(r)r.value=0;deUpd();}};
 document.addEventListener('input',e=>{if(e.target.id==='deR'){DE.lg=+e.target.value;deUpd();}});
 window.addEventListener('resize',()=>{if(document.getElementById('deCv'))deDraw();});
+
+/* ---------- 3.3 : le phare d'une étoile à neutrons ---------- */
+const PU={lg:Math.log10(1.337),raf:0,t0:0};const PSR={bell:['Le pulsar de Jocelyn Bell',1.337],crab:['Le pulsar du Crabe',.0337],vela:['Le pulsar de Vela',.0893],fast:['Le plus rapide connu',.0014]};
+function psDraw(ts){const cv=document.getElementById('psCv');if(!cv){cancelAnimationFrame(PU.raf);return;}const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.7:.34);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const P=Math.pow(10,PU.lg),slow=Math.max(1,.6/P);/* on ralentit l'animation des pulsars rapides */
+  const t=(ts||0)/1000,ang=2*Math.PI*t/(P*slow);const cx=narrow?w*.5:w*.22,cy=narrow?h*.38:h*.5,rr=narrow?14:18;
+  const inc=.6;const bx=Math.sin(ang)*Math.sin(inc),by=-Math.cos(inc);
+  [1,-1].forEach(sg=>{c.save();c.translate(cx,cy);const L=narrow?h*.35:h*.45;const dx=sg*Math.sin(ang)*Math.sin(inc)*L,dy=sg*-Math.cos(inc)*L*.6;c.fillStyle='rgba(127,178,255,.35)';c.beginPath();c.moveTo(0,0);c.lineTo(dx-dy*.25,dy+dx*.25);c.lineTo(dx+dy*.25,dy-dx*.25);c.fill();c.restore();});
+  c.fillStyle='#CFE0FF';c.beginPath();c.arc(cx,cy,rr,0,7);c.fill();
+  /* train d'impulsions reçu */
+  const x0=narrow?20:w*.42,x1=w-16,yb=narrow?h-30:h*.62;c.strokeStyle='rgba(255,255,255,.25)';c.beginPath();c.moveTo(x0,yb);c.lineTo(x1,yb);c.stroke();
+  c.strokeStyle=css('--acc');c.lineWidth=2;c.beginPath();const span=4*P*slow;for(let i=0;i<=400;i++){const tt=t-span+span*i/400,ph=((tt/(P*slow))%1+1)%1,pk=Math.exp(-((ph-.25)**2)/.0006);const x=x0+(x1-x0)*i/400,y=yb-pk*(narrow?40:h*.4);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.lineWidth=1;
+  c.fillStyle='rgba(255,255,255,.7)';c.font='12px Inter, sans-serif';c.textAlign='right';c.fillText(slow>1.01?'impulsions reçues (animation ralentie ×'+nf(slow,0)+')':'impulsions reçues',x1,yb+18);
+  PU.raf=requestAnimationFrame(psDraw);}
+function psUpd(){const P=Math.pow(10,PU.lg),v=2*Math.PI*12.4/P;document.getElementById('psPv').textContent=P<1?nf(P*1000,P<.01?2:1)+' ms':nf(P,3)+' s';
+  document.getElementById('psFv').textContent=nf(1/P,1/P<10?2:0);document.getElementById('psVv').textContent=nf(Math.round(v),0)+' km/s';document.getElementById('psCv2').textContent=nf(100*v/299792,v/299792<.01?2:1)+' %';
+  document.getElementById('psN').textContent=P<.005?"Un pulsar milliseconde : il a probablement été accéléré en aspirant la matière d'une étoile voisine. Plus vite, il risquerait de se disloquer.":P<.2?"Un pulsar jeune et rapide, comme celui du Crabe, né de la supernova de 1054 ; il ralentit peu à peu en rayonnant son énergie.":"Un pulsar plus âgé, qui a déjà beaucoup ralenti, comme le premier découvert par Jocelyn Bell.";}
+window.SIMS.pulsar={html:()=>box('simPS','Simulation','Fais tourner une étoile à neutrons',`<canvas id="psCv" aria-label="Pulsar dont les faisceaux tournent, et impulsions reçues"></canvas>
+<div class="ctrls"><label>Pulsar ${sel('psS',[['','au choix'],...Object.keys(PSR).map(k=>[k,PSR[k][0]])])}</label><label>Période de rotation <input type="range" id="psR" min="-2.85" max="0.7" step="0.01" value="${Math.log10(1.337).toFixed(3)}"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">période</span><br><span class="readout" id="psPv"></span></span><span><span class="note">tours par seconde</span><br><span class="readout" id="psFv"></span></span><span><span class="note">vitesse à l'équateur</span><br><span class="readout" id="psVv"></span></span><span><span class="note">en part de la vitesse de la lumière</span><br><span class="readout" id="psCv2"></span></span></div>
+<p class="note" style="margin-top:8px" id="psN"></p>
+<p class="note" style="margin-top:10px">Vitesse à l'équateur v = 2πR/P pour un rayon de 12,4 km (NICER, 2021). Les pulsars rapides sont animés au ralenti pour rester visibles. L'angle entre l'axe magnétique et l'axe de rotation est fixé arbitrairement.</p>`),init:()=>{PU.lg=Math.log10(1.337);cancelAnimationFrame(PU.raf);psUpd();PU.raf=requestAnimationFrame(psDraw);}};
+document.addEventListener('input',e=>{if(e.target.id==='psR'){PU.lg=+e.target.value;const s=document.getElementById('psS');if(s)s.value='';psUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='psS'&&PSR[e.target.value]){PU.lg=Math.log10(PSR[e.target.value][1]);document.getElementById('psR').value=PU.lg;psUpd();}});
+
+/* ---------- 3.4 : l'horizon et le temps ---------- */
+const HZ={k:'sun',x:3};const HZO={earth:['La Terre',5.972e24],sun:['Le Soleil',1.989e30],cyg:['Cygnus X-1 (≈ 21 M☉)',21*1.989e30],gw:['Le trou noir de GW150914 (62 M☉)',62*1.989e30],sgr:['Sagittarius A* (4 millions de M☉)',4e6*1.989e30],m87:['M87* (6,5 milliards de M☉)',6.5e9*1.989e30]};
+const fmtL=m=>m<1e-2?nf(m*1000,1)+' mm':m<1e3?nf(m,0)+' m':m<1e6?nf(m/1e3,1)+' km':m<1e9?nf(m/1e3,0)+' km':m<1.5e11?nf(m/1e9,1)+' millions de km':nf(m/1.496e11,0)+' fois la distance Terre-Soleil';
+function hzDraw(){const cv=document.getElementById('hzCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.6:.3);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const cx=w*.3,cy=h*.5,u=Math.min(h*.18,w*.06);
+  c.strokeStyle='rgba(255,201,74,.6)';c.lineWidth=u*.5;c.beginPath();c.ellipse(cx,cy,u*4.5,u*.9,0,0,7);c.stroke();c.lineWidth=1;
+  c.fillStyle='#000';c.beginPath();c.arc(cx,cy,u,0,7);c.fill();c.strokeStyle='#FFC94A';c.lineWidth=2;c.beginPath();c.arc(cx,cy,u*1.02,0,7);c.stroke();
+  const r=HZ.x*u,ax=cx+r;c.fillStyle=css('--acc2');c.beginPath();c.arc(Math.min(ax,w-12),cy,6,0,7);c.fill();
+  c.fillStyle='#fff';c.font='12px Inter, sans-serif';c.textAlign='center';c.fillText('horloge',Math.min(ax,w-30),cy-12);
+  const f=Math.sqrt(1-1/HZ.x);c.textAlign='left';c.fillText('Une seconde pour l\'horloge = '+nf(1/f,1/f<10?2:0)+' s vues de loin',narrow?12:w*.52,h-16);}
+function hzUpd(){const M=HZO[HZ.k][1],Rs=2*6.674e-11*M/(299792458**2);document.getElementById('hzRv').textContent=fmtL(Rs);
+  const f=Math.sqrt(1-1/HZ.x);document.getElementById('hzXv').textContent=nf(HZ.x,2)+' × R_s';document.getElementById('hzD').textContent=fmtL(HZ.x*Rs);document.getElementById('hzTv').textContent='× '+nf(1/f,1/f<10?2:0);
+  document.getElementById('hzN').textContent=HZ.x<1.1?"Tout près de l'horizon, le temps de l'horloge semble presque figé pour un observateur lointain, et sa lumière arrive de plus en plus rougie.":HZ.x<1.6?"Sous la sphère des photons (1,5 R_s), même la lumière ne peut plus tourner en orbite : aucune orbite n'est stable.":HZ.x<3?"La dernière orbite stable pour la matière est à 3 R_s : plus près, le gaz du disque plonge vers l'horizon.":"Loin de l'horizon, l'effet devient faible : le trou noir attire comme n'importe quelle masse.";hzDraw();}
+window.SIMS.horizon={html:()=>box('simHZ','Simulation','Le temps au bord d’un trou noir',`<canvas id="hzCv" aria-label="Horloge placée près d'un trou noir"></canvas>
+<div class="ctrls"><label>Objet ${sel('hzO',Object.keys(HZO).map(k=>[k,HZO[k][0]]))}</label><label>Distance de l'horloge <input type="range" id="hzX" min="1.01" max="10" step="0.01" value="3"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">rayon de l'horizon s'il devenait trou noir</span><br><span class="readout" id="hzRv"></span></span><span><span class="note">distance de l'horloge</span><br><span class="readout" id="hzXv"></span></span><span><span class="note">soit</span><br><span class="readout" id="hzD"></span></span><span><span class="note">ralentissement du temps</span><br><span class="readout" id="hzTv"></span></span></div>
+<p class="note" style="margin-top:8px" id="hzN"></p>
+<p class="note" style="margin-top:10px">Rayon de Schwarzschild R_s = 2GM/c². Ralentissement d'une horloge immobile à la distance r : 1/√(1 − R_s/r), pour un trou noir sans rotation. Pour la Terre et le Soleil, le rayon affiché est celui qu'aurait leur horizon s'ils étaient comprimés en trou noir.</p>`),init:()=>{HZ.k='sun';HZ.x=3;const o=document.getElementById('hzO');if(o)o.value='sun';hzUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='hzX'){HZ.x=+e.target.value;hzUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='hzO'){HZ.k=e.target.value;hzUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('hzCv'))hzDraw();});
 })();

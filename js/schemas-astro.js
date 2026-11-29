@@ -560,4 +560,131 @@ Object.assign(META,{
  'as7-1987':{k:'Preuve',t:"Les neutrinos d'une supernova",c:"Vingt-quatre neutrinos, captés en quelques secondes sur trois continents, ont signé l'effondrement d'un cœur d'étoile à 160 000 années-lumière, quelques heures avant que l'explosion ne devienne visible.",s:"Kamiokande, IMB, Baksan (1987)"},
  'as7-origins':{k:'Synthèse',t:"D'où viennent les éléments",c:"Le big bang n'a fabriqué que les plus légers. Les autres viennent des étoiles, de leurs vents, de leurs explosions et de leurs collisions : chaque famille de sources laisse sa signature dans la composition de la matière.",s:"B²FH (1957), Kasen et al. (2017) ; exemples simplifiés"}
 });
+
+/* ---------- 3.3 Pulsars ---------- */
+SC.scenes.as8=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  g+=`<g transform="rotate(-25 ${cx} ${cy})"><path class="dr" d="M${cx} ${cy} L${cx-60} ${cy-260} L${cx+60} ${cy-260}Z" fill="#7FB2FF" opacity=".22"/><path class="dr" d="M${cx} ${cy} L${cx-60} ${cy+260} L${cx+60} ${cy+260}Z" fill="#7FB2FF" opacity=".22"/></g>`;
+  for(let i=0;i<6;i++)g+=`<ellipse cx="${cx}" cy="${cy}" rx="${20+i*16}" ry="${40+i*30}" fill="none" stroke="#fff" stroke-width="1" opacity="${(.5-i*.07).toFixed(2)}" transform="rotate(-25 ${cx} ${cy})"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="14" fill="#fff"/>`;
+  /* train d'impulsions */
+  let d='M40 330';for(let x=40;x<=620;x+=4){const ph=((x-40)%96);d+=` L${x} ${f1(330-(ph<6?60*Math.exp(-((ph-3)**2)/3):r()*4))}`;}g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc)" stroke-width="2"/>`;return g;};
+
+FIG['as8-chart']=n=>{
+  const W=n?360:900,Hh=n?360:260;let g='';const x0=n?10:40,x1=n?W-10:620,y0=n?90:110;
+  g+=`<rect x="${x0}" y="${y0-60}" width="${x1-x0}" height="110" fill="#FFFDF4" stroke="var(--line)"/>`;
+  for(let k=0;k<=10;k++){const x=x0+(x1-x0)*k/10;g+=`<line x1="${f1(x)}" y1="${y0-60}" x2="${f1(x)}" y2="${y0+50}" stroke="#E8D9B0" stroke-width="1"/>`;}
+  const rnd=R(H('bellchart'));let d=`M${x0} ${y0}`;const per=(x1-x0)/(n?4.2:7.5);
+  for(let x=x0;x<=x1;x+=1.5){const ph=(x-x0)%per,pk=ph<5?42*Math.exp(-((ph-2.5)**2)/2.5):0;d+=` L${f1(x)} ${f1(y0-pk+(rnd()-.5)*5)}`;}
+  g+=`<path d="${d}" fill="none" stroke="#2A2A6A" stroke-width="1.3"/>`;
+  g+=`<line x1="${f1(x0+2.5)}" y1="${y0+60}" x2="${f1(x0+2.5+per)}" y2="${y0+60}" stroke="var(--acc2-ink)" stroke-width="2"/>`+T(f1(x0+2.5+per/2),y0+78,'1,337 s','font-size="13" font-weight="700" text-anchor="middle" fill="var(--acc2-ink)"');
+  if(!n)g+=lab(650,50,'28 novembre 1967')+small(650,72,'Un enregistrement plus rapide')+small(650,90,'révèle des impulsions d\'une')+small(650,108,'régularité d\'horloge.')+small(650,144,'Surnom provisoire : LGM-1,')+small(650,162,'« petits hommes verts ».')+small(20,Hh-8,'Allure schématique de l\'enregistrement sur papier ; les vraies impulsions étaient noyées dans le bruit.');
+  else g+=lab(0,y0+110,'28 novembre 1967')+small(0,y0+132,'Des impulsions d\'une régularité')+small(0,y0+150,'d\'horloge. Surnom : LGM-1.')+small(0,Hh-8,'Allure schématique.');
+  return svg(W,Hh,"Impulsions régulières du premier pulsar sur l'enregistrement papier",g);};
+
+FIG['as8-lighthouse']=n=>{
+  const W=n?360:900,Hh=n?440:330;let g='';const cx=n?180:220,cy=n?170:165;
+  const a=-.42;/* axe magnétique incliné */
+  g+=`<line x1="${cx}" y1="${cy-140}" x2="${cx}" y2="${cy+140}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5"/>`+T(cx+6,cy-128,'axe de rotation','font-size="11.5" fill="var(--ink3)"');
+  const bx=Math.sin(a),by=-Math.cos(a);
+  [1,-1].forEach(sg=>{const tx=cx+sg*bx*150,ty=cy+sg*by*150,px=-by*40,py=bx*40;g+=`<path d="M${cx} ${cy} L${f1(tx+px)} ${f1(ty+py)} L${f1(tx-px)} ${f1(ty-py)}Z" fill="var(--acc2)" opacity=".35"/>`;});
+  for(let k=1;k<=4;k++){g+=`<path d="M${f1(cx-k*14)} ${cy} C ${f1(cx-k*18)} ${cy-k*30} ${f1(cx+k*18)} ${cy-k*30} ${f1(cx+k*14)} ${cy}" fill="none" stroke="var(--ink3)" opacity=".5" transform="rotate(${f1(a*57.3)} ${cx} ${cy})"/><path d="M${f1(cx-k*14)} ${cy} C ${f1(cx-k*18)} ${cy+k*30} ${f1(cx+k*18)} ${cy+k*30} ${f1(cx+k*14)} ${cy}" fill="none" stroke="var(--ink3)" opacity=".5" transform="rotate(${f1(a*57.3)} ${cx} ${cy})"/>`;}
+  g+=`<circle cx="${cx}" cy="${cy}" r="14" fill="#9DB4FF" stroke="var(--ink)"/>`;
+  g+=`<path d="M${cx-34} ${cy-110} A 34 10 0 1 0 ${cx+34} ${cy-110}" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M${cx+34} ${cy-110} l-6 -6 l1 9z" fill="var(--ink)"/>`;
+  g+=T(f1(cx+bx*155+8),f1(cy+by*155),'faisceau','font-size="12" font-weight="700" fill="var(--acc2-ink)"')+T(f1(cx+30),f1(cy+50),'lignes de champ magnétique','font-size="11.5" fill="var(--ink3)"');
+  if(!n){g+=lab(470,50,'Un phare cosmique')+small(470,72,'L\'étoile à neutrons émet deux faisceaux')+small(470,90,'le long de son axe magnétique.')+small(470,126,'Cet axe est incliné par rapport à l\'axe')+small(470,144,'de rotation : les faisceaux tournent et')+small(470,162,'balaient l\'espace comme un phare.')+small(470,198,'Chaque fois qu\'un faisceau croise la')+small(470,216,'Terre, on reçoit une impulsion.')+small(470,252,'Thomas Gold, 1968.');
+    g+=`<path d="M470 290 L520 290 L524 270 L528 290 L620 290 L624 270 L628 290 L720 290 L724 270 L728 290 L800 290" fill="none" stroke="var(--acc2-ink)" stroke-width="2"/>`+T(470,310,'ce que reçoit le radiotélescope','font-size="11.5" fill="var(--ink3)"');}
+  else{g+=lab(0,Hh-104,'Un phare cosmique')+small(0,Hh-82,'Deux faisceaux le long de l\'axe magnétique,')+small(0,Hh-64,'incliné sur l\'axe de rotation : ils')+small(0,Hh-46,'balaient l\'espace. À chaque passage')+small(0,Hh-28,'sur la Terre, une impulsion.')+small(0,Hh-8,'Thomas Gold, 1968.');}
+  return svg(W,Hh,"Modèle du phare : une étoile à neutrons en rotation dont les faisceaux balaient l'espace",g);};
+
+FIG['as8-size']=n=>{
+  const W=n?360:900,Hh=n?420:300;let g='';
+  /* comparaison : étoile à neutrons (rayon 12,4 km) et une ville (cercle de 10 km de diamètre, l'ordre de grandeur de Paris intra-muros) */
+  const sc=n?6:8.5,cx=n?180:230,cy=n?140:150;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${f1(12.4*sc)}" fill="#9DB4FF" opacity=".55" stroke="var(--ink)"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="${f1(5.8*sc)}" ry="${f1(4.6*sc)}" fill="none" stroke="var(--acc2-ink)" stroke-width="2.5" stroke-dasharray="5 4"/>`+T(cx,cy+4,'Paris (≈ 10 km)','font-size="12" font-weight="700" text-anchor="middle" fill="var(--acc2-ink)"');
+  g+=`<line x1="${cx}" y1="${f1(cy+12.4*sc+16)}" x2="${f1(cx+12.4*sc)}" y2="${f1(cy+12.4*sc+16)}" stroke="var(--ink)" stroke-width="2"/>`+T(f1(cx+6.2*sc),f1(cy+12.4*sc+32),'12,4 km','font-size="12" text-anchor="middle" fill="var(--ink)"');
+  if(!n){const lx=470;g+=lab(lx,50,'Plus lourde que le Soleil,')+lab(lx,70,'grande comme une ville')+small(lx,96,'1,4 masse solaire dans 12,4 km de rayon')+small(lx,114,'(mesure NICER, 2021).')+small(lx,150,'Un dé à coudre de cette matière pèserait')+small(lx,168,'des centaines de millions de tonnes.')+small(lx,204,'La plus lourde connue : 2,08 masses')+small(lx,222,'solaires. Au-delà de 2 à 3, l\'étoile')+small(lx,240,'s\'effondrerait en trou noir.');}
+  else{g+=lab(0,Hh-104,'Plus lourde que le Soleil,')+lab(0,Hh-84,'grande comme une ville')+small(0,Hh-60,'1,4 masse solaire dans 12,4 km de rayon')+small(0,Hh-42,'(NICER, 2021). Un dé à coudre de cette')+small(0,Hh-24,'matière : des centaines de millions')+small(0,Hh-6,'de tonnes.');}
+  return svg(W,Hh,"Taille d'une étoile à neutrons comparée à celle de Paris",g);};
+
+FIG['as8-binary']=n=>{
+  const W=n?360:900,Hh=n?440:320;let g='';
+  const L=n?50:80,R=n?W-14:560,T0=30,B=n?250:250;const X=y=>L+(R-L)*(y-1975)/45,Y=s=>T0+(B-T0)*s/52;
+  g+=`<line x1="${L}" y1="${T0}" x2="${L}" y2="${B}" stroke="var(--ink)"/><line x1="${L}" y1="${T0}" x2="${R}" y2="${T0}" stroke="var(--ink)"/>`;
+  [1975,1985,1995,2005,2015].forEach(y=>{const x=X(y);g+=T(f1(x),T0-8,String(y),'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  [0,-10,-20,-30,-40,-50].forEach(s=>{g+=T(L-8,f1(Y(-s)+4),String(s),'font-size="11.5" text-anchor="end" fill="var(--ink3)"');});
+  /* décalage cumulé du périastre : parabole prévue par la relativité générale (allure, environ −40 s en 2015) */
+  let d='';for(let i=0;i<=80;i++){const y=1975+45*i/80,s=40*((y-1975)/40)**2;d+=(i?' L':'M')+f1(X(y))+' '+f1(Y(s));}
+  g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.5"/>`;
+  const rnd=R2();function R2(){let s3=H('hulse')>>>0;return()=>{s3=(Math.imul(s3^s3>>>15,2246822507)+0x9e3779b9)>>>0;return s3/4294967296;};}
+  [1975,1978,1981,1984,1988,1992,1997,2000,2003,2006,2009,2013].forEach(y=>{const s=40*((y-1975)/40)**2+(rnd()-.5)*.8;g+=`<circle cx="${f1(X(y))}" cy="${f1(Y(s))}" r="4" fill="var(--acc2)" stroke="var(--ink)"/>`;});
+  g+=T(L-6,B+24,'avance cumulée du passage au plus près (secondes)','font-size="12" fill="var(--ink3)"');
+  if(!n){const lx=600;g+=lab(lx,50,'Einstein au rendez-vous')+T(lx,74,'courbe : relativité générale','font-size="13" fill="var(--acc-ink)"')+T(lx,92,'points : mesures','font-size="13" fill="var(--acc2-ink)"')+small(lx,128,'Le couple d\'étoiles à neutrons perd')+small(lx,146,'de l\'énergie en ondes gravitationnelles :')+small(lx,164,'l\'orbite rétrécit et les passages')+small(lx,182,'arrivent de plus en plus tôt.')+small(lx,218,'Allure schématique des données')+small(lx,236,'de Taylor et Weisberg.');}
+  else{g+=T(0,B+50,'courbe : relativité générale ; points : mesures','font-size="12" fill="var(--ink)"')+small(0,B+76,'L\'orbite rétrécit car le couple perd')+small(0,B+94,'de l\'énergie en ondes gravitationnelles.')+small(0,B+120,'Allure schématique.');}
+  return svg(W,Hh,"Rétrécissement de l'orbite du pulsar binaire comparé à la prédiction de la relativité générale",g);};
+
+/* ---------- 3.4 Les trous noirs ---------- */
+SC.scenes.as9=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="260" ry="54" fill="none" stroke="#FFB347" stroke-width="16" opacity=".55"/><ellipse cx="${cx}" cy="${cy}" rx="200" ry="40" fill="none" stroke="#FFE08A" stroke-width="9" opacity=".7"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="#FFC94A" stroke-width="6" opacity=".9"/><circle cx="${cx}" cy="${cy}" r="80" fill="#000"/>`;
+  g+=`<path d="M${cx-200} ${cy} A 200 40 0 0 0 ${cx+200} ${cy}" fill="none" stroke="#FFE08A" stroke-width="9" opacity=".8"/>`;return g;};
+
+FIG['as9-escape']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';
+  const rows=[['Terre',6371e3,8.9e-3,'9 mm'],['Soleil',696e6,2.95e3,'3 km'],['Sagittarius A*',null,1.18e10,'12 millions de km']];
+  const L0=n?0:200;
+  rows.forEach(([nm,Rr,rs,lb],i)=>{const y=n?60+i*110:60+i*76;
+    if(!n)g+=T(L0-14,y+6,esc(nm),'font-size="14" font-weight="700" text-anchor="end" fill="var(--ink)"');else g+=T(0,y-26,esc(nm),'font-size="13.5" font-weight="700" fill="var(--ink)"');
+    if(Rr){g+=`<circle cx="${L0+30}" cy="${y}" r="22" fill="${i?'#FFC94A':'#4F86C6'}"/>`+arrow2(L0+60,y,L0+150,y,'var(--ink3)',1.4)+`<circle cx="${L0+172}" cy="${y}" r="3" fill="#000" stroke="var(--ink)"/>`+T(L0+186,y+5,'comprimé(e) dans '+lb+' de rayon','font-size="12.5" fill="var(--ink2)"');}
+    else{g+=`<circle cx="${L0+30}" cy="${y}" r="22" fill="#000" stroke="#FFC94A" stroke-width="3"/>`+T(L0+66,y+5,'4 millions de masses solaires : horizon de '+lb+' de rayon','font-size="12.5" fill="var(--ink2)"');}});
+  if(!n)g+=lab(20,Hh-46,'R = 2 G M / c²','fill="var(--acc-ink)"')+small(200,Hh-46,'Le rayon de l\'horizon ne dépend que de la masse. Pour en faire un trou noir, il faudrait')+small(200,Hh-28,'comprimer la Terre à la taille d\'une bille, le Soleil à celle d\'une ville.');
+  else g+=lab(0,Hh-62,'R = 2 G M / c²','fill="var(--acc-ink)"')+small(0,Hh-40,'La Terre devrait tenir dans une bille,')+small(0,Hh-22,'le Soleil dans une ville.');
+  return svg(W,Hh,"Rayon de Schwarzschild de la Terre, du Soleil et de Sagittarius A*",g);};
+
+FIG['as9-anatomy']=n=>{
+  const W=n?360:900,Hh=n?440:330;let g='';const cx=n?180:230,cy=n?160:165,u=n?24:30;/* u = R_s */
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="${f1(u*5)}" ry="${f1(u*1.1)}" fill="none" stroke="#FFB347" stroke-width="${f1(u*.7)}" opacity=".45"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${f1(u*2.6)}" fill="none" stroke="#FFC94A" stroke-width="5" opacity=".85"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${f1(u*1.5)}" fill="none" stroke="var(--ink3)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${u}" fill="#000"/>`;
+  g+=`<path d="M${f1(cx-u*5)} ${cy} A ${f1(u*5)} ${f1(u*1.1)} 0 0 0 ${f1(cx+u*5)} ${cy}" fill="none" stroke="#FFB347" stroke-width="${f1(u*.7)}" opacity=".8"/>`;
+  const L=[[u,'Horizon','rien ne ressort',-.9],[u*1.5,'Sphère des photons','la lumière y tourne en rond',-.45],[u*2.6,'Bord de l\'ombre','l\'anneau photographié',-.1],[u*4.6,'Disque d\'accrétion','gaz à des millions de degrés',.35]];
+  if(!n){L.forEach(([rr,t,d],i)=>{const y=50+i*62,xa=cx+rr*.72,ya=cy-rr*.7*(i===3?.24:1);g+=`<line x1="${f1(xa)}" y1="${f1(ya)}" x2="480" y2="${y-4}" stroke="var(--ink3)"/>`+lab(490,y,t)+small(490,y+20,d);});
+    g+=small(20,Hh-8,'Trou noir sans rotation vu par la tranche ; proportions en rayons de Schwarzschild (horizon = 1 ; sphère des photons = 1,5 ; ombre ≈ 2,6).');}
+  else{L.forEach(([rr,t,d],i)=>{const y=cy+150+i*40;g+=T(0,y,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"')+T(0,y+16,esc(d),'font-size="12" fill="var(--ink2)"');});}
+  return svg(W,Hh,"Anatomie d'un trou noir : horizon, sphère des photons, ombre et disque d'accrétion",g);};
+
+FIG['as9-s2']=n=>{
+  const W=n?360:900,Hh=n?420:320;let g='';const cx=n?150:230,cy=n?150:160,a=n?120:150,e=.886,b=a*Math.sqrt(1-e*e);
+  /* foyer = trou noir ; orbite de S2 (excentricité 0,886) */
+  const fx=cx+a*e;
+  g+=`<ellipse class="dr" cx="${cx}" cy="${cy}" rx="${a}" ry="${f1(b)}" fill="none" stroke="var(--acc-ink)" stroke-width="2.5"/>`;
+  for(let k=0;k<16;k++){const M=k/16*2*Math.PI;let E=M;for(let j=0;j<20;j++)E=M+e*Math.sin(E);const x=cx+a*Math.cos(E),y=cy+b*Math.sin(E);g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.5" fill="var(--acc2)"/>`;}
+  g+=`<circle cx="${f1(fx)}" cy="${cy}" r="6" fill="#000" stroke="#FFC94A" stroke-width="2"/>`+T(f1(fx+10),cy+22,'Sgr A*','font-size="12.5" font-weight="700" fill="var(--ink)"');
+  g+=T(f1(cx-a),f1(cy+b+24),'au plus près : 17 heures-lumière, 7 600 km/s','font-size="11.5" fill="var(--ink2)"');
+  if(!n){const lx=470;g+=lab(lx,50,'Peser un trou noir invisible')+small(lx,74,'L\'étoile S2 fait le tour de Sagittarius A*')+small(lx,92,'en 16 ans, sur une ellipse très allongée.')+small(lx,128,'Points : une position par année.')+small(lx,146,'Elle accélère fortement près du foyer.')+small(lx,182,'La taille et la durée de l\'orbite donnent')+small(lx,200,'la masse centrale : quatre millions de')+small(lx,218,'masses solaires, dans un volume minuscule.')+small(lx,254,'Genzel et Ghez, prix Nobel 2020.');}
+  else{g+=lab(0,Hh-98,'Peser un trou noir invisible')+small(0,Hh-76,'S2 fait le tour en 16 ans (un point')+small(0,Hh-58,'par année). L\'orbite donne la masse :')+small(0,Hh-40,'quatre millions de masses solaires.')+small(0,Hh-14,'Genzel et Ghez, prix Nobel 2020.');}
+  return svg(W,Hh,"Orbite de l'étoile S2 autour de Sagittarius A*",g);};
+
+FIG['as9-chirp']=n=>{
+  const W=n?360:900,Hh=n?380:280;let g='';const x0=n?10:40,x1=n?W-10:620,y0=n?110:120,amp=n?60:70;
+  /* allure du signal : fréquence et amplitude croissantes, puis amortissement */
+  let d='';const tc=.82;for(let i=0;i<=1200;i++){const t=i/1200;let y;if(t<tc){const tau=(tc-t)/tc,ph=-14*Math.pow(tau,.625),A=Math.min(1,.18*Math.pow(tau+.002,-.25));y=A*Math.cos(2*Math.PI*ph);}else{const tt=t-tc;y=Math.exp(-tt*55)*Math.cos(2*Math.PI*tt*40+Math.PI*2*-14*Math.pow(.0001,.625));}d+=(i?' L':'M')+f1(x0+(x1-x0)*t)+' '+f1(y0-amp*y);}
+  g+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="var(--line)"/><path class="dr" d="${d}" fill="none" stroke="var(--acc2-ink)" stroke-width="1.8"/>`;
+  [['spirale',.4,'middle',0],['fusion',tc,'end',0],['puis vibration finale',tc+.01,'start',16]].forEach(([t,f,an,dy])=>{const x=x0+(x1-x0)*f;g+=T(f1(x),y0+amp+(n?26:30)+dy,t,`font-size="12" text-anchor="${n&&an==='start'?'end':an}" fill="var(--ink)" font-weight="700"`);});
+  g+=T(x0,y0+amp+(n?52:56),'≈ 0,2 seconde','font-size="11.5" fill="var(--ink3)"');
+  if(!n)g+=lab(650,50,'14 septembre 2015')+small(650,72,'Deux trous noirs de 36 et 29 masses')+small(650,90,'solaires tournent de plus en plus vite,')+small(650,108,'puis fusionnent : le signal monte en')+small(650,126,'fréquence et en amplitude (« chirp »).')+small(650,162,'Trois masses solaires converties en')+small(650,180,'ondes gravitationnelles.')+small(650,216,'Allure schématique du signal.');
+  else g+=lab(0,Hh-60,'14 septembre 2015, LIGO')+small(0,Hh-38,'Deux trous noirs fusionnent ; trois')+small(0,Hh-20,'masses solaires deviennent des ondes.');
+  return svg(W,Hh,"Allure du signal d'ondes gravitationnelles GW150914",g);};
+
+Object.assign(META,{
+ 'as8-chart':{k:'Découverte',t:'La trace sur le papier',c:"Le radiotélescope de Cambridge produisait des dizaines de mètres de papier par jour. Jocelyn Bell y remarque une petite irrégularité, qui se révèle être une suite d'impulsions parfaitement espacées.",s:"Bell et Hewish (1967) ; allure schématique"},
+ 'as8-lighthouse':{k:'Mécanisme',t:'Le modèle du phare',c:"Une étoile à neutrons concentre son rayonnement en deux faisceaux le long de son axe magnétique. Comme cet axe est incliné sur l'axe de rotation, les faisceaux balaient l'espace.",s:"T. Gold (1968) ; schéma de la plateforme"},
+ 'as8-size':{k:'Échelle',t:'Une ville plus lourde que le Soleil',c:"Une étoile à neutrons a un rayon d'une douzaine de kilomètres. Sa densité dépasse celle d'un noyau atomique : toute une étoile comprimée à l'échelle d'une ville.",s:"NICER (2021) ; comparaison approximative"},
+ 'as8-binary':{k:'Preuve',t:'Une horloge pour tester Einstein',c:"Le pulsar binaire de Hulse et Taylor perd de l'énergie exactement au rythme prévu par la relativité générale pour l'émission d'ondes gravitationnelles.",s:"Taylor (1978) et suivants ; allure schématique"},
+ 'as9-escape':{k:'Calcul',t:"La taille d'un trou noir",c:"Le rayon de l'horizon est proportionnel à la masse. La Terre devrait être comprimée à la taille d'une bille pour devenir un trou noir.",s:"R = 2GM/c² ; valeurs arrondies"},
+ 'as9-anatomy':{k:'Structure',t:"Anatomie d'un trou noir",c:"Autour de l'horizon, la lumière peut tourner en orbite, et le gaz forme un disque brûlant. L'image de l'Event Horizon Telescope montre l'anneau de lumière et l'ombre qu'il entoure.",s:"Relativité générale ; trou noir sans rotation"},
+ 'as9-s2':{k:'Mesure',t:"L'étoile qui pèse un trou noir",c:"En suivant l'orbite de l'étoile S2 pendant plus de vingt-cinq ans, deux équipes ont montré que quatre millions de masses solaires sont concentrées au centre de la Voie lactée.",s:"Genzel, Ghez ; Académie royale des sciences de Suède (2020)"},
+ 'as9-chirp':{k:'Signal',t:'Entendre deux trous noirs fusionner',c:"Le signal du 14 septembre 2015 monte en fréquence pendant que les deux trous noirs spiralent, culmine à la fusion, puis s'éteint quand le trou noir final se stabilise.",s:"LIGO (2016) ; allure schématique"}
+});
 })();
