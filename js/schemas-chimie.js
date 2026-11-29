@@ -500,4 +500,120 @@ Object.assign(META,{
  'ch8-frise':{k:'Chronologie',t:'De la liquéfaction aux matériaux sur mesure',c:"Un siècle et demi de découvertes sur les états de la matière.",s:"Sources du chapitre"}
 });
 
+/* ---------- 3.3 La chimie du carbone ---------- */
+SC.scenes.ch9=(r,W,Hh)=>{let g='';const pts=[];for(let i=0;i<9;i++){pts.push([640+i*62,i%2?170:210]);}
+  let d='';pts.forEach((p,i)=>d+=(i?' L':'M')+p[0]+' '+p[1]);g+=`<path class="dr" d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=`<path class="dr" d="${hexP(760,300,40)}" fill="none" stroke="var(--acc)" stroke-width="3"/><circle class="pop" cx="760" cy="300" r="22" fill="none" stroke="var(--acc)" stroke-width="2"/><path class="dr" d="${hexP(1050,300,40)}" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>`;
+  pts.forEach((p,i)=>g+=`<circle class="pop" style="animation-delay:${f1(i*.05)}s" cx="${p[0]}" cy="${p[1]}" r="6" fill="${i%3?'#fff':'var(--acc)'}"/>`);return g;};
+
+FIG['ch9-wohler']=n=>{
+  const W=n?360:900,Hh=n?500:300;let g='';const s=n?14:17;
+  const A=(x,y,el,c)=>atom(x,y,el==='H'?s*.6:s,c||COL[el],el,el==='H'?'#111':'#fff');
+  const cyan=(x,y)=>{let t=`<line x1="${x-s*2.2}" y1="${y}" x2="${x+s*2.2}" y2="${y}" stroke="var(--ink)" stroke-width="2"/><line x1="${x-s*2.2}" y1="${y-4}" x2="${x}" y2="${y-4}" stroke="var(--ink)" stroke-width="2"/><line x1="${x-s*2.2}" y1="${y+4}" x2="${x}" y2="${y+4}" stroke="var(--ink)" stroke-width="2"/>`;t+=A(x-s*2.2,y,'N')+A(x,y,'C')+A(x+s*2.2,y,'O')+T(x+s*3.6,y-s*.6,'−','font-size="16" fill="var(--ink)"');
+    const nx=x,ny=y-s*3.8;[[-1.6,-.9],[1.6,-.9],[-1.1,1.3],[1.1,1.3]].forEach(([dx,dy])=>{t+=`<line x1="${nx}" y1="${ny}" x2="${f1(nx+dx*s)}" y2="${f1(ny+dy*s)}" stroke="var(--ink)" stroke-width="1.6"/>`+A(nx+dx*s,ny+dy*s,'H');});t+=A(nx,ny,'N');t+=T(nx+s*2.4,ny-s*1.3,'+','font-size="16" fill="var(--ink)"');return t;};
+  const urea=(x,y)=>{let t=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-s*2.3}" stroke="var(--ink)" stroke-width="2"/><line x1="${x+4}" y1="${y}" x2="${x+4}" y2="${y-s*2.3}" stroke="var(--ink)" stroke-width="2"/>`;[[-1,1],[1,1]].forEach(([dx])=>{const nx=x+dx*s*2,ny=y+s*1.2;t+=`<line x1="${x}" y1="${y}" x2="${nx}" y2="${ny}" stroke="var(--ink)" stroke-width="2"/>`;[[dx*1.3,-.5],[dx*.5,1.3]].forEach(([hx,hy])=>{t+=`<line x1="${nx}" y1="${ny}" x2="${f1(nx+hx*s)}" y2="${f1(ny+hy*s)}" stroke="var(--ink)" stroke-width="1.6"/>`+A(nx+hx*s,ny+hy*s,'H');});t+=A(nx,ny,'N');});t+=A(x+2,y-s*2.3,'O')+A(x+2,y,'C');return t;};
+  if(n){g+=cyan(150,110)+T(180,150,'cyanate d\'ammonium','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(180,168,'sel « minéral »','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');g+=arrow(180,180,180,220,'var(--acc-ink)',2)+T(196,206,'chauffage','font-size="11.5" fill="var(--acc-ink)"');g+=urea(180,290)+T(180,350,'urée, (NH₂)₂CO','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(180,368,'substance « organique »','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+    g+=small(0,410,"Mêmes atomes (CH₄N₂O), deux arrangements :")+small(0,430,"l'expérience illustre surtout l'isomérie.")+small(0,450,"Elle n'a pas, à elle seule, réfuté le vitalisme.");}
+  else{g+=cyan(150,170)+T(150,236,'cyanate d\'ammonium','font-size="12.5" text-anchor="middle" fill="var(--ink2)"')+T(150,254,'sel « minéral »','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');g+=arrow(250,150,330,150,'var(--acc-ink)',2)+T(290,138,'chauffage','font-size="11.5" text-anchor="middle" fill="var(--acc-ink)"');g+=urea(410,160)+T(410,236,'urée, (NH₂)₂CO','font-size="12.5" text-anchor="middle" fill="var(--ink2)"')+T(410,254,'substance « organique »','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+    g+=lab(560,50,'Wöhler, 1828');["Mêmes atomes, CH₄N₂O, deux arrangements :","un sel tiré de matières minérales devient","une substance jusque-là extraite de l'urine.","","L'expérience a surtout illustré l'isomérie.","Contrairement à la légende des manuels, elle","n'a pas, à elle seule, réfuté le vitalisme."].forEach((t,i)=>{if(t)g+=small(560,78+i*20,t);});}
+  return svg(W,Hh,"Synthèse de Wöhler : du cyanate d'ammonium à l'urée, deux isomères",g);};
+
+FIG['ch9-benzene']=n=>{
+  const W=n?360:900,Hh=n?460:280;let g='';const s=n?34:44;
+  const ring=(cx,cy,alt)=>{let t=`<path d="${hexP(cx,cy,s,0)}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;if(alt!==undefined)for(let k=0;k<3;k++){const j=2*k+alt,a1=j*Math.PI/3,a2=(j+1)*Math.PI/3,r=s*.78;t+=`<line x1="${f1(cx+Math.cos(a1)*r)}" y1="${f1(cy+Math.sin(a1)*r)}" x2="${f1(cx+Math.cos(a2)*r)}" y2="${f1(cy+Math.sin(a2)*r)}" stroke="var(--acc-ink)" stroke-width="2.4"/>`;}else t+=`<circle cx="${cx}" cy="${cy}" r="${s*.55}" fill="none" stroke="var(--acc-ink)" stroke-width="2.4"/>`;return t;};
+  const y=n?90:120,xs=n?[60,180,300]:[110,290,520];g+=ring(xs[0],y,0)+T((xs[0]+xs[1])/2,y+6,'↔','font-size="22" text-anchor="middle" fill="var(--ink)"')+ring(xs[1],y,1)+T((xs[1]+xs[2])/2+(n?0:10),y+6,'=','font-size="22" text-anchor="middle" fill="var(--ink)"')+ring(xs[2],y);
+  g+=T((xs[0]+xs[1])/2,y+s+30,'formes de Kekulé','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(xs[2],y+s+30,'électrons délocalisés','font-size="12" text-anchor="middle" fill="var(--ink2)"');
+  const tx=n?0:640,ty=n?y+s+70:50;g+=lab(tx,ty,'Le benzène, C₆H₆');
+  const L=n?["Kekulé (1865) propose un anneau de six","carbones aux liaisons alternées. Les six","liaisons mesurent pourtant toutes 139 pm :","la mécanique quantique explique que six","électrons sont partagés par tout le cycle,","ce qui rend la molécule très stable."]:["Kekulé (1865) propose un anneau de six","carbones à liaisons alternées.","","Les six liaisons ont pourtant la même","longueur, 139 pm. La mécanique quantique","explique que six électrons sont partagés","par tout le cycle : la molécule est très","stable, c'est l'aromaticité."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Le benzène : formes de Kekulé et délocalisation des électrons",g);};
+
+FIG['ch9-groups']=n=>{
+  const D=[['Alcool','R–OH','éthanol, menthol'],['Acide carboxylique','R–COOH','vinaigre, acides gras'],['Amine','R–NH₂','acides aminés, odeur du poisson'],['Ester','R–COO–R′','arômes de fruits, graisses'],['Cétone','R–CO–R′','acétone, carvone'],['Cycle aromatique','–C₆H₅','benzène, aspirine, TNT']];
+  const W=n?360:900,Hh=n?560:280;let g='';
+  D.forEach(([t,f,e],i)=>{const c=n?i%2:i%3,r=n?Math.floor(i/2):Math.floor(i/3),w=n?172:290,h=n?172:124,x=c*(w+(n?16:15)),y=6+r*(h+(n?14:14));
+    g+=`<rect class="pop" style="animation-delay:${f1(i*.07)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card)" stroke="var(--line)"/><rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="var(--acc)"/>`+T(x+18,y+28,esc(t),'font-size="13.5" font-weight="700" fill="var(--ink)"')+T(x+18,y+(n?72:62),esc(f),`font-size="${n?20:22}" fill="var(--acc-ink)" font-weight="700"`);
+    if(n){const parts=e.split(', ');parts.forEach((p,j)=>g+=T(x+18,y+110+j*18,esc(p),'font-size="12" fill="var(--ink2)"'));}else g+=T(x+18,y+96,esc(e),'font-size="12" fill="var(--ink2)"');});
+  return svg(W,Hh,"Six groupes fonctionnels de la chimie organique, avec des exemples",g);};
+
+FIG['ch9-plastics']=n=>{
+  const D=[[1950,2],[1960,8],[1970,35],[1980,70],[1990,120],[2000,234],[2010,313],[2019,460]];
+  const W=n?360:900,Hh=n?460:300;let g='';const ox=n?40:60,oy=20,gw=n?300:480,gh=n?220:220,X=y=>ox+(y-1950)/70*gw,Y=v=>oy+gh-v/500*gh;
+  [0,100,200,300,400,500].forEach(v=>g+=`<line x1="${ox}" y1="${f1(Y(v))}" x2="${ox+gw}" y2="${f1(Y(v))}" stroke="var(--line)"/>`+T(ox-6,f1(Y(v)+4),String(v),'font-size="10.5" text-anchor="end" fill="var(--ink2)"'));
+  [1950,1970,1990,2010].forEach(y=>g+=T(f1(X(y)),oy+gh+16,String(y),'font-size="10.5" text-anchor="middle" fill="var(--ink2)"'));
+  let a=`M${X(1950)} ${Y(0)}`,d='';D.forEach(([y,v],i)=>{a+=` L${f1(X(y))} ${f1(Y(v))}`;d+=(i?' L':'M')+f1(X(y))+' '+f1(Y(v));});a+=` L${X(2019)} ${Y(0)}Z`;
+  g+=`<path d="${a}" fill="var(--acc)" opacity=".3"/><path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.6"/>`+T(ox,oy-4,'millions de tonnes par an','font-size="11" fill="var(--ink2)"');
+  g+=`<circle cx="${X(2019)}" cy="${Y(460)}" r="5" fill="var(--acc-ink)"/>`+T(X(2019)-8,Y(460)-8,'460 Mt','font-size="12" text-anchor="end" font-weight="700" fill="var(--ink)"');
+  const tx=n?0:600,ty=n?oy+gh+50:40;g+=lab(tx,ty,'Production mondiale de plastiques');
+  const L=n?["Environ 2 Mt en 1950, 460 Mt en 2019.","Moins de 10 % sont recyclés ; le reste est","enfoui, incinéré ou dispersé.","Valeurs arrondies (Geyer et al. 2017 ; OCDE)."]:["Environ 2 millions de tonnes en 1950,","460 millions en 2019 : la production a","doublé entre 2000 et 2019.","","Moins de 10 % sont recyclés ; le reste","est enfoui, incinéré ou dispersé.","","Valeurs arrondies d'après Geyer et al.","(2017) et l'OCDE (2022)."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Production mondiale de plastiques de 1950 à 2019",g);};
+
+/* ---------- 4.1 La chimie du vivant ---------- */
+SC.scenes.ch10=(r,W,Hh)=>{let g='';let a='',b='';for(let i=0;i<=60;i++){const t=i/60,x=640+t*520,y1=200+Math.sin(t*Math.PI*4)*70,y2=200-Math.sin(t*Math.PI*4)*70;a+=(i?' L':'M')+f1(x)+' '+f1(y1);b+=(i?' L':'M')+f1(x)+' '+f1(y2);if(i%3===0)g+=`<line x1="${f1(x)}" y1="${f1(y1)}" x2="${f1(x)}" y2="${f1(y2)}" stroke="${i%2?'var(--acc)':'#fff'}" stroke-width="2.5" opacity=".55"/>`;}
+  return g+`<path class="dr" d="${a}" fill="none" stroke="#fff" stroke-width="3"/><path class="dr" style="animation-delay:.3s" d="${b}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;};
+
+FIG['ch10-families']=n=>{
+  const D=[['Glucides','sucres, amidon, cellulose','énergie, structure des plantes'],['Lipides','graisses, phospholipides','réserves, membranes des cellules'],['Protéines','chaînes d\'acides aminés','enzymes, transport, structure'],['Acides nucléiques','ADN, ARN','information génétique']];
+  const W=n?360:900,Hh=n?600:300;let g='';
+  const ic=(i,x,y)=>{if(i===0)return `<path d="${hexP(x,y,16,0)}" fill="none" stroke="var(--acc-ink)" stroke-width="2"/><path d="${hexP(x+30,y,16,0)}" fill="none" stroke="var(--acc-ink)" stroke-width="2"/>`;
+    if(i===1)return `<circle cx="${x}" cy="${y-8}" r="9" fill="var(--acc)" stroke="var(--ink)"/><path d="M${x-3} ${y} q -4 14 0 28 M${x+3} ${y} q 4 14 0 28" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="${x+30}" cy="${y-8}" r="9" fill="var(--acc)" stroke="var(--ink)"/><path d="M${x+27} ${y} q -4 14 0 28 M${x+33} ${y} q 4 14 0 28" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    if(i===2){let d='';for(let k=0;k<=8;k++)d+=(k?' L':'M')+f1(x-10+k*7)+' '+f1(y+Math.sin(k*1.3)*12);let t=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;for(let k=0;k<=8;k++)t+=`<circle cx="${f1(x-10+k*7)}" cy="${f1(y+Math.sin(k*1.3)*12)}" r="4.5" fill="${['var(--acc)','#FF6B6B','#6FA8FF'][k%3]}"/>`;return t;}
+    let a='',b='',t='';for(let k=0;k<=20;k++){const xx=x-12+k*3,y1=y+Math.sin(k*.45)*14,y2=y-Math.sin(k*.45)*14;a+=(k?' L':'M')+f1(xx)+' '+f1(y1);b+=(k?' L':'M')+f1(xx)+' '+f1(y2);if(k%3===0)t+=`<line x1="${f1(xx)}" y1="${f1(y1)}" x2="${f1(xx)}" y2="${f1(y2)}" stroke="var(--ink3)"/>`;}return t+`<path d="${a}" fill="none" stroke="var(--acc-ink)" stroke-width="2"/><path d="${b}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;};
+  D.forEach(([t,a,b],i)=>{const c=n?0:i%2,r=n?i:Math.floor(i/2),x=c*450,y=8+r*(n?146:144),w=n?W:430,h=n?132:130;
+    g+=`<rect class="pop" style="animation-delay:${f1(i*.1)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card)" stroke="var(--line)"/>`+ic(i,x+40,y+h/2)+T(x+100,y+40,t,'font-size="15" font-weight="700" fill="var(--ink)"')+T(x+100,y+68,esc(a),'font-size="12.5" fill="var(--acc-ink)" font-weight="700"')+T(x+100,y+94,esc(b),'font-size="12" fill="var(--ink2)"');});
+  return svg(W,Hh,"Les quatre familles de molécules du vivant",g);};
+
+FIG['ch10-dogma']=n=>{
+  const W=n?360:900,Hh=n?560:300;let g='';const cs={A:'#FF6B6B',T:'#F2C14E',U:'#F2C14E',G:'#6FA8FF',C:'#9BE36B'};
+  const seq='ATGGTGCATCTG',comp={A:'T',T:'A',G:'C',C:'G'};const aa=['Met','Val','His','Leu'];const cw=n?24:30;
+  const strand=(x,y,s,lbl)=>{let t=T(x-8,y+cw*.7,lbl,'font-size="11.5" text-anchor="end" fill="var(--ink2)"');[...s].forEach((b,i)=>{t+=`<rect x="${x+i*cw}" y="${y}" width="${cw-2}" height="${cw}" rx="3" fill="${cs[b]}"/>`+T(x+i*cw+cw/2-1,y+cw*.68,b,'font-size="12" text-anchor="middle" font-weight="700" fill="#111"');});return t;};
+  const x0=n?50:120;
+  g+=strand(x0,20,seq,'ADN')+strand(x0,20+cw,[...seq].map(b=>comp[b]).join(''),'');
+  const y2=n?140:130;g+=arrow(x0+cw*6,20+cw*2+8,x0+cw*6,y2-8,'var(--ink3)',1.6)+T(x0+cw*6+10,(20+cw*2+y2)/2+4,'transcription','font-size="11.5" fill="var(--ink2)"');
+  g+=strand(x0,y2,seq.replace(/T/g,'U'),'ARN');
+  const y3=n?250:220;g+=arrow(x0+cw*6,y2+cw+8,x0+cw*6,y3-8,'var(--ink3)',1.6)+T(x0+cw*6+10,(y2+cw+y3)/2+4,'traduction','font-size="11.5" fill="var(--ink2)"');
+  aa.forEach((a,i)=>{g+=`<rect x="${x0+i*cw*3}" y="${y2-4}" width="${cw*3-2}" height="${cw+8}" rx="6" fill="none" stroke="var(--ink)" stroke-dasharray="3 3"/><circle class="pop" style="animation-delay:${f1(i*.1)}s" cx="${x0+i*cw*3+cw*1.5}" cy="${y3+16}" r="${n?17:20}" fill="var(--acc)" stroke="var(--ink)"/>`+T(x0+i*cw*3+cw*1.5,y3+21,a,'font-size="12" text-anchor="middle" font-weight="700" fill="#13240A"');if(i)g+=`<line x1="${x0+i*cw*3+cw*1.5-(n?52:70)}" y1="${y3+16}" x2="${x0+i*cw*3+cw*1.5-(n?18:21)}" y2="${y3+16}" stroke="var(--ink)" stroke-width="2"/>`;});
+  g+=T(x0-8,y3+21,'protéine','font-size="11.5" text-anchor="end" fill="var(--ink2)"');
+  const tx=n?0:540,ty=n?y3+70:50;g+=lab(tx,ty,'De l\'ADN à la protéine');
+  const L=n?["Début du gène de la β-globine humaine.","Chaque triplet de bases (codon) désigne","un acide aminé. Les deux brins de l'ADN","sont complémentaires : A face à T, G face","à C. Dans l'ARN, U remplace T."]:["Début du gène de la β-globine","de l'hémoglobine humaine.","","Les deux brins de l'ADN sont","complémentaires : A face à T, G face à C.","L'ARN copie un brin, avec U à la place de T.","Le ribosome lit l'ARN trois bases par trois :","chaque codon désigne un acide aminé."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Transcription et traduction : de l'ADN à la protéine",g);};
+
+FIG['ch10-folding']=n=>{
+  const W=n?360:900,Hh=n?560:320;let g='';const rr=R(H('fold'));
+  const p1=n?[20,20]:[30,40],p2=n?[20,200]:[330,40],p3=n?[20,380]:[630,40],pw=n?320:240,ph=n?150:200;
+  [p1,p2,p3].forEach(([x,y],i)=>g+=`<rect x="${x}" y="${y}" width="${pw}" height="${ph}" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(x+12,y+22,['1. Séquence','2. Hélices et feuillets','3. Forme 3D'][i],'font-size="13" font-weight="700" fill="var(--ink)"'));
+  {const [x,y]=p1;let d='';for(let k=0;k<14;k++){const xx=x+20+k*(pw-40)/13,yy=y+ph*.6+(k%2?-8:8);d+=(k?' L':'M')+f1(xx)+' '+f1(yy);}g+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;for(let k=0;k<14;k++){const xx=x+20+k*(pw-40)/13,yy=y+ph*.6+(k%2?-8:8);g+=`<circle cx="${f1(xx)}" cy="${f1(yy)}" r="6" fill="${['var(--acc)','#FF6B6B','#6FA8FF','var(--acc2)'][Math.floor(rr()*4)]}" stroke="var(--ink)" stroke-width=".8"/>`;}}
+  {const [x,y]=p2;let d='';for(let k=0;k<=80;k++){const t=k/80;d+=(k?' L':'M')+f1(x+20+t*(pw*.45))+' '+f1(y+ph*.55+Math.sin(t*Math.PI*10)*22);}g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="3"/>`;for(let k=0;k<3;k++){const xx=x+pw*.6+k*22;g+=arrow(xx,y+ph*.85,xx,y+ph*.3,'var(--acc2)',7);}
+    g+=T(x+20+pw*.22,y+ph-12,'hélice α','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+T(x+pw*.6+22,y+ph-12,'feuillet β','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');}
+  {const [x,y]=p3;const cx=x+pw/2,cy=y+ph*.58;g+=`<ellipse cx="${cx}" cy="${cy}" rx="${pw*.36}" ry="${ph*.3}" fill="var(--acc)" opacity=".18"/>`;let d='',px=cx-pw*.3,py=cy;for(let k=0;k<60;k++){const a=k*.55+rr()*.8;const nx=cx+Math.cos(a)*(pw*.08+rr()*pw*.24),ny=cy+Math.sin(a*1.3)*(ph*.06+rr()*ph*.2);d+=(k?' Q ':'M')+(k?f1((px+nx)/2+8)+' '+f1((py+ny)/2-6)+' ':'')+f1(nx)+' '+f1(ny);px=nx;py=ny;}g+=`<path d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.4" stroke-linejoin="round"/>`;}
+  if(!n){g+=arrow(276,140,322,140,'var(--ink3)',1.8)+arrow(576,140,622,140,'var(--ink3)',1.8);g+=small(30,264,"La séquence d'acides aminés suffit à déterminer la forme (Anfinsen). Mais la chaîne ne peut pas essayer toutes ses")+small(30,284,"conformations au hasard (paradoxe de Levinthal) : le repliement suit un chemin guidé par l'énergie. AlphaFold2 prédit")+small(30,304,"la forme finale ; le mécanisme physique reste étudié.");}
+  else{g+=small(0,548,"La séquence détermine la forme (Anfinsen).");}
+  return svg(W,Hh,"Repliement d'une protéine : séquence, structures secondaires, forme tridimensionnelle",g);};
+
+FIG['ch10-frise']=n=>{
+  const ev=[[1869,'Miescher','la « nucléine »',0],[1894,'Fischer','clé et serrure',1],[1926,'Sumner','enzyme = protéine',2],[1951,'Pauling','hélice α',1],[1953,'Franklin, Watson, Crick','double hélice',0],[1955,'Sanger','insuline séquencée',3],[1958,'Kendrew','myoglobine en 3D',2],[1961,'Mitchell, Anfinsen','énergie, repliement',1],[2020,'AlphaFold2','prédiction',0],[2024,'Nobel','Baker, Hassabis, Jumper',1]];
+  if(n){const W=360,Hh=40+ev.length*60;let g=`<line x1="20" y1="20" x2="20" y2="${Hh-24}" stroke="var(--ink3)" stroke-width="1.5"/>`;
+    ev.forEach(([y,t,d],i)=>{const yy=34+i*60;g+=`<circle class="pop" cx="20" cy="${yy}" r="7" fill="var(--acc)" stroke="var(--ink)"/>`+T(40,yy-6,String(y),'font-size="12" fill="var(--acc-ink)" font-weight="700"')+T(40,yy+12,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(40,yy+30,d,'font-size="12.5"');});
+    return svg(W,Hh,"Frise de la chimie du vivant",g);}
+  const W=900,Hh=340,x=y=>y<1940?50+(y-1865)/75*280:(y<1970?330+(y-1940)/25*350:720+(y-2015)/12*150);let g=`<line x1="30" y1="170" x2="880" y2="170" stroke="var(--ink3)" stroke-width="1.5"/><path d="M690 160 l6 20 M698 160 l6 20" stroke="var(--ink3)"/>`;
+  [1870,1900,1930,1950,1960,2020].forEach(y=>g+=`<line x1="${f1(x(y))}" y1="165" x2="${f1(x(y))}" y2="175" stroke="var(--ink3)"/>`+T(f1(x(y)),192,String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  ev.forEach(([y,t,d,lv],i)=>{const X=x(y),Y=[100,236,58,282][lv],dn=lv%2===1;g+=`<line x1="${f1(X)}" y1="170" x2="${f1(X)}" y2="${dn?Y-16:Y+26}" stroke="var(--acc-ink)" stroke-dasharray="2 3"/><circle class="pop" style="animation-delay:${f1(i*.08)}s" cx="${f1(X)}" cy="170" r="6.5" fill="var(--acc)" stroke="var(--ink)"/>`;
+    const anc=i===0?'start':(i===ev.length-1?'end':'middle'),dx=i===0?-8:(i===ev.length-1?8:0);
+    g+=T(f1(X+dx),Y-18,String(y),`font-size="11.5" fill="var(--acc-ink)" font-weight="700" text-anchor="${anc}"`)+T(f1(X+dx),Y,esc(t),`font-size="13" font-weight="700" fill="var(--ink)" text-anchor="${anc}"`)+T(f1(X+dx),Y+17,esc(d),`font-size="11.5" fill="var(--ink2)" text-anchor="${anc}"`);});
+  g+=small(30,16,"Un siècle et demi pour passer de la composition à la forme des molécules du vivant.");
+  return svg(W,Hh,"Frise de la chimie du vivant",g);};
+
+Object.assign(META,{
+ 'ch9-wohler':{k:'Synthèse',t:"L'urée de Wöhler",c:"Du cyanate d'ammonium à l'urée : mêmes atomes, autre arrangement.",s:"F. Wöhler (1828) ; D. McKie, Nature (1944)"},
+ 'ch9-benzene':{k:'Structure',t:'Le cycle du benzène',c:"Six carbones en anneau, aux électrons partagés par tout le cycle.",s:"A. Kekulé (1865) ; longueur de liaison usuelle"},
+ 'ch9-groups':{k:'Réactivité',t:'Les groupes fonctionnels',c:"Quelques groupes d'atomes suffisent à classer la plupart des molécules organiques et à prévoir leurs réactions.",s:"Nomenclature usuelle"},
+ 'ch9-plastics':{k:'Industrie',t:"L'essor des plastiques",c:"La production mondiale a été multipliée par plus de deux cents en soixante-dix ans.",s:"Geyer, Jambeck et Law, Science Advances (2017) ; OCDE (2022)"},
+ 'ch10-families':{k:'Molécules',t:'Quatre familles',c:"Glucides, lipides, protéines et acides nucléiques forment l'essentiel de la matière vivante.",s:"Schéma de la plateforme"},
+ 'ch10-dogma':{k:'Information',t:"De l'ADN à la protéine",c:"L'ADN est transcrit en ARN, que le ribosome traduit en protéine, trois bases par trois.",s:"Séquence : gène HBB humain (début)"},
+ 'ch10-folding':{k:'Forme',t:'Le repliement',c:"Une chaîne d'acides aminés se replie en hélices, feuillets, puis en une forme 3D fonctionnelle.",s:"Anfinsen (1972) ; Levinthal (1969)"},
+ 'ch10-frise':{k:'Chronologie',t:'Les molécules du vivant',c:"De la nucléine de Miescher à AlphaFold.",s:"Sources du chapitre"}
+});
+
 })();

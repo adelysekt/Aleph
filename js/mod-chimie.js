@@ -612,8 +612,155 @@ window.MODULES.push({
     {k:'Article',t:'Quasicrystals Nobel',s:'Physics Today (2011)',url:'https://physicstoday.aip.org/news/nobel-prize-in-chemistry-honors-the-discovery-of-quasicrystals'},
     {k:'Lien',t:'Le quantique dans la matière',s:'Voir le module 1, Quantique'}
    ]},
-  {id:'ch9',p:3,num:'3.3',titre:"La chimie",titreAcc:'du carbone',accroche:"En 1828, Wöhler synthétise l'urée sans organisme vivant. La chimie organique apprend à construire des millions de molécules, des colorants aux médicaments, grâce à la capacité unique du carbone à former des chaînes.",soon:true},
-  {id:'ch10',p:4,num:'4.1',titre:"La chimie",titreAcc:'du vivant',accroche:"Protéines, ADN, membranes : la vie est une chimie d'une complexité vertigineuse. Comment une chaîne d'acides aminés se replie-t-elle en machine moléculaire ? AlphaFold a changé la donne en 2020.",soon:true},
+  {id:'ch9',p:3,num:'3.3',titre:"La chimie",titreAcc:'du carbone',
+   accroche:"Le carbone peut former quatre liaisons et s'enchaîner avec lui-même presque sans limite : chaînes, cycles, ramifications. De là vient l'immense diversité de la chimie organique, des colorants aux médicaments, des carburants aux plastiques. Son histoire commence par une synthèse célèbre, l'urée de Wöhler en 1828, entourée d'une légende tenace.",
+   chiffres:[{v:'1828',u:'',l:"Wöhler obtient de l'urée à partir de cyanate d'ammonium, sans organisme vivant"},{v:'> 290',u:'M',l:"Substances chimiques recensées par le registre CAS en 2025, en très grande majorité organiques"},{v:'366 319',u:'',l:"Isomères de constitution possibles pour un alcane à 20 atomes de carbone"},{v:'~ 460',u:'Mt',l:"Production mondiale de plastiques en 2019, contre environ 2 Mt en 1950"}],
+   synthese:[
+    "Au début du XIXᵉ siècle, on distingue les substances minérales et les substances organiques, tirées des êtres vivants. Berzelius pense que ces dernières exigent l'intervention d'une force vitale. En 1828, son élève Friedrich Wöhler chauffe du cyanate d'ammonium, un sel minéral, et obtient de l'urée, une substance de l'urine. Il écrit à Berzelius qu'il sait faire de l'urée sans avoir besoin de reins, ni d'un animal.",
+    "La légende veut que cette expérience ait tué le vitalisme d'un coup. Les historiens l'ont corrigée : en 1944 déjà, Douglas McKie montrait dans Nature que le vitalisme a survécu des décennies, d'autant que le cyanate de départ venait lui-même de matières animales. Une enquête de Peter Ramberg (2000) a trouvé que 90 % des manuels répètent une version de ce mythe. Ce qui a vraiment déclassé la force vitale, c'est l'accumulation de synthèses, comme celle de l'acide acétique par Kolbe en 1845, puis la chimie de Berthelot.",
+    "L'expérience de Wöhler compte pourtant pour une autre raison : l'urée et le cyanate d'ammonium ont exactement la même composition. Avec d'autres cas, elle impose l'idée d'isomérie, que Berzelius nomme en 1830 : la composition ne suffit pas, il faut connaître l'arrangement des atomes. En 1858, August Kekulé et Archibald Couper proposent que le carbone a quatre liaisons et peut se lier à lui-même en chaînes. En 1865, Kekulé propose pour le benzène une structure en anneau de six carbones.",
+    "Ces idées donnent une grammaire. Une molécule organique est un squelette de carbones et d'hydrogènes, porteur de groupes fonctionnels qui déterminent sa réactivité : alcools, acides, amines, esters, cétones. Le nombre de combinaisons explose : un alcane à 10 carbones a 75 isomères, à 20 carbones plus de 366 000. Le registre de la Chemical Abstracts Service recense aujourd'hui plus de 290 millions de substances décrites dans la littérature, et en ajoute des milliers chaque jour.",
+    "La chimie organique devient vite une industrie. En 1856, à dix-huit ans, William Perkin cherche à synthétiser la quinine et obtient par hasard un colorant violet, la mauvéine. L'industrie des colorants de synthèse naît, surtout en Allemagne (BASF, Bayer, Hoechst), et avec elle la chimie pharmaceutique : l'aspirine est commercialisée par Bayer en 1899. Les mêmes entreprises produiront engrais, explosifs et gaz de combat.",
+    "Au XXᵉ siècle, la synthèse devient un art de l'architecture moléculaire. Robert Burns Woodward synthétise la quinine (1944, avec Doering), le cholestérol, la chlorophylle, puis la vitamine B12 avec Albert Eschenmoser (1972), au terme de onze années de travail collectif. Elias James Corey formalise l'analyse rétrosynthétique : partir de la molécule cible et la découper mentalement en fragments plus simples. Les prix Nobel 2022 récompensent la chimie « click », des réactions simples et fiables pour assembler des molécules comme des briques.",
+    "La pétrochimie fournit la plupart des matières premières. Le pétrole et le gaz, mélanges d'hydrocarbures issus d'organismes fossiles, sont distillés et craqués en molécules simples, comme l'éthylène, que l'on assemble en polymères. La Bakélite (1907), le nylon de Carothers (1935), le polyéthylène, le PVC transforment la vie quotidienne. La production mondiale de plastiques passe d'environ 2 millions de tonnes en 1950 à près de 460 millions en 2019, dont moins de 10 % sont recyclés.",
+    "Cette réussite pose les questions du chapitre 4.2. Les plastiques se fragmentent en microplastiques présents jusque dans les océans profonds et le corps humain. La combustion des hydrocarbures est la première source de CO₂. La chimie organique cherche donc d'autres matières premières (biomasse, CO₂ lui-même), des polymères recyclables ou biodégradables, et des procédés moins gourmands : la chimie du carbone est aussi l'instrument de sa propre réforme."
+   ],
+   textes:[
+    {p:2,t:"Que Wöhler ait synthétisé l'urée en 1828 et sonné ainsi le glas du vitalisme est une légende aussi établie que celle de Galilée à Pise ; les faits sont autres.",ref:"D. McKie, Nature 153 (1944)",url:'https://www.nature.com/articles/153608a0'},
+    {p:2,t:"Une enquête de l'historien Peter Ramberg (2000) a trouvé que 90 % des manuels de chimie répètent une version du mythe de Wöhler.",ref:"Wikipédia, « Wöhler synthesis »",url:'https://en.wikipedia.org/wiki/W%C3%B6hler_synthesis'},
+    {p:1,t:"Wöhler annonce en février 1828 à Berzelius qu'il sait faire de l'urée en laboratoire sans l'aide d'un rein vivant.",ref:"Britannica, « Friedrich Wöhler »",url:'https://www.britannica.com/biography/Friedrich-Wohler'},
+    {p:3,t:"Wöhler remarque aussi que l'urée a exactement la même composition que le cyanate d'ammonium.",ref:"Britannica, ibid.",url:'https://www.britannica.com/biography/Friedrich-Wohler'},
+    {p:4,t:"Le registre CAS couvre plus de 294 millions de substances organiques et inorganiques (mars 2025).",ref:"CAS, fiche du registre REGISTRY (avril 2025)",url:'https://cas-stnext.zendesk.com/hc/article_attachments/38964003725069'},
+    {p:7,t:"La production mondiale de plastiques a doublé entre 2000 et 2019 pour atteindre 460 millions de tonnes ; moins de 10 % sont recyclés.",ref:"OCDE, Global Plastics Outlook (2022)",url:'https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en.html'}
+   ],
+   figs:['ch9-wohler','ch9-benzene','ch9-groups','ch9-plastics'],
+   sim:'alcanes',
+   formules:[{f:'NH₄⁺OCN⁻  →  (NH₂)₂CO',d:"Synthèse de Wöhler : le cyanate d'ammonium se réarrange en urée. Même formule, CH₄N₂O, deux structures : des isomères."},{f:'CₙH₂ₙ₊₂',d:"Formule des alcanes, hydrocarbures à liaisons simples : méthane (n = 1), propane (3), octane (8)…"},{f:'n CH₂=CH₂  →  –(CH₂–CH₂)ₙ–',d:"Polymérisation de l'éthylène en polyéthylène, le plastique le plus produit."}],
+   experiences:[
+    {y:'1828',t:'Wöhler',d:"L'urée de synthèse.",ref:'Annalen der Physik',url:'https://www.nature.com/articles/153608a0'},
+    {y:'1856',t:'Perkin',d:"La mauvéine, premier colorant de synthèse.",ref:'Brevet',url:'https://en.wikipedia.org/wiki/Mauveine'},
+    {y:'1858',t:'Kekulé et Couper',d:"Le carbone tétravalent.",ref:'Annalen der Chemie',url:'https://en.wikipedia.org/wiki/August_Kekul%C3%A9'},
+    {y:'1865',t:'Kekulé',d:"Le cycle du benzène.",ref:'Bulletin de la Société chimique de Paris',url:'https://en.wikipedia.org/wiki/August_Kekul%C3%A9'},
+    {y:'1972',t:'Woodward et Eschenmoser',d:"La vitamine B12.",ref:'Pure and Applied Chemistry',url:'https://en.wikipedia.org/wiki/Vitamin_B12_total_synthesis'},
+    {y:'2022',t:'Chimie click',d:"Bertozzi, Meldal, Sharpless.",ref:'Prix Nobel',url:'https://www.nobelprize.org/prizes/chemistry/2022/summary/'}
+   ],
+   debats:[
+    {t:"La synthèse de Wöhler a-t-elle réfuté le vitalisme ?",statut:'etabli',d:"Non, pas à elle seule : c'est un consensus des historiens. Le vitalisme a décliné lentement, au fil de nombreuses synthèses et de changements plus larges en physiologie."},
+    {t:"Le rêve de Kekulé est-il authentique ?",statut:'debattu',d:"Kekulé raconte en 1890 avoir vu en rêve un serpent se mordant la queue. Certains historiens y voient une reconstruction tardive, peut-être pour masquer des influences (Laurent, Loschmidt)."},
+    {t:"Faut-il sortir des plastiques ou mieux les recycler ?",statut:'debattu',d:"Un traité international sur la pollution plastique est en négociation depuis 2022. Les positions divergent entre limiter la production et miser sur la collecte et le recyclage."}
+   ],
+   notions:[
+    {t:'Chimie organique',d:"Chimie des composés du carbone, à l'exception de quelques composés simples (CO₂, carbonates)."},
+    {t:'Vitalisme',d:"Doctrine selon laquelle les substances du vivant exigent une force vitale pour être produites."},
+    {t:'Isomérie',d:"Existence de composés de même formule et de structures différentes."},
+    {t:'Tétravalence du carbone',d:"Capacité du carbone à former quatre liaisons, y compris avec d'autres carbones."},
+    {t:'Groupe fonctionnel',d:"Groupe d'atomes qui donne à une molécule sa réactivité caractéristique : alcool, acide, amine, ester…"},
+    {t:'Hydrocarbure',d:"Composé formé seulement de carbone et d'hydrogène : alcanes, alcènes, aromatiques."},
+    {t:'Composé aromatique',d:"Molécule cyclique aux électrons délocalisés, comme le benzène, particulièrement stable."},
+    {t:'Rétrosynthèse',d:"Méthode qui part de la molécule cible et la découpe en précurseurs plus simples (Corey)."},
+    {t:'Pétrochimie',d:"Industrie qui transforme pétrole et gaz en produits chimiques de base."},
+    {t:'Polymérisation',d:"Réaction qui enchaîne de petites molécules (monomères) en macromolécules."}
+   ],
+   auteurs:[
+    {a:'Friedrich Wöhler (1800-1882)',d:"Synthèse de l'urée (1828) ; isole aussi l'aluminium."},
+    {a:'August Kekulé (1829-1896)',d:"Tétravalence du carbone (1858) et structure cyclique du benzène (1865)."},
+    {a:'Marcellin Berthelot (1827-1907)',d:"Multiplie les synthèses organiques à partir des éléments ; homme politique français."},
+    {a:'William Henry Perkin (1838-1907)',d:"Découvre la mauvéine à dix-huit ans (1856)."},
+    {a:'Robert Burns Woodward (1917-1979)',d:"Maître de la synthèse totale ; Nobel 1965."},
+    {a:'Elias James Corey (né en 1928)',d:"Analyse rétrosynthétique ; Nobel 1990."},
+    {a:'Carolyn Bertozzi (née en 1966)',d:"Chimie bio-orthogonale, réactions click dans les cellules vivantes ; Nobel 2022."}
+   ],
+   etrange:"L'urée de Wöhler et le cyanate d'ammonium dont il est parti ont exactement les mêmes atomes. Seul leur arrangement diffère, et l'un est un sel minéral, l'autre une substance de l'urine.",
+   retenir:["La synthèse de l'urée par Wöhler (1828) n'a pas tué le vitalisme à elle seule : c'est une légende des manuels.","Elle a surtout contribué à l'idée d'isomérie : même composition, structures différentes.","Le carbone, tétravalent, s'enchaîne en chaînes et en cycles (Kekulé, 1858-1865), d'où une diversité presque illimitée.","Les groupes fonctionnels déterminent la réactivité ; la synthèse est devenue un art (Woodward, Corey).","La pétrochimie et les plastiques ont transformé le monde, et posent aujourd'hui des problèmes de pollution et de climat."],
+   quiz:[
+    {q:"Qu'a fait Wöhler en 1828 ?",c:["Il a découvert le carbone","Il a obtenu de l'urée à partir d'un sel minéral, le cyanate d'ammonium","Il a synthétisé une protéine","Il a inventé le plastique"],r:1,e:"Il l'écrit à Berzelius : de l'urée sans reins."},
+    {q:"Que disent les historiens du « mythe de Wöhler » ?",c:["Qu'il est exact","Que le vitalisme a survécu longtemps après 1828 et a décliné progressivement","Que Wöhler n'a jamais existé","Que l'urée était déjà connue comme minérale"],r:1,e:"McKie (1944) et Ramberg (2000) ont montré la construction de la légende."},
+    {q:"Pourquoi le carbone donne-t-il tant de molécules ?",c:["Parce qu'il est abondant","Parce qu'il forme quatre liaisons et s'enchaîne avec lui-même","Parce qu'il est radioactif","Parce qu'il est métallique"],r:1,e:"Chaînes, cycles, ramifications : les combinaisons explosent avec la taille."},
+    {q:"Que sont des isomères ?",c:["Des atomes du même élément","Des composés de même formule mais de structures différentes","Des molécules de même masse et de même odeur","Des polymères"],r:1,e:"Urée et cyanate d'ammonium en sont un exemple."},
+    {q:"Qu'est-ce que la rétrosynthèse ?",c:["Défaire une molécule par la chaleur","Partir de la molécule voulue et la découper mentalement en fragments plus simples","Recycler les plastiques","Revenir aux méthodes anciennes"],r:1,e:"La méthode de Corey organise la planification des synthèses."},
+    {q:"Combien de plastiques sont recyclés dans le monde ?",c:["Plus de 80 %","Environ la moitié","Moins de 10 %","Tous"],r:2,e:"Selon l'OCDE (2022), la plupart finissent en décharge, incinérés ou dans l'environnement."}
+   ],
+   plus:[
+    {k:'Article',t:"Wöhler's 'Synthetic' Urea and the Rejection of Vitalism",s:'D. McKie, Nature (1944)',url:'https://www.nature.com/articles/153608a0'},
+    {k:'Rapport',t:'Global Plastics Outlook',s:'OCDE (2022)',url:'https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en.html'},
+    {k:'Livre',t:'Mauve',s:'S. Garfield (2000), sur Perkin et la naissance des colorants de synthèse'},
+    {k:'Source',t:'Nobel Prize in Chemistry 2022',s:'NobelPrize.org',url:'https://www.nobelprize.org/prizes/chemistry/2022/summary/'},
+    {k:'Lien',t:'Chimie et environnement',s:'Voir le chapitre 4.2'}
+   ]},
+  {id:'ch10',p:4,num:'4.1',titre:"La chimie",titreAcc:'du vivant',
+   accroche:"Une cellule est un réacteur chimique qui fabrique ses propres catalyseurs, copie ses propres plans et tire son énergie de réactions soigneusement contrôlées. Ses acteurs sont de grandes molécules : protéines, acides nucléiques, lipides, sucres. Comprendre leur forme a pris un siècle, et l'intelligence artificielle a changé la donne en 2020.",
+   chiffres:[{v:'20',u:'',l:"Acides aminés courants, assemblés en chaînes pour former les protéines"},{v:'1953',u:'',l:"Structure en double hélice de l'ADN, à partir notamment des clichés de Rosalind Franklin"},{v:'~ 200',u:'M',l:"Structures de protéines prédites par AlphaFold, presque toutes celles connues"},{v:'2024',u:'',l:"Prix Nobel de chimie pour la prédiction et la conception des protéines"}],
+   synthese:[
+    "Le vivant est fait des mêmes atomes que le reste du monde, surtout carbone, hydrogène, oxygène et azote, avec du phosphore et du soufre. Ce qui le distingue, c'est l'organisation : de grandes molécules aux formes précises, dans l'eau, qui réagissent selon un ordre contrôlé. On en distingue quatre familles : les glucides (sucres, amidon, cellulose), les lipides (graisses, membranes), les protéines et les acides nucléiques (ADN, ARN).",
+    "Les protéines sont les machines de la cellule. Ce sont des chaînes d'acides aminés, vingt sortes courantes, qui se replient en une forme tridimensionnelle précise. En 1894, Emil Fischer compare l'action d'une enzyme sur son substrat à celle d'une clé dans une serrure. En 1926, James Sumner cristallise une enzyme, l'uréase, et montre qu'elle est une protéine, contre l'avis dominant ; il reçoit le prix Nobel en 1946.",
+    "Comment ces chaînes se replient-elles ? En 1951, Linus Pauling prédit, à partir de la géométrie des liaisons et des liaisons hydrogène, deux motifs fréquents : l'hélice α et le feuillet β. En 1955, Frederick Sanger établit la séquence complète de l'insuline, preuve qu'une protéine a une séquence définie. En 1958, John Kendrew obtient par cristallographie aux rayons X la première structure 3D d'une protéine, la myoglobine, suivie de l'hémoglobine de Max Perutz.",
+    "L'ADN, isolé par Friedrich Miescher dès 1869, n'est reconnu comme support de l'hérédité qu'en 1944 (Avery). En 1953, James Watson et Francis Crick proposent la double hélice, en s'appuyant sur les données de diffraction de Rosalind Franklin et Maurice Wilkins, utilisées sans que Franklin le sache. Deux brins complémentaires, où A s'apparie avec T et G avec C : la structure suggère d'elle-même le mécanisme de copie. L'ADN est transcrit en ARN, traduit en protéine par un code de triplets, déchiffré entre 1961 et 1966.",
+    "Christian Anfinsen montre au début des années 1960 qu'une enzyme dépliée, la ribonucléase, se replie spontanément dans sa forme active : la séquence contient l'information de la forme. Mais comment ? En 1969, Cyrus Levinthal remarque qu'une protéine ne peut pas essayer toutes les conformations possibles : il y en a tant que l'exploration prendrait plus que l'âge de l'Univers. Le repliement suit donc un chemin guidé, sur un « paysage d'énergie » en entonnoir.",
+    "Prédire la forme à partir de la séquence est resté un grand problème pendant cinquante ans. En 2020, au concours CASP14, AlphaFold2, développé par Demis Hassabis et John Jumper chez DeepMind, atteint une précision comparable à celle des expériences pour une grande partie des cibles. Ses prédictions, rendues publiques, couvrent environ 200 millions de protéines. Le prix Nobel 2024 l'a récompensé, avec David Baker, qui conçoit des protéines entièrement nouvelles.",
+    "Le vivant doit aussi gérer son énergie. La molécule d'ATP sert de monnaie énergétique : sa réaction avec l'eau libère de l'énergie, que des enzymes couplent à des réactions qui en demandent. Comment la respiration fabrique-t-elle l'ATP ? En 1961, Peter Mitchell propose une hypothèse jugée étrange : la cellule pompe des protons à travers une membrane, puis les laisse revenir à travers une turbine moléculaire, l'ATP synthase. Longtemps contestée, l'hypothèse chimio-osmotique lui vaut le Nobel en 1978.",
+    "D'où vient cette chimie ? En 1953, Stanley Miller fait passer des étincelles dans un mélange de gaz censé imiter l'atmosphère primitive et obtient des acides aminés. Les recherches sur l'origine de la vie explorent depuis la chimie prébiotique, l'hypothèse d'un « monde à ARN » où une même molécule aurait porté l'information et catalysé des réactions, et le rôle des sources hydrothermales. Aucun scénario complet ne fait consensus (module 7)."
+   ],
+   textes:[
+    {p:2,t:"Fischer compare la spécificité d'une enzyme à celle d'une clé et d'une serrure (1894).",ref:"E. Fischer, Berichte der deutschen chemischen Gesellschaft 27 (1894)",url:'https://en.wikipedia.org/wiki/Emil_Fischer'},
+    {p:6,t:"En 2020, Hassabis et Jumper présentent AlphaFold2 ; il permet de prédire la structure de presque toutes les 200 millions de protéines identifiées.",ref:"Université d'Utrecht, à propos du Nobel 2024",url:'https://www.uu.nl/en/news/nobel-prize-in-chemistry-2024-for-alphafold2-and-protein-design'},
+    {p:6,t:"Le Nobel 2024 va pour moitié à David Baker « pour la conception computationnelle de protéines », pour moitié à Hassabis et Jumper « pour la prédiction de la structure des protéines ».",ref:"EMBL (2024)",url:'https://www.embl.org/news/science/alphafold-wins-nobel-prize-chemistry-2024/'},
+    {p:6,t:"Le comité Nobel parle de réaliser un rêve vieux de cinquante ans : prédire la structure des protéines à partir de leur séquence.",ref:"NobelPrize.org, communiqué du 9 octobre 2024",url:'https://www.nobelprize.org/prizes/chemistry/2024/press-release/'},
+    {p:3,t:"Sanger reçoit en 1958 le prix Nobel pour ses travaux sur la structure des protéines, en particulier de l'insuline.",ref:"NobelPrize.org",url:'https://www.nobelprize.org/prizes/chemistry/1958/summary/'},
+    {p:5,t:"Anfinsen reçoit en 1972 le prix Nobel pour ses travaux sur la ribonucléase, montrant le lien entre séquence et conformation active.",ref:"NobelPrize.org",url:'https://www.nobelprize.org/prizes/chemistry/1972/summary/'}
+   ],
+   figs:['ch10-families','ch10-dogma','ch10-folding','ch10-frise'],
+   sim:'code',
+   formules:[{f:'ATP + H₂O → ADP + Pᵢ   (ΔG ≈ −30 kJ/mol)',d:"Hydrolyse de l'ATP, dans les conditions standard biochimiques ; dans la cellule, l'énergie libérée est plutôt de −50 kJ/mol."},{f:'4³ = 64 codons pour 20 acides aminés',d:"Trois bases parmi quatre donnent 64 combinaisons : le code génétique est redondant, avec trois codons « stop »."},{f:'A = T,  G ≡ C',d:"Appariement des bases de l'ADN par deux ou trois liaisons hydrogène (règles de Chargaff et de Watson-Crick)."}],
+   experiences:[
+    {y:'1926',t:'Sumner',d:"Une enzyme est une protéine.",ref:'Journal of Biological Chemistry',url:'https://www.nobelprize.org/prizes/chemistry/1946/summary/'},
+    {y:'1951',t:'Pauling et Corey',d:"L'hélice α et le feuillet β.",ref:'PNAS',url:'https://en.wikipedia.org/wiki/Alpha_helix'},
+    {y:'1953',t:'Franklin, Watson et Crick',d:"La double hélice.",ref:'Nature',url:'https://www.nature.com/articles/171737a0'},
+    {y:'1958',t:'Kendrew',d:"La première structure de protéine.",ref:'Nature',url:'https://www.nobelprize.org/prizes/chemistry/1962/summary/'},
+    {y:'1961',t:'Mitchell',d:"L'hypothèse chimio-osmotique.",ref:'Nature',url:'https://www.nobelprize.org/prizes/chemistry/1978/summary/'},
+    {y:'2020',t:'AlphaFold2',d:"La prédiction des structures.",ref:'CASP14 ; Nature (2021)',url:'https://www.nobelprize.org/prizes/chemistry/2024/press-release/'}
+   ],
+   debats:[
+    {t:"AlphaFold a-t-il « résolu » le repliement des protéines ?",statut:'debattu',d:"Il prédit très bien la forme finale de nombreuses protéines, mais moins bien les régions désordonnées, les changements de forme, les complexes et l'effet des mutations. Il ne décrit pas le mécanisme physique du repliement."},
+    {t:"Le monde à ARN a-t-il existé ?",statut:'probable',d:"Le ribosome, dont le cœur catalytique est fait d'ARN, et les ribozymes plaident en sa faveur. La synthèse prébiotique des briques de l'ARN et la longueur des chaînes restent des difficultés."},
+    {t:"Le rôle de Rosalind Franklin",statut:'etabli',d:"Ses données, notamment le cliché 51 et un rapport non publié, ont été décisives et utilisées à son insu. Morte en 1958, elle ne pouvait pas recevoir le Nobel de 1962."}
+   ],
+   notions:[
+    {t:'Protéine',d:"Chaîne d'acides aminés repliée en une forme précise, qui catalyse, transporte, structure ou signale."},
+    {t:'Acide aminé',d:"Molécule portant un groupe amine et un groupe acide ; vingt sortes forment les protéines."},
+    {t:'Repliement',d:"Processus par lequel une chaîne protéique adopte sa forme tridimensionnelle fonctionnelle."},
+    {t:'Hélice α et feuillet β',d:"Motifs de structure secondaire des protéines, stabilisés par des liaisons hydrogène."},
+    {t:'ADN',d:"Acide désoxyribonucléique, double hélice qui porte l'information génétique."},
+    {t:'Code génétique',d:"Correspondance entre triplets de bases (codons) et acides aminés."},
+    {t:'ATP',d:"Adénosine triphosphate, monnaie énergétique de la cellule."},
+    {t:'Paradoxe de Levinthal',d:"Une protéine ne peut pas explorer au hasard toutes ses conformations : le repliement est guidé."},
+    {t:'Monde à ARN',d:"Hypothèse d'une étape primitive où l'ARN portait l'information et catalysait les réactions."}
+   ],
+   auteurs:[
+    {a:'Emil Fischer (1852-1919)',d:"Sucres, purines, modèle clé-serrure (1894) ; Nobel 1902."},
+    {a:'Linus Pauling (1901-1994)',d:"Nature de la liaison chimique, hélice α ; Nobel de chimie 1954 et de la paix 1962."},
+    {a:'Rosalind Franklin (1920-1958)',d:"Clichés de diffraction de l'ADN décisifs pour la double hélice ; travaux sur les virus."},
+    {a:'Frederick Sanger (1918-2013)',d:"Séquence de l'insuline puis séquençage de l'ADN ; deux prix Nobel (1958, 1980)."},
+    {a:'Christian Anfinsen (1916-1995)',d:"La séquence détermine la forme ; Nobel 1972."},
+    {a:'Peter Mitchell (1920-1992)',d:"Hypothèse chimio-osmotique ; Nobel 1978."},
+    {a:'John Jumper (né en 1985)',d:"Codéveloppe AlphaFold2 ; Nobel 2024 avec Demis Hassabis et David Baker."}
+   ],
+   etrange:"Une protéine de 100 acides aminés pourrait adopter de l'ordre de 10⁴⁷ conformations. En essayer une par picoseconde prendrait bien plus que l'âge de l'Univers ; elle se replie pourtant en une fraction de seconde.",
+   retenir:["Le vivant est une chimie de grandes molécules : glucides, lipides, protéines, acides nucléiques.","Les protéines sont des chaînes d'acides aminés dont la forme, dictée par la séquence (Anfinsen), détermine la fonction.","La double hélice de l'ADN (1953) explique la copie de l'information ; le code génétique traduit les triplets en acides aminés.","AlphaFold2 (2020) prédit la structure de la plupart des protéines ; Nobel 2024.","L'ATP et les gradients de protons (Mitchell) organisent l'énergie de la cellule ; l'origine de cette chimie reste ouverte."],
+   quiz:[
+    {q:"Qu'a montré Sumner en 1926 ?",c:["Que l'ADN porte l'hérédité","Qu'une enzyme, l'uréase, est une protéine","Que les protéines sont des sucres","Que la vie vient de l'espace"],r:1,e:"Il cristallise l'enzyme, contre l'opinion dominante ; Nobel 1946."},
+    {q:"Qu'a montré Anfinsen avec la ribonucléase ?",c:["Que les protéines ne se replient jamais seules","Que la séquence contient l'information de la forme","Que l'ARN catalyse les réactions","Que les enzymes sont des sucres"],r:1,e:"Dépliée puis remise en conditions normales, l'enzyme retrouve sa forme active."},
+    {q:"Que dit le paradoxe de Levinthal ?",c:["Que les protéines sont trop petites","Qu'une recherche au hasard de la bonne forme prendrait un temps astronomique","Que l'ADN est instable","Que les enzymes sont lentes"],r:1,e:"Le repliement suit donc un chemin guidé par l'énergie."},
+    {q:"Combien de codons le code génétique compte-t-il ?",c:["20","32","64","4"],r:2,e:"4³ = 64 triplets, dont 61 codent des acides aminés et 3 sont des signaux d'arrêt."},
+    {q:"Pourquoi le Nobel 2024 a-t-il récompensé AlphaFold ?",c:["Pour avoir séquencé l'ADN","Pour avoir résolu la prédiction de la structure des protéines à partir de leur séquence","Pour avoir créé la vie","Pour avoir découvert les enzymes"],r:1,e:"Un problème ouvert depuis les années 1970 ; ses limites restent discutées."},
+    {q:"Que propose Mitchell en 1961 ?",c:["Que l'ATP est un sucre","Que la cellule fabrique l'ATP grâce à un gradient de protons à travers une membrane","Que les protéines sont des catalyseurs","Que la vie est née dans l'espace"],r:1,e:"L'hypothèse chimio-osmotique, longtemps contestée, est aujourd'hui établie."}
+   ],
+   plus:[
+    {k:'Source',t:'Nobel Prize in Chemistry 2024',s:'NobelPrize.org, communiqué et dossier scientifique',url:'https://www.nobelprize.org/prizes/chemistry/2024/press-release/'},
+    {k:'Article',t:'Molecular Structure of Nucleic Acids',s:'J. Watson et F. Crick, Nature (1953)',url:'https://www.nature.com/articles/171737a0'},
+    {k:'Livre',t:'Rosalind Franklin : The Dark Lady of DNA',s:'B. Maddox (2002)'},
+    {k:'Base',t:'AlphaFold Protein Structure Database',s:'EMBL-EBI et Google DeepMind',url:'https://alphafold.ebi.ac.uk/'},
+    {k:'Lien',t:'Le vivant ; Évolution',s:'Voir les modules 6 et 7 (à venir)'}
+   ]},
   {id:'ch11',p:4,num:'4.2',titre:"Chimie",titreAcc:'et environnement',accroche:"Les CFC ont percé la couche d'ozone, les plastiques et les PFAS s'accumulent partout. Mais le protocole de Montréal montre qu'une action collective fondée sur la chimie peut réparer. Vers une chimie verte ?",soon:true},
   {id:'ch12',p:4,num:'4.3',titre:"La chimie",titreAcc:'se réduit-elle à la physique ?',accroche:"Dirac affirmait en 1929 que la chimie était en principe entièrement contenue dans la mécanique quantique. Les chimistes et les philosophes en discutent encore : réduction, émergence et autonomie d'une science.",soon:true}
   ]

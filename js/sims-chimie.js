@@ -1,4 +1,4 @@
-/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg, ck, ca, cx, cf. */
+/* Simulations du module Chimie. Préfixes d'identifiants : cl, cp, cv, cg, ck, ca, cx, cf, cc, cd. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -274,5 +274,66 @@ window.SIMS.phases={html:()=>box('simCF','Simulation','Change la température et
 <p class="note" style="margin-top:10px">Lignes approchées à partir de valeurs mesurées : point triple (vert), point critique (jaune) et un point intermédiaire de vaporisation. Au-dessus de 2 100 bar, d'autres formes de glace apparaissent (pointillés, très schématiques). Sous 1 atm, le CO₂ n'est jamais liquide : la glace carbonique se sublime directement.</p>`),init:()=>{CF.sub='w';CF.T=298;CF.lp=5.0057;if(!CF.raf)CF.raf=requestAnimationFrame(cfDraw);}};
 document.addEventListener('input',e=>{const id=e.target.id;if(id==='cfT')CF.T=+e.target.value;if(id==='cfP')CF.lp=+e.target.value;});
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='cfSub')CF.sub=e.target.value;if(id==='cfPre'&&CFPRE[e.target.value]){const v=CFPRE[e.target.value];CF.sub=v[1];CF.T=v[2];CF.lp=Math.log10(v[3]);const q=k=>document.getElementById(k);if(q('cfSub'))q('cfSub').value=v[1];if(q('cfT'))q('cfT').value=v[2];if(q('cfP'))q('cfP').value=CF.lp.toFixed(2);}});
+
+
+/* ---------- 3.3 : la famille des alcanes ---------- */
+/* Températures d'ébullition et de fusion des alcanes linéaires (°C, valeurs usuelles des tables) ;
+   nombre d'isomères de constitution (suite OEIS A000602). */
+const CC={n:8};
+const CCB=[-161.5,-88.6,-42.1,-0.5,36.1,68.7,98.4,125.7,150.8,174.1,195.9,216.3,235.4,253.6,270.6,286.9,302,316.3,329.9,343];
+const CCF=[-182.5,-182.8,-187.7,-138.3,-129.7,-95.3,-90.6,-56.8,-53.5,-29.7,-25.6,-9.6,-5.4,5.9,9.9,18.2,22,28.2,32,36.7];
+const CCI=[1,1,1,2,3,5,9,18,35,75,159,355,802,1858,4347,10359,24894,60523,148284,366319];
+const CCN=['méthane','éthane','propane','butane','pentane','hexane','heptane','octane','nonane','décane','undécane','dodécane','tridécane','tétradécane','pentadécane','hexadécane','heptadécane','octadécane','nonadécane','icosane'];
+const ccUse=n=>n<=2?'gaz naturel':n<=4?'gaz en bouteille (GPL)':n<=10?'essence':n<=16?'kérosène, gazole':'huiles, paraffines, bougies';
+function ccDraw(){const cv=document.getElementById('ccCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.75:.36);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const n=CC.n,top=narrow?h*.08:h*.1,zh=narrow?h*.3:h*.42;
+  const step=Math.min(48,(w-60)/Math.max(n,2)),x0=(w-step*(n-1))/2,yc=top+zh/2;const P=[];for(let i=0;i<n;i++)P.push([x0+i*step,yc+(i%2?-1:1)*Math.min(18,step*.35)]);
+  const rC=Math.max(5,Math.min(11,step*.24)),rH=rC*.6;
+  P.forEach(([x,y],i)=>{const up=i%2===1,hs=[[ -.45,up?-1:1],[.45,up?-1:1]];if(i===0)hs.push([-1,0]);if(i===n-1)hs.push([1,0]);if(n===1)hs.push([0,up?1:-1]);
+    hs.forEach(([dx,dy])=>{const hx=x+dx*rC*2.6,hy=y+dy*rC*2.4;c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(x,y);c.lineTo(hx,hy);c.stroke();c.beginPath();c.arc(hx,hy,rH,0,7);c.fillStyle='#F2F2F2';c.fill();});});
+  c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
+  P.forEach(([x,y])=>{c.beginPath();c.arc(x,y,rC,0,7);c.fillStyle=css('--acc');c.fill();c.strokeStyle='#111';c.lineWidth=1;c.stroke();});
+  /* thermomètre */
+  const gx=narrow?30:60,gy=narrow?h*.56:h*.66,gw=w-gx*2,X=t=>gx+(t+200)/560*gw;
+  c.fillStyle='rgba(255,255,255,.08)';c.fillRect(gx,gy-10,gw,20);
+  const f=CCF[n-1],b=CCB[n-1];c.fillStyle='#6FA8FF';c.fillRect(gx,gy-10,X(f)-gx,20);c.fillStyle=css('--acc');c.fillRect(X(f),gy-10,X(b)-X(f),20);c.fillStyle='rgba(255,255,255,.45)';c.fillRect(X(b),gy-10,gx+gw-X(b),20);
+  c.fillStyle='rgba(255,255,255,.85)';c.font='11px system-ui';c.textAlign='center';(narrow?[-200,0,200]:[-200,-100,0,100,200,300]).forEach(t=>c.fillText(t+' °C',X(t),gy+26));
+  c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(X(25),gy-18);c.lineTo(X(25),gy+12);c.stroke();c.fillStyle='#fff';c.fillText('25 °C',X(25),gy-22);
+  c.font='12px system-ui';c.textAlign='left';c.fillStyle='#6FA8FF';c.fillText('solide',gx,gy+44);c.fillStyle=css('--acc');c.fillText('liquide',gx+60,gy+44);c.fillStyle='rgba(255,255,255,.7)';c.fillText('gaz',gx+128,gy+44);
+  const st=25<f?'solide':25<b?'liquide':'gaz';const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  set('ccNv',CCN[n-1]);set('ccFv','C'+(n>1?String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]):'')+'H'+String(2*n+2).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]));set('ccBv',nf(b,1)+' °C');set('ccIv',CCI[n-1].toLocaleString('fr-FR'));set('ccSv',st);set('ccUv',ccUse(n));}
+window.SIMS.alcanes={html:()=>box('simCC','Simulation','Allonge la chaîne de carbones',`<canvas id="ccCv" aria-label="Chaîne d'alcane et domaine liquide sur une échelle de températures"></canvas>
+<div class="ctrls"><label>Nombre de carbones <input type="range" id="ccN" min="1" max="20" step="1" value="8"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">Nom</span><br><span class="readout" id="ccNv"></span></span><span><span class="note">Formule</span><br><span class="readout" id="ccFv"></span></span><span><span class="note">Ébullition</span><br><span class="readout" id="ccBv"></span></span><span><span class="note">À 25 °C</span><br><span class="readout" id="ccSv"></span></span></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">Isomères de constitution</span><br><span class="readout" id="ccIv"></span></span><span><span class="note">Usage typique</span><br><span class="readout" id="ccUv" style="font-size:1.1em"></span></span></div>
+<p class="note" style="margin-top:10px">Alcanes linéaires, valeurs des tables usuelles. Plus la chaîne est longue, plus les forces de van der Waals entre molécules sont fortes et plus il faut chauffer pour les séparer : c'est le principe de la distillation du pétrole. Le nombre d'isomères compte toutes les façons d'enchaîner n carbones, ramifications comprises.</p>`),init:()=>{CC.n=8;ccDraw();}};
+document.addEventListener('input',e=>{if(e.target.id==='ccN'){CC.n=+e.target.value;ccDraw();}});
+window.addEventListener('resize',()=>{if(document.getElementById('ccCv'))ccDraw();});
+
+/* ---------- 4.1 : le code génétique ---------- */
+const CDT=(()=>{const b='TCAG',a='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';const t={};let k=0;for(const x of b)for(const y of b)for(const z of b)t[x+y+z]=a[k++];return t;})();
+const CDN={A:'Ala',R:'Arg',N:'Asn',D:'Asp',C:'Cys',Q:'Gln',E:'Glu',G:'Gly',H:'His',I:'Ile',L:'Leu',K:'Lys',M:'Met',F:'Phe',P:'Pro',S:'Ser',T:'Thr',W:'Trp',Y:'Tyr',V:'Val','*':'STOP'};
+const CDP={hbb:['β-globine (hémoglobine), début','ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAG'],ins:['Préproinsuline humaine, début','ATGGCCCTGTGGATGCGCCTCCTGCCCCTGCTGGCGCTGCTGGCCCTCTGGGGACCTGACCCAGCCGCAGCCTTTGTGAACCAACACCTG']};
+const CD={key:'hbb',seq:'',orig:''};
+function cdTr(s){const out=[];for(let i=0;i+2<s.length;i+=3){const a=CDT[s.slice(i,i+3)];out.push(a);if(a==='*')break;}return out;}
+function cdDraw(){const el=document.getElementById('cdSeq');if(!el)return;const cs={A:'#FF6B6B',T:'#F2C14E',G:'#6FA8FF',C:'#9BE36B'};
+  const p=cdTr(CD.seq),p0=cdTr(CD.orig);let h='';for(let i=0;i<CD.seq.length;i+=3){const cod=CD.seq.slice(i,i+3),k=i/3,a=p[k],a0=p0[k];const ch=cod!==CD.orig.slice(i,i+3),stopped=k>=p.length;
+    h+=`<span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 5px 10px 0;opacity:${stopped?.35:1}"><span style="display:flex">`+[...cod].map((b,j)=>`<button type="button" class="cdB" data-i="${i+j}" aria-label="base ${b}, position ${i+j+1}" style="width:24px;height:30px;border:${CD.orig[i+j]!==b?'2px solid #fff':'0'};background:${cs[b]};color:#111;font:700 13px system-ui;cursor:pointer;padding:0">${b}</button>`).join('')+`</span><span style="font:700 12px system-ui;margin-top:3px;color:${a==='*'?'#FF6B6B':ch&&a!==a0?'var(--acc2)':'inherit'}">${stopped?'':CDN[a]||'?'}</span></span>`;}
+  el.innerHTML=h;const one=p.join('').replace('*','·'),set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};set('cdP',one);
+  let diff=[];for(let k=0;k<Math.max(p.length,p0.length);k++)if(p[k]!==p0[k])diff.push(k);let msg;
+  if(CD.seq===CD.orig)msg='Séquence d\'origine. Touche une base pour la changer (A → C → G → T).';
+  else if(!diff.length)msg='Mutation silencieuse : le codon change, mais il désigne le même acide aminé (le code est redondant).';
+  else if(p.includes('*')&&p.length<p0.length)msg=`Mutation non-sens : un codon STOP apparaît en position ${p.length}. La protéine est tronquée.`;
+  else{const k=diff[0];msg=`Mutation faux-sens : ${CDN[p0[k]]} devient ${CDN[p[k]]} en position ${k+1}.`+(CD.key==='hbb'&&k===6&&p0[k]==='E'&&p[k]==='V'?' C\'est la mutation de la drépanocytose (Glu6Val, numérotée sans la méthionine initiale).':'');}
+  set('cdN',msg);}
+window.SIMS.code={html:()=>box('simCD','Simulation','Mute l\'ADN, regarde la protéine',`<div class="ctrls"><label>Gène ${sel('cdG',Object.entries(CDP).map(([k,v])=>[k,v[0]]))}</label><button class="btn" id="cdS" type="button">Mutation de la drépanocytose</button><button class="btn" id="cdR" type="button">Rétablir</button></div>
+<div id="cdSeq" style="display:flex;flex-wrap:wrap;margin-top:12px"></div>
+<p class="note" style="margin-top:6px">Protéine (code à une lettre)</p><p class="readout" id="cdP" style="font-size:1.05em;word-break:break-all"></p>
+<p class="note" style="margin-top:8px" id="cdN"></p>
+<p class="note" style="margin-top:10px">Brin codant de l'ADN, lu par triplets à partir du codon d'initiation ATG (méthionine). Séquences réelles des gènes humains HBB et INS (début de la région codante). Le code génétique standard compte 64 codons, dont 3 signaux d'arrêt.</p>`),init:()=>{CD.key='hbb';CD.seq=CD.orig=CDP.hbb[1];cdDraw();}};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cdB');if(b){const i=+b.dataset.i,nx={A:'C',C:'G',G:'T',T:'A'};CD.seq=CD.seq.slice(0,i)+nx[CD.seq[i]]+CD.seq.slice(i+1);cdDraw();return;}
+  if(e.target.id==='cdR'){CD.seq=CD.orig;cdDraw();}
+  if(e.target.id==='cdS'){CD.key='hbb';CD.orig=CDP.hbb[1];CD.seq=CD.orig.slice(0,19)+'T'+CD.orig.slice(20);const g=document.getElementById('cdG');if(g)g.value='hbb';cdDraw();}});
+document.addEventListener('change',e=>{if(e.target.id==='cdG'){CD.key=e.target.value;CD.seq=CD.orig=CDP[CD.key][1];cdDraw();}});
 
 })();
