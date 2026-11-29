@@ -833,7 +833,7 @@ window.MODULES.push({
     {k:'Loi',t:'Loi du 27 février 2025 sur les PFAS',s:'Vie-publique.fr',url:'https://www.vie-publique.fr/loi/293656-pfas-polluants-eternels-loi-ecologiste-du-27-fevrier-2025'},
     {k:'Source',t:'12 Principles of Green Chemistry',s:'American Chemical Society',url:'https://www.acs.org/greenchemistry/principles/12-principles-of-green-chemistry.html'},
     {k:'Lien',t:'Écologie et climat',s:'Voir le module 9 (à venir)'}
-   ]},,
+   ]},
   {id:'ch12',p:4,num:'4.3',titre:"La chimie",titreAcc:'se réduit-elle à la physique ?',
    accroche:"En 1929, Paul Dirac affirme que les lois nécessaires à « toute la chimie » sont désormais connues : il ne resterait qu'à calculer. Près d'un siècle plus tard, les ordinateurs calculent des molécules avec une grande précision, mais les chimistes pensent toujours en liaisons, en formes et en réactions. La chimie est-elle de la physique appliquée, ou une science autonome ?",
    chiffres:[{v:'1929',u:'',l:"Dirac écrit que les lois de « toute la chimie » sont connues, mais les équations trop complexes"},{v:'1927',u:'',l:"Heitler et London expliquent la liaison de H₂ par la mécanique quantique"},{v:'1998',u:'',l:"Prix Nobel de chimie à Walter Kohn et John Pople pour la chimie quantique numérique"},{v:'~ 10¹⁸',u:'',l:"Opérations par seconde d'un supercalculateur exaflopique, encore insuffisant pour un calcul exact de grosse molécule"}],
