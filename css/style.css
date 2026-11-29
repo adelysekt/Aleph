@@ -28,6 +28,8 @@ body[data-mod=cosmo]{--acc:#B794FF;--on-acc:#160A33;--scene:#140A2E;--scene2:#24
 body[data-mod=vivant]{--acc:#3EE08F;--on-acc:#062615;--scene:#062A1F;--scene2:#0D4232;--scene3:#17604A;--acc2:#FFD23F}
 body[data-mod=astro]{--acc:#FFC94A;--on-acc:#2A1C00;--scene:#1E1505;--scene2:#36270C;--scene3:#584018;--acc2:#7FB2FF}
 :root:not([data-mode=dark]) body[data-mod=astro]{--acc-ink:#8A5F00}
+body[data-mod=relat]{--acc:#B794FF;--on-acc:#1A0B33;--scene:#170C2C;--scene2:#28174A;--scene3:#3A2468;--acc2:#FFB86B}
+:root:not([data-mode=dark]) body[data-mod=relat]{--acc-ink:#6A3FC0}
 body[data-mod=climat]{--acc:#FF7A2F;--on-acc:#2A0F00;--scene:#2A1206;--scene2:#4A2210;--scene3:#6E3517;--acc2:#4FC3F7}
 :root:not([data-mode=dark]) body[data-mod=cosmo]{--acc-ink:#5B34C9}
 :root:not([data-mode=dark]) body[data-mod=vivant]{--acc-ink:#0E7A47}
