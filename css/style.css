@@ -30,6 +30,8 @@ body[data-mod=astro]{--acc:#FFC94A;--on-acc:#2A1C00;--scene:#1E1505;--scene2:#36
 :root:not([data-mode=dark]) body[data-mod=astro]{--acc-ink:#8A5F00}
 body[data-mod=relat]{--acc:#B794FF;--on-acc:#1A0B33;--scene:#170C2C;--scene2:#28174A;--scene3:#3A2468;--acc2:#FFB86B}
 :root:not([data-mode=dark]) body[data-mod=relat]{--acc-ink:#6A3FC0}
+body[data-mod=maths]{--acc:#FF7AC6;--on-acc:#3A0A26;--scene:#2A0E22;--scene2:#421A37;--scene3:#5A2450;--acc2:#FFD36B}
+:root:not([data-mode=dark]) body[data-mod=maths]{--acc-ink:#B0287A}
 body[data-mod=climat]{--acc:#FF7A2F;--on-acc:#2A0F00;--scene:#2A1206;--scene2:#4A2210;--scene3:#6E3517;--acc2:#4FC3F7}
 :root:not([data-mode=dark]) body[data-mod=cosmo]{--acc-ink:#5B34C9}
 :root:not([data-mode=dark]) body[data-mod=vivant]{--acc-ink:#0E7A47}
