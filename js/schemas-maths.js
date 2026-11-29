@@ -16,9 +16,9 @@ const babNum=(x,y,n,s)=>{let g='',cx=x;const t=Math.floor(n/10),u=n%10;for(let i
 
 /* ---------- couverture : spirale d'Ulam et diagonale du carré ---------- */
 SC.covers.maths=(narrow)=>{
-  const W=1200,Hh=760,cx=narrow?600:860,cy=narrow?300:320;let g=`<rect width="${W}" height="${Hh}" fill="var(--scene)"/>`;
-  const sp=narrow?13:15,pts=ulam(1681);
-  pts.forEach(([x,y],i)=>{const n=i+1,X=cx+x*sp,Y=cy+y*sp;if(X<-10||X>W+10||Y<-10||Y>Hh)return;if(isP(n))g+=`<circle class="pop" style="animation-delay:${f1(Math.min(1.6,i/1000))}s" cx="${f1(X)}" cy="${f1(Y)}" r="3.4" fill="var(--acc)"/>`;else g+=`<circle cx="${f1(X)}" cy="${f1(Y)}" r="1.2" fill="#fff" opacity=".22"/>`;});
+  const W=1200,Hh=760,cx=narrow?600:960,cy=narrow?300:320;let g=`<rect width="${W}" height="${Hh}" fill="var(--scene)"/>`;
+  const sp=narrow?13:14,pts=ulam(1681);
+  pts.forEach(([x,y],i)=>{const n=i+1,X=cx+x*sp,Y=cy+y*sp;if(X<(narrow?-10:800)||X>W+10||Y<-10||Y>Hh)return;if(isP(n))g+=`<circle class="pop" style="animation-delay:${f1(Math.min(1.6,i/1000))}s" cx="${f1(X)}" cy="${f1(Y)}" r="3.4" fill="var(--acc)"/>`;else g+=`<circle cx="${f1(X)}" cy="${f1(Y)}" r="1.2" fill="#fff" opacity=".22"/>`;});
   const s=narrow?260:300,x0=cx-s/2,y0=cy-s/2;
   g+=`<rect class="dr" x="${x0}" y="${y0}" width="${s}" height="${s}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/><line class="dr" x1="${x0}" y1="${y0+s}" x2="${x0+s}" y2="${y0}" stroke="var(--acc2)" stroke-width="2.4"/>`;
   g+=`<circle class="dr" cx="${x0}" cy="${y0+s}" r="${f1(s*Math.SQRT2)}" fill="none" stroke="var(--acc2)" stroke-width="1.2" stroke-dasharray="4 8" opacity=".55"/>`;
@@ -665,6 +665,105 @@ Object.assign(META,{
  'ma10-diag':{k:'Démonstration',t:'La diagonale de Cantor',c:"En changeant la diagonale d'une liste supposée complète, on construit un nombre qui n'y figure pas : les réels ne sont pas dénombrables.",s:"G. Cantor (1891)"},
  'ma10-tower':{k:'Hiérarchie',t:'Des infinis sans fin',c:"L'ensemble des parties d'un ensemble est toujours plus grand que lui : il existe une infinité d'infinis de tailles différentes.",s:"Théorème de Cantor"},
  'ma10-russell':{k:'Paradoxe',t:'Le paradoxe de Russell',c:"L'ensemble de tous les ensembles qui ne se contiennent pas eux-mêmes ne peut ni se contenir ni ne pas se contenir.",s:"B. Russell, lettre à Frege (1902)"}
+});
+
+/* ---------- 4.2 Gödel ---------- */
+SC.scenes.ma11=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  for(let k=0;k<6;k++){const s=300-k*46;g+=`<rect class="dr" style="animation-delay:${f1(k*.12)}s" x="${cx-s/2}" y="${cy-s/2*.62}" width="${s}" height="${f1(s*.62)}" fill="none" stroke="${k%2?'var(--acc)':'#fff'}" stroke-width="1.6" opacity="${f1(.9-k*.1)}" transform="rotate(${k*4} ${cx} ${cy})"/>`;}
+  g+=`<text x="${cx}" y="${cy+12}" font-size="34" text-anchor="middle" fill="var(--acc2)" font-family="Georgia, serif" font-style="italic" class="pop">G</text>`;return g;};
+
+FIG['ma11-hilbert']=n=>{
+  const W=n?360:900,Hh=n?560:300;let g='';
+  const Q=[['Cohérence','Ne jamais démontrer A et non-A','Indémontrable de l\'intérieur','Gödel, 1931 (2ᵉ théorème)'],['Complétude','Tout énoncé vrai est démontrable','Non','Gödel, 1931 (1ᵉʳ théorème)'],['Décidabilité','Une méthode mécanique tranche tout','Non','Church et Turing, 1936']];
+  Q.forEach(([t,d,a,w],i)=>{if(n){const y=20+i*168;g+=`<rect x="0" y="${y}" width="${W}" height="64" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(12,y+26,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+T(12,y+48,esc(d),'font-size="12" fill="var(--ink2)"')+arrow(W/2,y+68,W/2,y+92,'var(--acc-ink)',1.8)+`<rect x="0" y="${y+96}" width="${W}" height="56" rx="10" fill="var(--acc)" fill-opacity=".25" stroke="var(--ink)"/>`+T(12,y+120,esc(a),'font-size="13.5" font-weight="700" fill="var(--acc-ink)"')+T(12,y+140,esc(w),'font-size="11.5" fill="var(--ink2)"');}
+    else{const x=10+i*300;g+=`<rect x="${x}" y="30" width="270" height="80" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(x+14,58,esc(t),'font-size="15" font-weight="700" fill="var(--ink)"')+T(x+14,84,esc(d),'font-size="12" fill="var(--ink2)"')+arrow(x+135,116,x+135,150,'var(--acc-ink)',1.8)+`<rect x="${x}" y="156" width="270" height="70" rx="10" fill="var(--acc)" fill-opacity=".25" stroke="var(--ink)"/>`+T(x+14,186,esc(a),'font-size="14" font-weight="700" fill="var(--acc-ink)"')+T(x+14,208,esc(w),'font-size="12" fill="var(--ink2)"');}});
+  g+=small(n?0:10,Hh-14,n?"Les trois vœux du programme de Hilbert.":"Les trois vœux du programme de Hilbert pour l'arithmétique formalisée, et les réponses obtenues entre 1931 et 1936.");
+  return svg(W,Hh,"Le programme de Hilbert et les réponses de Gödel, Church et Turing",g);};
+
+FIG['ma11-coding']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';
+  const sy=[['0','6'],['=','5'],['0','6']],P=['2','3','5'];const ox=n?20:40,cw=n?90:110;
+  g+=T(ox,30,'La formule « 0 = 0 »','font-size="13.5" font-weight="700" fill="var(--ink)"');
+  sy.forEach(([s,c],i)=>{const x=ox+i*cw;g+=`<rect class="pop" style="animation-delay:${f1(i*.12)}s" x="${x}" y="46" width="${cw-14}" height="46" rx="8" fill="var(--card)" stroke="var(--ink)"/>`+T(x+(cw-14)/2,77,s,'font-size="22" text-anchor="middle" fill="var(--ink)" font-family="Georgia, serif"');
+    g+=arrow(x+(cw-14)/2,96,x+(cw-14)/2,122,'var(--acc-ink)',1.4)+T(x+(cw-14)/2,146,'code '+c,'font-size="12.5" text-anchor="middle" fill="var(--acc-ink)" font-weight="700"')+arrow(x+(cw-14)/2,154,x+(cw-14)/2,178,'var(--acc-ink)',1.4)+T(x+(cw-14)/2,200,P[i]+({'5':'⁵','6':'⁶'}[c]),'font-size="14" text-anchor="middle" fill="var(--ink)"');});
+  g+=T(ox,240,'2⁶ × 3⁵ × 5⁶ = 243 000 000','font-size="16" font-weight="700" fill="var(--acc-ink)"');
+  const tx=n?0:420,ty=n?290:40;g+=lab(tx,ty,"L'arithmétique parle d'elle-même");
+  const L=n?["Chaque symbole reçoit un nombre ; une","formule devient le produit des nombres","premiers successifs élevés à ces codes.","Une démonstration, suite de formules,","devient elle aussi un nombre.","« x est le code d'une démonstration de","la formule y » devient une relation","entre deux nombres, exprimable dans","l'arithmétique. D'où l'autoréférence."]:["Chaque symbole reçoit un nombre ; une formule devient le","produit des nombres premiers successifs élevés à ces codes.","Par unicité de la décomposition en facteurs premiers, on","retrouve la formule à partir du nombre.","","Une démonstration, suite de formules, devient elle aussi","un nombre. « x code une démonstration de y » devient une","relation arithmétique entre deux nombres : la théorie peut","parler de ses propres démonstrations."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Le codage de Gödel : une formule transformée en nombre",g);};
+
+FIG['ma11-sentence']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';
+  const cx=n?180:180,cy=n?110:130;g+=`<rect class="pop" x="${cx-150}" y="${cy-40}" width="300" height="80" rx="14" fill="var(--acc2)" fill-opacity=".35" stroke="var(--ink)" stroke-width="1.6"/>`+T(cx,cy-8,'G :','font-size="16" text-anchor="middle" font-weight="700" fill="var(--ink)" font-family="Georgia, serif"')+T(cx,cy+18,'« G n\'est pas démontrable »','font-size="15" text-anchor="middle" fill="var(--ink)"');
+  g+=`<path class="dr" d="M${cx+150} ${cy} C ${cx+200} ${cy-90}, ${cx-200} ${cy-110}, ${cx-150} ${cy-10}" fill="none" stroke="var(--acc-ink)" stroke-width="1.6"/>`+arrow(cx-160,cy-24,cx-151,cy-8,'var(--acc-ink)',1.6);
+  const rows=[['Si G est démontrable','la théorie démontre un énoncé faux : elle est incohérente.'],['Donc, si elle est cohérente','G n\'est pas démontrable…'],['…ce que G affirme','G est vrai, mais indémontrable.']];
+  const tx=n?0:400,ty=n?cy+80:40;rows.forEach(([a,b],i)=>{const y=ty+i*(n?96:78);g+=`<rect x="${tx}" y="${y}" width="${n?W:480}" height="${n?84:64}" rx="10" fill="${i===2?'var(--acc)':'var(--card)'}" fill-opacity="${i===2?.25:1}" stroke="var(--line)"/>`+T(tx+14,y+26,esc(a),'font-size="13.5" font-weight="700" fill="var(--ink)"');
+    if(n){const w=b.split(' ');let ln='',ly=y+48;w.forEach(x=>{if((ln+' '+x).length>44){g+=T(tx+14,ly,esc(ln.trim()),'font-size="12" fill="var(--ink2)"');ly+=17;ln='';}ln+=' '+x;});g+=T(tx+14,ly,esc(ln.trim()),'font-size="12" fill="var(--ink2)"');}else g+=T(tx+14,y+48,esc(b),'font-size="12.5" fill="var(--ink2)"');});
+  return svg(W,Hh,"L'énoncé de Gödel, qui affirme sa propre indémontrabilité",g);};
+
+FIG['ma11-machines']=n=>{
+  const ev=[[1976,'Quatre couleurs','1 936 cas vérifiés par ordinateur',0],[1994,'Fermat','Wiles, preuve humaine de 100 pages',1],[1998,'Kepler','Hales, preuve assistée par calcul',0],[2005,'Quatre couleurs','preuve formelle en Coq (Gonthier)',3],[2012,'Ordre impair','formalisé en Coq',2],[2014,'Flyspeck','Kepler vérifiée formellement',1],[2024,'Castor affairé','BB(5) démontré en Coq',0]];
+  if(n){const W=360,Hh=50+ev.length*64;let g=`<line x1="20" y1="20" x2="20" y2="${Hh-24}" stroke="var(--ink3)" stroke-width="1.5"/>`;
+    ev.forEach(([y,t,d],i)=>{const yy=36+i*64;g+=`<circle class="pop" cx="20" cy="${yy}" r="7" fill="var(--acc)" stroke="var(--ink)"/>`+T(40,yy-6,String(y),'font-size="12" fill="var(--acc-ink)" font-weight="700"')+T(40,yy+12,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(40,yy+30,d,'font-size="12.5"');});
+    return svg(W,Hh,"Frise des preuves assistées par ordinateur",g);}
+  const W=900,Hh=300,x=y=>70+(y-1970)/58*780;let g=`<line x1="40" y1="160" x2="870" y2="160" stroke="var(--ink3)" stroke-width="1.5"/>`;
+  [1980,1990,2000,2010,2020].forEach(y=>g+=`<line x1="${f1(x(y))}" y1="155" x2="${f1(x(y))}" y2="165" stroke="var(--ink3)"/>`+T(f1(x(y)),182,String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  ev.forEach(([y,t,d,lv],i)=>{const X=x(y),Y=[96,222,62,262][lv],dn=lv%2===1;g+=`<line x1="${f1(X)}" y1="160" x2="${f1(X)}" y2="${dn?Y-16:Y+26}" stroke="var(--acc-ink)" stroke-dasharray="2 3"/><circle class="pop" style="animation-delay:${f1(i*.1)}s" cx="${f1(X)}" cy="160" r="6.5" fill="var(--acc)" stroke="var(--ink)"/>`;
+    const anc=i===0?'start':(i===ev.length-1?'end':'middle'),dx=i===0?-8:(i===ev.length-1?8:0);
+    g+=T(f1(X+dx),Y-18,String(y),`font-size="11.5" fill="var(--acc-ink)" font-weight="700" text-anchor="${anc}"`)+T(f1(X+dx),Y,esc(t),`font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="${anc}"`)+T(f1(X+dx),Y+17,esc(d),`font-size="11.5" fill="var(--ink2)" text-anchor="${anc}"`);});
+  g+=small(40,16,"De la vérification de cas par ordinateur aux preuves entièrement formalisées.");
+  return svg(W,Hh,"Frise des preuves assistées par ordinateur, de 1976 à 2024",g);};
+
+/* ---------- 4.3 La déraisonnable efficacité ---------- */
+SC.scenes.ma12=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  [[0,'#fff'],[.5,'var(--acc)'],[.8,'var(--acc2)'],[1,'#fff'],[1.4,'var(--acc)']].forEach(([e,c],k)=>{let d='',pen=false;const p=70;for(let t=-Math.PI;t<=Math.PI;t+=.02){const den=1+e*Math.cos(t);if(den<.05){pen=false;continue;}const rr=p/den;if(rr>420){pen=false;continue;}const x=cx+rr*Math.cos(t),y=cy-rr*Math.sin(t);d+=(pen?' L':' M')+f1(x)+' '+f1(y);pen=true;}g+=`<path class="dr" style="animation-delay:${f1(k*.15)}s" d="${d.trim()}" fill="none" stroke="${c}" stroke-width="1.8" opacity=".8"/>`;});
+  g+=`<circle cx="${cx}" cy="${cy}" r="9" fill="var(--acc2)"/>`;return g;};
+
+FIG['ma12-lag']=n=>{
+  const R=[['Coniques','≈ −200','Apollonius','1609','orbites de Kepler'],['Nombres complexes','1572','Bombelli','1926','mécanique quantique'],['Géométrie courbe','1854','Riemann','1915','relativité générale'],['Groupes','1832','Galois','1961','particules (SU(3))'],['Nombres premiers','≈ −300','Euclide','1977','cryptographie RSA']];
+  const W=n?360:900;let g='';
+  if(n){const Hh=40+R.length*92;R.forEach(([t,y1,a,y2,b],i)=>{const y=14+i*92;g+=`<rect x="0" y="${y}" width="${W}" height="80" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(12,y+22,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+T(12,y+44,esc(y1+' · '+a),'font-size="12" fill="var(--ink2)"')+T(12,y+64,esc('→ '+y2+' · '+b),'font-size="12.5" font-weight="700" fill="var(--acc-ink)"');});return svg(W,Hh,"Des mathématiques pures devenues indispensables aux sciences, avec leur délai",g);}
+  const Hh=330,X=y=>220+(y+400)/2400*620;g+=`<line x1="220" y1="290" x2="840" y2="290" stroke="var(--ink3)"/>`;[-300,0,500,1000,1500,2000].forEach(y=>g+=`<line x1="${f1(X(y))}" y1="286" x2="${f1(X(y))}" y2="294" stroke="var(--ink3)"/>`+T(f1(X(y)),310,y<0?(-y)+' av.':String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  R.forEach(([t,y1,a,y2,b],i)=>{const y=40+i*50,a1=+y1.replace('≈ ','').replace('−','-'),a2=+y2;g+=T(0,y+4,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"')+T(0,y+20,esc(a+' → '+b),'font-size="11" fill="var(--ink2)"');
+    g+=`<line class="dr" style="animation-delay:${f1(i*.12)}s" x1="${f1(X(a1))}" y1="${y}" x2="${f1(X(a2))}" y2="${y}" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" opacity=".55"/><circle cx="${f1(X(a1))}" cy="${y}" r="6" fill="var(--card)" stroke="var(--ink)"/><circle cx="${f1(X(a2))}" cy="${y}" r="6" fill="var(--acc-ink)"/>`+T(f1(X(a2)+10),y+4,esc(String(a2-a1)+' ans'),'font-size="11.5" fill="var(--acc-ink)" font-weight="700"');});
+  return svg(W,Hh,"Des mathématiques pures devenues indispensables aux sciences, avec le délai entre invention et application",g);};
+
+FIG['ma12-schools']=n=>{
+  const S=[['Platonisme','Les objets mathématiques existent hors de nous ; on les découvre.','Gödel, Tegmark','Comment connaître des objets abstraits ?'],['Formalisme','Des symboles et des règles ; pas d\'objets à découvrir.','Hilbert, Curry','Pourquoi ces jeux s\'appliquent-ils au monde ?'],['Constructivisme','N\'existe que ce qui se construit pas à pas.','Brouwer, Bishop','Il faut renoncer à une partie des mathématiques classiques.'],['Empirisme et structuralisme','Idéalisation de régularités réelles ; étude de structures.','Quine, Putnam, Shapiro','Et les mathématiques sans application ?']];
+  const W=n?360:900,Hh=n?600:330;let g='';
+  S.forEach(([t,d,a,o],i)=>{const c=n?0:i%2,r=n?i:Math.floor(i/2),w=n?W:430,h=n?138:140,x=c*450,y=10+r*(h+(n?10:14));
+    g+=`<rect class="pop" style="animation-delay:${f1(i*.1)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--card)" stroke="var(--line)"/><rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="var(--acc)"/>`+T(x+18,y+28,esc(t),'font-size="15" font-weight="700" fill="var(--ink)"');
+    const wrap=(s,max,yy,att)=>{const ws=s.split(' ');let ln='',out='';ws.forEach(x2=>{if((ln+' '+x2).length>max){out+=T(x+18,yy,esc(ln.trim()),att);yy+=17;ln='';}ln+=' '+x2;});out+=T(x+18,yy,esc(ln.trim()),att);return {out,yy};};
+    const m=n?44:56;let q=wrap(d,m,y+52,'font-size="12.5" fill="var(--ink)"');g+=q.out;g+=T(x+18,q.yy+22,esc(a),'font-size="11.5" fill="var(--acc-ink)" font-weight="700"');const q2=wrap('Difficulté : '+o,m,q.yy+42,'font-size="11.5" fill="var(--ink2)" font-style="italic"');g+=q2.out;});
+  return svg(W,Hh,"Quatre grandes positions sur la nature des mathématiques",g);};
+
+FIG['ma12-spectrum']=n=>{
+  const D=[['Électrodynamique quantique','10 chiffres',1],['Mécanique céleste','éclipses prévues des siècles à l\'avance',.95],['Chimie quantique','molécules simples précises',.75],['Climat','tendances robustes, détails incertains',.55],['Biologie des populations','modèles qualitatifs',.4],['Économie','prévisions fragiles',.25]];
+  const W=n?360:900,Hh=n?520:340;let g='';const ox=n?0:20,bw=n?W:540,lw=n?0:0;
+  D.forEach(([t,d,v],i)=>{const y=n?20+i*74:30+i*44;const w=v*(n?W-10:360);if(n){g+=T(0,y,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"')+`<rect x="0" y="${y+8}" width="${f1(w)}" height="16" rx="4" fill="var(--acc)" opacity="${f1(.3+v*.6)}"/>`+T(0,y+42,esc(d),'font-size="11.5" fill="var(--ink2)"');}
+    else{g+=T(ox,y+12,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"')+`<rect class="pop" style="animation-delay:${f1(i*.08)}s" x="${ox+220}" y="${y}" width="${f1(w)}" height="18" rx="4" fill="var(--acc)" opacity="${f1(.3+v*.6)}"/>`+T(ox+228+w,y+13,esc(d),'font-size="11.5" fill="var(--ink2)"');}});
+  if(!n){g+=small(20,Hh-30,"Échelle qualitative de précision prédictive. Plus un système est simple et isolable, plus les mathématiques y sont efficaces ;")+small(20,Hh-12,"pour les systèmes complexes, elles restent indispensables mais approximatives (Abbott parle de « raisonnable inefficacité »).");}
+  else g+=small(0,Hh-28,"Échelle qualitative. L'efficacité dépend de la")+small(0,Hh-10,"simplicité des systèmes étudiés.");
+  return svg(W,Hh,"Une efficacité inégale : précision des modèles mathématiques selon les domaines",g);};
+
+FIG['ma12-map']=n=>{
+  const N=[['1.1','Compter',0,0],['1.2','Démontrer',1,0],['1.3','Nombres nouveaux',2,0],['2.1','Calcul',0,1],['2.2','Géométries',1,1],['2.3','Structures',2,1],['3.1','Probabilités',0,2],['3.2','Statistiques',1,2],['3.3','Calcul et info',2,2],['4.1','Infini',0,3],['4.2','Gödel',1,3],['4.3','Efficacité',2,3]];
+  const E=[[0,2],[1,4],[1,10],[2,3],[2,5],[3,6],[4,5],[6,7],[8,10],[9,10],[9,8],[1,9],[5,11],[2,11],[4,11],[7,11]];
+  const W=n?360:900,Hh=n?560:340;let g='';const P=i=>{const [,,c,r]=N[i];return n?[60+c*120,40+r*140]:[120+r*220,60+c*110];};
+  E.forEach(([a,b])=>{const p=P(a),q=P(b);g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--ink3)" stroke-width="1.2" opacity=".6"/>`;});
+  N.forEach(([k,t],i)=>{const [x,y]=P(i);const last=i===11;g+=`<rect class="pop" style="animation-delay:${f1(i*.05)}s" x="${x-(n?54:70)}" y="${y-22}" width="${n?108:140}" height="44" rx="10" fill="${last?'var(--acc)':'var(--card)'}" fill-opacity="${last?.4:1}" stroke="var(--ink)"/>`+T(x,y-3,k,'font-size="11" text-anchor="middle" fill="var(--acc-ink)" font-weight="700"')+T(x,y+13,esc(t),`font-size="${n?10.5:12.5}" text-anchor="middle" fill="var(--ink)" font-weight="700"`);});
+  g+=small(n?0:10,Hh-10,n?"Les chapitres du module et leurs liens.":"Les douze chapitres du module et leurs principaux liens : tous convergent vers la question de l'efficacité.");
+  return svg(W,Hh,"Carte du module Mathématiques et des liens entre chapitres",g);};
+
+Object.assign(META,{
+ 'ma11-hilbert':{k:'Programme',t:'Les trois vœux de Hilbert',c:"Cohérence, complétude, décidabilité : les deux dernières sont impossibles, et la première ne peut pas se démontrer de l'intérieur.",s:"D'après Zach, Hilbert's Program"},
+ 'ma11-coding':{k:'Méthode',t:'Le codage de Gödel',c:"En transformant formules et démonstrations en nombres, Gödel permet à l'arithmétique de parler de ses propres démonstrations.",s:"K. Gödel (1931), exemple simplifié"},
+ 'ma11-sentence':{k:'Démonstration',t:"L'énoncé qui parle de lui-même",c:"G affirme qu'il n'est pas démontrable. Si la théorie est cohérente, il est en effet indémontrable, donc vrai.",s:"K. Gödel (1931)"},
+ 'ma11-machines':{k:'Frise',t:'Les preuves et les machines',c:"Depuis 1976, l'ordinateur vérifie des cas, puis des démonstrations entières formalisées dans des assistants de preuve.",s:"D'après Avigad (2018) et l'ICM 2018"},
+ 'ma12-lag':{k:'Exemples',t:'Mathématiques pures, usages tardifs',c:"Des théories développées pour elles-mêmes ont trouvé, des décennies ou des siècles plus tard, une place centrale dans les sciences et les techniques.",s:"Schéma de la plateforme"},
+ 'ma12-schools':{k:'Philosophie',t:'Que sont les mathématiques ?',c:"Platonisme, formalisme, constructivisme, empirisme et structuralisme : chaque position explique certains traits des mathématiques et bute sur d'autres.",s:"D'après Horsten, Stanford Encyclopedia of Philosophy"},
+ 'ma12-spectrum':{k:'Nuance',t:'Une efficacité inégale',c:"Spectaculaire en physique fondamentale, l'efficacité des mathématiques devient plus limitée pour les systèmes complexes.",s:"Échelle qualitative de la plateforme ; d'après Abbott (2013)"},
+ 'ma12-map':{k:'Synthèse',t:'Carte du module',c:"Nombres, preuves, changement, formes, hasard, calcul et fondements : les douze chapitres se répondent.",s:"Schéma de la plateforme"}
 });
 
 })();

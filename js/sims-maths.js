@@ -1,4 +1,4 @@
-/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md, mt, ms, mg, me, mu, mn. */
+/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md, mt, ms, mg, me, mu, mn, mk, mw. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -266,5 +266,45 @@ window.SIMS.diagonale={html:()=>box('simMN','Simulation','Construis un nombre ab
 <p class="note" style="margin-top:8px" id="mnX"></p>
 <p class="note" style="margin-top:10px">Chaque ligne est le début du développement binaire d'un nombre entre 0 et 1. Le nombre d s'obtient en inversant les chiffres de la diagonale. Ajouter d en tête de liste ne sert à rien : la diagonale change, et un nouveau nombre échappe à la liste. Aucune liste, même infinie, ne contient tous les réels.</p>`),init:()=>{MN.seed=(Date.now()>>>0)||5;mnNew();mnDraw();}};
 document.addEventListener('click',e=>{const id=e.target&&e.target.id;if(id==='mnAdd'){const d=MN.rows.map((r,i)=>1-r[i]);MN.rows.unshift(d);if(MN.rows.length>14)MN.rows.pop();mnDraw();}if(id==='mnNew'){mnNew();mnDraw();}});
+
+
+/* ---------- 4.2 : les suites de Goodstein ---------- */
+/* Écrire n en base b « héréditaire » (exposants eux-mêmes écrits en base b), remplacer b par b + 1, retirer 1.
+   La suite finit toujours à 0 (Goodstein, 1944) ; Kirby et Paris (1982) : c'est indémontrable dans l'arithmétique de Peano. */
+const MK={n:4,steps:14};
+const hb=(n,b)=>{/* représentation héréditaire : liste de [exposant (représentation), coefficient] */const out=[];let e=0n;while(n>0n){const c=n%b;if(c>0n)out.push([e===0n?[]:hb(e,b),c,e]);n/=b;e++;}return out;};
+const ev=(rep,b)=>{let s=0n;for(const [er,c] of rep){const e=er.length?ev(er,b):0n;s+=c*(b**e);}return s;};
+const bump=(n,b)=>ev(hb(n,b),b+1n);
+const fmt=(rep,b)=>rep.slice().reverse().map(([er,c])=>{const e=er.length?fmt(er,b):'0';const base=String(b);const t=e==='0'?String(c):(e==='1'?base:base+'^'+(/[ ·^]/.test(e)?'('+e+')':e));return (c>1n&&e!=='0'?c+'·':'')+(e==='0'?String(c):t);}).join(' + ');
+function mkRun(){const el=document.getElementById('mkT');if(!el)return;let n=BigInt(MK.n),b=2n,rows=[];
+  for(let k=0;k<MK.steps&&n>0n;k++){const rep=hb(n,b);const s=n.toString();rows.push(`<tr><td style="padding:3px 10px 3px 0;color:var(--ink3)">base ${b}</td><td style="padding:3px 10px;font-family:ui-monospace,monospace;font-size:12.5px;max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${fmt(rep,b)}</td><td style="padding:3px 0;text-align:right;font-weight:700;white-space:nowrap">${s.length>18?s.slice(0,6)+'… ('+s.length+' chiffres)':Number(n).toLocaleString('fr-FR')}</td></tr>`);n=bump(n,b)-1n;b++;}
+  if(n===0n)rows.push(`<tr><td style="padding:3px 10px 3px 0;color:var(--ink3)">base ${b}</td><td style="padding:3px 10px">—</td><td style="text-align:right;font-weight:700;color:var(--acc-ink)">0</td></tr>`);
+  el.innerHTML=rows.join('');document.getElementById('mkNv').textContent=MK.n;
+  document.getElementById('mkX').textContent=n===0n?`La suite de ${MK.n} atteint 0 après ${rows.length-1} étapes.`:(MK.n===4?"Pour 4, la suite grandit pendant un temps immense : elle n'atteint 0 qu'après environ 3 × 2^402 653 211 étapes, un nombre de plus de 100 millions de chiffres. Elle finit pourtant par y arriver.":`La suite de ${MK.n} grandit très vite ; le théorème de Goodstein garantit qu'elle finira à 0, mais après un nombre d'étapes inimaginable.`);}
+window.SIMS.goodstein={html:()=>box('simMK','Simulation','Suis une suite de Goodstein',`<div class="ctrls"><label>Point de départ <input type="range" id="mkN" min="1" max="12" step="1" value="4"></label><span><span class="note">n</span><br><span class="readout" id="mkNv"></span></span></div>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:13px;width:100%;font-family:inherit;color:var(--ink)"><tbody id="mkT"></tbody></table></div>
+<p class="note" style="margin-top:8px" id="mkX"></p>
+<p class="note" style="margin-top:10px">Règle : on écrit le nombre en base b, en écrivant aussi les exposants en base b ; on remplace partout b par b + 1, puis on retire 1. Essaie 3 : la suite s'éteint vite. Dès 4, elle grandit pendant un temps démesuré. Goodstein a démontré en 1944, avec des ordinaux infinis, qu'elle revient toujours à 0 ; Kirby et Paris ont montré en 1982 que l'arithmétique de Peano ne peut pas le démontrer.</p>`),init:()=>{MK.n=4;mkRun();}};
+document.addEventListener('input',e=>{if(e.target.id==='mkN'){MK.n=+e.target.value;mkRun();}});
+
+/* ---------- 4.3 : une seule équation pour les coniques et les orbites ---------- */
+const MW={e:.2};
+const ORB=[['Cercle',0],['Terre',.017],['Mars',.093],['Mercure',.206],['Pluton',.249],['Comète de Halley',.967],['Parabole',1],['Oumuamua',1.2]];
+function mwDraw(){const cv=document.getElementById('mwCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.46);const e=MW.e;
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const fx=w*(narrow?.62:.62),fy=h/2,p=Math.min(w,h)*.2;
+  c.strokeStyle='rgba(255,255,255,.15)';c.beginPath();c.moveTo(0,fy);c.lineTo(w,fy);c.stroke();
+  c.strokeStyle=css('--acc');c.lineWidth=2.4;c.beginPath();let pen=false;for(let t=-Math.PI;t<=Math.PI+1e-9;t+=.005){const den=1+e*Math.cos(t);if(den<.02){pen=false;continue;}const r=p/den;const x=fx+r*Math.cos(t),y=fy-r*Math.sin(t);if(x<-50||x>w+50||y<-50||y>h+50){pen=false;continue;}pen?c.lineTo(x,y):c.moveTo(x,y);pen=true;}c.stroke();c.lineWidth=1;
+  c.fillStyle=css('--acc2');c.beginPath();c.arc(fx,fy,7,0,7);c.fill();c.fillStyle='rgba(255,255,255,.8)';c.font='12px Inter, sans-serif';c.fillText('foyer (Soleil)',fx+10,fy-10);
+  const kind=e===0?'cercle':(e<1?'ellipse':(e===1?'parabole':'hyperbole'));const near=ORB.reduce((a,o)=>Math.abs(o[1]-e)<Math.abs(a[1]-e)?o:a);
+  document.getElementById('mwEv').textContent=e.toLocaleString('fr-FR',{maximumFractionDigits:3});document.getElementById('mwK').textContent=kind;document.getElementById('mwO').textContent=Math.abs(near[1]-e)<.03?near[0]:'—';
+  document.getElementById('mwX').textContent=e<1?`Une ellipse fermée : l'orbite d'un corps lié au Soleil. Les planètes ont des excentricités faibles (Terre 0,017), les comètes périodiques très fortes (Halley 0,967).`:(e===1?"Une parabole : la limite entre orbite liée et trajectoire libre.":"Une hyperbole : le corps passe une fois et repart pour toujours, comme l'objet interstellaire 1I/ʻOumuamua en 2017.");}
+window.SIMS.coniques={html:()=>box('simMW','Simulation',"Fais varier l'excentricité",`<canvas id="mwCv" aria-label="Conique de foyer le Soleil selon l'excentricité"></canvas>
+<div class="ctrls"><label>Excentricité e <input type="range" id="mwE" min="0" max="1.5" step="0.001" value="0.2"></label><label>Exemple ${sel('mwS',[['',"choisir…"]].concat(ORB.map(o=>[String(o[1]),o[0]+' ('+String(o[1]).replace('.',',')+')'])))}</label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">excentricité</span><br><span class="readout" id="mwEv"></span></span><span><span class="note">courbe</span><br><span class="readout" id="mwK"></span></span><span><span class="note">exemple proche</span><br><span class="readout" id="mwO"></span></span></div>
+<p class="note" style="margin-top:8px" id="mwX"></p>
+<p class="note" style="margin-top:10px">Apollonius classait les coniques comme des sections d'un cône, vers 200 avant notre ère. Kepler y a reconnu les orbites en 1609, et Newton a démontré en 1687 que toute trajectoire sous l'attraction d'une masse ponctuelle est l'une d'elles. La même équation r = p / (1 + e cos θ) décrit les deux.</p>`),init:()=>{MW.e=.2;mwDraw();}};
+document.addEventListener('input',e=>{if(e.target.id==='mwE'){MW.e=+e.target.value;mwDraw();}});
+document.addEventListener('change',e=>{if(e.target.id==='mwS'&&e.target.value!==''){MW.e=+e.target.value;const r=document.getElementById('mwE');if(r)r.value=MW.e;mwDraw();}});
+window.addEventListener('resize',()=>{if(document.getElementById('mwCv'))mwDraw();});
 
 })();
