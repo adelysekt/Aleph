@@ -507,4 +507,109 @@ Object.assign(META,{
  'rg8-sheet':{k:'Métaphore',t:'Le drap tendu',c:"La représentation la plus courante de la relativité générale aide à visualiser une orbite, mais elle déforme l'idée : elle oublie le temps.",s:"Schéma de la plateforme"},
  'rg8-nov1915':{k:'Chronologie',t:'Novembre 1915',c:"Quatre communications en quatre semaines, et un mathématicien qui arrive à des équations équivalentes au même moment : la naissance précipitée de la relativité générale.",s:"Janssen et Renn (2015) ; MacTutor"}
 });
+
+/* ---------- 3.3 Les épreuves de la théorie ---------- */
+SC.scenes.rg9=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  g+=`<circle cx="${cx}" cy="${cy}" r="70" fill="#0b0618"/><circle cx="${cx}" cy="${cy}" r="76" fill="none" stroke="#FFE08A" stroke-width="4" opacity=".8"/>`;
+  for(let k=0;k<14;k++){const a=k/14*6.283,R=110+r()*120;g+=`<path d="M${f1(cx+Math.cos(a)*76)} ${f1(cy+Math.sin(a)*76)} L${f1(cx+Math.cos(a)*(80+r()*50))} ${f1(cy+Math.sin(a)*(80+r()*50))}" stroke="#FFE08A" opacity=".35"/>`;g+=`<circle class="pop" style="animation-delay:${(.2+k*.04).toFixed(2)}s" cx="${f1(cx+Math.cos(a)*R)}" cy="${f1(cy+Math.sin(a)*R)}" r="2.4" fill="#fff"/>`;}return g;};
+
+FIG['rg9-eclipse']=n=>{
+  const W=n?360:900,Hh=n?490:320;let g='';const cx=n?120:160,cy=n?140:150,Rs=n?40:46;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${Rs}" fill="#1A1A2E" stroke="#FFE08A" stroke-width="3"/>`;
+  [[1.6,-.4],[2.2,.5],[3,-.9],[2.6,1.8],[1.9,2.6]].forEach(([d,a])=>{const x=cx+Math.cos(a)*Rs*d,y=cy+Math.sin(a)*Rs*d,s=12/d;g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3" fill="none" stroke="var(--ink3)"/><circle cx="${f1(x+Math.cos(a)*s)}" cy="${f1(y+Math.sin(a)*s)}" r="3" fill="var(--acc-ink)"/>`;});
+  g+=T(cx+(n?60:0),cy+Rs*(n?2.6:3.2),'○ position habituelle  ● pendant l\'éclipse','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  const x0=n?20:380,x1=n?W-20:620,yb=n?400:250,Y=v=>yb-(n?110:160)*v/2.2;
+  [['Newton',.87,'var(--ink3)'],['Einstein',1.75,'var(--acc-ink)'],['Sobral',1.98,'var(--acc2)'],['Príncipe',1.61,'var(--acc2)']].forEach(([t,v,c],i)=>{const bw=(x1-x0)/5,x=x0+i*bw*1.2;g+=`<rect class="pop" x="${f1(x)}" y="${f1(Y(v))}" width="${f1(bw*.8)}" height="${f1(yb-Y(v))}" fill="${c}" opacity="${i<2?.85:.6}"/>`+T(f1(x+bw*.4),f1(Y(v)-6),String(v).replace('.',',')+'″','font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(f1(x+bw*.4),yb+16,t,'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');});
+  g+=`<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="var(--ink)"/>`;
+  if(!n)g+=lab(660,60,'L\'éclipse du 29 mai 1919')+small(660,84,'Près du Soleil masqué, les étoiles')+small(660,102,'paraissent écartées de leur position')+small(660,120,'habituelle, mesurée de nuit.')+small(660,156,'Au bord du Soleil, Einstein prévoit')+small(660,174,'1,75″ ; Newton, appliqué à la lumière,')+small(660,192,'la moitié.')+small(660,228,'Valeurs mesurées en 1919 ; erreurs')+small(660,246,'de 0,1 à 0,3″ environ.')+small(20,Hh-8,'Déplacement des étoiles fortement exagéré.');
+  else g+=small(0,Hh-28,'Valeurs au bord du Soleil ; déplacement')+small(0,Hh-10,'des étoiles fortement exagéré.');
+  return svg(W,Hh,"Déviation de la lumière des étoiles pendant l'éclipse de 1919",g);};
+
+FIG['rg9-tower']=n=>{
+  const W=n?360:900,Hh=n?440:330;let g='';const x=n?100:140,yt=40,yb=n?300:290;
+  g+=`<rect x="${x-34}" y="${yt}" width="68" height="${yb-yt}" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;for(let k=1;k<6;k++)g+=`<line x1="${x-34}" y1="${f1(yt+(yb-yt)*k/6)}" x2="${x+34}" y2="${f1(yt+(yb-yt)*k/6)}" stroke="var(--ink3)" opacity=".4"/>`;
+  g+=`<rect x="${x-14}" y="${yb-24}" width="28" height="18" fill="var(--acc2)"/><rect x="${x-14}" y="${yt+6}" width="28" height="12" fill="var(--acc-ink)"/>`;
+  let d='';for(let y=yb-26;y>yt+20;y-=2){const ph=(yb-26-y)/14,lam=1+.25*(yb-26-y)/(yb-yt);d+=(y===yb-26?'M':' L')+f1(x+8*Math.sin(ph/lam*2))+' '+y;}g+=`<path class="dr" d="${d}" fill="none" stroke="#E0A800" stroke-width="1.8"/>`;
+  g+=T(x+44,yb-12,'source (fer 57)','font-size="11.5" fill="var(--ink2)"')+T(x+44,yt+16,'absorbeur','font-size="11.5" fill="var(--ink2)"')+T(x-44,(yt+yb)/2,'22,6 m','font-size="12.5" font-weight="700" text-anchor="end" fill="var(--ink)"');
+  if(!n)g+=lab(380,60,'La tour de Harvard, 1960')+small(380,84,'Des rayons gamma montent de la cave au toit.')+small(380,102,'En montant contre la gravité, leur fréquence')+small(380,120,'baisse de 2,5 × 10⁻¹⁵ : ils ne sont plus tout à fait')+small(380,138,'à la bonne fréquence pour être absorbés.')+small(380,174,'Pound et Rebka compensent en déplaçant la source')+small(380,192,'à quelques micromètres par seconde : l\'effet')+small(380,210,'Doppler qui rétablit l\'absorption mesure le décalage.')+small(380,246,'Effet Mössbauer : la précision nécessaire n\'existait')+small(380,264,'pas avant 1958.')+small(20,Hh-8,'Schéma ; l\'allongement de l\'onde est très exagéré.');
+  else g+=small(0,Hh-82,'En montant, les rayons gamma perdent')+small(0,Hh-64,'2,5 × 10⁻¹⁵ de leur fréquence ; on le')+small(0,Hh-46,'compense en déplaçant la source.')+small(0,Hh-20,'Pound et Rebka, 1960.');
+  return svg(W,Hh,"L'expérience de Pound et Rebka dans la tour de Harvard",g);};
+
+FIG['rg9-shapiro']=n=>{
+  const W=n?360:900,Hh=n?380:280;let g='';const sx=n?180:280,sy=n?130:130,x0=n?20:40,x1=n?W-20:520;
+  g+=`<circle cx="${sx}" cy="${sy}" r="${n?26:32}" fill="#FFC94A"/>`+T(sx,sy+(n?44:50),'Soleil','font-size="12" text-anchor="middle" fill="var(--ink)"');
+  g+=`<circle cx="${x0}" cy="${sy}" r="8" fill="#4F86C6"/>`+T(x0,sy+24,'Terre','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+`<rect x="${x1-8}" y="${sy-8}" width="16" height="16" fill="var(--ink)"/>`+T(x1,sy+28,'Cassini','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  g+=`<line x1="${x0}" y1="${sy-(n?40:46)}" x2="${x1}" y2="${sy-(n?40:46)}" stroke="var(--ink3)" stroke-dasharray="5 5"/>`;
+  g+=`<path class="dr" d="M${x0} ${sy-8} Q ${sx} ${sy-(n?60:70)} ${x1} ${sy-8}" fill="none" stroke="var(--acc-ink)" stroke-width="2.4"/>`;
+  g+=T(sx,sy-(n?66:78),'trajet du signal, allongé par la courbure','font-size="11.5" text-anchor="middle" fill="var(--acc-ink)"');
+  if(!n)g+=lab(580,60,'Le retard de Shapiro')+small(580,84,'Un signal radio qui frôle le Soleil met un')+small(580,102,'peu plus de temps que prévu par la géométrie')+small(580,120,'ordinaire : quelques centaines de microsecondes.')+small(580,156,'Cassini, 2003 : l\'effet est conforme à la')+small(580,174,'relativité générale à 2 × 10⁻⁵ près.')+small(20,Hh-8,'Schéma ; courbure du trajet très exagérée. Cassini se trouvait alors à plus de 7 fois la distance Terre-Soleil.');
+  else g+=small(0,Hh-46,'Un signal qui frôle le Soleil arrive en')+small(0,Hh-28,'retard. Cassini, 2003 : 2 × 10⁻⁵ près.')+small(0,Hh-8,'Schéma très exagéré.');
+  return svg(W,Hh,"Le retard des signaux radio de la sonde Cassini passant près du Soleil",g);};
+
+FIG['rg9-scorecard']=n=>{
+  const W=n?360:900,Hh=n?560:330;let g='';
+  const R=[['1915','Périhélie de Mercure','43″ par siècle','≈ 0,1 %'],['1919','Déviation de la lumière','éclipse','≈ 20 %'],['1960','Décalage gravitationnel','tour de Harvard','1 % (1965)'],['1976','Horloge en fusée','Gravity Probe A','0,02 %'],['2003','Retard de Shapiro','sonde Cassini','0,002 %'],['2011','Entraînement de l\'espace-temps','Gravity Probe B','≈ 20 %'],['2022','Décalage sur 1 mm','horloges atomiques','—']];
+  if(!n){const c=[20,90,330,560];['Date','Prédiction testée','Moyen','Accord avec la théorie'].forEach((t,i)=>{g+=T(c[i],30,t,'font-size="12.5" font-weight="700" fill="var(--ink)"');});g+=`<line x1="20" y1="40" x2="${W-20}" y2="40" stroke="var(--ink)"/>`;
+    R.forEach((r,i)=>{const y=66+i*36;r.forEach((v,j)=>{g+=T(c[j],y,esc(v),`font-size="12.5" ${j===3?'font-weight="700" fill="var(--acc-ink)"':'fill="var(--ink2)"'}`);});g+=`<line x1="20" y1="${y+14}" x2="${W-20}" y2="${y+14}" stroke="var(--line)"/>`;});
+    g+=small(20,Hh-8,'Précision relative approximative des premières mesures marquantes ; « — » : effet détecté, sans comparaison chiffrée simple.');}
+  else R.forEach((r,i)=>{const y=24+i*76;g+=T(0,y,r[0]+' · '+esc(r[1]),'font-size="12.5" font-weight="700" fill="var(--ink)"')+T(0,y+18,esc(r[2]),'font-size="12" fill="var(--ink2)"')+T(0,y+36,'accord : '+esc(r[3]),'font-size="12" fill="var(--acc-ink)"');});
+  return svg(W,Hh,"Tableau des grands tests de la relativité générale",g);};
+
+/* ---------- 4.1 Les ondes gravitationnelles ---------- */
+SC.scenes.rg10=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  for(let k=1;k<9;k++){g+=`<ellipse class="dr" style="animation-delay:${(k*.07).toFixed(2)}s" cx="${cx}" cy="${cy}" rx="${k*32}" ry="${f1(k*32*(k%2?.86:1.14))}" fill="none" stroke="var(--acc)" stroke-width="1.6" opacity="${f1(.9-k*.09)}"/>`;}
+  g+=`<circle class="pop" cx="${cx-14}" cy="${cy}" r="10" fill="#fff"/><circle class="pop" cx="${cx+14}" cy="${cy}" r="8" fill="var(--acc2)"/>`;return g;};
+
+FIG['rg10-wave']=n=>{
+  const W=n?360:900,Hh=n?300:250;let g='';const cy=n?120:120,R=n?24:40,dx=n?72:118,x0=n?34:70;
+  for(let k=0;k<(n?5:5);k++){const ph=k/4*2*Math.PI,s=.22*Math.cos(ph),cx=x0+k*dx;for(let j=0;j<12;j++){const a=j/12*6.283;g+=`<circle cx="${f1(cx+R*Math.cos(a)*(1+s))}" cy="${f1(cy+R*Math.sin(a)*(1-s))}" r="3.4" fill="var(--acc-ink)"/>`;}g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ink3)" stroke-dasharray="2 3" opacity=".6"/>`;g+=T(cx,cy+R+(n?26:30),['0','¼','½','¾','1'][k],'font-size="12" text-anchor="middle" fill="var(--ink2)"');}
+  g+=T(x0-R,cy+R+(n?46:52),'fraction de période de l\'onde','font-size="11.5" fill="var(--ink3)"');
+  if(!n)g+=lab(640,60,'Ce que fait une onde')+small(640,84,'Un anneau de particules libres, vu dans')+small(640,102,'la direction de propagation de l\'onde :')+small(640,120,'il s\'étire dans un sens et se comprime')+small(640,138,'dans l\'autre, puis l\'inverse.')+small(640,174,'Déformation exagérée environ 10²⁰ fois.');
+  else g+=small(0,Hh-28,'L\'anneau s\'étire puis se comprime.')+small(0,Hh-10,'Déformation exagérée ~10²⁰ fois.');
+  return svg(W,Hh,"Déformation d'un anneau de particules au passage d'une onde gravitationnelle",g);};
+
+FIG['rg10-ligo']=n=>{
+  const W=n?360:900,Hh=n?420:350;let g='';const cx=n?60:90,cy=n?280:270,L=n?230:300;
+  g+=`<line x1="${cx}" y1="${cy}" x2="${cx+L}" y2="${cy}" stroke="var(--acc-ink)" stroke-width="5" opacity=".35"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-L*.8}" stroke="var(--acc-ink)" stroke-width="5" opacity=".35"/>`;
+  g+=`<line x1="${cx}" y1="${cy}" x2="${cx+L}" y2="${cy}" stroke="#E0A800" stroke-width="1.6"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-L*.8}" stroke="#E0A800" stroke-width="1.6"/>`;
+  g+=`<rect x="${cx+L-4}" y="${cy-16}" width="8" height="32" fill="var(--ink)"/><rect x="${cx-16}" y="${cy-L*.8-4}" width="32" height="8" fill="var(--ink)"/><rect x="${cx-10}" y="${cy-10}" width="20" height="20" transform="rotate(45 ${cx} ${cy})" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=T(cx+L/2,cy+22,'bras de 4 km','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(cx+L+8,cy-20,'miroir suspendu','font-size="11.5" text-anchor="end" fill="var(--ink2)"');
+  g+=arrow(cx+L-30,cy+40,cx+L+8,cy+40,'var(--acc2-ink)',1.6)+arrow(cx-30,cy-L*.8+30,cx-30,cy-L*.8+60,'var(--acc2-ink)',1.6);
+  if(!n)g+=lab(480,60,'LIGO')+small(480,84,'Un laser est séparé en deux faisceaux qui font')+small(480,102,'des centaines d\'allers-retours dans deux tubes')+small(480,120,'à vide de 4 km, puis se recombinent.')+small(480,156,'Au passage d\'une onde, un bras s\'allonge et')+small(480,174,'l\'autre raccourcit de quelques millièmes de la')+small(480,192,'taille d\'un proton : la lumière recombinée change.')+small(480,228,'Deux sites, Hanford et Livingston, à 3 000 km')+small(480,246,'l\'un de l\'autre, pour écarter les faux signaux.')+small(20,Hh-8,'Schéma ; mêmes principes que l\'interféromètre de Michelson et Morley (chapitre 1.3).');
+  else g+=small(0,24,'Deux bras de 4 km ; une onde allonge l\'un')+small(0,42,'et raccourcit l\'autre de quelques millièmes')+small(0,60,'de la taille d\'un proton.');
+  return svg(W,Hh,"Schéma d'un détecteur LIGO",g);};
+
+FIG['rg10-history']=n=>{
+  const D=[[1916,'Einstein prédit les ondes'],[1936,'Einstein et Rosen en doutent'],[1957,'Chapel Hill : elles existent'],[1969,'Weber annonce une détection, non confirmée'],[1974,'Pulsar binaire de Hulse et Taylor'],[1972,'Weiss propose l\'interféromètre'],[2015,'LIGO : première détection'],[2017,'Étoiles à neutrons et lumière'],[2025,'Environ 350 signaux']].sort((a,b)=>a[0]-b[0]);
+  const W=n?360:900;let g='';
+  if(!n){const Hh=300,y=150,X=yr=>40+(W-80)*(yr-1910)/120;g+=`<line x1="30" y1="${y}" x2="${W-30}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`;
+    const LV=[[1,0],[0,0],[1,0],[0,0],[1,1],[0,1],[1,0],[0,0],[1,1]];D.forEach(([yr,t],i)=>{const x=X(yr),up=LV[i][0]===1;const w=t.length>24?[t.slice(0,t.lastIndexOf(' ',24)),t.slice(t.lastIndexOf(' ',24)+1)]:[t];const col=yr>=2015?'var(--acc-ink)':'var(--acc2)';
+      if(up){const yb=y-16-LV[i][1]*52;g+=`<circle cx="${f1(x)}" cy="${y}" r="5" fill="${col}" stroke="var(--ink)"/><line x1="${f1(x)}" y1="${y}" x2="${f1(x)}" y2="${yb+4}" stroke="var(--ink3)"/>`;w.forEach((l,j)=>{g+=T(f1(x),yb-(w.length-1-j)*14,esc(l),'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');});g+=T(f1(x),yb-w.length*14-2,String(yr),'font-size="12" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"');}
+      else{const yy=y+30+LV[i][1]*52;g+=`<circle cx="${f1(x)}" cy="${y}" r="5" fill="${col}" stroke="var(--ink)"/><line x1="${f1(x)}" y1="${y}" x2="${f1(x)}" y2="${yy-12}" stroke="var(--ink3)"/>`+T(f1(x),yy,String(yr),'font-size="12" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"');w.forEach((l,j)=>{g+=T(f1(x),yy+15+j*14,esc(l),'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');});}});
+    return svg(W,Hh,"Chronologie des ondes gravitationnelles",g);}
+  const Hh=30+D.length*48;g+=`<line x1="44" y1="16" x2="44" y2="${Hh-16}" stroke="var(--ink)" stroke-width="2"/>`;D.forEach(([yr,t],i)=>{const y=30+i*48;g+=`<circle cx="44" cy="${y}" r="5" fill="${yr>=2015?'var(--acc-ink)':'var(--acc2)'}" stroke="var(--ink)"/>`+T(0,y+4,String(yr),'font-size="11.5" font-weight="700" fill="var(--acc-ink)"')+T(58,y+4,esc(t),'font-size="12" fill="var(--ink)"');});
+  return svg(W,Hh,"Chronologie des ondes gravitationnelles",g);};
+
+FIG['rg10-gw170817']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';const x0=n?20:40,x1=n?W-20:560,y=n?120:130;
+  g+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="var(--ink3)"/>`;
+  let d='';const xm=x0+(x1-x0)*.55;for(let i=0;i<=300;i++){const t=i/300,x=x0+(xm-x0)*t,tau=1-t+.01,A=Math.min(1,.15*Math.pow(tau,-.25)),ph=-20*Math.pow(tau,.625);d+=(i?' L':'M')+f1(x)+' '+f1(y-40*A*Math.cos(2*Math.PI*ph));}
+  g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="1.6"/>`+T(x0,y-58,'ondes gravitationnelles (100 s de signal)','font-size="11.5" fill="var(--acc-ink)"');
+  const xg=xm+(x1-xm)*.25;g+=`<line x1="${f1(xm)}" y1="${y+60}" x2="${f1(xg)}" y2="${y+60}" stroke="var(--ink)"/>`+T(f1((xm+xg)/2),y+78,'1,7 s','font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+  g+=`<rect x="${f1(xg)}" y="${y-36}" width="10" height="36" fill="var(--acc2)"/>`+T(f1(xg+(n?0:14)),y-(n?44:24),'sursaut gamma','font-size="11.5" fill="var(--acc2-ink)"');
+  g+=`<circle cx="${f1(x1-20)}" cy="${y-16}" r="14" fill="#FF9A6A" opacity=".8"/>`+T(f1(x1-20),y+20,'kilonova','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+T(f1(x1-20),y+34,'(heures, jours)','font-size="11" text-anchor="middle" fill="var(--ink3)"');
+  if(!n)g+=lab(620,60,'17 août 2017')+small(620,84,'Deux étoiles à neutrons fusionnent à')+small(620,102,'130 millions d\'années-lumière.')+small(620,138,'Les ondes arrivent d\'abord, le sursaut')+small(620,156,'gamma 1,7 s après, puis l\'éclat de la')+small(620,174,'kilonova, suivi par 70 observatoires.')+small(620,210,'Ondes et lumière vont à la même')+small(620,228,'vitesse à 10⁻¹⁵ près.')+small(20,Hh-8,'Échelle de temps non linéaire ; allure schématique du signal.');
+  else g+=small(0,Hh-82,'Les ondes arrivent d\'abord, les rayons')+small(0,Hh-64,'gamma 1,7 s après, puis la kilonova.')+small(0,Hh-46,'Même vitesse à 10⁻¹⁵ près.')+small(0,Hh-20,'Allure schématique.');
+  return svg(W,Hh,"Chronologie de l'événement GW170817",g);};
+
+Object.assign(META,{
+ 'rg9-eclipse':{k:'Test',t:'Les étoiles déplacées',c:"Pendant une éclipse totale, on peut photographier les étoiles proches du bord du Soleil et comparer leurs positions à celles de clichés nocturnes.",s:"Dyson, Eddington et Davidson (1920) ; arXiv 2010.13744"},
+ 'rg9-tower':{k:'Test',t:'La lumière qui monte',c:"Dans une tour de 22,6 mètres, la gravité terrestre décale la fréquence des rayons gamma d'une quantité infime, que Pound et Rebka ont pu mesurer grâce à l'effet Mössbauer.",s:"Pound et Rebka (1960) ; schéma"},
+ 'rg9-shapiro':{k:'Test',t:'Le signal en retard',c:"La courbure de l'espace-temps près du Soleil allonge le temps de trajet des signaux radio. La sonde Cassini en a donné la mesure la plus précise.",s:"Bertotti, Iess et Tortora, Nature (2003)"},
+ 'rg9-scorecard':{k:'Bilan',t:'Un siècle de tests',c:"Chaque génération d'instruments a soumis la théorie à des tests plus exigeants. Aucun ne l'a prise en défaut.",s:"Synthèse de la plateforme ; arXiv 1705.04397"},
+ 'rg10-wave':{k:'Effet',t:"L'anneau qui respire",c:"Une onde gravitationnelle ne pousse pas les objets : elle modifie les distances entre eux, alternativement dans deux directions perpendiculaires.",s:"Schéma de la plateforme"},
+ 'rg10-ligo':{k:'Instrument',t:'LIGO',c:"Un interféromètre géant mesure des variations de longueur des milliers de fois plus petites qu'un proton, en isolant des miroirs de toutes les vibrations terrestres.",s:"LIGO ; schéma de la plateforme"},
+ 'rg10-history':{k:'Chronologie',t:'Cent ans pour une onde',c:"De la prédiction d'Einstein aux catalogues de centaines de signaux, en passant par les doutes, les fausses détections et une preuve indirecte.",s:"Synthèse de la plateforme"},
+ 'rg10-gw170817':{k:'Événement',t:'Voir et entendre une fusion',c:"La fusion de deux étoiles à neutrons a été suivie en ondes gravitationnelles puis dans toute la gamme de la lumière : la naissance de l'astronomie multimessager.",s:"LIGO, Virgo, Fermi, INTEGRAL (2017)"}
+});
 })();

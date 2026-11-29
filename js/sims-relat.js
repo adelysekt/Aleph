@@ -212,4 +212,48 @@ window.SIMS.globe={html:()=>box('simGL','Simulation','Deux voyageurs vers le nor
 document.addEventListener('input',e=>{if(e.target.id==='glR'){GL.lat=+e.target.value;glUpd();}});
 document.addEventListener('change',e=>{if(e.target.id==='glS'){GL.d0=+e.target.value;glUpd();}});
 window.addEventListener('resize',()=>{if(document.getElementById('glCv'))glDraw();});
+
+/* ---------- 3.3 : la lumière déviée ---------- */
+/* Déviation α = 4GM/(c²b), Newton (grains de lumière) : 2GM/(c²b). */
+const EC={k:'sun',x:1};const ECO={sun:['Le Soleil',1.989e30,6.957e8],jup:['Jupiter',1.898e27,6.9911e7],wd:['Sirius B (naine blanche)',2.04e30,5.8e6],ns:['Une étoile à neutrons',2.8e30,1.24e4],gal:['Une galaxie (10¹² masses solaires)',1.989e42,1.5e20]};
+function ecDraw(){const cv=document.getElementById('ecCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.6:.3);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const [,M,Rr]=ECO[EC.k],b=Rr*EC.x,a=4*6.674e-11*M/(299792458**2*b);
+  const cx=w*.5,cy=h*.62,rr=Math.min(h*.18,40);c.fillStyle=EC.k==='ns'?'#CFE0FF':EC.k==='gal'?'rgba(255,224,138,.5)':'#FFC94A';c.beginPath();c.arc(cx,cy,rr,0,7);c.fill();
+  const y0=cy-rr*Math.min(EC.x,2.6),ang=Math.max(.03,Math.min(.45,.25*(Math.log10(a)+9)/6));/* angle très exagéré */
+  c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([4,5]);c.beginPath();c.moveTo(10,y0);c.lineTo(w-10,y0);c.stroke();c.setLineDash([]);
+  c.strokeStyle='#FFE08A';c.lineWidth=2.4;c.beginPath();c.moveTo(10,y0);c.lineTo(cx,y0);c.lineTo(w-10,y0+Math.tan(ang)*(w-10-cx));c.stroke();c.lineWidth=1;
+  c.fillStyle='rgba(255,255,255,.75)';c.font='12px Inter, sans-serif';c.textAlign='left';c.fillText('trajet de la lumière (angle très exagéré)',12,18);}
+function ecUpd(){const [,M,Rr]=ECO[EC.k],b=Rr*EC.x,a=4*6.674e-11*M/(299792458**2*b),as=a*206264.8;const f=v=>v>=3600?nf(v/3600,1)+'°':v>=.1?nf(v,2)+'″':v>=1e-3?nf(v*1000,2)+' millièmes de ″':nf(v*1e6,2)+' millionièmes de ″';
+  document.getElementById('ecXv').textContent=nf(EC.x,1)+' rayons';document.getElementById('ecEv').textContent=f(as);document.getElementById('ecNv').textContent=f(as/2);
+  document.getElementById('ecN').textContent=EC.k==='ns'?"Près d'une étoile à neutrons, la déviation est énorme : la lumière fait presque le tour de l'astre, ce qui permet de voir une partie de sa face cachée.":EC.k==='gal'?"Une galaxie dévie la lumière des objets situés derrière elle de quelques secondes d'arc : c'est le principe des lentilles gravitationnelles, qui produisent arcs et images multiples.":EC.k==='jup'?"Jupiter dévie la lumière d'environ 16 millièmes de seconde d'arc au ras de sa surface : c'est mesurable par les radiotélescopes.":"Au bord du Soleil, 1,75 seconde d'arc : la valeur testée pendant l'éclipse de 1919. Elle diminue comme l'inverse de la distance.";ecDraw();}
+window.SIMS.eclipse={html:()=>box('simEC','Simulation','La lumière déviée',`<canvas id="ecCv" aria-label="Rayon lumineux dévié par un astre"></canvas>
+<div class="ctrls"><label>Astre ${sel('ecK',Object.keys(ECO).map(k=>[k,ECO[k][0]]))}</label><label>Distance du rayon au centre <input type="range" id="ecR" min="1" max="10" step="0.1" value="1"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">passage à</span><br><span class="readout" id="ecXv"></span></span><span><span class="note">déviation selon Einstein</span><br><span class="readout" id="ecEv"></span></span><span><span class="note">selon Newton (grains de lumière)</span><br><span class="readout" id="ecNv"></span></span></div>
+<p class="note" style="margin-top:8px" id="ecN"></p>
+<p class="note" style="margin-top:10px">Formule de champ faible α = 4GM/(c²b), où b est la distance du rayon au centre de l'astre, exprimée ici en rayons de l'astre. Pour l'étoile à neutrons, la formule n'est qu'une approximation : la vraie déviation est encore plus forte. Une seconde d'arc est 1/3 600 de degré.</p>`),init:()=>{EC.k='sun';EC.x=1;ecUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='ecR'){EC.x=+e.target.value;ecUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='ecK'){EC.k=e.target.value;ecUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('ecCv'))ecDraw();});
+
+/* ---------- 4.1 : le passage d'une onde ---------- */
+const GW={lh:-21,pol:'plus',raf:0};
+function gwDraw(ts){const cv=document.getElementById('gwCv');if(!cv){cancelAnimationFrame(GW.raf);return;}const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.7:.34);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const t=(ts||0)/1000,s=.28*Math.sin(2*Math.PI*t*.6);
+  const cx=narrow?w*.5:w*.25,cy=narrow?h*.42:h*.5,R=Math.min(w,h)*(narrow?.22:.3);
+  for(let j=0;j<16;j++){const a=j/16*6.283;let x=Math.cos(a),y=Math.sin(a);if(GW.pol==='plus'){x*=1+s;y*=1-s;}else{const u=x,v=y;x=u+s*v;y=v+s*u;}c.fillStyle=css('--acc');c.beginPath();c.arc(cx+R*x,cy+R*y,5,0,7);c.fill();}
+  c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+  if(!narrow){const ox=w*.58,oy=h*.82,L=Math.min(w*.3,h*.6),sx=1+s*.4,sy=1-s*.4;c.strokeStyle='#FFE08A';c.lineWidth=2;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+L*sx,oy);c.moveTo(ox,oy);c.lineTo(ox,oy-L*sy);c.stroke();c.lineWidth=1;c.fillStyle='#fff';c.fillRect(ox+L*sx-2,oy-10,4,20);c.fillRect(ox-10,oy-L*sy-2,20,4);c.font='12px Inter, sans-serif';c.fillStyle='rgba(255,255,255,.7)';c.fillText('bras d\'un interféromètre',ox,oy+20);}
+  c.fillStyle='rgba(255,255,255,.7)';c.font='12px Inter, sans-serif';c.textAlign='left';c.fillText('déformation exagérée '+(GW.lh>-3?'':'environ 10'+String(Math.round(-GW.lh-.55)).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])+' fois'),12,18);
+  GW.raf=requestAnimationFrame(gwDraw);}
+function gwUpd(){const hh=Math.pow(10,GW.lh),dL=hh*4000;document.getElementById('gwHv').textContent='10'+String(Math.round(GW.lh*10)/10).replace('-','⁻').replace('.',',').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+  const f=v=>v>=1e-3?nf(v*1000,2)+' mm':v>=1e-9?nf(v*1e9,2)+' nm':v>=1e-15?nf(v*1e15,2)+' fm':nf(v*1e18,1)+' × 10⁻¹⁸ m';document.getElementById('gwLv').textContent=f(dL);
+  document.getElementById('gwPv').textContent=dL>=1.7e-15?nf(dL/1.7e-15,0)+' fois sa taille':'1/'+nf(Math.round(1.7e-15/dL),0)+' de sa taille';
+  document.getElementById('gwN').textContent=GW.lh<=-20.5?"C'est l'ordre de grandeur des signaux réellement captés par LIGO : une variation bien plus petite qu'un noyau atomique sur 4 kilomètres.":GW.lh<-15?"Une onde de cette amplitude serait celle d'une fusion de trous noirs très proche de nous, à l'échelle de la galaxie.":"Une telle onde n'existerait qu'au voisinage immédiat d'une fusion : elle étirerait sensiblement les objets.";}
+window.SIMS.onde={html:()=>box('simGW','Simulation','Le passage d’une onde gravitationnelle',`<canvas id="gwCv" aria-label="Anneau de particules et bras d'interféromètre déformés par une onde"></canvas>
+<div class="ctrls"><label>Polarisation ${sel('gwP',[['plus','« plus »'],['croix','« croix »']])}</label><label>Amplitude de l'onde <input type="range" id="gwR" min="-23" max="-1" step="0.1" value="-21"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">amplitude h</span><br><span class="readout" id="gwHv"></span></span><span><span class="note">variation d'un bras de 4 km</span><br><span class="readout" id="gwLv"></span></span><span><span class="note">comparée à un proton</span><br><span class="readout" id="gwPv"></span></span></div>
+<p class="note" style="margin-top:8px" id="gwN"></p>
+<p class="note" style="margin-top:10px">ΔL = h × L pour un bras de 4 km ; diamètre d'un proton : environ 1,7 × 10⁻¹⁵ m. L'onde se propage perpendiculairement à l'écran. Les deux polarisations diffèrent par une rotation de 45°.</p>`),init:()=>{GW.lh=-21;GW.pol='plus';cancelAnimationFrame(GW.raf);gwUpd();GW.raf=requestAnimationFrame(gwDraw);}};
+document.addEventListener('input',e=>{if(e.target.id==='gwR'){GW.lh=+e.target.value;gwUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='gwP'){GW.pol=e.target.value;}});
 })();
