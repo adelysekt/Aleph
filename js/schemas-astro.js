@@ -291,4 +291,80 @@ Object.assign(META,{
  'as3-radius':{k:'Calcul',t:'Peser la lumière pour mesurer la taille',c:"Une étoile émet d'autant plus qu'elle est chaude et grande. Connaissant sa luminosité et sa température, on calcule son rayon, sans jamais la voir comme un disque.",s:"Loi de Stefan-Boltzmann ; valeurs approchées"},
  'as3-mass':{k:'Loi',t:'La masse décide de tout',c:"Sur la séquence principale, une étoile deux fois plus massive brille environ onze fois plus. Elle épuise donc son carburant bien plus vite : la masse fixe à la fois l'éclat et la durée de vie.",s:"Eddington (1924) ; ordres de grandeur avec L ∝ M^3,5 et une durée de 10 milliards d'années pour le Soleil"}
 });
+
+/* ---------- 2.1 Pourquoi le Soleil brille ---------- */
+SC.scenes.as4=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  [[170,'#FFB347',.25],[120,'#FFC94A',.35],[70,'#FFE08A',.55],[30,'#FFFFFF',.9]].forEach(([rr,c,o],i)=>{g+=`<circle class="pop" style="animation-delay:${(i*.12).toFixed(2)}s" cx="${cx}" cy="${cy}" r="${rr}" fill="${c}" opacity="${o}"/>`;});
+  /* marche au hasard d'un photon */
+  let x=cx,y=cy,d=`M${x} ${y}`;for(let i=0;i<70;i++){const a=r()*6.283,l=8+r()*10;x+=Math.cos(a)*l;y+=Math.sin(a)*l;if(Math.hypot(x-cx,y-cy)>165)break;d+=` L${f1(x)} ${f1(y)}`;}
+  g+=`<path class="dr" d="${d}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>`;
+  /* neutrinos en ligne droite */
+  for(let i=0;i<7;i++){const a=-2.6+i*.18;g+=`<line class="dr" style="animation-delay:${(.5+i*.08).toFixed(2)}s" x1="${cx}" y1="${cy}" x2="${f1(cx+Math.cos(a)*900)}" y2="${f1(cy+Math.sin(a)*900)}" stroke="var(--acc2)" stroke-width="1.4" stroke-dasharray="2 6" opacity=".8"/>`;}
+  return g;};
+
+FIG['as4-budget']=n=>{
+  const W=n?360:900,Hh=n?430:300;let g='';
+  const rows=[['Combustion (charbon)',3e3,'#A9A9A9','quelques milliers d\'années'],['Contraction (Kelvin)',3e7,'var(--acc2)','quelques dizaines de millions d\'années'],['Fusion de l\'hydrogène',1e10,'var(--acc)','environ 10 milliards d\'années']];
+  const L0=n?0:210,R=n?W-10:560,top=n?44:50,lg=v=>(Math.log10(v)-3)/(10.5-3),rh=n?84:62;
+  rows.forEach(([t,v,c,lb],i)=>{const y=top+i*rh;const w=Math.max(6,(R-L0)*lg(v));
+    if(n)g+=T(0,y-8,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"');else g+=T(L0-12,y+16,esc(t),'font-size="13.5" font-weight="700" text-anchor="end" fill="var(--ink)"');
+    g+=`<rect class="pop" style="animation-delay:${(i*.15).toFixed(2)}s" x="${L0}" y="${y}" width="${f1(w)}" height="24" fill="${c}"/>`+T(n?0:L0,n?y+42:y+40,esc(lb),'font-size="12" fill="var(--ink2)"');});
+  /* repères : âge exigé par la géologie, âge du Soleil */
+  [[3e8,n?'Darwin : 300 millions d\'années':'Darwin (1859) : au moins 300 millions d\'années'],[4.6e9,n?'âge du Soleil : 4,6 milliards':'âge du Soleil : 4,6 milliards d\'années']].forEach(([v,t],i)=>{const x=L0+(R-L0)*lg(v),y1=top-14,y2=top+3*rh-(n?10:20);g+=`<line x1="${f1(x)}" y1="${y1}" x2="${f1(x)}" y2="${y2}" stroke="var(--ink)" stroke-dasharray="4 4"/>`+T(f1(x),y2+16+i*16,esc(t),`font-size="11.5" text-anchor="${n?'end':'middle'}" fill="var(--ink)"`);});
+  if(!n)g+=lab(700,70,'Quel carburant ?')+small(700,92,'Seule la fusion tient')+small(700,110,'des milliards d\'années.')+small(700,140,'Échelle logarithmique.');
+  else g+=small(0,Hh-8,'Échelle logarithmique.');
+  return svg(W,Hh,"Durée de vie du Soleil selon trois sources d'énergie possibles",g);};
+
+FIG['as4-pp']=n=>{
+  const W=n?360:900,Hh=n?520:370;let g='';
+  const P=(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r||10}" fill="#FF6F5E"/><text x="${f1(x)}" y="${f1(y+4)}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">p</text>`;
+  const N=(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r||10}" fill="#6B8BD6"/><text x="${f1(x)}" y="${f1(y+4)}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">n</text>`;
+  const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2-8}" y2="${y2}" stroke="var(--ink3)" stroke-width="1.5"/><path d="M${x2-8} ${y2-5} L${x2} ${y2} L${x2-8} ${y2+5}Z" fill="var(--ink3)"/>`;
+  const steps=[
+    [g1=>P(g1[0]-12,g1[1])+P(g1[0]+12,g1[1]),g1=>P(g1[0]-11,g1[1])+N(g1[0]+11,g1[1]),'1. Deux protons fusionnent ; l\'un devient neutron','deutérium + positron + neutrino'],
+    [g1=>P(g1[0]-11,g1[1])+N(g1[0]+11,g1[1])+P(g1[0]+40,g1[1]),g1=>P(g1[0]-12,g1[1]-9)+P(g1[0]+12,g1[1]-9)+N(g1[0],g1[1]+11),'2. Le deutérium capte un proton','hélium 3 + rayon gamma'],
+    [g1=>P(g1[0]-12,g1[1]-9)+P(g1[0]+12,g1[1]-9)+N(g1[0],g1[1]+11)+P(g1[0]+48,g1[1]-9)+P(g1[0]+72,g1[1]-9)+N(g1[0]+60,g1[1]+11),g1=>P(g1[0]-11,g1[1]-11)+P(g1[0]+11,g1[1]+11)+N(g1[0]+11,g1[1]-11)+N(g1[0]-11,g1[1]+11),'3. Deux hélium 3 se rencontrent','hélium 4 + deux protons libérés']];
+  steps.forEach(([a,b,t,res],i)=>{const y=n?60+i*150:70+i*80;const xa=n?40:90,xb=n?220:330;
+    g+=`<g class="pop" style="animation-delay:${(i*.25).toFixed(2)}s">${a([xa,y])}${arrow(n?(xa+(i===2?100:i===1?60:30)):(xa+(i===2?100:i===1?60:30)),y,xb-30,y)}${b([xb,y])}</g>`;
+    if(!n)g+=T(420,y-4,esc(t),'font-size="13.5" font-weight="700" fill="var(--ink)"')+T(420,y+15,esc(res),'font-size="12.5" fill="var(--ink2)"');
+    else g+=T(0,y-34,esc(t),'font-size="12.5" font-weight="700" fill="var(--ink)"')+T(0,y+46,esc(res),'font-size="12" fill="var(--ink2)"');});
+  const ly=n?Hh-58:Hh-56;
+  g+=lab(n?0:20,ly,n?'Bilan : 4 protons → 1 hélium 4':'Bilan : 4 protons → 1 hélium 4 + 0,7 % de masse transformée en énergie','fill="var(--acc-ink)"');
+  if(n)g+=small(0,ly+20,'0,7 % de la masse devient de l\'énergie.')+small(0,ly+40,'Étapes 1 et 2 ont lieu deux fois.');
+  else g+=small(20,ly+22,'Les étapes 1 et 2 ont lieu deux fois pour chaque noyau d\'hélium formé.')+small(20,ly+40,'La première est très lente : un proton du cœur attend en moyenne des milliards d\'années avant de réagir.');
+  return svg(W,Hh,"La chaîne proton-proton : quatre protons deviennent un noyau d'hélium",g);};
+
+FIG['as4-interior']=n=>{
+  const W=n?360:900,Hh=n?520:360;let g='';const cx=n?180:220,cy=n?190:180,R=n?150:160;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#FFB347" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${f1(R*.7)}" fill="#FFC94A" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="${f1(R*.25)}" fill="#FFF2B0"/>`;
+  /* convection : petites boucles */
+  for(let i=0;i<12;i++){const a=i/12*6.283,rr=R*.85;g+=`<circle cx="${f1(cx+Math.cos(a)*rr)}" cy="${f1(cy+Math.sin(a)*rr)}" r="${f1(R*.11)}" fill="none" stroke="#C2622A" stroke-width="1.2" opacity=".6"/>`;}
+  /* marche au hasard */
+  const rr0=H('as4walk');let s=rr0||1;const rnd=()=>{s=(Math.imul(s^s>>>15,2246822507)+0x9e3779b9)>>>0;return s/4294967296;};
+  let x=cx,y=cy,d=`M${x} ${y}`;for(let i=0;i<120;i++){const a=rnd()*6.283,l=5+rnd()*6;const nx=x+Math.cos(a)*l,ny=y+Math.sin(a)*l;if(Math.hypot(nx-cx,ny-cy)>R*.7)break;x=nx;y=ny;d+=` L${f1(x)} ${f1(y)}`;}
+  g+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+  g+=`<line x1="${cx}" y1="${cy}" x2="${cx+R+(n?10:60)}" y2="${cy-R-(n?10:20)}" stroke="var(--acc2)" stroke-width="2" stroke-dasharray="3 5"/>`;
+  const lbl=[[0,'Cœur : environ 15 millions de degrés','fusion de l\'hydrogène'],[1,'Zone radiative','la lumière y erre des dizaines de milliers d\'années'],[2,'Zone convective','la chaleur monte par brassage'],[3,'Surface : 5 772 K','la lumière part : 8 minutes jusqu\'à la Terre']];
+  if(!n){lbl.forEach(([i,t,d2])=>{const y0=60+i*64,xr=[R*.12,R*.5,R*.85,R][i];g+=`<line x1="${f1(cx+xr*.71)}" y1="${f1(cy+xr*.71)}" x2="440" y2="${y0+38-20}" stroke="var(--ink3)"/>`;g+=lab(450,y0+16,t)+small(450,y0+36,d2);});
+    g+=T(450,330,'Pointillés : un neutrino sort du cœur en deux secondes, sans obstacle.','font-size="13" fill="var(--acc2-ink)"');}
+  else{lbl.forEach(([i,t,d2])=>{const y0=360+i*36;g+=T(0,y0,esc(t),'font-size="12.5" font-weight="700" fill="var(--ink)"')+T(0,y0+15,esc(d2),'font-size="11.5" fill="var(--ink2)"');});g+=T(0,Hh-6,'Pointillés : un neutrino sort en deux secondes.','font-size="11.5" fill="var(--acc2-ink)"');}
+  return svg(W,Hh,"Coupe du Soleil : cœur, zone radiative, zone convective et surface",g);};
+
+FIG['as4-neutrino']=n=>{
+  const W=n?360:900,Hh=n?440:320;let g='';
+  const rows=[['Prévision du modèle solaire',1,'var(--ink3)'],['Davis, Homestake (1967-1994)',.33,'var(--acc2)'],['SNO : neutrinos de type électron',.35,'var(--acc2)'],['SNO : tous les types (2002)',1,'var(--acc)']];
+  const L0=n?0:290,R=n?W-60:580,top=n?44:50,rh=n?84:56;
+  rows.forEach(([t,v,c],i)=>{const y=top+i*rh,w=(R-L0)*v;
+    if(n)g+=T(0,y-8,esc(t),'font-size="12.5" font-weight="700" fill="var(--ink)"');else g+=T(L0-12,y+16,esc(t),'font-size="13.5" font-weight="700" text-anchor="end" fill="var(--ink)"');
+    g+=`<rect class="pop" style="animation-delay:${(i*.15).toFixed(2)}s" x="${L0}" y="${y}" width="${f1(w)}" height="24" fill="${c}"/>`+T(f1(L0+w+8),y+17,v===1?'100 %':'≈ '+Math.round(v*100)+' %','font-size="12.5" font-weight="700" fill="var(--ink2)"');});
+  if(!n)g+=lab(690,64,'Le mystère résolu')+small(690,86,'Les neutrinos changent de')+small(690,104,'type en chemin. Le détecteur')+small(690,122,'de Davis ne voyait que l\'un')+small(690,140,'des trois types.')+small(690,176,'Valeurs arrondies, flux des')+small(690,194,'neutrinos les plus énergétiques.');
+  else g+=small(0,Hh-46,'Les neutrinos changent de type en chemin ;')+small(0,Hh-28,'Davis n\'en voyait qu\'un sur trois.')+small(0,Hh-8,'Valeurs arrondies.');
+  return svg(W,Hh,"Neutrinos solaires mesurés comparés à la prévision du modèle du Soleil",g);};
+
+Object.assign(META,{
+ 'as4-budget':{k:'Énigme',t:'Quel carburant pour le Soleil ?',c:"Un Soleil en charbon s'éteindrait en quelques milliers d'années ; un Soleil qui se contracte, en quelques dizaines de millions. Seule la fusion nucléaire tient les 4,6 milliards d'années que révèlent les roches et les météorites.",s:"Kelvin (1862), Darwin (1859) ; ordres de grandeur ; échelle logarithmique"},
+ 'as4-pp':{k:'Mécanisme',t:'La chaîne proton-proton',c:"En trois étapes, quatre protons deviennent un noyau d'hélium. À chaque noyau formé, 0,7 % de la masse est libérée sous forme d'énergie, et deux neutrinos s'échappent.",s:"Bethe et Critchfield (1938) ; schéma simplifié"},
+ 'as4-interior':{k:'Coupe',t:"Le long voyage de l'énergie",c:"L'énergie naît au cœur, à quinze millions de degrés. La lumière erre des dizaines de milliers d'années avant d'atteindre la surface ; les neutrinos, eux, sortent en deux secondes.",s:"Modèle standard du Soleil ; proportions approchées"},
+ 'as4-neutrino':{k:'Mesure',t:'Le tiers manquant',c:"Pendant trente ans, on a capté trois fois moins de neutrinos solaires que prévu. En 2002, l'observatoire de Sudbury compte tous les types de neutrinos et retrouve exactement la prévision.",s:"Davis (Homestake), SNO (2001-2002) ; valeurs arrondies"}
+});
 })();

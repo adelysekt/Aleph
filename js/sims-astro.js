@@ -128,4 +128,32 @@ window.SIMS.hr={html:()=>box('simHR','Simulation','Place une étoile sur le diag
 document.addEventListener('input',e=>{if(e.target.id==='hrT'){HR.T=+e.target.value;}else if(e.target.id==='hrR'){HR.R=Math.pow(10,+e.target.value);}else return;const s=document.getElementById('hrS');if(s)s.value='';hrUpd();});
 document.addEventListener('change',e=>{if(e.target.id==='hrS'&&HRP[e.target.value]){const [,T,R]=HRP[e.target.value];HR.T=T;HR.R=R;document.getElementById('hrT').value=T;document.getElementById('hrR').value=Math.log10(R);hrUpd();}});
 window.addEventListener('resize',()=>{if(document.getElementById('hrCv'))hrDraw();});
+
+/* ---------- 2.1 : chaîne proton-proton ou cycle CNO ? ---------- */
+/* Lois de puissance de Bethe (1939) : chaîne pp ∝ T^3,5 (ici T^4), cycle CNO ∝ T^16 ;
+   normalisées pour que le cycle CNO fournisse 1 % de l'énergie à 15,7 millions de degrés (Borexino, 2020). */
+const FU={T:15.7};
+const fuR=T=>{const pp=Math.pow(T/15.7,4),cno=.0101*Math.pow(T/15.7,16);return {pp,cno,f:cno/(pp+cno)};};
+function fuDraw(){const cv=document.getElementById('fuCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.4);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const acc=css('--acc'),acc2=css('--acc2');
+  const x0=narrow?40:60,x1=w-20,y0=20,y1=h-40,X=T=>x0+(x1-x0)*(T-10)/20,Y=v=>y1-(y1-y0)*v;
+  c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=1;c.strokeRect(x0,y0,x1-x0,y1-y0);
+  c.fillStyle='rgba(255,255,255,.7)';c.font='12px Inter, sans-serif';c.textAlign='center';[10,15,20,25,30].forEach(T=>c.fillText(T+' M',X(T),y1+15));c.fillText('température au cœur (millions de degrés)',(x0+x1)/2,y1+31);
+  c.textAlign='right';[0,.5,1].forEach(v=>c.fillText(Math.round(v*100)+' %',x0-6,Y(v)+4));
+  const plot=(fn,col)=>{c.strokeStyle=col;c.lineWidth=3;c.beginPath();for(let i=0;i<=200;i++){const T=10+20*i/200,v=fn(T);i?c.lineTo(X(T),Y(v)):c.moveTo(X(T),Y(v));}c.stroke();};
+  plot(T=>1-fuR(T).f,acc);plot(T=>fuR(T).f,acc2);
+  c.strokeStyle='#fff';c.setLineDash([4,4]);c.lineWidth=1.5;c.beginPath();c.moveTo(X(FU.T),y0);c.lineTo(X(FU.T),y1);c.stroke();c.setLineDash([]);
+  c.textAlign='left';c.font='700 12px Inter, sans-serif';c.fillStyle=acc;c.fillText('chaîne proton-proton',x0+8,y0+16);c.fillStyle=acc2;c.fillText('cycle CNO',x0+8,y0+32);
+  c.fillStyle='#fff';c.font='12px Inter, sans-serif';c.fillText('Soleil',X(15.7)+4,y1-8);}
+function fuUpd(){const r=fuR(FU.T),rate=r.pp+r.cno;document.getElementById('fuTv').textContent=nf(FU.T,1)+' millions K';
+  document.getElementById('fuC').textContent=nf(100*r.f,r.f<.1?1:0)+' %';document.getElementById('fuP').textContent='× '+(rate<10?nf(rate,1):nf(rate,0));
+  document.getElementById('fuN').textContent=FU.T<14?"Une étoile plus petite et plus froide que le Soleil : la chaîne proton-proton fait presque tout, lentement. Ces étoiles vivent des dizaines de milliards d'années.":FU.T<17.5?"Le cas du Soleil : la chaîne proton-proton domine, le cycle CNO fournit environ 1 % de l'énergie.":r.f<.5?"Une étoile un peu plus massive que le Soleil : le cycle CNO, très sensible à la température, monte vite.":"Une étoile massive : le cycle CNO domine. Une petite hausse de température y multiplie la production d'énergie, d'où des étoiles très brillantes et de courte vie.";
+  fuDraw();}
+window.SIMS.fusion={html:()=>box('simFU','Simulation','Deux moteurs pour une étoile',`<canvas id="fuCv" aria-label="Part de la chaîne proton-proton et du cycle CNO selon la température"></canvas>
+<div class="ctrls"><label>Température au cœur <input type="range" id="fuR" min="10" max="30" step="0.1" value="15.7"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">température au cœur</span><br><span class="readout" id="fuTv"></span></span><span><span class="note">part du cycle CNO</span><br><span class="readout" id="fuC"></span></span><span><span class="note">production d'énergie (Soleil = 1)</span><br><span class="readout" id="fuP"></span></span></div>
+<p class="note" style="margin-top:8px" id="fuN"></p>
+<p class="note" style="margin-top:10px">Les deux réactions transforment l'hydrogène en hélium, mais n'ont pas la même sensibilité à la température. Bethe (1939) l'estimait en T^3,5 pour la chaîne proton-proton et en T^16 pour le cycle CNO ; on prend ici T^4 et T^16, en calant le cycle CNO sur 1 % de l'énergie du Soleil, la valeur mesurée par Borexino en 2020. Ces lois simplifiées donnent des ordres de grandeur ; la densité et la composition du cœur comptent aussi.</p>`),init:()=>{FU.T=15.7;fuUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='fuR'){FU.T=+e.target.value;fuUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('fuCv'))fuDraw();});
 })();
