@@ -1,4 +1,4 @@
-/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md, mt, ms. */
+/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md, mt, ms, mg, me. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -172,5 +172,57 @@ window.SIMS.symetries={html:()=>box('simMS','Simulation','Compose les symétries
 <p class="note" style="margin-top:10px">Toute suite de quarts de tour et de retournements aboutit à l'une des huit positions du groupe D₄. Deux générateurs, r et s, suffisent à les obtenir toutes ; ils obéissent aux règles r⁴ = e, s² = e et s r = r³ s.</p>`),init:()=>{MS.k=0;MS.f=0;MS.hist=[];msUpd();}};
 document.addEventListener('click',e=>{const id=e.target&&e.target.id;if(id==='msR')msApply('r');if(id==='msS')msApply('s');if(id==='msZ'){MS.k=0;MS.f=0;MS.hist=[];msUpd();}});
 window.addEventListener('resize',()=>{if(document.getElementById('mtCv'))mtDraw();});
+
+
+/* ---------- 3.1 : la loi des grands nombres ---------- */
+const MG={p:.5,n:0,k:0,hist:[],seed:7};
+const mgRand=()=>{MG.seed=(Math.imul(MG.seed^MG.seed>>>15,2246822507)+0x9e3779b9)>>>0;return MG.seed/4294967296;};
+function mgThrow(m){for(let i=0;i<m&&MG.n<100000;i++){MG.n++;if(mgRand()<MG.p)MG.k++;const n=MG.n;if(n<=50||n%Math.max(1,Math.floor(n/60))===0||i===m-1)MG.hist.push([n,MG.k/n]);}mgDraw();}
+function mgDraw(){const cv=document.getElementById('mgCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.75:.42);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const pl=34,pr=30,pt=12,pb=26,X=n=>pl+Math.log10(n)/5*(w-pl-pr),Y=f=>pt+(1-f)*(h-pt-pb);
+  c.strokeStyle='rgba(255,255,255,.2)';c.fillStyle='rgba(255,255,255,.6)';c.font='11px Inter, sans-serif';
+  [1,10,100,1000,10000,100000].forEach(n=>{c.beginPath();c.moveTo(X(n),pt);c.lineTo(X(n),h-pb);c.stroke();c.textAlign='center';c.fillText(n.toLocaleString('fr-FR'),X(n),h-8);});
+  [0,.25,.5,.75,1].forEach(f=>{c.textAlign='right';c.fillText(String(f).replace('.',','),pl-4,Y(f)+4);});
+  c.strokeStyle=css('--acc2');c.lineWidth=2;c.setLineDash([5,4]);c.beginPath();c.moveTo(X(1),Y(MG.p));c.lineTo(X(100000),Y(MG.p));c.stroke();c.setLineDash([]);
+  /* enveloppe ± 2 écarts types */
+  c.fillStyle='rgba(255,255,255,.08)';c.beginPath();for(let e=0;e<=5;e+=.05){const n=Math.pow(10,e);c.lineTo(X(n),Y(Math.min(1,MG.p+2*Math.sqrt(MG.p*(1-MG.p)/n))));}for(let e=5;e>=0;e-=.05){const n=Math.pow(10,e);c.lineTo(X(n),Y(Math.max(0,MG.p-2*Math.sqrt(MG.p*(1-MG.p)/n))));}c.fill();
+  c.strokeStyle=css('--acc');c.lineWidth=2;c.beginPath();MG.hist.forEach(([n,f],i)=>{i?c.lineTo(X(n),Y(f)):c.moveTo(X(n),Y(f));});c.stroke();
+  const f=MG.n?MG.k/MG.n:0;document.getElementById('mgN').textContent=MG.n.toLocaleString('fr-FR');document.getElementById('mgF').textContent=MG.n?f.toLocaleString('fr-FR',{maximumFractionDigits:4,minimumFractionDigits:4}):'—';
+  document.getElementById('mgE').textContent=MG.n?Math.abs(f-MG.p).toLocaleString('fr-FR',{maximumFractionDigits:4,minimumFractionDigits:4}):'—';document.getElementById('mgPv').textContent=MG.p.toLocaleString('fr-FR');
+  document.getElementById('mgK').textContent=MG.n?`${MG.k.toLocaleString('fr-FR')} succès, ${(MG.n-MG.k).toLocaleString('fr-FR')} échecs. L'écart en nombre (${Math.abs(MG.k-MG.p*MG.n).toFixed(0)}) peut grandir, mais l'écart en proportion se resserre.`:'Lance des pièces pour commencer.';}
+window.SIMS.grandsnombres={html:()=>box('simMG','Simulation','Lance des milliers de pièces',`<canvas id="mgCv" aria-label="Fréquence des succès en fonction du nombre de lancers"></canvas>
+<div class="ctrls"><label>Probabilité p <input type="range" id="mgP" min="0.05" max="0.95" step="0.05" value="0.5"></label></div>
+<div class="ctrls" style="justify-content:flex-start;gap:8px">${[1,10,100,1000,10000].map(m=>`<button id="mgB${m}" style="min-height:44px;padding:6px 12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;cursor:pointer">+${m.toLocaleString('fr-FR')}</button>`).join('')}<button id="mgZ" style="min-height:44px;padding:6px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;cursor:pointer">Effacer</button></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">p</span><br><span class="readout" id="mgPv"></span></span><span><span class="note">lancers</span><br><span class="readout" id="mgN"></span></span><span><span class="note">fréquence observée</span><br><span class="readout" id="mgF"></span></span><span><span class="note">écart à p</span><br><span class="readout" id="mgE"></span></span></div>
+<p class="note" style="margin-top:8px" id="mgK"></p>
+<p class="note" style="margin-top:10px">Axe horizontal logarithmique. La zone claire contient environ 95 % des trajectoires possibles : sa largeur diminue comme 1/√n. La loi des grands nombres ne dit pas que le hasard « rattrape » une série : chaque lancer reste indépendant des précédents.</p>`),init:()=>{MG.p=.5;MG.n=0;MG.k=0;MG.hist=[];MG.seed=(Date.now()>>>0)||7;mgDraw();}};
+document.addEventListener('click',e=>{const id=e.target&&e.target.id||'';if(id.startsWith('mgB'))mgThrow(+id.slice(3));if(id==='mgZ'){MG.n=0;MG.k=0;MG.hist=[];mgDraw();}});
+document.addEventListener('input',e=>{if(e.target.id==='mgP'){MG.p=+e.target.value;MG.n=0;MG.k=0;MG.hist=[];mgDraw();}});
+
+/* ---------- 3.2 : cent études, un vrai effet ou aucun ---------- */
+/* Chaque étude compare deux groupes de n personnes ; l'effet observé suit N(d, √(2/n)) en unités d'écart type.
+   Résultat « significatif » si |z| > 1,96 (p < 0,05, bilatéral). */
+const ME={d:0,n:20,seed:11,res:[]};
+const meR=()=>{ME.seed=(Math.imul(ME.seed^ME.seed>>>15,2246822507)+0x9e3779b9)>>>0;return ME.seed/4294967296;};
+const meG=()=>{let u=0,v=0;while(!u)u=meR();v=meR();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+function meRun(){const se=Math.sqrt(2/ME.n);ME.res=[];for(let i=0;i<100;i++){const x=ME.d+se*meG();ME.res.push([x,Math.abs(x/se)>1.96]);}meDraw();}
+function meDraw(){const cv=document.getElementById('meCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.7:.36);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const lo=-1.5,hi=1.5,X=x=>12+(x-lo)/(hi-lo)*(w-24);
+  c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(X(0),8);c.lineTo(X(0),h-22);c.stroke();
+  c.strokeStyle=css('--acc2');c.lineWidth=2;c.setLineDash([5,4]);c.beginPath();c.moveTo(X(ME.d),8);c.lineTo(X(ME.d),h-22);c.stroke();c.setLineDash([]);c.lineWidth=1;
+  const bins={};ME.res.forEach(([x,s])=>{const b=Math.round(Math.max(lo,Math.min(hi,x))*20);bins[b]=(bins[b]||0)+1;const k=bins[b];c.fillStyle=s?css('--acc'):'rgba(255,255,255,.35)';c.beginPath();c.arc(X(b/20),h-28-(k-1)*9,4,0,7);c.fill();});
+  c.fillStyle='rgba(255,255,255,.7)';c.font='11px Inter, sans-serif';c.textAlign='center';[-1,-.5,0,.5,1].forEach(v=>c.fillText(String(v).replace('.',','),X(v),h-6));
+  const sig=ME.res.filter(r=>r[1]),ms=sig.length?sig.reduce((a,r)=>a+Math.abs(r[0]),0)/sig.length:0;
+  document.getElementById('meS').textContent=sig.length+' %';document.getElementById('meM').textContent=sig.length?ms.toLocaleString('fr-FR',{maximumFractionDigits:2,minimumFractionDigits:2}):'—';
+  document.getElementById('meDv').textContent=ME.d.toLocaleString('fr-FR',{minimumFractionDigits:1});document.getElementById('meNv').textContent=ME.n;
+  document.getElementById('meX').textContent=ME.d===0?`Aucun effet réel, et pourtant ${sig.length} études sur 100 sont « significatives » : ce sont des faux positifs. Si seules celles-là sont publiées, la littérature décrit un effet qui n'existe pas.`:(ME.n<50?`Avec de petits échantillons, peu d'études détectent l'effet, et celles qui le détectent le surestiment (${ms.toLocaleString('fr-FR',{maximumFractionDigits:2})} au lieu de ${ME.d.toLocaleString('fr-FR')}). C'est ce que les réplications ont mis en évidence.`:`Avec des échantillons assez grands, la plupart des études détectent l'effet et l'estiment correctement.`);}
+window.SIMS.echantillon={html:()=>box('simME','Simulation','Lance cent études',`<canvas id="meCv" aria-label="Effets observés par cent études simulées"></canvas>
+<div class="ctrls"><label>Effet réel <input type="range" id="meD" min="0" max="0.8" step="0.1" value="0"></label><label>Personnes par groupe <input type="range" id="meN" min="10" max="300" step="10" value="20"></label><button id="meGo" style="min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;cursor:pointer">Relancer</button></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">effet réel</span><br><span class="readout" id="meDv"></span></span><span><span class="note">taille des groupes</span><br><span class="readout" id="meNv"></span></span><span><span class="note">études significatives</span><br><span class="readout" id="meS"></span></span><span><span class="note">effet moyen publié</span><br><span class="readout" id="meM"></span></span></div>
+<p class="note" style="margin-top:8px" id="meX"></p>
+<p class="note" style="margin-top:10px">Chaque point est une étude qui compare deux groupes ; sa position est l'effet mesuré, en écarts types. Les points roses sont « significatifs » (p < 0,05). L'« effet moyen publié » est la moyenne des effets des seules études significatives, comme si les autres restaient dans les tiroirs.</p>`),init:()=>{ME.d=0;ME.n=20;ME.seed=(Date.now()>>>0)||11;meRun();}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='meD'){ME.d=+e.target.value;meRun();}if(id==='meN'){ME.n=+e.target.value;meRun();}});
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='meGo')meRun();});
+window.addEventListener('resize',()=>{if(document.getElementById('mgCv'))mgDraw();if(document.getElementById('meCv'))meDraw();});
 
 })();

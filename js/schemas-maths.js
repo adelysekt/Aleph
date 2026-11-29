@@ -426,4 +426,123 @@ Object.assign(META,{
  'ma6-noether':{k:'Physique',t:'Le théorème de Noether',c:"Les grandes lois de conservation de la physique découlent de symétries des lois elles-mêmes.",s:"E. Noether, Invariante Variationsprobleme (1918)"}
 });
 
+/* ---------- 3.1 Probabilités ---------- */
+SC.scenes.ma7=(r,W,Hh)=>{let g='';const ox=640,oy=40;
+  for(let row=0;row<8;row++)for(let k=0;k<=row;k++){const x=ox+260+(k-row/2)*46,y=oy+row*34;g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="4" fill="#fff" opacity=".6"/>`;}
+  const bins=[1,7,21,35,35,21,7,1];bins.forEach((b,i)=>{const x=ox+260+(i-3.5)*46;g+=`<rect class="pop" style="animation-delay:${f1(i*.08)}s" x="${f1(x-18)}" y="${f1(390-b*3.4)}" width="36" height="${f1(b*3.4)}" fill="var(--acc)" opacity=".6"/>`;});
+  let d='';for(let x=-4;x<=4;x+=.1)d+=(x>-4?' L':'M')+f1(ox+260+x*46)+' '+f1(390-35*3.4*Math.exp(-x*x/3.5));g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc2)" stroke-width="2.4"/>`;return g;};
+
+FIG['ma7-partis']=n=>{
+  const W=n?360:900,Hh=n?560:320;let g='';
+  const nodes=n?{r:[180,40],a:[70,140],b:[250,140],ba:[168,240],bb:[296,240]}:{r:[220,50],a:[110,150],b:[330,150],ba:[260,250],bb:[400,250]};
+  const box=(p,t,sub,col)=>`<rect class="pop" x="${p[0]-62}" y="${p[1]-22}" width="124" height="44" rx="10" fill="${col}" fill-opacity="${col==='var(--card)'?1:.35}" stroke="var(--ink)"/>`+T(p[0],p[1]-3,esc(t),'font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(p[0],p[1]+14,esc(sub),'font-size="11" text-anchor="middle" fill="var(--ink2)"');
+  const edge=(p,q,l)=>`<line x1="${p[0]}" y1="${p[1]+22}" x2="${q[0]}" y2="${q[1]-22}" stroke="var(--ink3)" stroke-width="1.5"/>`+T((p[0]+q[0])/2+(q[0]<p[0]?-12:12),(p[1]+q[1])/2+4,esc(l),`font-size="11.5" fill="var(--acc-ink)" text-anchor="${q[0]<p[0]?'end':'start'}"`);
+  g+=edge(nodes.r,nodes.a,'A gagne ½')+edge(nodes.r,nodes.b,'B gagne ½')+edge(nodes.b,nodes.ba,'A ½')+edge(nodes.b,nodes.bb,'B ½');
+  g+=box(nodes.r,'Partie arrêtée','A : 2 pts, B : 1 pt','var(--card)')+box(nodes.a,'A atteint 3','A emporte tout','var(--acc)')+box(nodes.b,'2 partout','une manche décide','var(--card)')+box(nodes.ba,'A atteint 3','A emporte tout','var(--acc)')+box(nodes.bb,'B atteint 3','B emporte tout','var(--acc2)');
+  const tx=n?0:500,ty=n?320:50;g+=lab(tx,ty,'Le problème des partis');
+  const L=n?["Partie en 3 points, mise de 32 pistoles","chacun. On s'arrête à 2 contre 1.","A gagne avec probabilité ½ + ½ × ½ = ¾.","Partage équitable : 48 pistoles pour A,","16 pour B. Tout se joue sur ce qui","aurait pu arriver."]:["Partie en 3 points, mise de 32 pistoles chacun.","On doit s'arrêter quand A mène 2 à 1.","","A gagne si la manche suivante lui revient (½),","ou si elle va à B puis la suivante à A (¼).","Probabilité de victoire de A : ¾.","","Partage équitable : 48 pistoles pour A, 16 pour B.","Pascal raisonne sur les parties qui n'ont pas eu lieu."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Arbre du problème des partis : la part de chaque joueur selon ses chances de gagner",g);};
+
+FIG['ma7-galton']=n=>{
+  const W=n?360:900,Hh=n?560:400;let g='';const rows=10,ox=n?180:230,oy=24,dx=n?28:34,dy=n?18:20;
+  for(let r=0;r<rows;r++)for(let k=0;k<=r;k++)g+=`<circle cx="${f1(ox+(k-r/2)*dx)}" cy="${oy+r*dy}" r="3" fill="var(--ink3)"/>`;
+  const C=k=>{let c=1;for(let i=0;i<k;i++)c=c*(rows-i)/(i+1);return c;};const base=oy+rows*dy+(n?150:150),sc=n?.55:.55;
+  for(let k=0;k<=rows;k++){const x=ox+(k-rows/2)*dx,h=C(k)*sc;g+=`<rect class="pop" style="animation-delay:${f1(k*.05)}s" x="${f1(x-dx/2+2)}" y="${f1(base-h)}" width="${dx-4}" height="${f1(h)}" fill="var(--acc)" opacity=".7" stroke="var(--ink)" stroke-width=".6"/>`;}
+  let d='';for(let x=-rows/2-.5;x<=rows/2+.5;x+=.05){const y=C(5)*sc*Math.exp(-x*x/(rows/2));d+=(d?' L':'M')+f1(ox+x*dx)+' '+f1(base-y);}g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc2)" stroke-width="2.4"/>`;
+  g+=`<line x1="${ox-(rows/2+1)*dx}" y1="${base}" x2="${ox+(rows/2+1)*dx}" y2="${base}" stroke="var(--ink)"/>`;
+  const tx=n?0:520,ty=n?base+36:50;g+=lab(tx,ty,'La planche de Galton');
+  const L=n?["À chaque clou, une bille part à gauche","ou à droite avec la même chance. Le","nombre de façons d'arriver dans chaque","case suit la loi binomiale, que De Moivre","approche par la courbe en cloche."]:["À chaque clou, une bille part à gauche ou à droite","avec la même probabilité. Après 10 rangées, le nombre","de chemins qui mènent à chaque case vaut 1, 10, 45,","120, 210, 252… : la loi binomiale.","","Quand le nombre de rangées augmente, l'histogramme","épouse la courbe en cloche (en jaune). C'est le","théorème de De Moivre, cas particulier du","théorème central limite."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"La planche de Galton et l'apparition de la courbe en cloche",g);};
+
+FIG['ma7-monty']=n=>{
+  const W=n?360:900,Hh=n?600:330;let g='';
+  const door=(x,y,s,lab2,op)=>`<rect x="${x}" y="${y}" width="${s}" height="${s*1.35}" rx="4" fill="${op==='car'?'var(--acc)':(op==='open'?'var(--card)':'var(--acc2)')}" opacity="${op==='car'?.55:(op==='open'?1:.45)}" stroke="var(--ink)"/>`+T(x+s/2,y+s*.8,esc(lab2),`font-size="${f1(s*.24)}" text-anchor="middle" fill="var(--ink)" font-weight="700"`);
+  const cases=[['Prix derrière la porte 1','car','open','goat','gagne','perd'],['Prix derrière la porte 2','goat','car','open','perd','gagne'],['Prix derrière la porte 3','goat','open','car','perd','gagne']];
+  const s=n?34:40;
+  cases.forEach(([t,a,b,c,k,ch],i)=>{const y=(n?60:50)+i*(n?150:96);const x0=n?0:20;
+    g+=T(x0,y-10,esc(t),'font-size="12.5" font-weight="700" fill="var(--ink)"');
+    [a,b,c].forEach((o,j)=>{g+=door(x0+j*(s+10),y,s,o==='car'?'prix':(o==='open'?'ouverte':'chèvre'),o);});
+    g+=`<path d="M${x0+s/2-6} ${y+s*1.35+10} l6 -8 l6 8" fill="var(--acc-ink)"/>`;
+    const tx=n?x0:x0+200;const ty=n?y+s*1.35+36:y+20;g+=T(tx,ty,'Garder : '+k,`font-size="13" fill="${k==='gagne'?'var(--acc-ink)':'var(--ink2)'}" font-weight="${k==='gagne'?700:400}"`)+T(tx+(n?150:160),ty,'Changer : '+ch,`font-size="13" fill="${ch==='gagne'?'var(--acc-ink)':'var(--ink2)'}" font-weight="${ch==='gagne'?700:400}"`);});
+  const tx=n?0:540,ty=n?530:60;
+  if(n)g+=T(0,ty,'Garder : 1 fois sur 3. Changer : 2 fois sur 3.','font-size="13.5" font-weight="700" fill="var(--acc-ink)"')+small(0,ty+24,"L'animateur sait où est le prix.");
+  else{g+=lab(tx,ty,'Le jeu de Monty Hall');g+=T(tx,ty+32,'Garder : 1/3   Changer : 2/3','font-size="17" font-weight="700" fill="var(--acc-ink)"');["Le candidat choisit toujours la porte 1 (flèche).","L'animateur, qui sait où est le prix, ouvre une","porte perdante parmi les deux autres.","","Dans deux cas sur trois, le prix était ailleurs :","changer gagne alors à coup sûr. L'ouverture","d'une porte n'est pas un hasard, c'est une information."].forEach((t2,i)=>{if(t2)g+=small(tx,ty+62+i*20,t2);});}
+  return svg(W,Hh,"Les trois cas du jeu de Monty Hall : changer de porte gagne deux fois sur trois",g);};
+
+FIG['ma7-bayes']=n=>{
+  const W=n?360:900,Hh=n?560:330;let g='';
+  const nodes=n?{r:[180,40,'100 000 personnes',''],m:[90,150,'100 malades','1 sur 1 000'],s:[270,150,'99 900 sains',''],mp:[50,270,'99 positifs','test juste'],mn:[140,270,'1 négatif',''],sp:[230,270,'999 positifs','1 % d\'erreur'],sn:[320,270,'98 901 négatifs','']}:{r:[260,40,'100 000 personnes',''],m:[130,140,'100 malades','1 sur 1 000'],s:[390,140,'99 900 sains',''],mp:[70,250,'99 positifs','test juste à 99 %'],mn:[190,250,'1 négatif',''],sp:[330,250,'999 positifs','1 % de faux positifs'],sn:[460,250,'98 901 négatifs','']};
+  const E=[['r','m'],['r','s'],['m','mp'],['m','mn'],['s','sp'],['s','sn']];
+  E.forEach(([a,b])=>{const p=nodes[a],q=nodes[b];g+=`<line x1="${p[0]}" y1="${p[1]+18}" x2="${q[0]}" y2="${q[1]-18}" stroke="var(--ink3)"/>`;});
+  Object.entries(nodes).forEach(([k,[x,y,t,s]])=>{const hl=k==='mp'||k==='sp';const w=n?(k==='r'?124:86):116;g+=`<rect class="pop" x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="8" fill="${hl?'var(--acc)':'var(--card)'}" opacity="${hl?.4:1}" stroke="var(--ink)"/>`+T(x,y+(s?-1:5),esc(t),`font-size="${n?10.5:12}" font-weight="700" text-anchor="middle" fill="var(--ink)"`)+(s?T(x,y+13,esc(s),`font-size="${n?9.5:10.5}" text-anchor="middle" fill="var(--ink2)"`):'');});
+  const tx=n?0:560,ty=n?340:50;g+=lab(tx,ty,'Positif : malade ?');g+=T(tx,ty+32,'99 / (99 + 999) ≈ 9 %','font-size="17" font-weight="700" fill="var(--acc-ink)"');
+  const L=n?["Sur 1 098 tests positifs, seuls 99 sont","de vrais malades. La rareté de la maladie","(probabilité de départ) l'emporte sur la","fiabilité du test. C'est la formule de","Bayes, en fréquences naturelles."]:["Sur 1 098 tests positifs, seuls 99 viennent de","vrais malades. La rareté de la maladie, c'est-à-dire","la probabilité de départ, l'emporte sur la fiabilité du test.","","C'est la formule de Bayes, présentée en fréquences","naturelles. Cette présentation réduit fortement les","erreurs de raisonnement, y compris chez les médecins."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+62+i*20,t);});
+  return svg(W,Hh,"Arbre de fréquences d'un dépistage : la plupart des positifs sont de faux positifs",g);};
+
+/* ---------- 3.2 Statistiques ---------- */
+SC.scenes.ma8=(r,W,Hh)=>{let g='';const X=x=>880+x*80,Y=y=>350-y*600;let d='';for(let x=-3.8;x<=3.8;x+=.05)d+=(x>-3.8?' L':'M')+f1(X(x))+' '+f1(Y(Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)));
+  let a=`M${X(1.96)} ${Y(0)}`;for(let x=1.96;x<=3.8;x+=.05)a+=` L${f1(X(x))} ${f1(Y(Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)))}`;a+=` L${X(3.8)} ${Y(0)}Z`;
+  g+=`<path d="${a}" fill="var(--acc)" opacity=".6"/><path class="dr" d="${d}" fill="none" stroke="#fff" stroke-width="2.4"/>`;
+  for(let i=0;i<60;i++){const x=(r()+r()+r()-1.5)*2.4;g+=`<circle cx="${f1(X(x))}" cy="${f1(360+r()*20)}" r="3" fill="var(--acc2)" opacity=".8"/>`;}return g;};
+
+FIG['ma8-bell']=n=>{
+  const W=n?360:900,Hh=n?470:320;let g='';const ox=n?20:30,w=n?320:500,base=n?220:250,hh=n?180:200,X=x=>ox+(x+4)/8*w,Y=y=>base-y/0.4*hh;
+  const band=(a,b,col,op)=>{let d=`M${f1(X(a))} ${base}`;for(let x=a;x<=b+1e-9;x+=.05)d+=` L${f1(X(x))} ${f1(Y(Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)))}`;d+=` L${f1(X(b))} ${base}Z`;return `<path d="${d}" fill="${col}" opacity="${op}"/>`;};
+  g+=band(-3,3,'var(--acc)',.15)+band(-2,2,'var(--acc)',.25)+band(-1,1,'var(--acc)',.4);
+  let d='';for(let x=-4;x<=4;x+=.05)d+=(x>-4?' L':'M')+f1(X(x))+' '+f1(Y(Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)));g+=`<path class="dr" d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.2"/><line x1="${ox}" y1="${base}" x2="${ox+w}" y2="${base}" stroke="var(--ink)"/>`;
+  [-3,-2,-1,0,1,2,3].forEach(k=>g+=`<line x1="${f1(X(k))}" y1="${base}" x2="${f1(X(k))}" y2="${base+5}" stroke="var(--ink)"/>`+T(f1(X(k)),base+20,k===0?'μ':(k>0?'+':'−')+(Math.abs(k)===1?'':Math.abs(k))+'σ','font-size="11.5" text-anchor="middle" fill="var(--ink2)"'));
+  [[1,'68 %',.30],[2,'95 %',.10],[3,'99,7 %',.025]].forEach(([k,t,yy],i)=>{const y=Y(yy)-(i===0?0:0);g+=`<line x1="${f1(X(-k))}" y1="${f1(Y(yy))}" x2="${f1(X(k))}" y2="${f1(Y(yy))}" stroke="var(--acc-ink)" stroke-width="1.2" stroke-dasharray="${i?'3 3':''}"/>`+T(f1(X(0)),f1(Y(yy)-5),t,'font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--acc-ink)"');});
+  const tx=n?0:570,ty=n?base+56:50;g+=lab(tx,ty,'La loi normale');
+  const L=n?["Moyenne μ et écart type σ suffisent à","la décrire. 68 % des valeurs sont à moins","d'un σ de la moyenne, 95 % à moins de","deux, 99,7 % à moins de trois."]:["Moyenne μ et écart type σ suffisent à la décrire.","68 % des valeurs tombent à moins d'un écart type","de la moyenne, 95 % à moins de deux, 99,7 % à","moins de trois.","","Les queues décroissent très vite : un écart de","5 σ, seuil des physiciens des particules, a environ","3 chances sur 10 millions de se produire par hasard."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"La courbe en cloche et les proportions à un, deux et trois écarts types",g);};
+
+FIG['ma8-pvalue']=n=>{
+  const W=n?360:900,Hh=n?500:320;let g='';const ox=n?10:30,w=n?340:520,base=n?200:230,hh=n?160:180,X=x=>ox+(x+4)/8*w,Y=y=>base-y/0.4*hh,phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+  const tail=(a,b)=>{let d=`M${f1(X(a))} ${base}`;for(let x=a;x<=b+1e-9;x+=.05)d+=` L${f1(X(x))} ${f1(Y(phi(x)))}`;d+=` L${f1(X(b))} ${base}Z`;return `<path d="${d}" fill="var(--acc)" opacity=".55"/>`;};
+  g+=tail(2.2,4)+tail(-4,-2.2);let d='';for(let x=-4;x<=4;x+=.05)d+=(x>-4?' L':'M')+f1(X(x))+' '+f1(Y(phi(x)));g+=`<path class="dr" d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.2"/><line x1="${ox}" y1="${base}" x2="${ox+w}" y2="${base}" stroke="var(--ink)"/>`;
+  g+=`<line x1="${X(2.2)}" y1="${base+4}" x2="${X(2.2)}" y2="${Y(.25)}" stroke="var(--acc2)" stroke-width="3"/>`+T(X(2.2)+6,Y(.25)+4,'résultat observé','font-size="12" fill="var(--ink)"');
+  g+=T(X(0),Y(.42)-4,'si H₀ est vraie','font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(X(3.1),base-12,'p/2','font-size="12" text-anchor="middle" fill="var(--acc-ink)" font-weight="700"')+T(X(-3.1),base-12,'p/2','font-size="12" text-anchor="middle" fill="var(--acc-ink)" font-weight="700"');
+  const tx=n?0:590,ty=n?base+46:50;g+=lab(tx,ty,'La valeur p');g+=T(tx,ty+30,'p ≈ 0,028','font-size="17" font-weight="700" fill="var(--acc-ink)"');
+  const L=n?["Si l'hypothèse nulle était vraie, des","données au moins aussi extrêmes auraient","2,8 % de chances. Ce n'est ni la","probabilité que H₀ soit vraie, ni la","taille de l'effet."]:["Courbe : ce qu'on attendrait si l'hypothèse nulle H₀","(aucun effet) était vraie. Les zones colorées","donnent la probabilité d'un résultat au moins","aussi extrême que celui observé : 2,8 %.","","Ce n'est ni la probabilité que H₀ soit vraie, ni","la taille de l'effet, ni la probabilité de","reproduire le résultat."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+60+i*20,t);});
+  return svg(W,Hh,"La valeur p comme aire sous la courbe de l'hypothèse nulle",g);};
+
+FIG['ma8-crisis']=n=>{
+  const W=n?360:900,Hh=n?480:300;let g='';
+  const bars=[['Résultats significatifs',97,36,'%'],['Taille moyenne des effets (r)',0.403,0.197,'']];
+  bars.forEach(([t,a,b,u],i)=>{const ox=n?0:20+i*300,oy=n?20+i*190:30,bw=n?60:70,hmax=n?120:170,mx=u?100:.45;g+=T(ox,oy,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"');
+    [[a,'originales','var(--ink3)'],[b,'réplications','var(--acc)']].forEach(([v,l,c],j)=>{const x=ox+20+j*(bw+30),h=v/mx*hmax,y=oy+20+hmax-h;g+=`<rect class="pop" style="animation-delay:${f1(j*.2)}s" x="${x}" y="${f1(y)}" width="${bw}" height="${f1(h)}" fill="${c}" opacity=".7" stroke="var(--ink)"/>`+T(x+bw/2,f1(y-6),(u?v+' %':String(v).replace('.',',')),'font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(x+bw/2,oy+hmax+38,l,'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');});});
+  const tx=n?0:640,ty=n?410:50;
+  if(n)g+=small(0,ty,"100 études de psychologie répliquées par")+small(0,ty+18,"270 chercheurs (Science, 2015).");
+  else{g+=lab(tx,ty,'Reproducibility Project, 2015');["100 études de psychologie publiées en","2008, répliquées par 270 chercheurs avec","des protocoles fidèles et de plus grands","échantillons.","","Causes identifiées : petits échantillons,","analyses multiples, publication sélective."].forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});}
+  return svg(W,Hh,"La crise de la reproductibilité : résultats significatifs et tailles d'effet, originaux et réplications",g);};
+
+FIG['ma8-frise']=n=>{
+  const ev=[[1662,'Graunt','tables de mortalité',0],[1733,'De Moivre','courbe en cloche',1],[1809,'Gauss','moindres carrés',0],[1810,'Laplace','central limite',3],[1888,'Galton','corrélation',1],[1925,'Fisher','tests, seuil 5 %',0],[2015,'Réplications','36 % significatives',1]];
+  if(n){const W=360,Hh=50+ev.length*64;let g=`<line x1="20" y1="20" x2="20" y2="${Hh-24}" stroke="var(--ink3)" stroke-width="1.5"/>`;
+    ev.forEach(([y,t,d],i)=>{const yy=36+i*64;g+=`<circle class="pop" cx="20" cy="${yy}" r="7" fill="var(--acc)" stroke="var(--ink)"/>`+T(40,yy-6,String(y),'font-size="12" fill="var(--acc-ink)" font-weight="700"')+T(40,yy+12,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(40,yy+30,d,'font-size="12.5"');});
+    return svg(W,Hh,"Frise de la statistique",g);}
+  const W=900,Hh=300,x=y=>70+(y-1650)/380*780;let g=`<line x1="40" y1="160" x2="870" y2="160" stroke="var(--ink3)" stroke-width="1.5"/>`;
+  [1700,1750,1800,1850,1900,1950,2000].forEach(y=>g+=`<line x1="${f1(x(y))}" y1="155" x2="${f1(x(y))}" y2="165" stroke="var(--ink3)"/>`+T(f1(x(y)),182,String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  ev.forEach(([y,t,d,lv],i)=>{const X=x(y),Y=[96,222,62,262][lv],dn=lv%2===1;g+=`<line x1="${f1(X)}" y1="160" x2="${f1(X)}" y2="${dn?Y-16:Y+26}" stroke="var(--acc-ink)" stroke-dasharray="2 3"/><circle class="pop" style="animation-delay:${f1(i*.1)}s" cx="${f1(X)}" cy="160" r="6.5" fill="var(--acc)" stroke="var(--ink)"/>`;
+    const anc=i===0?'start':(i===ev.length-1?'end':'middle'),dx=i===0?-8:(i===ev.length-1?8:0);
+    g+=T(f1(X+dx),Y-18,String(y),`font-size="11.5" fill="var(--acc-ink)" font-weight="700" text-anchor="${anc}"`)+T(f1(X+dx),Y,esc(t),`font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="${anc}"`)+T(f1(X+dx),Y+17,esc(d),`font-size="11.5" fill="var(--ink2)" text-anchor="${anc}"`);});
+  g+=small(40,16,"Des registres de décès aux essais cliniques : trois siècles et demi de raisonnement sur l'incertain.");
+  return svg(W,Hh,"Frise de la statistique, de Graunt à la crise de la reproductibilité",g);};
+
+Object.assign(META,{
+ 'ma7-partis':{k:'Problème historique',t:'Le problème des partis',c:"Pour partager les mises d'une partie interrompue, Pascal et Fermat calculent les chances qu'aurait eues chaque joueur s'il avait continué.",s:"Correspondance de Pascal et Fermat (1654)"},
+ 'ma7-galton':{k:'Expérience',t:'La planche de Galton',c:"Des billes qui rebondissent au hasard dessinent une loi binomiale, qui se rapproche de la courbe en cloche quand le nombre de rangées augmente.",s:"F. Galton, Natural Inheritance (1889)"},
+ 'ma7-monty':{k:'Paradoxe',t:'Le jeu de Monty Hall',c:"En ouvrant une porte perdante, l'animateur donne une information : changer de porte double les chances de gagner.",s:"Schéma de la plateforme"},
+ 'ma7-bayes':{k:'Formule de Bayes',t:'Le piège des faux positifs',c:"Un test fiable à 99 % pour une maladie rare donne une majorité de faux positifs : la probabilité de départ compte autant que la fiabilité du test.",s:"Schéma de la plateforme"},
+ 'ma8-bell':{k:'Loi normale',t:'La courbe en cloche',c:"Décrite par sa moyenne et son écart type, la loi normale concentre 95 % des valeurs à moins de deux écarts types de la moyenne.",s:"De Moivre (1733), Gauss (1809), Laplace (1810)"},
+ 'ma8-pvalue':{k:'Test',t:'Ce que mesure une valeur p',c:"La valeur p est l'aire des queues de la distribution attendue sous l'hypothèse nulle, au-delà du résultat observé.",s:"Schéma de la plateforme"},
+ 'ma8-crisis':{k:'Données',t:'La crise de la reproductibilité',c:"Sur 100 études de psychologie, 97 % des originaux étaient significatifs contre 36 % des réplications, avec des effets deux fois plus faibles.",s:"Open Science Collaboration, Science 349 (2015)"},
+ 'ma8-frise':{k:'Frise',t:'Trois siècles de statistique',c:"La statistique naît de la démographie et de l'astronomie, puis devient la méthode commune des sciences expérimentales.",s:"D'après Stigler (1986) et Bingham"}
+});
+
 })();

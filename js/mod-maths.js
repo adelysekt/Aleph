@@ -460,8 +460,156 @@ window.MODULES.push({
     {k:'Lien',t:'Particules et symétries',s:'Voir le module 1, physique quantique'},
     {k:'Lien',t:'Les cristaux',s:'Voir le module 5, chimie (à venir)'}
    ]},
-  {id:'ma7',p:3,num:'3.1',titre:"Le calcul",titreAcc:'des probabilités',accroche:"Une correspondance entre Pascal et Fermat en 1654, à propos d'une partie interrompue, fonde le calcul du hasard. Trois siècles plus tard, Kolmogorov lui donne des axiomes, sans trancher ce qu'est une probabilité.",soon:true},
-  {id:'ma8',p:3,num:'3.2',titre:"Statistiques",titreAcc:'et inférence',accroche:"Comment tirer une conclusion générale d'un échantillon ? Loi des grands nombres, courbe en cloche, tests et valeurs p : des outils puissants, au cœur de la crise de reproductibilité.",soon:true},
+  {id:'ma7',p:3,num:'3.1',titre:"Le calcul",titreAcc:'des probabilités',
+   accroche:"Comment partager équitablement les mises d'une partie de dés interrompue ? En 1654, cette question de joueur pousse Pascal et Fermat à calculer l'incertain. Trois siècles plus tard, Kolmogorov donne au hasard des axiomes rigoureux, sans dire pour autant ce qu'est une probabilité.",
+   chiffres:[{v:'1654',u:'',l:"Correspondance de Pascal et Fermat sur le problème des partis"},{v:'1713',u:'',l:"L'Ars conjectandi de Jacques Bernoulli énonce la loi des grands nombres"},{v:'1933',u:'',l:"Kolmogorov fonde les probabilités sur trois axiomes"},{v:'1/3',u:'contre 2/3',l:"Chances de gagner en gardant ou en changeant de porte au jeu de Monty Hall"}],
+   synthese:[
+    "Le hasard est partout dans l'histoire humaine, des osselets aux tirages au sort, mais il ne devient objet de calcul qu'à la Renaissance. Cardano étudie les jeux de dés vers 1560, dans un texte publié un siècle plus tard. Le problème des partis, qui demande comment partager les mises quand une partie est interrompue avant la fin, circulait déjà dans les traités de calcul italiens depuis deux siècles, avec des solutions fausses ou incomplètes.",
+    "En 1654, le chevalier de Méré soumet ce problème à Blaise Pascal, qui en discute avec Pierre de Fermat dans une série de lettres échangées de juillet à octobre. Ils trouvent la même réponse par deux méthodes : il faut partager les mises selon les chances qu'a chaque joueur de gagner s'il continuait. L'idée décisive est de raisonner sur ce qui aurait pu se passer. Des historiens soulignent toutefois que l'importance de cette correspondance a été grossie après coup.",
+    "Christiaan Huygens publie en 1657 le premier traité de probabilités, où il définit l'espérance : la valeur moyenne d'un jeu si on le répétait. En 1713 paraît l'Ars conjectandi de Jacques Bernoulli, qui démontre la première loi des grands nombres : en répétant une expérience un très grand nombre de fois, la fréquence observée d'un événement se rapproche de sa probabilité. Le calcul relie enfin le hasard d'un coup isolé à la régularité des grands nombres.",
+    "Au XVIIIᵉ siècle, Thomas Bayes, dans un essai publié en 1763, puis Laplace posent le problème inverse : à partir d'observations, quelle probabilité attribuer aux causes ? La formule de Bayes indique comment réviser une estimation à la lumière de nouvelles données. Laplace en fait un outil général dans sa Théorie analytique des probabilités (1812), qu'il applique à l'astronomie, à la démographie et aux décisions des tribunaux.",
+    "Le calcul des probabilités défie souvent l'intuition. Au jeu de Monty Hall, un candidat choisit une porte parmi trois ; l'animateur, qui sait où est le prix, ouvre une autre porte, perdante. Changer de porte fait passer les chances de gagner de 1/3 à 2/3, résultat que beaucoup de mathématiciens ont d'abord refusé. Dans un dépistage médical, un test fiable à 99 % pour une maladie rare donne pourtant une majorité de faux positifs : c'est l'oubli de la probabilité de départ.",
+    "En 1933, Andreï Kolmogorov publie les Fondements du calcul des probabilités. Une probabilité y est une fonction qui attribue à des événements un nombre compris entre 0 et 1, vaut 1 pour l'événement certain, et s'additionne pour des événements incompatibles. Tout le reste s'en déduit. Ces axiomes, fondés sur la théorie de la mesure, ont fait des probabilités une branche des mathématiques comme une autre.",
+    "Ils laissent pourtant ouverte une question philosophique : que mesure une probabilité ? Pour l'interprétation fréquentiste, la proportion limite de succès dans une série d'essais répétés ; pour l'interprétation bayésienne, le degré de croyance rationnel d'un sujet ; pour l'interprétation en termes de propension, une tendance physique réelle du système. Chacune convient mieux à certains usages : la météo, un procès ou un atome radioactif ne se laissent pas penser de la même façon.",
+    "La physique moderne a donné à cette question un tour nouveau. En mécanique statistique, les probabilités traduisent notre ignorance du détail d'un nombre immense de molécules. En mécanique quantique (module 1), la règle de Born donne des probabilités qui semblent irréductibles. Le hasard est-il dans le monde, ou dans notre connaissance du monde ? Les mathématiques fournissent le même calcul aux deux réponses, sans trancher."
+   ],
+   textes:[
+    {p:2,t:"En 1654, le chevalier de Méré interroge Pascal sur un jeu de dés et attire son attention sur le problème des partis, connu depuis au moins 250 ans dans les traités d'abaque italiens.",ref:"Statistical Science 39 (3), 2024",url:'https://projecteuclid.org/journals/statistical-science/volume-39/issue-3/Antoine-Gombaud-Chevalier-de-M%c3%a9r%c3%a9/10.1214/24-STS926.full'},
+    {p:2,t:"Entre juillet et octobre 1654, Pascal et Fermat échangent sept lettres qui forment la genèse de la théorie des probabilités.",ref:"Université de Leyde, histoire de la statistique",url:'https://web.universiteitleiden.nl/fsw/verduin/stathist/sh_17.htm'},
+    {p:2,t:"J. Norton soutient que l'analyse de Pascal et Fermat restait dans le cadre de la combinatoire des chances et n'apportait rien de fondamental.",ref:"J. D. Norton, « Chance Combinatorics », Perspectives on Science (2023)",url:'https://philsci-archive.pitt.edu/22597/1/chance_combinatorics.pdf'},
+    {p:3,t:"L'Ars conjectandi, publié en 1713, huit ans après la mort de Jacques Bernoulli, contient la première version de la loi des grands nombres.",ref:"Wikipédia, « Ars Conjectandi »",url:'https://EN.wikipedia.com/wiki/Ars_Conjectandi'},
+    {p:3,t:"Le De ratiociniis in ludo aleae de Huygens (1657) est le premier livre publié sur les probabilités et introduit l'espérance mathématique.",ref:"Université du Texas à El Paso",url:'https://math.utep.edu/Faculty/mleung/probabilityandstatistics/beg.html'},
+    {p:6,t:"Les Grundbegriffe de Kolmogorov, parus en 1933, ont mis en place le formalisme mathématique moderne des probabilités.",ref:"G. Shafer et V. Vovk, « The origins and legacy of Kolmogorov's Grundbegriffe »",url:'https://ar5iv.arxiv.org/html/1802.06071'},
+    {p:7,t:"L'axiomatisation de Kolmogorov fait figure d'orthodoxie, mais plusieurs interprétations importantes de la probabilité ne satisfont pas tous ses axiomes.",ref:"A. Hájek, « Interpretations of Probability », Stanford Encyclopedia of Philosophy",url:'https://plato.stanford.edu/archives/spr2007/entries/probability-interpret/'}
+   ],
+   figs:['ma7-partis','ma7-galton','ma7-monty','ma7-bayes'],
+   sim:'grandsnombres',
+   formules:[{f:'P(A ou B) = P(A) + P(B)  si A et B incompatibles',d:"L'axiome d'additivité de Kolmogorov, avec 0 ≤ P(A) ≤ 1 et P(certain) = 1."},{f:'P(A | B) = P(B | A) × P(A) / P(B)',d:"Formule de Bayes : la probabilité de A sachant B dépend de la probabilité de départ de A. L'oublier mène aux erreurs des faux positifs."},{f:'fréquence de succès en n essais → p  quand n → ∞',d:"Loi des grands nombres (Bernoulli, 1713) : l'écart typique entre fréquence et probabilité diminue comme 1/√n."}],
+   experiences:[
+    {y:'1654',t:'Pascal et Fermat',d:"Le problème des partis.",ref:'Correspondance',url:'https://web.universiteitleiden.nl/fsw/verduin/stathist/sh_17.htm'},
+    {y:'1657',t:'Huygens',d:"Premier traité, l'espérance.",ref:'De ratiociniis in ludo aleae',url:'https://math.utep.edu/Faculty/mleung/probabilityandstatistics/beg.html'},
+    {y:'1713',t:'Jacques Bernoulli',d:"La loi des grands nombres.",ref:'Ars conjectandi',url:'https://EN.wikipedia.com/wiki/Ars_Conjectandi'},
+    {y:'1763',t:'Bayes',d:"Remonter des effets aux causes.",ref:'An Essay towards solving a Problem in the Doctrine of Chances',url:'https://webspace.ship.edu/cgboer/histofstats.html'},
+    {y:'1812',t:'Laplace',d:"Théorie analytique des probabilités.",ref:'Laplace',url:'https://webspace.ship.edu/cgboer/histofstats.html'},
+    {y:'1933',t:'Kolmogorov',d:"Les axiomes.",ref:'Grundbegriffe der Wahrscheinlichkeitsrechnung',url:'https://ar5iv.arxiv.org/html/1802.06071'}
+   ],
+   debats:[
+    {t:"Qu'est-ce qu'une probabilité ?",statut:'debattu',d:"Fréquence limite, degré de croyance, propension physique : les interprétations coexistent et chacune rencontre des difficultés. Le calcul, lui, est le même pour toutes."},
+    {t:"Le hasard quantique est-il irréductible ?",statut:'debattu',d:"L'interprétation standard le tient pour fondamental ; la théorie de de Broglie-Bohm ou l'interprétation des mondes multiples le rendent apparent. Les expériences ne départagent pas ces lectures (module 1)."},
+    {t:"La correspondance de 1654 marque-t-elle la naissance des probabilités ?",statut:'debattu',d:"C'est le récit traditionnel. Des historiens rappellent les travaux antérieurs de Cardano et des maîtres d'abaque, et le rôle de Huygens et Bernoulli, plus décisif sur le plan conceptuel."}
+   ],
+   notions:[
+    {t:'Probabilité',d:"Nombre entre 0 et 1 attribué à un événement, qui obéit aux axiomes de Kolmogorov."},
+    {t:'Problème des partis',d:"Comment partager les mises d'un jeu interrompu ; à l'origine du calcul des probabilités en 1654."},
+    {t:'Espérance',d:"Valeur moyenne d'une grandeur aléatoire, pondérée par les probabilités ; introduite par Huygens."},
+    {t:'Loi des grands nombres',d:"La fréquence d'un événement dans une longue série d'essais indépendants tend vers sa probabilité."},
+    {t:'Probabilité conditionnelle',d:"Probabilité d'un événement sachant qu'un autre s'est produit, notée P(A | B)."},
+    {t:'Formule de Bayes',d:"Règle pour réviser la probabilité d'une hypothèse à la lumière de nouvelles observations."},
+    {t:'Interprétation fréquentiste',d:"La probabilité est la fréquence limite d'un événement dans des essais répétés."},
+    {t:'Interprétation bayésienne',d:"La probabilité est un degré de croyance rationnel, mis à jour par la formule de Bayes."},
+    {t:'Propension',d:"Interprétation où la probabilité est une disposition physique d'un système à produire un résultat."}
+   ],
+   auteurs:[
+    {a:'Blaise Pascal (1623-1662)',d:"Résout avec Fermat le problème des partis en 1654."},
+    {a:'Pierre de Fermat (1601-1665)',d:"Correspondant de Pascal, par une méthode d'énumération des cas."},
+    {a:'Christiaan Huygens (1629-1695)',d:"Publie en 1657 le premier traité et définit l'espérance."},
+    {a:'Jacques Bernoulli (1655-1705)',d:"Démontre la loi des grands nombres dans l'Ars conjectandi (1713)."},
+    {a:'Thomas Bayes (vers 1701-1761)',d:"Pose le problème de la probabilité des causes ; essai publié en 1763."},
+    {a:'Pierre-Simon Laplace (1749-1827)',d:"Systématise le calcul des probabilités et l'inférence des causes."},
+    {a:'Andreï Kolmogorov (1903-1987)',d:"Axiomatise les probabilités en 1933."}
+   ],
+   etrange:"Un test de dépistage fiable à 99 % peut se tromper la plupart du temps. Si une maladie touche une personne sur mille, sur 100 000 personnes testées on trouve environ 100 malades détectés, mais aussi près de 1 000 faux positifs : un test positif ne signifie la maladie qu'une fois sur onze.",
+   retenir:["Le calcul des probabilités naît au XVIIᵉ siècle de problèmes de jeux, avec Pascal, Fermat et Huygens.","La loi des grands nombres (Bernoulli, 1713) relie la probabilité d'un coup à la fréquence sur un grand nombre d'essais.","La formule de Bayes permet de réviser une probabilité à la lumière des données ; oublier la probabilité de départ mène à de lourdes erreurs.","Kolmogorov fonde en 1933 les probabilités sur trois axiomes.","Ce qu'est une probabilité (fréquence, croyance, propension) reste une question philosophique ouverte."],
+   quiz:[
+    {q:"Quel problème déclenche la correspondance de Pascal et Fermat ?",c:["La trajectoire des planètes","Le partage des mises d'une partie interrompue","La mesure de la Terre","Le calcul de π"],r:1,e:"Il faut partager selon les chances de gagner qu'aurait chaque joueur si la partie continuait."},
+    {q:"Que dit la loi des grands nombres ?",c:["Les grands nombres sont plus probables","La fréquence observée tend vers la probabilité quand le nombre d'essais augmente","Après une série de piles, face devient plus probable","Le hasard disparaît"],r:1,e:"Elle ne dit pas que le hasard « compense » : chaque lancer reste indépendant, c'est la proportion qui se stabilise."},
+    {q:"Au jeu de Monty Hall, faut-il changer de porte ?",c:["Non, c'est 50-50","Oui : on passe de 1/3 à 2/3 de chances","Cela ne change rien","Seulement si l'animateur hésite"],r:1,e:"L'animateur, qui sait où est le prix, apporte une information en ouvrant une porte perdante."},
+    {q:"Pourquoi un test fiable à 99 % peut-il donner surtout des faux positifs ?",c:["Parce qu'il est mal fabriqué","Parce que la maladie est rare : les 1 % d'erreurs sur les nombreux bien-portants dépassent les vrais malades","Parce que les malades mentent","À cause de la loi des grands nombres"],r:1,e:"C'est le rôle de la probabilité de départ dans la formule de Bayes."},
+    {q:"Qu'apportent les axiomes de Kolmogorov ?",c:["Une définition philosophique du hasard","Un cadre mathématique rigoureux dont tout le calcul se déduit","La preuve que le hasard existe","Une méthode de pari"],r:1,e:"Ils fixent les règles du calcul, mais laissent ouverte la question de ce que mesure une probabilité."},
+    {q:"Que mesure une probabilité selon l'interprétation bayésienne ?",c:["Une fréquence limite","Un degré de croyance rationnel, révisé par les données","Une propriété du dé","Une erreur de mesure"],r:1,e:"Le fréquentiste parle de séries d'essais ; le bayésien de croyance mise à jour par la formule de Bayes."}
+   ],
+   plus:[
+    {k:'Encyclopédie',t:'Interpretations of Probability',s:'A. Hájek, Stanford Encyclopedia of Philosophy',url:'https://plato.stanford.edu/archives/spr2007/entries/probability-interpret/'},
+    {k:'Article',t:"The origins and legacy of Kolmogorov's Grundbegriffe",s:'G. Shafer et V. Vovk',url:'https://ar5iv.arxiv.org/html/1802.06071'},
+    {k:'Article',t:'Chance Combinatorics',s:'J. D. Norton, université de Pittsburgh',url:'https://philsci-archive.pitt.edu/22597/1/chance_combinatorics.pdf'},
+    {k:'Lien',t:'Le hasard quantique',s:'Voir le module 1, physique quantique'},
+    {k:'Lien',t:'Le hasard existe-t-il ?',s:'Grande question (à venir)'}
+   ]},
+  {id:'ma8',p:3,num:'3.2',titre:"Statistiques",titreAcc:'et inférence',
+   accroche:"Comment tirer une conclusion générale de quelques observations ? Courbe en cloche, moindres carrés, tests et valeurs p : la statistique a donné aux sciences leur méthode pour raisonner dans l'incertain. Mal utilisée, elle produit aussi des résultats qui ne se reproduisent pas.",
+   chiffres:[{v:'1733',u:'',l:"De Moivre obtient la courbe en cloche comme approximation de la loi binomiale"},{v:'5 %',u:'',l:"Seuil conventionnel de significativité popularisé par Fisher à partir de 1925"},{v:'36 %',u:'',l:"Part de 100 études de psychologie dont la réplication a donné un résultat significatif (2015)"},{v:'1/√n',u:'',l:"Vitesse à laquelle l'incertitude d'une moyenne diminue avec la taille de l'échantillon"}],
+   synthese:[
+    "La statistique naît de deux sources. D'un côté, les États veulent compter leurs populations, leurs naissances et leurs décès : en 1662, John Graunt tire des tables de mortalité de Londres les premières régularités démographiques. De l'autre, les astronomes doivent combiner des observations entachées d'erreurs. La rencontre de ces besoins avec le calcul des probabilités donne, au XIXᵉ siècle, une science de l'inférence.",
+    "En 1733, Abraham de Moivre montre que la loi qui compte les succès dans un grand nombre d'essais s'approche d'une courbe en forme de cloche. En 1805, Legendre propose la méthode des moindres carrés pour ajuster une droite ou une courbe à des mesures dispersées. Gauss, en 1809, la justifie en supposant que les erreurs suivent cette courbe en cloche, qui portera son nom. En 1810, Laplace démontre le théorème central limite : la somme d'un grand nombre de petites causes indépendantes suit approximativement une loi normale, quelle que soit leur loi propre.",
+    "Ce théorème explique l'omniprésence de la cloche : tailles, erreurs de mesure, moyennes d'échantillons. Au XIXᵉ siècle, Adolphe Quetelet l'applique aux sociétés et invente « l'homme moyen ». Francis Galton, avec sa planche à clous, montre comment des chocs aléatoires dessinent une cloche, et découvre la régression vers la moyenne et la corrélation. Ces outils sont aussi mis au service de l'eugénisme par Galton, Pearson et Fisher, rappel que les méthodes n'ont pas de neutralité morale garantie.",
+    "Au XXᵉ siècle, Ronald Fisher, puis Jerzy Neyman et Egon Pearson, fondent la statistique inférentielle. On formule une hypothèse nulle, par exemple « le médicament n'a pas d'effet », et l'on calcule la valeur p : la probabilité d'observer des données au moins aussi extrêmes si cette hypothèse était vraie. Fisher, dans son manuel de 1925, propose 5 % comme seuil commode pour juger un résultat digne d'attention. L'essai randomisé, où le hasard décide qui reçoit le traitement, devient l'étalon de la preuve en médecine.",
+    "Le principe est simple, l'usage délicat. Une valeur p n'est pas la probabilité que l'hypothèse soit vraie, ni la taille de l'effet. En 2016, l'Association américaine de statistique publie une déclaration qui rappelle ces limites et met en garde contre le culte du seuil de 5 %. Avec ce seuil, une étude sur vingt menées sur un effet inexistant donne un résultat « significatif » par pur hasard.",
+    "Ces faiblesses ont éclaté avec la crise de la reproductibilité. En 2015, l'Open Science Collaboration tente de reproduire 100 études de psychologie publiées dans de grandes revues : 97 % des originaux rapportaient un effet significatif, contre 36 % des réplications, et les effets mesurés étaient en moyenne deux fois plus faibles. Des difficultés comparables touchent la recherche biomédicale ou l'économie. Les causes sont connues : petits échantillons, multiplication des analyses jusqu'à trouver p < 0,05, publication sélective des résultats positifs.",
+    "Les remèdes sont en partie statistiques, en partie institutionnels : pré-enregistrer les hypothèses et les analyses avant de recueillir les données, augmenter la taille des échantillons, publier les résultats négatifs, rapporter des intervalles de confiance et des tailles d'effet plutôt que des verdicts binaires. Les méthodes bayésiennes, qui calculent directement la probabilité d'une hypothèse à partir d'une probabilité initiale explicite, connaissent un renouveau.",
+    "La statistique pose une question épistémologique ancienne, celle de l'induction formulée par Hume : comment justifier le passage de cas observés à une loi générale ? Elle ne la résout pas, mais elle en mesure le risque. Une conclusion statistique est toujours assortie d'une marge d'erreur et d'une probabilité de se tromper. Savoir les lire est devenu une compétence civique, des sondages aux essais cliniques."
+   ],
+   textes:[
+    {p:2,t:"La loi normale et le cas binomial du théorème central limite datent de la note Approximatio de De Moivre, en 1733.",ref:"N. Bingham, Imperial College, « The heroic period of probability »",url:'https://www.ma.ic.ac.uk/~bin06/Papers/heroics.pdf'},
+    {p:2,t:"Legendre propose en 1805 de minimiser la somme des carrés des écarts ; Gauss montre en 1809 que la méthode est optimale si les erreurs suivent la loi normale.",ref:"Britannica, « The spread of statistical mathematics »",url:'https://britannica.com/science/probability/The-spread-of-statistical-mathematics'},
+    {p:2,t:"Au début de 1810, Laplace énonce le théorème central limite : l'agrégat d'un grand nombre d'erreurs est approximativement normal.",ref:"Université de l'Iowa, histoire de la statistique",url:'https://homepage.divms.uiowa.edu/~dzimmer/alphaseminar/Statistics-history.pdf'},
+    {p:4,t:"En 1925, Fisher publie Statistical Methods for Research Workers, manuel qui diffuse ses méthodes dans les sciences expérimentales.",ref:"MacTutor, « R A Fisher: History of Statistics »",url:'https://mathshistory.st-andrews.ac.uk/Extras/Fisher_Statistics_History'},
+    {p:6,t:"Alors que 97 % des résultats originaux étaient statistiquement significatifs, ce ne fut le cas que de 36 % des réplications.",ref:"Open Science Collaboration, Science 349 (2015), via British Psychological Society",url:'https://bps.org.uk/research-digest/what-happened-when-psychologists-tried-replicate-100-previously-published-findings'},
+    {p:6,t:"La taille moyenne des effets répliqués était la moitié de celle des effets originaux.",ref:"Open Science Collaboration, « Estimating the reproducibility of psychological science », Science (2015)",url:'https://dspace.library.uu.nl/bitstream/1874/329878/1/aac4716.full.pdf'}
+   ],
+   figs:['ma8-bell','ma8-pvalue','ma8-crisis','ma8-frise'],
+   sim:'echantillon',
+   formules:[{f:'φ(x) = e^(−x²/2) / √(2π)',d:"Densité de la loi normale centrée réduite : la courbe en cloche. 68 % des valeurs sont à moins d'un écart type de la moyenne, 95 % à moins de deux."},{f:'Écart type de la moyenne = σ / √n',d:"Pour diviser l'incertitude par deux, il faut un échantillon quatre fois plus grand."},{f:'p = P(données au moins aussi extrêmes | H₀ vraie)',d:"La valeur p se calcule en supposant l'hypothèse nulle vraie. Ce n'est pas la probabilité que H₀ soit vraie."}],
+   experiences:[
+    {y:'1662',t:'Graunt',d:"Régularités des tables de mortalité.",ref:'Observations upon the Bills of Mortality',url:'https://facweb.cdm.depaul.edu/sjost/it223/notes/0105.htm'},
+    {y:'1733',t:'De Moivre',d:"La courbe en cloche.",ref:'Approximatio',url:'https://www.ma.ic.ac.uk/~bin06/Papers/heroics.pdf'},
+    {y:'1809',t:'Gauss',d:"Moindres carrés et loi normale.",ref:'Theoria motus',url:'https://britannica.com/science/probability/The-spread-of-statistical-mathematics'},
+    {y:'1810',t:'Laplace',d:"Le théorème central limite.",ref:'Mémoire de 1810',url:'https://homepage.divms.uiowa.edu/~dzimmer/alphaseminar/Statistics-history.pdf'},
+    {y:'1925',t:'Fisher',d:"Tests et seuil de 5 %.",ref:'Statistical Methods for Research Workers',url:'https://mathshistory.st-andrews.ac.uk/Extras/Fisher_Statistics_History'},
+    {y:'2015',t:'Reproductibilité',d:"36 % de réplications significatives.",ref:'Open Science Collaboration, Science',url:'https://www.doi.org/10.1038/nature.2015.18248'}
+   ],
+   debats:[
+    {t:"Faut-il abandonner le seuil de 5 % ?",statut:'debattu',d:"Certains proposent de l'abaisser à 0,5 %, d'autres de renoncer à tout seuil au profit d'intervalles et de tailles d'effet. Les revues et les disciplines n'ont pas adopté de règle commune."},
+    {t:"Fréquentistes ou bayésiens ?",statut:'debattu',d:"Les méthodes fréquentistes évitent de choisir une probabilité initiale ; les bayésiennes répondent directement à la question posée mais dépendent de ce choix. Beaucoup de statisticiens utilisent les deux selon les problèmes."},
+    {t:"La crise de la reproductibilité touche-t-elle toutes les sciences ?",statut:'probable',d:"Elle est documentée en psychologie, en biomédecine et en économie. Les sciences à grands échantillons et à théories quantitatives précises, comme la physique des particules, utilisent des seuils beaucoup plus stricts (5 sigmas, soit environ 3 chances sur 10 millions)."},
+    {t:"Combien de résultats publiés sont faux ?",statut:'debattu',d:"L'estimation dépend du domaine, de la taille des études et de la proportion d'hypothèses vraies testées. Les chiffres alarmistes comme les plus rassurants reposent sur des hypothèses discutées."}
+   ],
+   notions:[
+    {t:'Échantillon',d:"Partie d'une population observée pour en tirer des conclusions sur l'ensemble."},
+    {t:'Loi normale',d:"Loi de probabilité en forme de cloche, définie par sa moyenne et son écart type."},
+    {t:'Écart type',d:"Mesure de la dispersion des valeurs autour de leur moyenne."},
+    {t:'Théorème central limite',d:"La somme ou la moyenne de nombreuses variables indépendantes suit approximativement une loi normale."},
+    {t:'Moindres carrés',d:"Méthode d'ajustement qui minimise la somme des carrés des écarts entre données et modèle."},
+    {t:'Hypothèse nulle',d:"Hypothèse d'absence d'effet, que le test cherche à mettre à l'épreuve."},
+    {t:'Valeur p',d:"Probabilité d'obtenir des données au moins aussi extrêmes si l'hypothèse nulle était vraie."},
+    {t:'Intervalle de confiance',d:"Fourchette de valeurs plausibles pour un paramètre, obtenue par une méthode qui l'encadre dans une proportion fixée des cas."},
+    {t:'Essai randomisé',d:"Expérience où le hasard attribue les traitements, pour neutraliser les facteurs cachés."},
+    {t:'Pré-enregistrement',d:"Dépôt public des hypothèses et des analyses avant la collecte des données."}
+   ],
+   auteurs:[
+    {a:'Abraham de Moivre (1667-1754)',d:"Découvre la courbe en cloche comme approximation (1733)."},
+    {a:'Carl Friedrich Gauss (1777-1855)',d:"Justifie les moindres carrés par la loi normale (1809)."},
+    {a:'Adolphe Quetelet (1796-1874)',d:"Applique la statistique aux sociétés et invente l'« homme moyen »."},
+    {a:'Francis Galton (1822-1911)',d:"Régression, corrélation, planche à clous ; promoteur de l'eugénisme."},
+    {a:'Ronald A. Fisher (1890-1962)',d:"Fonde les tests de signification et la planification des expériences."},
+    {a:'Jerzy Neyman (1894-1981)',d:"Théorie des tests d'hypothèses et des intervalles de confiance, avec Egon Pearson."}
+   ],
+   etrange:"Lancez au hasard des billes sur une planche hérissée de clous : chacune rebondit à gauche ou à droite de façon imprévisible, et pourtant leur tas dessine toujours la même cloche. L'ordre collectif naît du désordre individuel.",
+   retenir:["La courbe en cloche apparaît chez De Moivre (1733) ; Gauss et Laplace en font la loi des erreurs.","Le théorème central limite explique sa présence partout où s'additionnent de nombreuses petites causes.","La valeur p mesure la compatibilité des données avec une hypothèse nulle, pas la probabilité qu'elle soit vraie.","La crise de la reproductibilité vient de petits échantillons, d'analyses multiples et de publications sélectives.","Pré-enregistrement, grands échantillons et intervalles de confiance sont des réponses en cours de généralisation."],
+   quiz:[
+    {q:"Que dit le théorème central limite ?",c:["Toute mesure est exacte","La somme de nombreuses causes indépendantes suit approximativement une loi normale","Les moyennes sont toujours nulles","La cloche est symétrique"],r:1,e:"Laplace l'énonce en 1810 ; c'est la raison de l'omniprésence de la courbe en cloche."},
+    {q:"Pour diviser par deux l'incertitude sur une moyenne, il faut :",c:["doubler l'échantillon","quadrupler l'échantillon","le diviser par deux","ajouter une mesure"],r:1,e:"L'incertitude décroît comme 1/√n."},
+    {q:"Une valeur p de 0,03 signifie :",c:["qu'il y a 3 % de chances que l'hypothèse nulle soit vraie","que des données au moins aussi extrêmes auraient 3 % de chances si l'hypothèse nulle était vraie","que l'effet est de 3 %","que le résultat est vrai à 97 %"],r:1,e:"Confondre ces deux probabilités est l'erreur la plus répandue dans l'usage des tests."},
+    {q:"Avec un seuil de 5 %, que se passe-t-il si l'on teste vingt hypothèses toutes fausses ?",c:["Aucune n'est significative","En moyenne, une sera « significative » par hasard","Toutes sont significatives","Le seuil s'ajuste seul"],r:1,e:"C'est le problème des comparaisons multiples, à l'origine de nombreux faux résultats."},
+    {q:"Quel a été le principal résultat du projet de reproductibilité en psychologie (2015) ?",c:["Toutes les études ont été reproduites","36 % des réplications seulement ont donné un résultat significatif","Aucune étude n'a été reproduite","Les effets répliqués étaient plus forts"],r:1,e:"Contre 97 % pour les études originales ; les effets mesurés étaient en moyenne deux fois plus faibles."},
+    {q:"Pourquoi l'essai randomisé est-il l'étalon de la preuve en médecine ?",c:["Parce qu'il est moins cher","Parce que le hasard répartit aussi les facteurs cachés entre les groupes","Parce qu'il évite les statistiques","Parce qu'il ne demande pas de patients"],r:1,e:"Sans randomisation, une différence pourrait venir d'un facteur non mesuré plutôt que du traitement."}
+   ],
+   plus:[
+    {k:'Article',t:'Estimating the reproducibility of psychological science',s:'Open Science Collaboration, Science (2015)',url:'https://dspace.library.uu.nl/bitstream/1874/329878/1/aac4716.full.pdf'},
+    {k:'Source',t:'R A Fisher: History of Statistics',s:'MacTutor, université de St Andrews',url:'https://mathshistory.st-andrews.ac.uk/Extras/Fisher_Statistics_History'},
+    {k:'Livre',t:'The History of Statistics',s:'S. Stigler (1986), Harvard University Press',url:'https://york.ac.uk/depts/maths/histstat/stiglercontents.htm'},
+    {k:'Lien',t:'Le calcul des probabilités',s:'Voir le chapitre 3.1'},
+    {k:'Lien',t:'Comment sait-on ce que l\'on sait ?',s:'Grande question (à venir)'}
+   ]},
   {id:'ma9',p:3,num:'3.3',titre:"Information",titreAcc:'et calcul',accroche:"En 1936, Turing définit ce qu'est un calcul et montre que certains problèmes n'ont pas de solution mécanique. En 1948, Shannon mesure l'information en bits. Deux idées sur lesquelles repose le monde numérique.",soon:true},
   {id:'ma10',p:4,num:'4.1',titre:"L'infini",titreAcc:'de Cantor',accroche:"Il y a autant de nombres pairs que d'entiers, mais plus de nombres réels que d'entiers : Cantor montre qu'il existe des infinis de tailles différentes, et déclenche une crise des fondements.",soon:true},
   {id:'ma11',p:4,num:'4.2',titre:"Gödel",titreAcc:'et les limites de la preuve',accroche:"En 1931, Gödel démontre que toute théorie assez riche contient des énoncés vrais qu'elle ne peut pas démontrer. Le rêve d'une mathématique entièrement formalisée et complète prend fin.",soon:true},
