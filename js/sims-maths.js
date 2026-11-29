@@ -1,4 +1,4 @@
-/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq. */
+/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -75,4 +75,54 @@ window.SIMS.anthyph={html:()=>box('simMQ','Simulation','Cherche une commune mesu
 document.addEventListener('input',e=>{if(e.target.id==='mqR'){MQ.n=+e.target.value;mqDraw();}});
 document.addEventListener('change',e=>{if(e.target.id==='mqK'){MQ.k=e.target.value;mqDraw();}});
 window.addEventListener('resize',()=>{if(document.getElementById('mqCv'))mqDraw();});
+
+/* ---------- 1.3 : multiplier, c'est tourner et étirer ---------- */
+/* Puissances successives d'un complexe w = r (cos θ + i sin θ) : chaque multiplication ajoute l'angle θ et multiplie la longueur par r. */
+const MC={r:1,t:90,n:8};
+function mcDraw(){const cv=document.getElementById('mcCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.95:.55);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const cx=w/2,cy=h/2;
+  const pts=[];let re=1,im=0;const a=MC.t*Math.PI/180,wr=MC.r*Math.cos(a),wi=MC.r*Math.sin(a);for(let k=0;k<=MC.n;k++){pts.push([re,im]);const nr=re*wr-im*wi,ni=re*wi+im*wr;re=nr;im=ni;}
+  const M=Math.max(1.6,...pts.map(p=>Math.hypot(p[0],p[1])))*1.12,u=Math.min(w,h)/2/M;
+  c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.beginPath();c.moveTo(0,cy);c.lineTo(w,cy);c.moveTo(cx,0);c.lineTo(cx,h);c.stroke();
+  c.setLineDash([3,4]);c.beginPath();c.arc(cx,cy,u,0,7);c.stroke();c.setLineDash([]);
+  c.fillStyle='rgba(255,255,255,.7)';c.font='12px Inter, sans-serif';c.fillText('1',cx+u+4,cy-6);c.fillText('i',cx+5,cy-u-4);c.fillText('−1',cx-u-18,cy-6);
+  c.strokeStyle=css('--acc');c.lineWidth=1.6;c.beginPath();pts.forEach((p,k)=>{const x=cx+p[0]*u,y=cy-p[1]*u;k?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();
+  pts.forEach((p,k)=>{const x=cx+p[0]*u,y=cy-p[1]*u;c.fillStyle=k===1?css('--acc2'):css('--acc');c.beginPath();c.arc(x,y,k===1?7:5,0,7);c.fill();c.fillStyle='rgba(255,255,255,.85)';c.fillText('w'+sup(k),x+8,y+14);});
+  const f=x=>(Math.abs(x)<5e-4?0:x).toLocaleString('fr-FR',{maximumFractionDigits:2});
+  document.getElementById('mcW').textContent=f(wr)+(wi< -5e-4?' − ':' + ')+f(Math.abs(wi))+' i';document.getElementById('mcRv').textContent=MC.r.toLocaleString('fr-FR',{maximumFractionDigits:2});document.getElementById('mcTv').textContent=MC.t+'°';
+  const last=pts[pts.length-1];document.getElementById('mcL').textContent=f(last[0])+(last[1]< -5e-4?' − ':' + ')+f(Math.abs(last[1]))+' i';
+  document.getElementById('mcN').textContent=MC.r===1&&MC.t===90?"w = i : chaque multiplication fait tourner d'un quart de tour. Après deux tours, on est sur −1 ; après quatre, revenu à 1.":(MC.r===1?"Avec une longueur 1, les puissances restent sur le cercle : multiplier ne fait que tourner.":(MC.r>1?"Avec une longueur supérieure à 1, les puissances s'éloignent en spirale.":"Avec une longueur inférieure à 1, les puissances s'enroulent vers l'origine."));}
+window.SIMS.complexes={html:()=>box('simMC','Simulation','Multiplie un nombre complexe par lui-même',`<canvas id="mcCv" aria-label="Puissances successives d'un nombre complexe dans le plan"></canvas>
+<div class="ctrls"><label>Longueur de w <input type="range" id="mcR" min="0.7" max="1.3" step="0.02" value="1"></label><label>Angle de w <input type="range" id="mcT" min="0" max="180" step="5" value="90"></label><label>Puissances <input type="range" id="mcK" min="1" max="16" step="1" value="8"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">w</span><br><span class="readout" id="mcW"></span></span><span><span class="note">longueur</span><br><span class="readout" id="mcRv"></span></span><span><span class="note">angle</span><br><span class="readout" id="mcTv"></span></span><span><span class="note">dernière puissance</span><br><span class="readout" id="mcL"></span></span></div>
+<p class="note" style="margin-top:8px" id="mcN"></p>
+<p class="note" style="margin-top:10px">Multiplier deux complexes revient à multiplier leurs longueurs et à additionner leurs angles. C'est cette propriété qui rend les complexes si commodes pour décrire les rotations et les ondes, de l'électricité à la mécanique quantique.</p>`),init:()=>{MC.r=1;MC.t=90;MC.n=8;mcDraw();}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='mcR'){MC.r=+e.target.value;mcDraw();}if(id==='mcT'){MC.t=+e.target.value;mcDraw();}if(id==='mcK'){MC.n=+e.target.value;mcDraw();}});
+
+/* ---------- 2.1 : de la sécante à la tangente ---------- */
+const MD={f:'sq',a:1,lh:0};
+const FN={sq:{f:x=>x*x,d:x=>2*x,t:'x²',dt:'2x',x0:-2,x1:2.5},sin:{f:Math.sin,d:Math.cos,t:'sin x',dt:'cos x',x0:-3.2,x1:3.2},cub:{f:x=>x*x*x-3*x,d:x=>3*x*x-3,t:'x³ − 3x',dt:'3x² − 3',x0:-2.4,x1:2.4},exp:{f:Math.exp,d:Math.exp,t:'eˣ',dt:'eˣ',x0:-2.5,x1:1.8}};
+function mdDraw(){const cv=document.getElementById('mdCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.8:.5);const F=FN[MD.f],hh=Math.pow(10,MD.lh);
+  let lo=1e9,hi=-1e9;for(let x=F.x0;x<=F.x1;x+=.02){const y=F.f(x);lo=Math.min(lo,y);hi=Math.max(hi,y);}const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
+  const X=x=>(x-F.x0)/(F.x1-F.x0)*w,Y=y=>h-(y-lo)/(hi-lo)*h;c.fillStyle=css('--scene');c.fillRect(0,0,w,h);
+  c.strokeStyle='rgba(255,255,255,.25)';c.beginPath();if(lo<0&&hi>0){c.moveTo(0,Y(0));c.lineTo(w,Y(0));}if(F.x0<0&&F.x1>0){c.moveTo(X(0),0);c.lineTo(X(0),h);}c.stroke();
+  c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();for(let x=F.x0;x<=F.x1;x+=.01){const p=[X(x),Y(F.f(x))];x===F.x0?c.moveTo(...p):c.lineTo(...p);}c.stroke();
+  const a=MD.a,fa=F.f(a),s=(F.f(a+hh)-fa)/hh,d=F.d(a);
+  const line=(m,col,wd)=>{c.strokeStyle=col;c.lineWidth=wd;c.beginPath();c.moveTo(X(F.x0),Y(fa+m*(F.x0-a)));c.lineTo(X(F.x1),Y(fa+m*(F.x1-a)));c.stroke();};
+  line(d,css('--acc2'),2.4);line(s,css('--acc'),1.6);c.lineWidth=1;
+  c.fillStyle=css('--acc2');c.beginPath();c.arc(X(a),Y(fa),6,0,7);c.fill();c.fillStyle=css('--acc');c.beginPath();c.arc(X(a+hh),Y(F.f(a+hh)),5,0,7);c.fill();
+  c.fillStyle='rgba(255,255,255,.85)';c.font='12px Inter, sans-serif';c.fillText('f(x) = '+F.t,10,18);
+  const nf2=(x,dg)=>x.toLocaleString('fr-FR',{maximumFractionDigits:dg,minimumFractionDigits:dg});
+  document.getElementById('mdHv').textContent=hh<.01?nf2(hh,4):nf2(hh,2);document.getElementById('mdAv').textContent=nf2(a,2);
+  document.getElementById('mdS').textContent=nf2(s,5);document.getElementById('mdD').textContent=nf2(d,5);document.getElementById('mdE').textContent=Math.abs(s-d).toExponential(1).replace('.',',');
+  document.getElementById('mdN').textContent=`Dérivée de ${F.t} : ${F.dt}. La pente de la sécante (rose) s'approche de celle de la tangente (jaune) à mesure que h diminue ; l'écart est à peu près proportionnel à h.`;}
+window.SIMS.derivee={html:()=>box('simMD','Simulation','Fais tendre h vers zéro',`<canvas id="mdCv" aria-label="Sécante et tangente à une courbe"></canvas>
+<div class="ctrls"><label>Fonction ${sel('mdF',[['sq','x²'],['sin','sin x'],['cub','x³ − 3x'],['exp','eˣ']])}</label><label>Point a <input type="range" id="mdA" min="-1.8" max="1.6" step="0.05" value="1"></label><label>Écart h <input type="range" id="mdH" min="-3" max="0" step="0.05" value="0"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">a</span><br><span class="readout" id="mdAv"></span></span><span><span class="note">h</span><br><span class="readout" id="mdHv"></span></span><span><span class="note">pente de la sécante</span><br><span class="readout" id="mdS"></span></span><span><span class="note">dérivée exacte</span><br><span class="readout" id="mdD"></span></span><span><span class="note">écart</span><br><span class="readout" id="mdE"></span></span></div>
+<p class="note" style="margin-top:8px" id="mdN"></p>
+<p class="note" style="margin-top:10px">Le curseur h suit une échelle logarithmique, de 1 à 0,001. On ne pose jamais h = 0, qui donnerait 0/0 : la dérivée est la valeur dont la pente s'approche, c'est-à-dire une limite. C'est exactement la réponse de Cauchy et Weierstrass à l'objection de Berkeley.</p>`),init:()=>{MD.f='sq';MD.a=1;MD.lh=0;mdDraw();}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='mdA'){MD.a=+e.target.value;mdDraw();}if(id==='mdH'){MD.lh=+e.target.value;mdDraw();}});
+document.addEventListener('change',e=>{if(e.target.id==='mdF'){MD.f=e.target.value;mdDraw();}});
+window.addEventListener('resize',()=>{if(document.getElementById('mcCv'))mcDraw();if(document.getElementById('mdCv'))mdDraw();});
+
 })();

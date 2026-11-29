@@ -174,4 +174,133 @@ Object.assign(META,{
  'ma2-post':{k:'Axiomes',t:"Les cinq postulats d'Euclide",c:"Quatre postulats énoncent des constructions simples. Le cinquième, celui des parallèles, est d'une autre nature ; sa négation donnera les géométries non euclidiennes.",s:"Euclide, Éléments, livre I"},
  'ma2-primes':{k:'Démonstration',t:'Une infinité de nombres premiers',c:"Multiplier les premiers d'une liste et ajouter 1 donne un nombre dont les facteurs premiers sont forcément absents de la liste.",s:"Euclide, Éléments IX, 20"}
 });
+/* ---------- 1.3 Les nombres inattendus ---------- */
+SC.scenes.ma3=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  g+=`<line x1="560" y1="${cy}" x2="1180" y2="${cy}" stroke="#fff" opacity=".4"/><line x1="${cx}" y1="20" x2="${cx}" y2="380" stroke="#fff" opacity=".4"/>`;
+  g+=`<circle class="dr" cx="${cx}" cy="${cy}" r="130" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+  for(let k=0;k<12;k++){const a=k*Math.PI/6;g+=`<circle class="pop" style="animation-delay:${f1(k*.08)}s" cx="${f1(cx+130*Math.cos(a))}" cy="${f1(cy-130*Math.sin(a))}" r="${k%3?4:7}" fill="${k%3?'#fff':'var(--acc2)'}"/>`;}
+  g+=arrow(cx,cy,cx+130,cy,'var(--acc2)',2.4)+arrow(cx,cy,cx,cy-130,'var(--acc)',2.4);return g;};
+
+FIG['ma3-ladder']=n=>{
+  const L=[['ℕ','Entiers naturels','0, 1, 2, 3…','compter'],['ℤ','Entiers relatifs','−3, −2, −1…','soustraire sans limite'],['ℚ','Rationnels','1/3, −7/2…','diviser'],['ℝ','Réels','√2, π…','mesurer toute longueur'],['ℂ','Complexes','i, 2 + 3i…','résoudre toute équation polynomiale']];
+  const W=n?360:900;let g='';
+  if(n){const Hh=290;L.forEach(([s,t,e,op],i)=>{const k=L.length-1-i,pad=k*9,y=14+k*40,h=Hh-y-10-k*10;
+      g+=`<rect class="pop" style="animation-delay:${f1(i*.12)}s" x="${pad}" y="${y}" width="${W-2*pad}" height="${Math.max(40,h)}" rx="14" fill="var(--acc)" opacity="${f1(.07+i*.05)}" stroke="var(--ink3)"/>`;});
+    L.forEach(([s,t,e,op],i)=>{const k=L.length-1-i,y=14+k*40;g+=T(k*9+12,y+27,s,'font-size="20" font-weight="700" fill="var(--acc-ink)" font-family="Georgia, serif"')+T(k*9+40,y+18,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"')+T(k*9+40,y+34,esc(e+' · '+op),'font-size="11.5" fill="var(--ink2)"');});
+    return svg(W,Hh,"Les ensembles de nombres emboîtés, des entiers naturels aux complexes",g);}
+  const Hh=330;L.forEach(([s,t,e,op],i)=>{const k=L.length-1-i,x=10+k*44,y=20+k*28,w=880-k*88,h=290-k*56;
+    g+=`<rect class="pop" style="animation-delay:${f1(i*.12)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="var(--acc)" opacity="${f1(.07+i*.05)}" stroke="var(--ink3)"/>`;});
+  L.forEach(([s,t,e,op],i)=>{const k=L.length-1-i,x=10+k*44,y=20+k*28;g+=T(x+14,y+22,s,'font-size="20" font-weight="700" fill="var(--acc-ink)" font-family="Georgia, serif"')+T(x+44,y+20,esc(t)+'  ·  '+esc(e),'font-size="13" font-weight="700" fill="var(--ink)"');
+    g+=T(x+w0(k)-14,y+20,esc('pour '+op),'font-size="12" fill="var(--ink2)" text-anchor="end"');});
+  function w0(k){return 880-k*88;}
+  g+=T(450,236,'Chaque extension garde les règles de calcul','font-size="13" text-anchor="middle" fill="var(--ink2)"')+T(450,254,'et rend possible une opération nouvelle.','font-size="13" text-anchor="middle" fill="var(--ink2)"');
+  return svg(W,Hh,"Les ensembles de nombres emboîtés, des entiers naturels aux complexes",g);};
+
+FIG['ma3-bombelli']=n=>{
+  const W=n?360:900,Hh=n?570:340;let g='';
+  const gx=n?20:30,gy=n?20:30,gw=n?320:400,gh=n?250:280,X=x=>gx+(x+5)/10*gw,Y=y=>gy+gh/2-y/60*gh/2;
+  g+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="var(--card)" stroke="var(--line)"/><line x1="${gx}" y1="${Y(0)}" x2="${gx+gw}" y2="${Y(0)}" stroke="var(--ink3)"/><line x1="${X(0)}" y1="${gy}" x2="${X(0)}" y2="${gy+gh}" stroke="var(--ink3)"/>`;
+  let d='',pen=false;for(let x=-5;x<=5.001;x+=.05){const y=x*x*x-15*x-4;if(Math.abs(y)>60){pen=false;continue;}d+=(pen?' L':' M')+f1(X(x))+' '+f1(Y(y));pen=true;}
+  g+=`<path class="dr" d="${d.trim()}" fill="none" stroke="var(--acc-ink)" stroke-width="2.2"/>`;
+  [4,-2+Math.sqrt(3),-2-Math.sqrt(3)].forEach((x,i)=>{g+=`<circle class="pop" style="animation-delay:${f1(.4+i*.15)}s" cx="${f1(X(x))}" cy="${f1(Y(0))}" r="6" fill="var(--acc2)" stroke="var(--ink)"/>`;});
+  g+=T(f1(X(4)),Y(0)+22,'x = 4','font-size="12.5" text-anchor="middle" font-weight="700" fill="var(--ink)"')+T(gx+8,gy+18,'y = x³ − 15x − 4','font-size="12.5" fill="var(--acc-ink)"');
+  const tx=n?0:470,ty=n?gy+gh+36:46;const Lb=n?[['Trois solutions réelles :','4 ; −2 + √3 ; −2 − √3'],['La formule de Cardano donne :','∛(2 + √−121) + ∛(2 − √−121)'],['Bombelli remarque que','(2 + √−1)³ = 2 + √−121'],['donc la somme vaut','(2 + √−1) + (2 − √−1) = 4']]:[['La courbe coupe l\'axe trois fois : trois solutions réelles,','4, −2 + √3 et −2 − √3.'],['Pourtant, la formule de Cardano donne','∛(2 + √−121) + ∛(2 − √−121)'],['Bombelli calcule avec √−1 comme avec un nombre :','(2 + √−1)³ = 2 + 11√−1 = 2 + √−121'],['Les racines cubiques valent 2 ± √−1, et leur somme','(2 + √−1) + (2 − √−1) = 4']];
+  g+=lab(tx,ty,'Bombelli, 1572 : x³ = 15x + 4');Lb.forEach(([a,b],i)=>{g+=small(tx,ty+30+i*(n?56:62),a)+T(tx,ty+52+i*(n?56:62),esc(b),'font-size="14.5" font-weight="700" fill="var(--acc-ink)"');});
+  return svg(W,Hh,"L'équation de Bombelli : trois solutions réelles atteintes en passant par des racines de nombres négatifs",g);};
+
+FIG['ma3-plane']=n=>{
+  const W=n?360:900,Hh=n?560:340;let g='';const cx=n?180:200,cy=n?180:170,u=n?52:58;
+  g+=`<line x1="${cx-3.2*u}" y1="${cy}" x2="${cx+3.2*u}" y2="${cy}" stroke="var(--ink3)"/><line x1="${cx}" y1="${cy-2.8*u}" x2="${cx}" y2="${cy+2.8*u}" stroke="var(--ink3)"/>`;
+  for(let k=-3;k<=3;k++)if(k){g+=`<line x1="${cx+k*u}" y1="${cy-3}" x2="${cx+k*u}" y2="${cy+3}" stroke="var(--ink3)"/>`;}
+  g+=T(cx+3.2*u-4,cy-8,'réels','font-size="11.5" text-anchor="end" fill="var(--ink3)"')+T(cx+6,cy-2.8*u+12,'imaginaires','font-size="11.5" fill="var(--ink3)"');
+  g+=`<circle cx="${cx}" cy="${cy}" r="${u}" fill="none" stroke="var(--ink3)" stroke-dasharray="3 4"/>`;
+  const P=[[1,0,'1'],[0,1,'i'],[-1,0,'i² = −1'],[0,-1,'i³ = −i']];P.forEach(([a,b,l],i)=>{const x=cx+a*u,y=cy-b*u;g+=`<circle class="pop" style="animation-delay:${f1(i*.2)}s" cx="${x}" cy="${y}" r="6" fill="var(--acc)" stroke="var(--ink)"/>`+T(x+(a<0?-10:10),y+(b<0?20:-10),esc(l),`font-size="13" font-weight="700" fill="var(--acc-ink)" text-anchor="${a<0?'end':'start'}"`);});
+  for(let i=0;i<3;i++){const a0=i*Math.PI/2+.15,a1=(i+1)*Math.PI/2-.15,r=u*1.35;g+=`<path class="dr" style="animation-delay:${f1(.3+i*.2)}s" d="M${f1(cx+r*Math.cos(a0))} ${f1(cy-r*Math.sin(a0))} A ${r} ${r} 0 0 0 ${f1(cx+r*Math.cos(a1))} ${f1(cy-r*Math.sin(a1))}" fill="none" stroke="var(--acc2)" stroke-width="2"/>`;}
+  const zx=cx+2*u,zy=cy-1.4*u;g+=arrow(cx,cy,zx,zy,'var(--ink)',1.8)+T(zx+8,zy-4,'z = 2 + 1,4 i','font-size="12.5" fill="var(--ink)"');
+  g+=`<line x1="${zx}" y1="${zy}" x2="${zx}" y2="${cy}" stroke="var(--ink3)" stroke-dasharray="3 3"/>`;
+  const tx=n?0:470,ty=n?cy+3*u+20:50;
+  g+=lab(tx,ty,'Le plan de Wessel, Argand et Gauss');
+  const lines=n?["Un complexe a + ib est un point :","a en abscisse, b en ordonnée.","Multiplier par i fait tourner d'un","quart de tour autour de l'origine.","Deux quarts de tour font un demi-tour :","c'est pourquoi i² = −1."]:["Un nombre complexe a + ib est un point du plan :","a en abscisse, b en ordonnée.","","Multiplier par i fait tourner d'un quart de tour","autour de l'origine (flèches jaunes).","Deux quarts de tour font un demi-tour, qui envoie 1","sur −1 : c'est pourquoi i² = −1.","","Le mystère algébrique devient une évidence géométrique."];
+  lines.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Le plan complexe : multiplier par i revient à tourner d'un quart de tour",g);};
+
+FIG['ma3-frise']=n=>{
+  const ev=[[100,'Neuf Chapitres','négatifs en rouge et noir',0],[628,'Brahmagupta','règles des signes',1],[1545,'Cardano','√ de négatifs',0],[1572,'Bombelli','calculer avec √−1',1],[1637,'Descartes','« imaginaires »',0],[1748,'Euler','e^(iθ) = cos θ + i sin θ',1],[1806,'Argand','le plan complexe',0],[1843,'Hamilton','quaternions',1]];
+  if(n){const W=360,Hh=50+ev.length*64;let g=`<line x1="20" y1="20" x2="20" y2="${Hh-24}" stroke="var(--ink3)" stroke-width="1.5"/>`;
+    ev.forEach(([y,t,d],i)=>{const yy=36+i*64;g+=`<circle class="pop" cx="20" cy="${yy}" r="7" fill="var(--acc)" stroke="var(--ink)"/>`+T(40,yy-6,String(y===100?'vers 100':y),'font-size="12" fill="var(--acc-ink)" font-weight="700"')+T(40,yy+12,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(40,yy+30,d,'font-size="12.5"');});
+    return svg(W,Hh,"Frise des nombres négatifs et imaginaires",g);}
+  const W=900,Hh=300,x=y=>y<1500?60+(y-0)/1500*260:330+(y-1500)/360*530;let g=`<line x1="40" y1="160" x2="870" y2="160" stroke="var(--ink3)" stroke-width="1.5"/><path d="M322 150 l6 20 M330 150 l6 20" stroke="var(--ink3)"/>`;
+  [0,500,1000,1500,1600,1700,1800].forEach(y=>g+=`<line x1="${f1(x(y))}" y1="155" x2="${f1(x(y))}" y2="165" stroke="var(--ink3)"/>`+T(f1(x(y)),182,String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  ev.forEach(([y,t,d,lv],i)=>{const X=x(y),Y=lv?222:92;g+=`<line x1="${f1(X)}" y1="160" x2="${f1(X)}" y2="${lv?Y-16:Y+26}" stroke="var(--acc-ink)" stroke-dasharray="2 3"/><circle class="pop" style="animation-delay:${f1(i*.1)}s" cx="${f1(X)}" cy="160" r="6.5" fill="var(--acc)" stroke="var(--ink)"/>`;
+    const anc=i===0?'start':(i===ev.length-1?'end':'middle'),dx=i===0?-8:(i===ev.length-1?8:0);
+    g+=T(f1(X+dx),Y-18,String(y===100?'vers 100':y),`font-size="11.5" fill="var(--acc-ink)" font-weight="700" text-anchor="${anc}"`)+T(f1(X+dx),Y,esc(t),`font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="${anc}"`)+T(f1(X+dx),Y+17,esc(d),`font-size="11.5" fill="var(--ink2)" text-anchor="${anc}"`);});
+  g+=small(40,28,"Deux échelles de temps : l'axe est dilaté après 1500.");
+  return svg(W,Hh,"Frise des nombres négatifs et imaginaires, de la Chine à Hamilton",g);};
+
+/* ---------- 2.1 Le calcul infinitésimal ---------- */
+SC.scenes.ma4=(r,W,Hh)=>{let g='';const X=x=>600+x*55,Y=y=>340-y*26;
+  let d='';for(let x=0;x<=10;x+=.1)d+=(x?' L':'M')+f1(X(x))+' '+f1(Y(2+Math.sin(x*.8)*1.6+x*.6));g+=`<path class="dr" d="${d}" fill="none" stroke="#fff" stroke-width="2.4"/>`;
+  for(let i=0;i<20;i++){const x=i*.5,y=2+Math.sin((x+.25)*.8)*1.6+(x+.25)*.6;g+=`<rect class="pop" style="animation-delay:${f1(i*.04)}s" x="${f1(X(x))}" y="${f1(Y(y))}" width="${f1(.5*55-2)}" height="${f1(340-Y(y))}" fill="var(--acc)" opacity=".28"/>`;}
+  const x0=6,y0=2+Math.sin(x0*.8)*1.6+x0*.6,s=Math.cos(x0*.8)*1.6*.8+.6;g+=`<line x1="${f1(X(x0-2.5))}" y1="${f1(Y(y0-2.5*s))}" x2="${f1(X(x0+2.5))}" y2="${f1(Y(y0+2.5*s))}" stroke="var(--acc2)" stroke-width="2.4"/><circle cx="${f1(X(x0))}" cy="${f1(Y(y0))}" r="7" fill="var(--acc2)"/>`;return g;};
+
+FIG['ma4-exhaust']=n=>{
+  const W=n?360:900,Hh=n?560:320;let g='';const sides=[6,12,24],R=n?52:62;
+  const poly=(cx,cy,k,r,inn)=>{let d='';for(let j=0;j<=k;j++){const a=j*2*Math.PI/k-Math.PI/2;const rr=inn?r:r/Math.cos(Math.PI/k);d+=(j?' L':'M')+f1(cx+rr*Math.cos(a))+' '+f1(cy+rr*Math.sin(a));}return d;};
+  sides.forEach((k,i)=>{const cx=n?60+i*120:90+i*170,cy=n?90:110;g+=`<path d="${poly(cx,cy,k,R,false)}" fill="var(--acc2)" opacity=".3" stroke="var(--ink)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--card)" stroke="var(--acc-ink)" stroke-width="2"/><path class="dr" d="${poly(cx,cy,k,R,true)}" fill="var(--acc)" opacity=".35" stroke="var(--ink)"/>`+T(cx,cy+R+(n?28:34),k+' côtés','font-size="13" text-anchor="middle" font-weight="700" fill="var(--ink)"');
+    const lo=k*Math.sin(Math.PI/k),hi=k*Math.tan(Math.PI/k);g+=T(cx,cy+R+(n?46:54),lo.toFixed(4).replace('.',',')+' < π < '+hi.toFixed(4).replace('.',','),'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');});
+  const tx=n?0:560,ty=n?250:40;
+  g+=lab(tx,ty,'Archimède : 96 côtés');g+=T(tx,ty+34,'3 10/71 < π < 3 1/7','font-size="18" font-weight="700" fill="var(--acc-ink)"')+small(tx,ty+58,'soit 3,1408 < π < 3,1429');
+  const L=n?["Le cercle est pris en étau entre deux","polygones réguliers. En doublant le nombre","de côtés (6, 12, 24, 48, 96), l'écart se","resserre. Archimède calcule les racines","nécessaires à la main, sans notation","décimale. La méthode d'exhaustion","conclut par l'absurde : l'aire ne peut","être ni plus grande ni plus petite."]:["Le cercle est pris en étau entre deux polygones","réguliers. En doublant le nombre de côtés","(6, 12, 24, 48, 96), l'écart se resserre.","","Archimède calcule à la main les racines carrées","nécessaires, sans notation décimale.","La méthode d'exhaustion conclut par l'absurde :","l'aire ne peut être ni plus grande ni plus petite."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+88+i*20,t);});
+  return svg(W,Hh,"Le cercle encadré par des polygones inscrits et circonscrits de 6, 12 et 24 côtés",g);};
+
+FIG['ma4-tangent']=n=>{
+  const W=n?360:900,Hh=n?560:330;let g='';const gx=n?20:30,gy=20,gw=n?320:440,gh=n?280:290,X=x=>gx+x/3*gw,Y=y=>gy+gh-y/7*gh;
+  g+=`<defs><clipPath id="mtg${n?1:0}"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}"/></clipPath></defs><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="var(--card)" stroke="var(--line)"/><g clip-path="url(#mtg${n?1:0})">`;
+  let d='';for(let x=0;x<=2.6;x+=.02)d+=(x?' L':'M')+f1(X(x))+' '+f1(Y(x*x));g+=`<path class="dr" d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
+  const a=1;[1.2,.6,.25].forEach((h,i)=>{const s=2*a+h;const x1=.15,x2=2.6;g+=`<line class="dr" style="animation-delay:${f1(i*.25)}s" x1="${f1(X(x1))}" y1="${f1(Y(a*a+s*(x1-a)))}" x2="${f1(X(x2))}" y2="${f1(Y(a*a+s*(x2-a)))}" stroke="var(--acc-ink)" stroke-width="1.3" opacity="${f1(.4+i*.2)}"/><circle cx="${f1(X(a+h))}" cy="${f1(Y((a+h)*(a+h)))}" r="4.5" fill="var(--acc-ink)" opacity="${f1(.4+i*.2)}"/>`;});
+  g+=`<line x1="${f1(X(.2))}" y1="${f1(Y(1+2*(.2-1)))}" x2="${f1(X(2.6))}" y2="${f1(Y(1+2*1.6))}" stroke="var(--acc2)" stroke-width="3"/><circle cx="${X(a)}" cy="${Y(1)}" r="6" fill="var(--acc2)" stroke="var(--ink)"/>`+T(X(a)+10,Y(1)+18,'x = 1','font-size="12" fill="var(--ink)"')+'</g>'+T(gx+8,gy+18,'f(x) = x²','font-size="12.5" fill="var(--ink)"');
+  const tx=n?0:500,ty=n?gy+gh+36:46;g+=lab(tx,ty,'De la sécante à la tangente');
+  const rows=[['h = 1,2','pente 3,2'],['h = 0,6','pente 2,6'],['h = 0,25','pente 2,25'],['h → 0','pente → 2']];
+  rows.forEach(([a1,b1],i)=>{g+=T(tx,ty+30+i*22,a1,'font-size="13" fill="var(--ink2)"')+T(tx+110,ty+30+i*22,b1,`font-size="13" font-weight="700" fill="${i===3?'var(--acc-ink)':'var(--ink)'}"`);});
+  const L=n?["La pente de la sécante vaut 2 + h.","Quand h tend vers 0, elle tend vers 2 :","c'est la pente de la tangente, la","dérivée de x² en 1."]:["La pente de la sécante entre 1 et 1 + h vaut","[(1 + h)² − 1] / h = 2 + h.","Quand h tend vers 0, elle tend vers 2 : c'est la","pente de la tangente (en jaune), la dérivée en 1.","Leibniz la note dy/dx, Newton parle de fluxion."];
+  L.forEach((t,i)=>g+=small(tx,ty+130+i*20,t));
+  return svg(W,Hh,"Des sécantes de plus en plus proches de la tangente à la parabole",g);};
+
+FIG['ma4-area']=n=>{
+  const W=n?360:900,Hh=n?600:330;let g='';
+  const panel=(ox,oy,w,h,N)=>{const X=x=>ox+x/2*w,Y=y=>oy+h-y/4.4*h;let s=`<rect x="${ox}" y="${oy}" width="${w}" height="${h}" fill="var(--card)" stroke="var(--line)"/>`;let sum=0;
+    for(let i=0;i<N;i++){const x=i*2/N,y=(x+1/N)*(x+1/N);sum+=y*2/N;s+=`<rect class="pop" style="animation-delay:${f1(i*.03)}s" x="${f1(X(x))}" y="${f1(Y(y))}" width="${f1(w/N)}" height="${f1(oy+h-Y(y))}" fill="var(--acc)" opacity=".45" stroke="var(--ink)" stroke-width=".6"/>`;}
+    let d='';for(let x=0;x<=2;x+=.02)d+=(x?' L':'M')+f1(X(x))+' '+f1(Y(x*x));s+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    s+=T(ox+w/2,oy+h+20,N+' rectangles : '+sum.toFixed(3).replace('.',','),'font-size="12" text-anchor="middle" fill="var(--ink2)"');return s;};
+  if(n){g+=panel(10,20,160,150,4)+panel(190,20,160,150,16);}else{g+=panel(20,30,180,190,4)+panel(220,30,180,190,16)+panel(420,30,180,190,64);}
+  const tx=n?0:630,ty=n?236:50;g+=lab(tx,ty,'Aire sous y = x², de 0 à 2');g+=T(tx,ty+34,'limite : 8/3 ≈ 2,667','font-size="16" font-weight="700" fill="var(--acc-ink)"');
+  const L=n?["Plus les rectangles sont étroits, plus la","somme approche l'aire exacte. Leibniz","note cette limite ∫ x² dx.","","Le théorème fondamental donne la valeur","sans additionner : une fonction dont la","dérivée est x² est x³/3, et","2³/3 − 0³/3 = 8/3."]:["Plus les rectangles sont étroits, plus","la somme approche l'aire exacte.","Leibniz note la limite ∫ x² dx.","","Le théorème fondamental donne la valeur","sans additionner : x³/3 a pour dérivée x²,","donc l'aire vaut 2³/3 − 0 = 8/3."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+66+i*20,t);});
+  return svg(W,Hh,"Approximation de l'aire sous une parabole par des rectangles de plus en plus nombreux",g);};
+
+FIG['ma4-frise']=n=>{
+  const ev=[[-250,'Archimède','exhaustion, π, parabole',0],[1636,'Fermat','maxima et tangentes',1],[1666,'Newton','fluxions (non publiées)',2],[1684,'Leibniz','Nova Methodus, dx et ∫',3],[1734,'Berkeley','The Analyst',0],[1821,'Cauchy','la limite',1],[1861,'Weierstrass','ε et δ',0],[1961,'Robinson','analyse non standard',1]];
+  if(n){const W=360,Hh=50+ev.length*64;let g=`<line x1="20" y1="20" x2="20" y2="${Hh-24}" stroke="var(--ink3)" stroke-width="1.5"/>`;
+    ev.forEach(([y,t,d],i)=>{const yy=36+i*64;g+=`<circle class="pop" cx="20" cy="${yy}" r="7" fill="var(--acc)" stroke="var(--ink)"/>`+T(40,yy-6,y<0?'vers 250 av. J.-C.':(y===1636||y===1861?'vers '+y:String(y)),'font-size="12" fill="var(--acc-ink)" font-weight="700"')+T(40,yy+12,esc(t),'font-size="14" font-weight="700" fill="var(--ink)"')+small(40,yy+30,d,'font-size="12.5"');});
+    return svg(W,Hh,"Frise du calcul infinitésimal",g);}
+  const W=900,Hh=300,x=y=>y<0?70:150+(y-1620)/360*700;let g=`<line x1="40" y1="160" x2="870" y2="160" stroke="var(--ink3)" stroke-width="1.5"/><path d="M110 150 l6 20 M118 150 l6 20" stroke="var(--ink3)"/>`;
+  [1650,1700,1750,1800,1850,1900,1950].forEach(y=>g+=`<line x1="${f1(x(y))}" y1="155" x2="${f1(x(y))}" y2="165" stroke="var(--ink3)"/>`+T(f1(x(y)),182,String(y),'font-size="11" text-anchor="middle" fill="var(--ink3)"'));
+  ev.forEach(([y,t,d,lv],i)=>{const X=x(y),Y=[96,222,62,262][lv],dn=lv%2===1;g+=`<line x1="${f1(X)}" y1="160" x2="${f1(X)}" y2="${dn?Y-16:Y+26}" stroke="var(--acc-ink)" stroke-dasharray="2 3"/><circle class="pop" style="animation-delay:${f1(i*.1)}s" cx="${f1(X)}" cy="160" r="6.5" fill="var(--acc)" stroke="var(--ink)"/>`;
+    const anc=i===0?'start':(i===ev.length-1?'end':'middle'),dx=i===0?-8:(i===ev.length-1?8:0);
+    g+=T(f1(X+dx),Y-18,y<0?'≈ 250 av.':String(y),`font-size="11.5" fill="var(--acc-ink)" font-weight="700" text-anchor="${anc}"`)+T(f1(X+dx),Y,esc(t),`font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="${anc}"`)+T(f1(X+dx),Y+17,esc(d),`font-size="11.5" fill="var(--ink2)" text-anchor="${anc}"`);});
+  g+=small(40,16,"Des Grecs à Robinson : une méthode féconde, longtemps sans fondement.");
+  return svg(W,Hh,"Frise du calcul infinitésimal, d'Archimède à Robinson",g);};
+
+Object.assign(META,{
+ 'ma3-ladder':{k:'Structure',t:'Des nombres emboîtés',c:"Chaque ensemble contient le précédent et permet une opération nouvelle : soustraire, diviser, mesurer toute longueur, résoudre toute équation polynomiale.",s:"Schéma de la plateforme"},
+ 'ma3-bombelli':{k:'Calcul',t:"L'équation de Bombelli",c:"L'équation x³ = 15x + 4 a trois solutions réelles, mais la formule de Cardano passe par √−121. En calculant avec √−1, Bombelli retrouve x = 4.",s:"R. Bombelli, L'Algebra (1572)"},
+ 'ma3-plane':{k:'Géométrie',t:'Le plan complexe',c:"Représenter a + ib comme un point du plan donne un sens concret à i : multiplier par i, c'est tourner d'un quart de tour.",s:"Wessel (1797), Argand (1806), Gauss (1831)"},
+ 'ma3-frise':{k:'Frise',t:'Négatifs et imaginaires',c:"Deux mille ans séparent les baguettes rouges et noires de la Chine des quaternions de Hamilton.",s:"D'après Merino (2006) et Bakker et al. (2015)"},
+ 'ma4-exhaust':{k:'Méthode',t:"L'étau d'Archimède",c:"Des polygones inscrits et circonscrits encadrent le cercle de plus en plus étroitement. Avec 96 côtés, Archimède obtient π à deux millièmes près.",s:"Archimède, De la mesure du cercle, proposition 3"},
+ 'ma4-tangent':{k:'Dérivée',t:'De la sécante à la tangente',c:"La pente d'une sécante entre deux points proches tend vers une valeur limite quand l'écart diminue : c'est la dérivée.",s:"Schéma de la plateforme"},
+ 'ma4-area':{k:'Intégrale',t:'Des rectangles à l\'aire',c:"Additionner des rectangles de plus en plus étroits approche l'aire sous la courbe ; le théorème fondamental la donne directement.",s:"Schéma de la plateforme"},
+ 'ma4-frise':{k:'Frise',t:'Du calcul à l\'analyse',c:"Les méthodes infinitésimales précèdent de loin leurs fondements : il faut attendre Cauchy et Weierstrass, puis Robinson.",s:"D'après Wikipédia et Katz (2011)"}
+});
+
 })();

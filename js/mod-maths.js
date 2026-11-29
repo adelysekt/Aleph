@@ -157,8 +157,158 @@ window.MODULES.push({
     {k:'Lien',t:'Les géométries non euclidiennes',s:'Voir le chapitre 2.2'},
     {k:'Lien',t:'Gödel et les limites de la démonstration',s:'Voir le chapitre 4.2'}
    ]},
-  {id:'ma3',p:1,num:'1.3',titre:"Les nombres",titreAcc:'inattendus',accroche:"Négatifs, irrationnels, imaginaires : chaque nouvelle espèce de nombre a d'abord été jugée absurde, avant de devenir indispensable. Les nombres complexes, inventés pour résoudre des équations, décrivent aujourd'hui la physique quantique.",soon:true},
-  {id:'ma4',p:2,num:'2.1',titre:"Le calcul",titreAcc:'infinitésimal',accroche:"Newton et Leibniz apprennent à calculer des vitesses instantanées et des aires courbes. Le langage des dérivées devient celui des lois de la nature, mais ses fondements resteront flous pendant un siècle et demi.",soon:true},
+  {id:'ma3',p:1,num:'1.3',titre:"Les nombres",titreAcc:'inattendus',
+   accroche:"Négatifs, irrationnels, imaginaires : chaque nouvelle espèce de nombre a d'abord été jugée absurde, puis tolérée parce qu'elle donnait des résultats justes, et enfin rendue légitime par une construction rigoureuse. Les nombres « imaginaires » écrivent aujourd'hui la physique quantique.",
+   chiffres:[{v:'rouge',u:'/ noir',l:"Couleurs des baguettes chinoises pour les nombres positifs et négatifs, dans les Neuf Chapitres"},{v:'1545',u:'',l:"Cardano publie l'Ars magna, où surgissent des racines de nombres négatifs"},{v:'i² = −1',u:'',l:"Notation i introduite par Euler à la fin du XVIIIᵉ siècle"},{v:'1806',u:'',l:"Argand représente les nombres complexes comme des points du plan"}],
+   synthese:[
+    "Les entiers naturels servent à compter ; chaque extension de la notion de nombre répond à une opération qui, sans elle, serait impossible. Soustraire 5 de 3 demande les négatifs ; diviser 1 par 3, les fractions ; prendre la racine de 2, les irrationnels ; prendre la racine de −1, les nombres complexes. À chaque étape, les anciennes règles de calcul doivent continuer de valoir, et c'est cette exigence qui guide la construction.",
+    "Les nombres négatifs apparaissent en Chine. Les Neuf Chapitres sur l'art mathématique, compilés sur plusieurs siècles et achevés au début de notre ère, les utilisent pour résoudre des systèmes d'équations : sur la planche à calcul, des baguettes rouges représentent les quantités positives, des noires les négatives, avec des règles pour les combiner. En Inde, Brahmagupta énonce en 628 les règles des signes, qu'il illustre par des biens et des dettes.",
+    "L'Europe les accepte beaucoup plus lentement. Au XVIᵉ siècle encore, Cardano parle de solutions « fausses » ; comme il refuse les coefficients négatifs, il doit traiter treize cas distincts d'équations du troisième degré au lieu d'un seul. Au XVIIᵉ siècle, John Wallis leur donne un sens en les plaçant à gauche du zéro sur une droite graduée. Il faudra encore deux siècles pour que leur statut soit pleinement admis.",
+    "Les nombres imaginaires naissent d'un paradoxe. L'Ars magna de Cardano, en 1545, publie la formule de résolution des équations du troisième degré, trouvée par del Ferro puis Tartaglia. Elle fait parfois apparaître des racines carrées de nombres négatifs alors que l'équation a des solutions bien réelles. En 1572, Rafael Bombelli prend le parti de calculer avec ces quantités comme si elles étaient des nombres : pour l'équation x³ = 15x + 4, la formule donne une expression contenant √−121, et Bombelli montre qu'elle vaut exactement 4.",
+    "Le passage par l'impossible conduit donc à une solution vraie. Descartes, en 1637, appelle ces quantités « imaginaires », un terme alors péjoratif. Au XVIIIᵉ siècle, Euler s'en sert couramment, introduit la notation i pour √−1 et établit la relation entre exponentielle et trigonométrie, d'où l'on tire e^(iπ) + 1 = 0. Leur nature reste pourtant obscure : sont-ce des nombres, ou de simples artifices de calcul ?",
+    "La réponse vient de la géométrie. Caspar Wessel en 1797, Jean-Robert Argand en 1806, puis Gauss en 1831 représentent un nombre complexe a + ib comme un point du plan, ou une flèche partant de l'origine. Multiplier par i revient alors à tourner d'un quart de tour : deux quarts de tour font un demi-tour, ce qui explique i² = −1. En 1799, Gauss avait démontré que toute équation polynomiale a ses solutions parmi les complexes : avec eux, l'algèbre est enfin complète.",
+    "L'histoire continue avec Hamilton, qui cherche en 1843 des nombres à trois dimensions et trouve des nombres à quatre composantes, les quaternions, dont la multiplication n'est plus commutative. Au XIXᵉ siècle, Dedekind et Cantor construisent les nombres réels eux-mêmes à partir des rationnels, et le statut des irrationnels, ouvert depuis les Grecs, est enfin établi sur des bases logiques.",
+    "Les complexes, inventés pour résoudre des équations, se sont révélés indispensables pour décrire la nature : ondes, circuits électriques, et surtout mécanique quantique, dont l'équation fondamentale contient i et dont les amplitudes sont des nombres complexes (module 1). Cette histoire illustre une question centrale du module : des objets créés pour la cohérence interne des mathématiques trouvent ensuite, sans qu'on l'ait cherché, une place dans la physique."
+   ],
+   textes:[
+    {p:2,t:"Dans les Neuf Chapitres, les nombres négatifs servent à résoudre des systèmes ; des baguettes rouges notent les coefficients positifs, des noires les négatifs.",ref:"M. Starbird, université du Texas, « History of negative numbers »",url:'https://web.ma.utexas.edu/users/mks/326K/Negnos.html'},
+    {p:2,t:"Les Neuf Chapitres ont été composés par plusieurs générations de lettrés, leur dernière couche datant du IIᵉ siècle de notre ère.",ref:"Wikipédia, « The Nine Chapters on the Mathematical Art »",url:'https://www.wikipedia.com/wiki/Jiuzhang_suanshu'},
+    {p:3,t:"Parce qu'il refusait les coefficients négatifs, Cardano devait considérer treize équations du troisième degré différentes.",ref:"Britannica, « Cardano and the solving of cubic and quartic equations »",url:'https://www.britannica.com/topic/algebra/Cardano-and-the-solving-of-cubic-and-quartic-equations'},
+    {p:4,t:"Cardano montre que 10 peut se partager en deux parties dont le produit vaut 40 : 5 + √−15 et 5 − √−15.",ref:"Britannica, ibid.",url:'https://www.britannica.com/topic/algebra/Cardano-and-the-solving-of-cubic-and-quartic-equations'},
+    {p:4,t:"Bombelli donne un nom particulier aux racines carrées de nombres négatifs et les traite avec des règles cohérentes, dans son Algebra de 1572.",ref:"Wikipédia, « Rafael Bombelli »",url:'https://en.wikipedia.com/wiki/Rafael_Bombelli'},
+    {p:6,t:"Le plan complexe est créé indépendamment par Wessel (1797), Argand (1806) et Gauss (1831).",ref:"A. Bakker et al., « The Origins of Complex Geometry in the 19th Century », arXiv 1504.04405",url:'https://arxiv.org/pdf/1504.04405'},
+    {p:5,t:"Euler introduit la notation i et visualise les complexes par des coordonnées, sans leur donner de fondement satisfaisant.",ref:"C. Merino, « A short history of complex numbers » (2006)",url:'https://math.mit.edu/~dunkel/Teach/18.04_2019S/historic/Merino_2006.pdf'}
+   ],
+   figs:['ma3-ladder','ma3-bombelli','ma3-plane','ma3-frise'],
+   sim:'complexes',
+   formules:[{f:'(−a) × (−b) = a × b',d:"La règle des signes : la seule compatible avec la distributivité, qu'on veut conserver quand on étend les nombres."},{f:'∛(2 + √−121) + ∛(2 − √−121) = 4',d:"Le calcul de Bombelli pour x³ = 15x + 4 : (2 + i)³ = 2 + 11i, et les parties imaginaires s'annulent."},{f:'i² = −1   et   e^(iθ) = cos θ + i sin θ',d:"Multiplier par i, c'est tourner d'un quart de tour ; multiplier par e^(iθ), tourner d'un angle θ. Pour θ = π, on obtient e^(iπ) = −1."}],
+   experiences:[
+    {y:'≈ 100',t:'Neuf Chapitres',d:"Baguettes rouges et noires pour les signes.",ref:'Chine, dynastie Han',url:'https://web.ma.utexas.edu/users/mks/326K/Negnos.html'},
+    {y:'628',t:'Brahmagupta',d:"Règles des signes : biens et dettes.",ref:'Brahmasphutasiddhanta',url:'https://web.ma.utexas.edu/users/mks/326K/Negnos.html'},
+    {y:'1545',t:'Cardano',d:"Des racines de négatifs dans les calculs.",ref:'Ars magna',url:'https://www.britannica.com/topic/algebra/Cardano-and-the-solving-of-cubic-and-quartic-equations'},
+    {y:'1572',t:'Bombelli',d:"Des règles pour calculer avec √−1.",ref:"L'Algebra",url:'https://en.wikipedia.com/wiki/Rafael_Bombelli'},
+    {y:'1806',t:'Argand',d:"Les complexes comme points du plan.",ref:'Essai sur une manière de représenter les quantités imaginaires',url:'https://arxiv.org/pdf/1504.04405'},
+    {y:'1843',t:'Hamilton',d:"Les quaternions, non commutatifs.",ref:'Royal Irish Academy',url:'https://arxiv.org/pdf/1504.04405'}
+   ],
+   debats:[
+    {t:"Les nombres complexes existent-ils au même titre que les entiers ?",statut:'debattu',d:"Pour un réaliste, ce sont des objets mathématiques aussi réels que les entiers ; pour d'autres, des constructions commodes. La question rejoint celle du statut de tous les objets mathématiques (chapitre 4.3)."},
+    {t:"La mécanique quantique a-t-elle besoin des nombres complexes ?",statut:'probable',d:"On peut réécrire la théorie avec des paires de nombres réels, mais des travaux récents (Renou et al., 2021, puis des expériences) indiquent qu'une version strictement réelle de la théorie quantique standard ferait des prédictions différentes dans certaines situations en réseau."},
+    {t:"Pourquoi les négatifs ont-ils été acceptés si tard en Europe ?",statut:'probable',d:"La tradition grecque liait le nombre à la grandeur géométrique : une longueur ou une aire ne peut pas être négative. La Chine et l'Inde, où le calcul était plus algébrique et commercial, les ont admis bien plus tôt."}
+   ],
+   notions:[
+    {t:'Nombre négatif',d:"Nombre inférieur à zéro, qui représente un manque, une dette ou une position opposée."},
+    {t:'Règle des signes',d:"Le produit de deux nombres de même signe est positif, de signes contraires négatif."},
+    {t:'Nombre rationnel',d:"Nombre qui s'écrit comme quotient de deux entiers."},
+    {t:'Nombre réel',d:"Nombre qui correspond à un point d'une droite graduée continue, rationnel ou irrationnel."},
+    {t:'Nombre imaginaire',d:"Multiple réel de i, la racine carrée de −1 ; le terme vient de Descartes."},
+    {t:'Nombre complexe',d:"Nombre de la forme a + ib, représenté par un point ou un vecteur du plan."},
+    {t:'Plan complexe',d:"Représentation géométrique des complexes : la partie réelle en abscisse, la partie imaginaire en ordonnée."},
+    {t:"Théorème fondamental de l'algèbre",d:"Tout polynôme non constant à coefficients complexes a au moins une racine complexe."},
+    {t:'Quaternion',d:"Nombre à quatre composantes inventé par Hamilton en 1843, dont le produit n'est pas commutatif."}
+   ],
+   auteurs:[
+    {a:'Gerolamo Cardano (1501-1576)',d:"Publie en 1545 la résolution des équations des troisième et quatrième degrés."},
+    {a:'Rafael Bombelli (1526-1572)',d:"Établit les premières règles de calcul avec les racines de nombres négatifs."},
+    {a:'René Descartes (1596-1650)',d:"Nomme « imaginaires » les racines de nombres négatifs, en 1637."},
+    {a:'Leonhard Euler (1707-1783)',d:"Introduit la notation i et relie exponentielle et trigonométrie."},
+    {a:'Jean-Robert Argand (1768-1822)',d:"Comptable parisien, représente les complexes dans le plan en 1806."},
+    {a:'Carl Friedrich Gauss (1777-1855)',d:"Démontre le théorème fondamental de l'algèbre et popularise le plan complexe."},
+    {a:'William Rowan Hamilton (1805-1865)',d:"Invente les quaternions en 1843."}
+   ],
+   etrange:"Pour trouver la solution bien réelle x = 4, la formule de Cardano oblige à traverser des nombres qui « n'existent pas ». Bombelli a eu l'audace de calculer quand même, et le chemin par l'impossible menait au bon endroit.",
+   retenir:["Chaque nouvelle espèce de nombre rend possible une opération qui ne l'était pas.","Les négatifs sont utilisés en Chine et en Inde bien avant d'être admis en Europe.","Les imaginaires surgissent au XVIᵉ siècle dans la résolution des équations du troisième degré.","Un nombre complexe est un point du plan ; multiplier par i, c'est tourner d'un quart de tour.","Inventés pour l'algèbre, les complexes sont devenus le langage de la physique quantique."],
+   quiz:[
+    {q:"Comment les Neuf Chapitres représentaient-ils les nombres négatifs ?",c:["Par un signe moins","Par des baguettes noires, les positives étant rouges","Par des points","Ils ne les connaissaient pas"],r:1,e:"Sur la planche à calcul, la couleur des baguettes indiquait le signe."},
+    {q:"Où sont apparues les racines de nombres négatifs en Europe ?",c:["Dans la géométrie d'Euclide","Dans la formule de résolution des équations du troisième degré","Dans l'astronomie de Kepler","Dans la comptabilité"],r:1,e:"La formule publiée par Cardano en 1545 en fait apparaître même quand les solutions sont réelles."},
+    {q:"Qu'a montré Bombelli avec l'équation x³ = 15x + 4 ?",c:["Qu'elle n'a pas de solution","Que l'expression avec √−121 donnée par la formule vaut exactement 4","Que les imaginaires sont faux","Qu'il faut une nouvelle formule"],r:1,e:"En calculant avec i comme avec un nombre, les parties imaginaires s'annulent et laissent 4."},
+    {q:"Que signifie géométriquement multiplier par i ?",c:["Doubler la longueur","Tourner d'un quart de tour autour de l'origine","Faire une symétrie","Ajouter 1"],r:1,e:"Deux quarts de tour font un demi-tour, c'est-à-dire multiplier par −1 : d'où i² = −1."},
+    {q:"Quel principe guide l'extension des nombres ?",c:["Choisir des règles au hasard","Conserver les règles de calcul existantes, comme la distributivité","Imiter les Grecs","Suivre l'usage commercial"],r:1,e:"La règle des signes, par exemple, est la seule qui préserve la distributivité avec les négatifs."},
+    {q:"Pourquoi l'histoire des complexes intéresse-t-elle la question de l'efficacité des mathématiques ?",c:["Parce qu'ils ont été mesurés en laboratoire","Parce qu'inventés pour l'algèbre, ils se sont révélés indispensables à la physique","Parce qu'ils sont faciles","Parce que Descartes les aimait"],r:1,e:"Personne n'a créé les complexes pour décrire les atomes, et pourtant la mécanique quantique s'écrit avec eux."}
+   ],
+   plus:[
+    {k:'Article',t:'A short history of complex numbers',s:'O. Merino, université de Rhode Island (2006)',url:'https://math.mit.edu/~dunkel/Teach/18.04_2019S/historic/Merino_2006.pdf'},
+    {k:'Article',t:'Complex and Unpredictable Cardano',s:'A. Gelfand et al., arXiv 0806.0485',url:'https://arxiv.org/pdf/0806.0485'},
+    {k:'Source',t:'Histoire des nombres négatifs',s:'Université du Texas à Austin',url:'https://web.ma.utexas.edu/users/mks/326K/Negnos.html'},
+    {k:'Lien',t:'Les nombres complexes en mécanique quantique',s:'Voir le module 1'},
+    {k:'Lien',t:"L'infini de Cantor",s:'Voir le chapitre 4.1'}
+   ]},
+  {id:'ma4',p:2,num:'2.1',titre:"Le calcul",titreAcc:'infinitésimal',
+   accroche:"Comment calculer une vitesse à un instant précis, quand la vitesse est un rapport entre une distance et une durée, et qu'un instant n'a pas de durée ? Newton et Leibniz répondent par le calcul des infiniment petits. Leurs règles marchent à merveille, mais il faudra un siècle et demi pour comprendre pourquoi.",
+   chiffres:[{v:'96',u:'côtés',l:"Polygones d'Archimède pour encadrer π entre 3 10/71 et 3 1/7"},{v:'1666',u:'',l:"Manuscrit de Newton sur les fluxions, publié des décennies plus tard"},{v:'1684',u:'',l:"Leibniz publie le premier article de calcul différentiel"},{v:'1821',u:'',l:"Cauchy publie son Cours d'analyse, qui commence à fonder le calcul sur les limites"}],
+   synthese:[
+    "Le calcul infinitésimal répond à deux questions anciennes : trouver la pente d'une courbe en un point (la tangente, ou la vitesse instantanée) et calculer l'aire d'une figure courbe. Les Grecs savaient traiter la seconde dans des cas particuliers. Avec la méthode d'exhaustion, attribuée à Eudoxe, on enferme la figure entre des polygones de plus en plus fins et on montre par l'absurde que l'aire ne peut être ni plus grande ni plus petite qu'une valeur donnée.",
+    "Archimède, au IIIᵉ siècle avant notre ère, pousse la méthode très loin. En encadrant le cercle entre deux polygones réguliers de 96 côtés, il démontre que π est compris entre 3 10/71 et 3 1/7, soit entre 3,1408 et 3,1429. Il calcule aussi l'aire d'un segment de parabole et le volume de la sphère. Un manuscrit effacé et recouvert d'un livre de prières, le palimpseste d'Archimède, examiné par Heiberg en 1906, a révélé un traité perdu, la Méthode, où il explique comment il découvrait ces résultats en découpant les figures en tranches infiniment fines, avant de les démontrer rigoureusement.",
+    "Au XVIIᵉ siècle, l'algèbre et la géométrie analytique de Descartes et de Fermat permettent d'écrire les courbes comme des équations. Fermat trouve des maxima et des tangentes en faisant varier une quantité d'un petit accroissement qu'il néglige à la fin du calcul ; Cavalieri compare des aires en les découpant en « indivisibles ». Ces techniques restent des recettes, valables pour des familles de courbes particulières.",
+    "Isaac Newton, en 1665-1666, alors que l'université de Cambridge est fermée par la peste, élabore sa méthode des fluxions : il traite les grandeurs comme des quantités qui s'écoulent dans le temps, et leurs vitesses de variation comme des « fluxions ». Il découvre surtout que les deux problèmes, tangentes et aires, sont inverses l'un de l'autre : c'est le théorème fondamental du calcul. Newton ne publie pas, et ses Principia de 1687 présentent la mécanique sous une forme géométrique.",
+    "Gottfried Wilhelm Leibniz développe sa propre version à partir de 1674 et la publie en 1684 dans les Acta Eruditorum. Il invente une notation remarquablement efficace : dx pour une différence infiniment petite, dy/dx pour la pente, ∫ pour la somme, que nous utilisons encore. Une violente querelle de priorité éclate ensuite ; en 1712, un rapport de la Royal Society, présidée par Newton et largement dirigé par lui, conclut en sa faveur. Les historiens s'accordent aujourd'hui pour dire que les deux hommes ont inventé le calcul indépendamment.",
+    "Le calcul transforme la physique : les lois du mouvement deviennent des équations différentielles, qui relient une quantité à sa vitesse de variation. Les Bernoulli, Euler, Lagrange en tirent la mécanique des fluides, la théorie des cordes vibrantes, le calcul des variations. Pourtant, les fondements sont fragiles. Un infiniment petit est-il nul ou non ? On le divise comme s'il ne l'était pas, puis on le néglige comme s'il l'était.",
+    "En 1734, l'évêque et philosophe George Berkeley publie The Analyst, où il attaque cette incohérence et appelle les fluxions des « fantômes de quantités disparues ». Il ne conteste pas les résultats, mais la manière de les obtenir. La réponse arrive au XIXᵉ siècle. Cauchy, dans son Cours d'analyse de 1821, place la notion de limite au centre ; Weierstrass la formule avec les quantificateurs « pour tout ε, il existe δ », sans aucun infiniment petit. Le calcul devient l'analyse, et la rigueur grecque est retrouvée.",
+    "L'histoire réserve un dernier retournement. En 1961, le logicien Abraham Robinson montre qu'on peut construire rigoureusement des nombres infiniment petits, grâce à la logique mathématique : c'est l'analyse non standard. Les infinitésimaux de Leibniz, bannis pendant un siècle, reçoivent un statut cohérent. Des historiens discutent encore de la mesure dans laquelle Leibniz, Euler ou Cauchy raisonnaient déjà de façon cohérente avec des infinitésimaux. Le calcul a montré que des méthodes peuvent être fécondes bien avant d'être fondées."
+   ],
+   textes:[
+    {p:2,t:"Archimède démontre que le rapport de la circonférence au diamètre est inférieur à 3 1/7 et supérieur à 3 10/71, à l'aide de polygones de 96 côtés.",ref:"R. Gardner, East Tennessee State University, d'après H. Eves",url:'https://faculty.etsu.edu/gardnerr/3040/Notes-Eves6/Eves6-4-8.pdf'},
+    {p:2,t:"Archimède n'admettait la méthode mécanique que pour trouver les résultats ; il ne les tenait pour prouvés qu'une fois établis géométriquement.",ref:"T. L. Heath, A Manual of Greek Mathematics",url:'https://www.ellopos.net/elpenor/greek-texts/ancient-Greece/greek-mathematics-astronomy.asp?pg=21'},
+    {p:2,t:"Heiberg examine le palimpseste en 1906 et publie en 1907 le texte grec de la Méthode.",ref:"George Mason University, « Archimedes »",url:'https://olli.gmu.edu/docstore/800docs/1406-808-3%20Archimedes05082014.pdf'},
+    {p:5,t:"Leibniz commence à travailler sur sa version du calcul en 1674 et publie en 1684 son premier article, « Nova Methodus pro Maximis et Minimis ».",ref:"Wikipédia, « Leibniz–Newton calculus controversy »",url:'https://www.wikipedia.org/wiki/Leibniz-Newton_calculus_controversy'},
+    {p:5,t:"En 1712, la Royal Society publie un rapport censé trancher la question ; l'enquête était en réalité dirigée par Newton lui-même.",ref:"Australian Mathematical Sciences Institute",url:'https://amsi.org.au/ESA_Senior_Years/SeniorTopic3/3b/3b_4history_2.html'},
+    {p:5,t:"Le consensus moderne est que les deux hommes ont développé leurs idées indépendamment.",ref:"Wikipédia, ibid.",url:'https://wikiwand.com/en/Leibniz%E2%80%93Newton_calculus_controversy'},
+    {p:7,t:"Berkeley ne contestait pas les résultats du calcul, qu'il reconnaissait vrais ; il attaquait la manière de les obtenir.",ref:"Wikipédia, « The Analyst »",url:'https://Www.Wikipedia.org/wiki/The_Analyst'},
+    {p:8,t:"Abraham Robinson présente l'analyse non standard (premier article en 1961, livre en 1966), qui donne un fondement rigoureux aux quantités infiniment petites.",ref:"Wikipédia, ibid.",url:'https://Www.Wikipedia.org/wiki/The_Analyst'}
+   ],
+   figs:['ma4-exhaust','ma4-tangent','ma4-area','ma4-frise'],
+   sim:'derivee',
+   formules:[{f:"f'(x) = lim (h→0) [f(x + h) − f(x)] / h",d:"La dérivée est la limite de la pente d'une sécante quand l'écart h tend vers zéro. Pour f(x) = x², le quotient vaut 2x + h, qui tend vers 2x."},{f:'∫ₐᵇ f(x) dx ≈ Σ f(xᵢ) Δx',d:"L'intégrale est la limite d'une somme d'aires de rectangles de plus en plus étroits ; le signe ∫ est un S allongé, pour « somme »."},{f:"∫ₐᵇ f'(x) dx = f(b) − f(a)",d:"Théorème fondamental : intégrer une dérivée rend la variation totale. Tangentes et aires sont deux faces d'un même problème."}],
+   experiences:[
+    {y:'≈ −250',t:'Archimède',d:"π encadré par des polygones de 96 côtés.",ref:'De la mesure du cercle',url:'https://faculty.etsu.edu/gardnerr/3040/Notes-Eves6/Eves6-4-8.pdf'},
+    {y:'1666',t:'Newton',d:"La méthode des fluxions, non publiée.",ref:'Manuscrit d\'octobre 1666',url:'https://en.wikipedia.org/wiki/Leibniz%E2%80%93Newton_calculus_controversy'},
+    {y:'1684',t:'Leibniz',d:"Nova Methodus, avec les notations dx et dy.",ref:'Acta Eruditorum',url:'https://www.wikipedia.org/wiki/Leibniz-Newton_calculus_controversy'},
+    {y:'1734',t:'Berkeley',d:"Les « fantômes de quantités disparues ».",ref:'The Analyst',url:'https://Www.Wikipedia.org/wiki/The_Analyst'},
+    {y:'1821',t:'Cauchy',d:"La limite au cœur de l'analyse.",ref:"Cours d'analyse",url:'https://math.vanderbilt.edu/schectex/courses/past/history/tour/timeline.txt'},
+    {y:'1961',t:'Robinson',d:"Les infinitésimaux rendus rigoureux.",ref:'Analyse non standard',url:'https://en.wikipedia.org/wiki/Nonstandard_calculus'}
+   ],
+   debats:[
+    {t:'Newton ou Leibniz ?',statut:'etabli',d:"Newton a développé sa méthode le premier, Leibniz a publié le premier. Le consensus actuel est qu'ils l'ont inventée indépendamment, avec des approches et des notations différentes."},
+    {t:'Les infinitésimaux de Leibniz étaient-ils incohérents ?',statut:'debattu',d:"Le récit classique dit que Weierstrass a mis fin à un siècle de flou. Des historiens comme M. Katz soutiennent que Leibniz, Euler ou Cauchy suivaient des procédures cohérentes, que l'analyse non standard permet de formaliser ; d'autres jugent cette lecture anachronique."},
+    {t:'Archimède a-t-il anticipé le calcul intégral ?',statut:'debattu',d:"La Méthode montre qu'il découpait les figures en tranches et pesait mentalement leurs aires. Il lui manquait une notation générale et le lien avec les tangentes ; parler d'anticipation dépend de ce qu'on appelle « calcul »."}
+   ],
+   notions:[
+    {t:"Méthode d'exhaustion",d:"Méthode grecque qui encadre une aire entre des polygones de plus en plus fins, avec une conclusion par l'absurde."},
+    {t:'Infinitésimal',d:"Quantité infiniment petite, non nulle, utilisée par Leibniz et ses successeurs."},
+    {t:'Fluxion',d:"Chez Newton, vitesse de variation d'une quantité qui s'écoule dans le temps : notre dérivée."},
+    {t:'Dérivée',d:"Taux de variation instantané d'une fonction, pente de sa tangente."},
+    {t:'Intégrale',d:"Limite de sommes de petites contributions ; elle mesure une aire, une distance parcourue, un travail."},
+    {t:'Limite',d:"Valeur dont une quantité s'approche autant qu'on veut ; définie rigoureusement par Weierstrass avec ε et δ."},
+    {t:'Théorème fondamental du calcul',d:"Dérivation et intégration sont des opérations inverses l'une de l'autre."},
+    {t:'Équation différentielle',d:"Équation qui relie une fonction à ses dérivées ; la forme de la plupart des lois physiques."},
+    {t:'Analyse non standard',d:"Théorie de Robinson qui donne un statut rigoureux aux nombres infiniment petits."}
+   ],
+   auteurs:[
+    {a:'Archimède (vers 287-212 av. J.-C.)',d:"Calcule aires et volumes courbes par exhaustion et encadre π."},
+    {a:'Pierre de Fermat (1601-1665)',d:"Méthode des maxima et des tangentes, précurseur du calcul différentiel."},
+    {a:'Isaac Newton (1643-1727)',d:"Méthode des fluxions et théorème fondamental, dès 1665-1666."},
+    {a:'Gottfried Wilhelm Leibniz (1646-1716)',d:"Publie le calcul différentiel en 1684 ; invente les notations dx et ∫."},
+    {a:'George Berkeley (1685-1753)',d:"Philosophe, critique les fondements du calcul dans The Analyst (1734)."},
+    {a:'Augustin-Louis Cauchy (1789-1857)',d:"Fonde l'analyse sur la notion de limite (1821)."},
+    {a:'Karl Weierstrass (1815-1897)',d:"Donne la définition moderne de la limite avec ε et δ."},
+    {a:'Abraham Robinson (1918-1974)',d:"Logicien, crée l'analyse non standard."}
+   ],
+   etrange:"Pendant plus d'un siècle, des mathématiciens ont obtenu des résultats justes avec une méthode que personne ne savait justifier. La physique de Newton, la mécanique céleste, les ondes : tout reposait sur des « fantômes » dont on ignorait s'ils valaient zéro ou non.",
+   retenir:["Le calcul répond à deux problèmes : les tangentes (vitesses) et les aires.","Archimède calcule des aires courbes par exhaustion et encadre π.","Newton (1666) et Leibniz (1684) inventent indépendamment le calcul et son théorème fondamental.","Berkeley critique en 1734 l'usage incohérent des infiniment petits.","Cauchy puis Weierstrass fondent l'analyse sur la limite ; Robinson réhabilite les infinitésimaux en 1961."],
+   quiz:[
+    {q:"Quels sont les deux problèmes que le calcul infinitésimal relie ?",c:["Compter et mesurer","Trouver des tangentes et calculer des aires","Additionner et multiplier","Les nombres premiers et les fractions"],r:1,e:"Le théorème fondamental montre que ces deux problèmes sont inverses l'un de l'autre."},
+    {q:"Comment Archimède a-t-il encadré π ?",c:["En mesurant une roue","Avec des polygones réguliers de 96 côtés inscrit et circonscrit","Avec une série infinie","Avec un pendule"],r:1,e:"Le périmètre du cercle est compris entre ceux des deux polygones : 3 10/71 < π < 3 1/7."},
+    {q:"Que reproche Berkeley au calcul de son époque ?",c:["Ses résultats faux","De traiter un accroissement comme non nul pour diviser, puis comme nul pour le négliger","D'utiliser des lettres","D'ignorer Archimède"],r:1,e:"Il reconnaît les résultats mais juge le raisonnement incohérent : ce sont les « fantômes de quantités disparues »."},
+    {q:"Comment se règle la querelle Newton-Leibniz aux yeux des historiens actuels ?",c:["Leibniz a copié Newton","Newton a copié Leibniz","Ils ont inventé le calcul indépendamment","Ni l'un ni l'autre ne l'a inventé"],r:2,e:"Newton y est arrivé le premier, Leibniz a publié le premier, chacun selon sa propre approche."},
+    {q:"Que montre l'analyse non standard de Robinson ?",c:["Que le calcul est faux","Qu'on peut définir rigoureusement des infiniment petits","Que π est rationnel","Que les limites n'existent pas"],r:1,e:"Les infinitésimaux de Leibniz, abandonnés au XIXᵉ siècle, reçoivent un fondement logique cohérent."},
+    {q:"Quelle leçon épistémologique tirer de cette histoire ?",c:["Une méthode n'a de valeur qu'une fois fondée","Une méthode peut être féconde et fiable longtemps avant d'être rigoureusement justifiée","Les fondements ne servent à rien","Seule la physique compte"],r:1,e:"Le calcul a fonctionné un siècle et demi avant d'être fondé ; la rigueur a ensuite consolidé, pas renversé, ses résultats."}
+   ],
+   plus:[
+    {k:'Source',t:"The Analyst, et la réponse de Robinson",s:'Wikipédia, synthèse sourcée',url:'https://Www.Wikipedia.org/wiki/The_Analyst'},
+    {k:'Article',t:"The Birth of Calculus: Towards a More Leibnizian View",s:'N. Kollerstrom, arXiv 1212.2666',url:'https://arxiv.org/pdf/1212.2666'},
+    {k:'Article',t:'Archimedes and Pi',s:'B. Rosenberg, université de Miami',url:'https://www.cs.miami.edu/home/burt/manuscripts/archimedes/meas_circle.pdf'},
+    {k:'Lien',t:'Newton et la gravitation universelle',s:'Voir le module 3, chapitre 1.2'},
+    {k:'Lien',t:"L'infini de Cantor",s:'Voir le chapitre 4.1'}
+   ]},
   {id:'ma5',p:2,num:'2.2',titre:"Les géométries",titreAcc:'non euclidiennes',accroche:"En niant le postulat des parallèles, Lobatchevski, Bolyai et Gauss découvrent des géométries cohérentes où la somme des angles d'un triangle n'est plus 180°. Einstein s'en servira pour décrire la gravitation.",soon:true},
   {id:'ma6',p:2,num:'2.3',titre:"Symétries",titreAcc:'et structures',accroche:"Avec Galois, les mathématiques passent des nombres aux structures. La théorie des groupes explique pourquoi certaines équations n'ont pas de formule, et le théorème de Noether relie symétries et lois de conservation.",soon:true},
   {id:'ma7',p:3,num:'3.1',titre:"Le calcul",titreAcc:'des probabilités',accroche:"Une correspondance entre Pascal et Fermat en 1654, à propos d'une partie interrompue, fonde le calcul du hasard. Trois siècles plus tard, Kolmogorov lui donne des axiomes, sans trancher ce qu'est une probabilité.",soon:true},
