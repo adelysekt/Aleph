@@ -115,4 +115,54 @@ window.SIMS.simultaneite={html:()=>box('simSI','Simulation','Un éclair au milie
 <p class="note" style="margin-top:10px">L : longueur du wagon dans son propre repère. Vu du quai, l'écart vaut γ v L / c², et le wagon paraît raccourci d'un facteur γ (chapitre 2.2). La lumière va toujours à c dans les deux repères : c'est ce qui rend la simultanéité relative.</p>`),init:()=>{SI.b=.5;SI.fr='train';SI.t0=0;cancelAnimationFrame(SI.raf);siUpd();SI.raf=requestAnimationFrame(siDraw);}};
 document.addEventListener('input',e=>{if(e.target.id==='siR'){SI.b=+e.target.value;SI.t0=0;siUpd();}});
 document.addEventListener('change',e=>{if(e.target.id==='siF'){SI.fr=e.target.value;SI.t0=0;siUpd();}});
+
+/* ---------- 2.2 : le voyage des jumeaux ---------- */
+/* Aller-retour à vitesse constante v vers une étoile à D années-lumière (accélérations négligées).
+   Temps sur Terre : 2D/v ; temps du voyageur : 2D/(v γ). */
+const TW={b:.8,k:'alpha',raf:0,t0:0};
+const TWD={alpha:['Alpha du Centaure',4.37],sirius:['Sirius',8.6],vega:['Véga',25],bet:['Bételgeuse',550]};
+function twDraw(ts){const cv=document.getElementById('twCv');if(!cv){cancelAnimationFrame(TW.raf);return;}const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.6:.3);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const D=TWD[TW.k][1],b=TW.b,g=1/Math.sqrt(1-b*b),Te=2*D/b,Tv=Te/g;
+  if(!TW.t0)TW.t0=ts||0;const f=((((ts||0)-TW.t0)/6000)%1.15);const ff=Math.min(f,1);
+  const x0=40,x1=w-40,y=h*.42,pos=ff<.5?ff*2:2-ff*2;
+  c.fillStyle='#4F86C6';c.beginPath();c.arc(x0,y,12,0,7);c.fill();c.fillStyle='#FFE08A';c.beginPath();c.arc(x1,y,9,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.25)';c.setLineDash([4,6]);c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();c.setLineDash([]);
+  const sx=x0+(x1-x0)*pos;c.fillStyle=css('--acc2');c.beginPath();c.moveTo(sx+(ff<.5?10:-10),y);c.lineTo(sx-(ff<.5?8:-8),y-6);c.lineTo(sx-(ff<.5?8:-8),y+6);c.fill();
+  c.font='600 13px Inter, sans-serif';c.fillStyle='#fff';c.textAlign='left';c.fillText('Terre : '+nf(Te*ff,1)+' ans',x0-20,h-30);c.textAlign='right';c.fillStyle=css('--acc2');c.fillText('voyageur : '+nf(Tv*ff,1)+' ans',x1+20,h-30);
+  c.textAlign='right';c.fillStyle='rgba(255,255,255,.7)';c.font='12px Inter, sans-serif';c.fillText(TWD[TW.k][0],x1+10,y-18);
+  TW.raf=requestAnimationFrame(twDraw);}
+function twUpd(){const D=TWD[TW.k][1],b=TW.b,g=1/Math.sqrt(1-b*b),Te=2*D/b,Tv=Te/g;document.getElementById('twBv').textContent=nf(b*100,b>.99?2:0)+' % de c';document.getElementById('twGv').textContent=nf(g,g<10?2:0);
+  const fy=x=>x>=100?nf(Math.round(x),0)+' ans':nf(x,1)+' ans';document.getElementById('twEv').textContent=fy(Te);document.getElementById('twVv').textContent=fy(Tv);document.getElementById('twDv').textContent=fy(Te-Tv);
+  document.getElementById('twN').textContent=b<.3?"À cette vitesse, l'écart reste modeste : la dilatation ne devient importante qu'en approchant la vitesse de la lumière.":g>20?"Le voyageur vieillit à peine pendant que des générations passent sur Terre : un aller simple vers les étoiles est possible pour lui, pas un retour parmi les siens.":"Le voyageur revient plus jeune que son jumeau. C'est lui qui a changé de repère au demi-tour : les deux situations ne sont pas symétriques.";}
+window.SIMS.jumeaux={html:()=>box('simTW','Simulation','Le voyage des jumeaux',`<canvas id="twCv" aria-label="Vaisseau faisant l'aller-retour vers une étoile, avec l'âge des deux jumeaux"></canvas>
+<div class="ctrls"><label>Destination ${sel('twS',Object.keys(TWD).map(k=>[k,TWD[k][0]+' ('+String(TWD[k][1]).replace('.',',')+' a.-l.)']))}</label><label>Vitesse du vaisseau <input type="range" id="twR" min="0.1" max="0.9999" step="0.0001" value="0.8"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">vitesse</span><br><span class="readout" id="twBv"></span></span><span><span class="note">facteur γ</span><br><span class="readout" id="twGv"></span></span><span><span class="note">durée pour le jumeau resté sur Terre</span><br><span class="readout" id="twEv"></span></span><span><span class="note">durée pour le voyageur</span><br><span class="readout" id="twVv"></span></span><span><span class="note">écart d'âge au retour</span><br><span class="readout" id="twDv"></span></span></div>
+<p class="note" style="margin-top:8px" id="twN"></p>
+<p class="note" style="margin-top:10px">Aller-retour à vitesse constante, accélérations et demi-tour supposés instantanés. Durée sur Terre : 2D/v ; durée pour le voyageur : 2D/(γv). Aucun vaisseau actuel n'approche ces vitesses : la sonde la plus rapide, Parker Solar Probe, atteint environ 0,06 % de c.</p>`),init:()=>{TW.b=.8;TW.k='alpha';TW.t0=0;cancelAnimationFrame(TW.raf);twUpd();TW.raf=requestAnimationFrame(twDraw);}};
+document.addEventListener('input',e=>{if(e.target.id==='twR'){TW.b=+e.target.value;TW.t0=0;twUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='twS'){TW.k=e.target.value;TW.t0=0;twUpd();}});
+
+/* ---------- 2.3 : accélérer une particule ---------- */
+/* Énergie de mouvement K donnée en multiples de mc². Newton : v = c √(2K) ; Einstein : v = c √(1 − 1/(1+K)²). */
+const EN={lk:-1,p:'e'};const ENP={e:['un électron',0.511,'MeV'],p:['un proton',938.3,'MeV']};
+function enDraw(){const cv=document.getElementById('enCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.6:.28);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const K=Math.pow(10,EN.lk),vN=Math.sqrt(2*K),vE=Math.sqrt(1-1/((1+K)*(1+K)));
+  const x0=30,x1=w-30,X=v=>x0+(x1-x0)*Math.min(v,2)/2;
+  c.strokeStyle='rgba(255,255,255,.25)';c.beginPath();c.moveTo(x0,h*.3);c.lineTo(x1,h*.3);c.moveTo(x0,h*.65);c.lineTo(x1,h*.65);c.stroke();
+  c.strokeStyle='#FFE08A';c.setLineDash([5,5]);c.beginPath();c.moveTo(X(1),10);c.lineTo(X(1),h-10);c.stroke();c.setLineDash([]);
+  c.fillStyle='#FFE08A';c.font='600 12px Inter, sans-serif';c.textAlign='center';c.fillText('c',X(1),h-2);
+  c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(X(vN),h*.3,8,0,7);c.fill();c.fillStyle=css('--acc');c.beginPath();c.arc(X(vE),h*.65,8,0,7);c.fill();
+  c.textAlign='left';c.font='12px Inter, sans-serif';c.fillStyle='rgba(255,255,255,.75)';c.fillText('selon Newton'+(vN>2?' (hors cadre)':''),x0,h*.3-14);c.fillStyle=css('--acc');c.fillText('selon la relativité',x0,h*.65-14);}
+function enUpd(){const K=Math.pow(10,EN.lk),[nm,m0,u]=ENP[EN.p],vN=Math.sqrt(2*K),vE=Math.sqrt(1-1/((1+K)*(1+K)));const E=K*m0;
+  document.getElementById('enKv').textContent=(E>=1000?nf(E/1000,E>=1e5?0:1)+' G':nf(E,E<1?3:1)+' M')+'eV';document.getElementById('enRv').textContent=K<.01?nf(K,4):K<10?nf(K,2):nf(Math.round(K),0);
+  document.getElementById('enNv').textContent=nf(vN*100,vN<.1?2:0)+' % de c';const pct=vE*100;document.getElementById('enEv').textContent=(pct>99.99?pct.toFixed(Math.min(9,Math.max(4,Math.ceil(-Math.log10(1-vE))+1))).replace('.',','):nf(pct,pct<10?2:1))+' % de c';
+  document.getElementById('enN').textContent=K<.01?"Aux faibles énergies, les deux calculs coïncident : la mécanique de Newton est une excellente approximation.":vN>1?"Newton prédirait une vitesse supérieure à celle de la lumière. La relativité donne une vitesse toujours inférieure à c : l'énergie supplémentaire sert de moins en moins à accélérer.":"Les deux calculs commencent à diverger : la relativité donne une vitesse plus faible pour la même énergie.";enDraw();}
+window.SIMS.energie={html:()=>box('simEN','Simulation','Accélère une particule',`<canvas id="enCv" aria-label="Vitesse d'une particule selon Newton et selon la relativité"></canvas>
+<div class="ctrls"><label>Particule ${sel('enP',Object.keys(ENP).map(k=>[k,ENP[k][0]]))}</label><label>Énergie fournie <input type="range" id="enR" min="-4" max="4" step="0.01" value="-1"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">énergie de mouvement</span><br><span class="readout" id="enKv"></span></span><span><span class="note">en multiples de mc²</span><br><span class="readout" id="enRv"></span></span><span><span class="note">vitesse selon Newton</span><br><span class="readout" id="enNv"></span></span><span><span class="note">vitesse selon la relativité</span><br><span class="readout" id="enEv"></span></span></div>
+<p class="note" style="margin-top:8px" id="enN"></p>
+<p class="note" style="margin-top:10px">Énergie de masse : 0,511 MeV pour l'électron, 938 MeV pour le proton. Newton : énergie de mouvement = ½mv². Relativité : (γ − 1)mc². Au LHC, les protons reçoivent 6,8 TeV, environ sept mille fois leur énergie de masse.</p>`),init:()=>{EN.lk=-1;EN.p='e';enUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='enR'){EN.lk=+e.target.value;enUpd();}});
+document.addEventListener('change',e=>{if(e.target.id==='enP'){EN.p=e.target.value;enUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('enCv'))enDraw();});
 })();

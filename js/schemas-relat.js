@@ -276,4 +276,124 @@ Object.assign(META,{
  'rg4-train':{k:'Expérience de pensée',t:'Le train et les éclairs',c:"Deux éclairs simultanés pour le quai ne le sont pas pour le voyageur. Aucun des deux points de vue n'est privilégié.",s:"Einstein, La Relativité (1916)"},
  'rg4-diagram':{k:'Diagramme',t:'Les lignes de simultanéité',c:"Dans un diagramme où le temps monte et l'espace s'étend à l'horizontale, ce qui est « en même temps » pour un repère en mouvement forme des lignes inclinées.",s:"Schéma de la plateforme"}
 });
+
+/* ---------- 2.2 Le temps qui ralentit ---------- */
+SC.scenes.rg5=(r,W,Hh)=>{let g='';const cx=860,cy=200;
+  for(let k=0;k<3;k++){const x=cx-220+k*220,R=70-k*6;g+=`<circle class="pop" style="animation-delay:${(.2+k*.15).toFixed(2)}s" cx="${x}" cy="${cy}" r="${R}" fill="none" stroke="var(--acc)" stroke-width="2.4" opacity="${f1(1-k*.2)}"/>`;const a=-Math.PI/2+(k+1)*1.3;g+=`<line x1="${x}" y1="${cy}" x2="${f1(x+Math.cos(a)*R*.8)}" y2="${f1(cy+Math.sin(a)*R*.8)}" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${cy}" x2="${x}" y2="${cy-R*.55}" stroke="#fff" stroke-width="2"/>`;}
+  for(let i=0;i<30;i++){const x=600+r()*560,y=40+r()*60;g+=`<line class="dr" x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x-30)}" y2="${f1(y+90)}" stroke="var(--acc2)" opacity=".35"/>`;}return g;};
+
+FIG['rg5-clock']=n=>{
+  const W=n?360:900,Hh=n?470:300;let g='';
+  const clk=(x,yb,h,lab2)=>`<line x1="${x-22}" y1="${yb}" x2="${x+22}" y2="${yb}" stroke="var(--ink)" stroke-width="4"/><line x1="${x-22}" y1="${yb-h}" x2="${x+22}" y2="${yb-h}" stroke="var(--ink)" stroke-width="4"/>`+T(x,yb+20,lab2,'font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  const h=n?120:150,yb=n?170:200;
+  g+=T(n?0:30,30,'Dans le train','font-size="13.5" font-weight="700" fill="var(--ink)"')+clk(n?60:100,yb,h,'un tic')+`<line class="dr" x1="${n?60:100}" y1="${yb}" x2="${n?60:100}" y2="${yb-h}" stroke="#E0A800" stroke-width="2.4"/>`;
+  const x0=n?150:280,dx=n?60:110;g+=T(x0,30,'Vu du quai','font-size="13.5" font-weight="700" fill="var(--ink)"');
+  [0,1,2].forEach(k=>{g+=`<g opacity="${k===1?1:.35}">`+clk(x0+k*dx,yb,h,'')+'</g>';});
+  g+=`<path class="dr" d="M${x0} ${yb} L${x0+dx} ${yb-h} L${x0+2*dx} ${yb}" fill="none" stroke="#E0A800" stroke-width="2.4"/>`+arrow(x0,yb+30,x0+2*dx,yb+30,'var(--ink3)',1.4)+T(x0+dx,yb+46,'le train avance','font-size="11.5" text-anchor="middle" fill="var(--ink3)"');
+  if(!n)g+=lab(560,60,'L\'horloge à lumière')+small(560,84,'Un éclair rebondit entre deux miroirs.')+small(560,102,'Pour le voyageur, il monte et descend.')+small(560,138,'Vu du quai, il suit des diagonales,')+small(560,156,'plus longues, à la même vitesse c :')+small(560,174,'chaque tic dure plus longtemps.')+T(560,210,'Δt = γ Δτ,  γ = 1 / √(1 − v²/c²)','font-size="13.5" font-weight="700" fill="var(--acc-ink)"')+small(20,Hh-8,'Schéma ; à 87 % de la vitesse de la lumière, γ = 2.');
+  else g+=T(0,Hh-80,'Δt = γ Δτ','font-size="14" font-weight="700" fill="var(--acc-ink)"')+small(0,Hh-56,'Vu du quai, la lumière suit des')+small(0,Hh-38,'diagonales plus longues à la même')+small(0,Hh-20,'vitesse : chaque tic dure plus.');
+  return svg(W,Hh,"L'horloge à lumière dans le train et vue du quai",g);};
+
+FIG['rg5-muons']=n=>{
+  const W=n?360:900,Hh=n?470:320;let g='';const top=40,bot=n?260:270,x1=n?90:140,x2=n?250:340;
+  g+=`<rect x="0" y="${top}" width="${n?W:440}" height="${bot-top}" fill="#7FB2FF" opacity=".12"/>`+`<line x1="0" y1="${bot}" x2="${n?W:440}" y2="${bot}" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=T(4,top+16,'15 km','font-size="11.5" fill="var(--ink3)"')+T(4,bot-6,'sol','font-size="11.5" fill="var(--ink3)"');
+  const col=(x,surv,title)=>{let s=T(x,top-10,title,'font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"');const rnd=R(H(title));for(let k=0;k<40;k++){const xx=x+(rnd()-.5)*70,life=surv?bot-top:(bot-top)*(.05+rnd()*.22);const ys=top+8,ye=Math.min(bot-4,ys+life*(.4+rnd()*.6));const reach=surv&&rnd()<.72;const yend=reach?bot-4:ye;s+=`<line x1="${f1(xx)}" y1="${ys}" x2="${f1(xx-4)}" y2="${f1(yend)}" stroke="var(--acc-ink)" stroke-width="1" opacity=".45"/>`+(reach?`<circle cx="${f1(xx-4)}" cy="${f1(yend)}" r="2.6" fill="var(--acc-ink)"/>`:`<circle cx="${f1(xx-4)}" cy="${f1(yend)}" r="2.4" fill="none" stroke="var(--acc2-ink)"/>`);}return s;};
+  g+=col(x1,false,'sans dilatation')+col(x2,true,'avec dilatation');
+  g+=T(x1,bot+22,'≈ 27 sur 563','font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--acc2-ink)"')+T(x2,bot+22,'≈ 412 sur 563','font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"');
+  if(!n)g+=lab(480,60,'Les muons du mont Washington, 1963')+small(480,84,'Un muon vit 2,2 μs : même à la vitesse')+small(480,102,'de la lumière, il ne parcourt que 660 m.')+small(480,138,'Frisch et Smith comptent 563 muons')+small(480,156,'par heure au sommet (1 900 m) ; sans')+small(480,174,'dilatation, une trentaine seulement')+small(480,192,'devraient atteindre le niveau de la mer.')+small(480,228,'Ils en trouvent environ 412. À 0,995 c,')+small(480,246,'leur temps s\'écoule près de 9 fois')+small(480,264,'plus lentement.')+small(20,Hh-8,'Schéma : ● parvient au sol, ○ se désintègre en route.');
+  else g+=small(0,Hh-82,'563 muons par heure au sommet ; sans')+small(0,Hh-64,'dilatation, ~27 au niveau de la mer.')+small(0,Hh-46,'On en mesure ~412 : leur temps')+small(0,Hh-28,'s\'écoule ~9 fois plus lentement.')+small(0,Hh-8,'Frisch et Smith, 1963.');
+  return svg(W,Hh,"Muons cosmiques : survivants attendus sans et avec dilatation du temps",g);};
+
+FIG['rg5-flights']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';
+  const B=n?[[0,'vers l\'est',-40,-59],[1,'vers l\'ouest',275,273]]:[[0,'vers l\'est',-40,-59],[1,'vers l\'ouest',275,273]];
+  const x0=n?75:120,x1=n?W-80:560,Z=x0+(x1-x0)*100/400,X=v=>Z+(x1-x0)*v/400;
+  g+=`<line x1="${f1(Z)}" y1="30" x2="${f1(Z)}" y2="${n?230:220}" stroke="var(--ink)"/>`;
+  [-100,0,100,200,300].forEach(v=>{g+=T(f1(X(v)),n?248:238,(v>0?'+':'')+v+' ns','font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  B.forEach(([i,t,p,m])=>{const y=n?60+i*90:60+i*80;g+=T(n?0:x0-10,y-(n?14:-18),t,`font-size="13" font-weight="700" ${n?'':'text-anchor="end"'} fill="var(--ink)"`);
+    g+=`<rect class="pop" x="${f1(Math.min(X(0),X(p)))}" y="${y}" width="${f1(Math.abs(X(p)-X(0)))}" height="16" fill="var(--ink3)" opacity=".35"/><rect class="pop" x="${f1(Math.min(X(0),X(m)))}" y="${y+20}" width="${f1(Math.abs(X(m)-X(0)))}" height="16" fill="var(--acc-ink)"/>`;
+    g+=T(f1(X(p)+(p<0?-6:6)),y+13,'prévu '+(p>0?'+':'')+p,`font-size="11.5" ${p<0?'text-anchor="end"':''} fill="var(--ink2)"`)+T(f1(X(m)+(m<0?-6:6)),y+33,'mesuré '+(m>0?'+':'')+m,`font-size="11.5" font-weight="700" ${m<0?'text-anchor="end"':''} fill="var(--acc-ink)"`);});
+  if(!n)g+=lab(620,60,'Le tour du monde, octobre 1971')+small(620,84,'Quatre horloges à césium à bord de vols')+small(620,102,'commerciaux, comparées ensuite à')+small(620,120,'celles de l\'observatoire naval.')+small(620,156,'Deux effets : la vitesse ralentit,')+small(620,174,'l\'altitude accélère. Vers l\'est, l\'avion')+small(620,192,'s\'ajoute à la rotation de la Terre et')+small(620,210,'va plus vite par rapport à son centre.')+small(20,Hh-8,'Temps gagné ou perdu par rapport au sol, en nanosecondes ; incertitudes omises.');
+  else g+=small(0,Hh-64,'Temps gagné ou perdu (ns) par')+small(0,Hh-46,'rapport au sol : vitesse et altitude')+small(0,Hh-28,'se combinent.')+small(0,Hh-8,'Hafele et Keating, 1971.');
+  return svg(W,Hh,"Résultats de l'expérience de Hafele et Keating",g);};
+
+FIG['rg5-gps']=n=>{
+  const W=n?360:900,Hh=n?420:280;let g='';const x0=n?80:60,x1=n?W-90:560,Z=x0+(x1-x0)*10/60,X=v=>Z+(x1-x0)*v/60;
+  g+=`<line x1="${f1(Z)}" y1="30" x2="${f1(Z)}" y2="${n?230:200}" stroke="var(--ink)"/>`;
+  [[-7,'vitesse (relativité restreinte)','var(--acc2-ink)'],[45,'altitude (relativité générale)','var(--acc-ink)'],[38,'bilan','var(--ink)']].forEach(([v,t,c],i)=>{const y=n?50+i*60:50+i*48;g+=`<rect class="pop" x="${f1(Math.min(Z,X(v)))}" y="${y}" width="${f1(Math.abs(X(v)-Z))}" height="22" fill="${c}" opacity="${i===2?.85:.6}"/>`+T(f1(X(v)+(v<0?-6:6)),y+16,(v>0?'+':'−')+Math.abs(v)+' μs/jour',`font-size="12.5" font-weight="700" ${v<0?'text-anchor="end"':''} fill="var(--ink)"`)+T(f1(Z+6),y-6,t,'font-size="11.5" fill="var(--ink2)"');});
+  if(!n)g+=lab(620,60,'Le GPS corrige la relativité')+small(620,84,'Les satellites filent à 3,9 km/s à')+small(620,102,'20 200 km d\'altitude.')+small(620,138,'Sans correction, l\'écart de 38 μs par')+small(620,156,'jour fausserait les positions de')+small(620,174,'plus de dix kilomètres par jour.')+small(20,Hh-8,'Valeurs arrondies, d\'après N. Ashby, Living Reviews in Relativity (2003).');
+  else g+=small(0,Hh-46,'Sans correction : plus de 10 km')+small(0,Hh-28,'d\'erreur par jour.')+small(0,Hh-8,'D\'après Ashby (2003).');
+  return svg(W,Hh,"Décalage quotidien des horloges GPS dû à la relativité",g);};
+
+/* ---------- 2.3 E = mc² et l'espace-temps ---------- */
+SC.scenes.rg6=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  g+=`<path class="dr" d="M${cx-200} ${cy-170} L${cx} ${cy} L${cx+200} ${cy-170}" fill="none" stroke="var(--acc)" stroke-width="2"/><path class="dr" d="M${cx-200} ${cy+170} L${cx} ${cy} L${cx+200} ${cy+170}" fill="none" stroke="var(--acc)" stroke-width="2" opacity=".6"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy-170}" rx="200" ry="34" fill="var(--acc)" opacity=".15" stroke="var(--acc)"/><ellipse cx="${cx}" cy="${cy+170}" rx="200" ry="34" fill="none" stroke="var(--acc)" opacity=".5"/>`;
+  g+=`<circle class="pop" cx="${cx}" cy="${cy}" r="9" fill="#FFE08A"/>`;let d='';for(let t=-1;t<=1;t+=.05)d+=(t===-1?'M':' L')+f1(cx+Math.sin(t*2)*40)+' '+f1(cy+t*190);g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc2)" stroke-width="2"/>`;return g;};
+
+FIG['rg6-mass']=n=>{
+  const W=n?360:900,Hh=n?440:350;let g='';const bx=n?30:60,by=n?150:150;
+  const ball=(x,y,r,c,t)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="var(--ink)"/>`+T(x,y+4,t,'font-size="10" text-anchor="middle" fill="#fff" font-weight="700"');
+  [[0,0],[26,0],[0,26],[26,26]].forEach(([dx,dy])=>{g+=ball(bx+dx,by-40+dy,12,'#C8553D','p');});
+  g+=T(bx+13,by+20,'4 protons','font-size="12" text-anchor="middle" fill="var(--ink)"');
+  g+=arrow(bx+60,by-27,bx+(n?120:150),by-27,'var(--ink)',1.6);
+  const hx=bx+(n?160:200);[[0,0,'#C8553D','p'],[22,0,'#5A7DC8','n'],[0,22,'#5A7DC8','n'],[22,22,'#C8553D','p']].forEach(([dx,dy,c,t])=>{g+=ball(hx+dx,by-38+dy,11,c,t);});
+  g+=T(hx+11,by+20,'1 noyau d\'hélium','font-size="12" text-anchor="middle" fill="var(--ink)"');
+  for(let k=0;k<5;k++){const a=-.6+k*.3;g+=`<path d="M${f1(hx+40)} ${by-27} q 10 ${f1(-6+k*3)} 20 0 t 20 0" transform="rotate(${f1(a*57)} ${hx+40} ${by-27})" fill="none" stroke="#E0A800" stroke-width="1.6"/>`;}
+  const yb=n?240:240,sx=n?20:60,sw=n?320:420;
+  g+=`<rect x="${sx}" y="${yb}" width="${sw}" height="18" fill="#C8553D" opacity=".55"/><rect x="${sx}" y="${yb+26}" width="${f1(sw*.993)}" height="18" fill="#5A7DC8" opacity=".55"/><rect x="${f1(sx+sw*.993)}" y="${yb+26}" width="${f1(sw*.007)}" height="18" fill="#E0A800"/>`;
+  g+=T(sx,yb-6,'masse avant','font-size="11.5" fill="var(--ink2)"')+T(sx,yb+60,'masse après + 0,7 % devenu énergie','font-size="11.5" fill="var(--ink2)"');
+  if(!n)g+=lab(560,60,'La masse manquante')+small(560,84,'Quatre protons qui fusionnent en hélium')+small(560,102,'perdent 0,7 % de leur masse.')+small(560,138,'Cette masse devient de l\'énergie,')+small(560,156,'E = Δm c² : c\'est ce qui fait briller')+small(560,174,'le Soleil, qui perd ainsi quatre millions')+small(560,192,'de tonnes par seconde.')+small(20,Hh-8,'Schéma simplifié : la fusion passe par plusieurs étapes, avec émission de positrons et de neutrinos.');
+  else g+=small(0,Hh-46,'0,7 % de la masse devient énergie :')+small(0,Hh-28,'c\'est ce qui fait briller le Soleil.')+small(0,Hh-8,'Schéma simplifié.');
+  return svg(W,Hh,"Défaut de masse lors de la fusion de l'hydrogène en hélium",g);};
+
+FIG['rg6-gamma']=n=>{
+  const W=n?360:900,Hh=n?420:300;let g='';const x0=n?40:70,x1=n?W-20:560,yb=n?260:250,yt=30,X=v=>x0+(x1-x0)*v/1.2,Y=e=>yb-(yb-yt)*Math.min(e,5)/5;
+  g+=`<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="var(--ink)"/><line x1="${x0}" y1="${yt}" x2="${x0}" y2="${yb}" stroke="var(--ink)"/>`;
+  g+=`<line x1="${f1(X(1))}" y1="${yt}" x2="${f1(X(1))}" y2="${yb}" stroke="var(--ink3)" stroke-dasharray="4 4"/>`+T(f1(X(1)),yb+16,'c','font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+  [0,.5].forEach(v=>{g+=T(f1(X(v)),yb+16,v?'0,5 c':'0','font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  let d='',e='';for(let i=0;i<=200;i++){const v=i/200*1.2;const en=.5*v*v;d+=(i?' L':'M')+f1(X(v))+' '+f1(Y(en));}for(let i=0;i<=200;i++){const v=i/200*.9985;const en=1/Math.sqrt(1-v*v)-1;e+=(i?' L':'M')+f1(X(v))+' '+f1(Y(en));}
+  g+=`<path d="${d}" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-dasharray="6 4"/><path class="dr" d="${e}" fill="none" stroke="var(--acc-ink)" stroke-width="2.6"/>`;
+  g+=T(f1(X(1.15)),f1(Y(.5*1.15*1.15)-8),'Newton','font-size="12" text-anchor="end" fill="var(--ink3)"')+T(f1(X(.93)),yt+20,'Einstein','font-size="12" text-anchor="end" font-weight="700" fill="var(--acc-ink)"');
+  g+=T(x0,yt-10,'énergie de mouvement (en unités de mc²)','font-size="11.5" fill="var(--ink2)"')+T(f1((x0+x1)/2),yb+34,'vitesse','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  if(!n)g+=lab(620,60,'Le mur de la lumière')+small(620,84,'Chez Newton, l\'énergie de mouvement')+small(620,102,'croît comme v² : rien n\'empêche de')+small(620,120,'dépasser c.')+small(620,156,'Avec la relativité, elle vaut (γ − 1)mc²')+small(620,174,'et devient infinie à l\'approche de c.')+small(620,210,'Au LHC, un proton reçoit environ sept mille')+small(620,228,'fois son énergie de masse : il atteint')+small(620,246,'99,999999 % de c, jamais c.');
+  else g+=small(0,Hh-64,'L\'énergie de mouvement (γ − 1)mc²')+small(0,Hh-46,'devient infinie à l\'approche de c :')+small(0,Hh-28,'aucune particule massive ne l\'atteint.');
+  return svg(W,Hh,"Énergie de mouvement en fonction de la vitesse selon Newton et selon la relativité",g);};
+
+FIG['rg6-cone']=n=>{
+  const W=n?360:900,Hh=n?460:380;let g='';const cx=n?180:220,cy=n?190:170,h=n?140:140,rx=n?140:140,ry=n?30:32;
+  g+=`<path d="M${cx-rx} ${cy-h} L${cx} ${cy} L${cx+rx} ${cy-h}" fill="var(--acc-ink)" opacity=".12"/><path d="M${cx-rx} ${cy+h} L${cx} ${cy} L${cx+rx} ${cy+h}" fill="var(--acc2)" opacity=".15"/>`;
+  g+=`<line x1="${cx-rx}" y1="${cy-h}" x2="${cx+rx}" y2="${cy+h}" stroke="var(--acc-ink)" stroke-width="1.6"/><line x1="${cx+rx}" y1="${cy-h}" x2="${cx-rx}" y2="${cy+h}" stroke="var(--acc-ink)" stroke-width="1.6"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy-h}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--acc-ink)" stroke-width="1.6"/><ellipse cx="${cx}" cy="${cy+h}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--acc-ink)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="6" fill="#E0A800" stroke="var(--ink)"/>`+T(cx+10,cy+4,'ici, maintenant','font-size="12" font-weight="700" fill="var(--ink)"');
+  g+=T(cx,cy-h*.55,'futur','font-size="13" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"')+T(cx,cy+h*.6,'passé','font-size="13" font-weight="700" text-anchor="middle" fill="var(--acc2-ink)"');
+  g+=T(cx-rx-6,cy+4,'ailleurs','font-size="12" text-anchor="end" fill="var(--ink3)"')+T(cx+rx+6,cy+4,'ailleurs','font-size="12" fill="var(--ink3)"');
+  g+=arrow(n?20:40,cy+h,n?20:40,cy-h,'var(--ink3)',1.2)+T(n?24:44,cy-h+4,'temps','font-size="11.5" fill="var(--ink3)"');
+  if(!n)g+=lab(470,60,'Le cône de lumière')+small(470,84,'Les rayons lumineux qui partent d\'un événement')+small(470,102,'dessinent un cône dans l\'espace-temps.')+small(470,138,'Futur : ce que l\'événement peut influencer.')+small(470,156,'Passé : ce qui a pu l\'influencer.')+small(470,174,'Ailleurs : ce qui lui est causalement')+small(470,192,'inaccessible ; l\'ordre temporel de ces')+small(470,210,'événements dépend de l\'observateur.')+small(470,246,'Tous les observateurs s\'accordent sur la forme')+small(470,264,'du cône, parce que c est la même pour tous.')+small(20,Hh-8,'Schéma avec deux dimensions d\'espace ; la troisième est omise.');
+  else g+=small(0,Hh-64,'Futur : ce que l\'événement peut influencer.')+small(0,Hh-46,'Passé : ce qui a pu l\'influencer.')+small(0,Hh-28,'Ailleurs : causalement inaccessible.');
+  return svg(W,Hh,"Le cône de lumière d'un événement dans l'espace-temps",g);};
+
+FIG['rg6-worldlines']=n=>{
+  const W=n?360:900,Hh=n?460:340;let g='';const x0=n?40:80,yb=n?320:300,yt=40,xm=n?200:280;
+  g+=arrow(x0,yb,x0,yt,'var(--ink3)',1.2)+arrow(x0,yb,n?W-20:440,yb,'var(--ink3)',1.2)+T(x0-6,yt+4,'t','font-size="12" text-anchor="end" fill="var(--ink3)"')+T(n?W-20:440,yb+16,'x','font-size="12" text-anchor="end" fill="var(--ink3)"');
+  g+=`<line class="dr" x1="${x0+20}" y1="${yb}" x2="${x0+20}" y2="${yt+10}" stroke="var(--acc-ink)" stroke-width="3"/>`;
+  const ym=(yb+yt+10)/2;g+=`<path class="dr" d="M${x0+20} ${yb} L${xm} ${f1(ym)} L${x0+20} ${yt+10}" fill="none" stroke="var(--acc2-ink)" stroke-width="3"/>`;
+  for(let k=1;k<10;k++){const y=yb-(yb-yt-10)*k/10;g+=`<circle cx="${x0+20}" cy="${f1(y)}" r="3" fill="var(--acc-ink)"/>`;}
+  for(let k=1;k<6;k++){const f=k/6,y=f<=.5?yb-(yb-ym)*f*2:ym-(ym-yt-10)*(f-.5)*2,x=f<=.5?x0+20+(xm-x0-20)*f*2:xm-(xm-x0-20)*(f-.5)*2;g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3" fill="var(--acc2-ink)"/>`;}
+  g+=T(x0+28,yt+14,'retrouvailles','font-size="11.5" fill="var(--ink)"')+T(x0+28,yb-6,'départ','font-size="11.5" fill="var(--ink)"')+T(xm+8,f1(ym+4),'demi-tour','font-size="11.5" fill="var(--ink)"');
+  if(!n)g+=lab(500,60,'Les jumeaux dans l\'espace-temps')+T(500,86,'— resté sur Terre : 10 années','font-size="13" fill="var(--acc-ink)"')+T(500,106,'— voyageur à 0,8 c : 6 années','font-size="13" fill="var(--acc2-ink)"')+small(500,142,'Chaque point marque une année de temps')+small(500,160,'propre. Le trajet coudé paraît plus long')+small(500,178,'sur le dessin, mais il accumule moins')+small(500,196,'de temps.')+small(500,232,'En géométrie de Minkowski, la ligne')+small(500,250,'droite entre deux événements est celle')+small(500,268,'qui dure le plus.');
+  else g+=T(0,Hh-82,'— sur Terre : 10 années','font-size="12.5" fill="var(--acc-ink)"')+T(0,Hh-62,'— voyageur à 0,8 c : 6 années','font-size="12.5" fill="var(--acc2-ink)"')+small(0,Hh-38,'La ligne droite est celle qui dure')+small(0,Hh-20,'le plus.');
+  return svg(W,Hh,"Lignes d'univers des deux jumeaux dans un diagramme d'espace-temps",g);};
+
+Object.assign(META,{
+ 'rg5-clock':{k:'Raisonnement',t:"L'horloge à lumière",c:"Un raisonnement de quelques lignes suffit à déduire la dilatation du temps des deux postulats : la lumière parcourt un chemin plus long à la même vitesse.",s:"Schéma de la plateforme"},
+ 'rg5-muons':{k:'Expérience',t:'Les muons qui arrivent trop nombreux',c:"Des particules qui devraient se désintégrer en haute atmosphère atteignent le sol, parce que leur temps s'écoule plus lentement que le nôtre.",s:"Frisch et Smith, American Journal of Physics (1963)"},
+ 'rg5-flights':{k:'Expérience',t:'Des horloges en avion',c:"Le tour du monde de quatre horloges atomiques a mesuré, à quelques dizaines de nanosecondes près, la combinaison des effets de la vitesse et de l'altitude.",s:"Hafele et Keating, Science (1972)"},
+ 'rg5-gps':{k:'Application',t:'Le GPS et la relativité',c:"Les horloges des satellites GPS avancent chaque jour de 38 microsecondes par rapport au sol. Le système compense cet écart dès la conception.",s:"N. Ashby, Living Reviews in Relativity (2003)"},
+ 'rg6-mass':{k:'Bilan',t:'La masse manquante',c:"Dans la fusion de l'hydrogène, le produit pèse moins que les ingrédients. La différence est rayonnée sous forme d'énergie.",s:"Schéma de la plateforme ; voir module 2, chapitre 2.1"},
+ 'rg6-gamma':{k:'Courbe',t:'Le mur de la lumière',c:"Plus une particule va vite, plus il faut d'énergie pour l'accélérer encore. La vitesse de la lumière est une limite qu'on approche sans l'atteindre.",s:"E = γmc² ; schéma"},
+ 'rg6-cone':{k:'Géométrie',t:'Le cône de lumière',c:"Le cône de lumière découpe l'espace-temps autour de chaque événement en passé, futur et « ailleurs ». C'est la structure causale de la relativité.",s:"Minkowski (1908) ; schéma"},
+ 'rg6-worldlines':{k:'Géométrie',t:'Le chemin le plus long',c:"Dans l'espace-temps, le jumeau qui ne bouge pas suit la ligne droite et vieillit le plus. Le paradoxe devient une question de géométrie.",s:"Schéma de la plateforme ; γ = 5/3 à 0,8 c"}
+});
 })();
