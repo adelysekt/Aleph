@@ -545,4 +545,126 @@ Object.assign(META,{
  'ma8-frise':{k:'Frise',t:'Trois siècles de statistique',c:"La statistique naît de la démographie et de l'astronomie, puis devient la méthode commune des sciences expérimentales.",s:"D'après Stigler (1986) et Bingham"}
 });
 
+/* ---------- 3.3 Information et calcul ---------- */
+SC.scenes.ma9=(r,W,Hh)=>{let g='';const y=200;for(let i=0;i<14;i++){const x=560+i*44,b=r()<.5?1:0;g+=`<rect x="${x}" y="${y-22}" width="40" height="44" fill="none" stroke="#fff" opacity=".6"/>`+`<text x="${x+20}" y="${y+8}" font-size="22" text-anchor="middle" fill="${b?'var(--acc)':'#fff'}" font-family="ui-monospace, monospace" class="pop" style="animation-delay:${f1(i*.05)}s">${b}</text>`;}
+  g+=`<path class="pop" d="M${560+7*44+20} ${y-34} l-14 -26 h28z" fill="var(--acc2)"/>`;for(let k=0;k<5;k++){let d='';for(let x=560;x<=1180;x+=6)d+=(x>560?' L':'M')+x+' '+f1(y+80+k*18+Math.sin(x/(14+k*3))*6*(k%2?1:-1));g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc)" stroke-width="1.3" opacity="${f1(.6-k*.1)}"/>`;}return g;};
+
+FIG['ma9-machine']=n=>{
+  const W=n?360:900,Hh=n?560:330;let g='';const cells=['_','1','0','1','1','_','_'],cw=n?44:56,ox=n?(W-cells.length*cw)/2:30,oy=50;
+  cells.forEach((c,i)=>{g+=`<rect x="${ox+i*cw}" y="${oy}" width="${cw}" height="${cw}" fill="var(--card)" stroke="var(--ink)"/>`+T(ox+i*cw+cw/2,oy+cw*.68,c==='_'?'·':c,`font-size="${f1(cw*.45)}" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace"`);});
+  g+=T(ox-6,oy+cw*.6,'…','font-size="18" text-anchor="end" fill="var(--ink3)"')+T(ox+cells.length*cw+6,oy+cw*.6,'…','font-size="18" fill="var(--ink3)"');
+  const hx=ox+4*cw+cw/2;g+=`<path class="pop" d="M${hx} ${oy-4} l-11 -20 h22z" fill="var(--acc2)" stroke="var(--ink)"/>`+T(hx,oy-30,'tête : état « ajoute »','font-size="12" text-anchor="middle" fill="var(--ink)"');
+  g+=T(ox,oy+cw+22,'Ruban : le nombre 1011 (onze en binaire)','font-size="12" fill="var(--ink2)"');
+  const rules=[['ajoute','1','0','gauche','ajoute'],['ajoute','0','1','—','fin'],['ajoute','·','1','—','fin']];
+  const tx=n?0:460,ty=n?oy+cw+60:50;g+=lab(tx,ty,'Table de règles : ajouter 1');
+  const cols=['état','lit','écrit','va','nouvel état'],cx=n?[0,70,120,175,250]:[0,90,140,200,280];
+  cols.forEach((c,i)=>g+=T(tx+cx[i],ty+30,c,'font-size="11.5" font-weight="700" fill="var(--ink3)"'));
+  rules.forEach((r,j)=>{const y=ty+54+j*26;g+=`<rect x="${tx-6}" y="${y-17}" width="${n?W-tx+6:420}" height="24" rx="5" fill="${j===0?'var(--acc)':'var(--card)'}" opacity="${j===0?.25:1}" stroke="var(--line)"/>`;r.forEach((c,i)=>g+=T(tx+cx[i],y,esc(c),'font-size="12.5" fill="var(--ink)" font-family="ui-monospace, monospace"'));});
+  const L=n?["Partant de la droite, la tête change les 1","en 0 en reculant, jusqu'à un 0 ou une","case vide qu'elle met à 1. Résultat :","1100, douze. Trois règles suffisent."]:["Partant du dernier chiffre, la tête change les 1 en 0 en","reculant, jusqu'à trouver un 0 ou une case vide, qu'elle","met à 1. Ici : 1011 devient 1100, soit 11 + 1 = 12.","Trois règles suffisent. Toute machine, aussi complexe soit-elle,","n'est qu'une table plus longue."];
+  L.forEach((t,i)=>g+=small(tx,ty+148+i*20,t));
+  return svg(W,Hh,"Une machine de Turing qui ajoute 1 à un nombre binaire",g);};
+
+FIG['ma9-halt']=n=>{
+  const W=n?360:900,Hh=n?580:320;let g='';
+  const bx=(x,y,w,h,t,s,hl)=>`<rect class="pop" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${hl?'var(--acc)':'var(--card)'}" opacity="${hl?.28:1}" stroke="var(--ink)"/>`+T(x+12,y+24,esc(t),'font-size="13.5" font-weight="700" fill="var(--ink)"')+s.map((l,i)=>T(x+12,y+44+i*17,esc(l),'font-size="11.5" fill="var(--ink2)"')).join('');
+  if(n){g+=bx(0,10,W,76,'1. Supposons un décideur A',["A(P, x) répond « s'arrête » ou « boucle »","pour tout programme P et toute donnée x."]);g+=arrow(W/2,90,W/2,112,'var(--acc-ink)',1.6);
+    g+=bx(0,116,W,94,'2. Construisons D',["D(P) demande A(P, P) :","si A dit « s'arrête », D boucle à jamais ;","si A dit « boucle », D s'arrête."]);g+=arrow(W/2,214,W/2,236,'var(--acc-ink)',1.6);
+    g+=bx(0,240,W,94,'3. Que fait D(D) ?',["S'il s'arrête, c'est que A dit qu'il boucle.","S'il boucle, c'est que A dit qu'il s'arrête.","A se trompe forcément."],true);
+    g+=lab(0,370,"Conclusion")+small(0,394,"Aucun programme ne peut décider l'arrêt de")+small(0,412,"tous les programmes. C'est l'argument")+small(0,430,"diagonal de Cantor, appliqué aux programmes.");}
+  else{g+=bx(10,30,270,100,'1. Supposons un décideur A',["A(P, x) répond « s'arrête » ou « boucle »,","pour tout programme P et toute donnée x."]);g+=arrow(286,80,316,80,'var(--acc-ink)',1.6);
+    g+=bx(320,30,270,100,'2. Construisons D',["D(P) demande A(P, P) :","si « s'arrête », D boucle à jamais ;","si « boucle », D s'arrête."]);g+=arrow(596,80,626,80,'var(--acc-ink)',1.6);
+    g+=bx(630,30,260,100,'3. Que fait D(D) ?',["S'il s'arrête, A disait qu'il boucle ;","s'il boucle, A disait qu'il s'arrête."],true);
+    g+=lab(10,180,"Conclusion : le décideur A ne peut pas exister");g+=small(10,206,"Aucun algorithme ne peut décider, pour tout programme et toute donnée, si le calcul finira. La preuve applique à des programmes")+small(10,226,"l'argument diagonal de Cantor : on fait parler le programme de lui-même. Le même schéma sert à Gödel pour l'incomplétude.")+small(10,262,"Conséquence pratique : aucun outil ne peut détecter à coup sûr toutes les boucles infinies ou tous les virus.");}
+  return svg(W,Hh,"La preuve par l'absurde de l'indécidabilité du problème de l'arrêt",g);};
+
+FIG['ma9-bits']=n=>{
+  const W=n?360:900,Hh=n?600:330;let g='';
+  const ox=n?10:20,oy=20,gw=n?150:240,gh=n?150:240;for(let i=0;i<8;i++)for(let j=0;j<8;j++)g+=`<rect x="${ox+i*gw/8}" y="${oy+j*gh/8}" width="${gw/8}" height="${gh/8}" fill="${(i+j)%2?'var(--ink3)':'var(--card)'}" opacity="${(i+j)%2?.35:1}" stroke="var(--line)"/>`;
+  g+=`<rect x="${ox+5*gw/8}" y="${oy+2*gh/8}" width="${gw/8}" height="${gh/8}" fill="var(--acc)" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=`<line x1="${ox+gw/2}" y1="${oy-4}" x2="${ox+gw/2}" y2="${oy+gh+4}" stroke="var(--acc-ink)" stroke-width="2" stroke-dasharray="4 3"/><line x1="${ox-4}" y1="${oy+gh/2}" x2="${ox+gw+4}" y2="${oy+gh/2}" stroke="var(--acc-ink)" stroke-width="2" stroke-dasharray="4 3"/>`;
+  g+=T(ox,oy+gh+22,'64 cases : 6 questions oui/non = 6 bits','font-size="12" fill="var(--ink2)"');
+  const px=n?190:300,pw=n?160:240,ph=n?130:200,py=oy,X=p=>px+p*pw,Y=h=>py+ph-h*ph;g+=`<line x1="${px}" y1="${py+ph}" x2="${px+pw}" y2="${py+ph}" stroke="var(--ink)"/><line x1="${px}" y1="${py}" x2="${px}" y2="${py+ph}" stroke="var(--ink)"/>`;
+  let d='';for(let p=.001;p<1;p+=.01){const h=-(p*Math.log2(p)+(1-p)*Math.log2(1-p));d+=(d?' L':'M')+f1(X(p))+' '+f1(Y(h));}g+=`<path class="dr" d="${d}" fill="none" stroke="var(--acc-ink)" stroke-width="2.4"/>`;
+  g+=T(px+pw/2,py+ph+18,'probabilité de « pile »','font-size="11.5" text-anchor="middle" fill="var(--ink2)"')+T(px+4,py+12,'1 bit','font-size="11.5" fill="var(--ink2)"')+T(X(.9)-10,Y(.47)+4,'p = 0,9 : 0,47 bit','font-size="11" text-anchor="end" fill="var(--acc-ink)"')+`<circle cx="${f1(X(.9))}" cy="${f1(Y(.469))}" r="4" fill="var(--acc2)" stroke="var(--ink)"/>`;
+  const tx=n?0:580,ty=n?220:40;g+=lab(tx,ty,"Mesurer l'information");
+  const L=n?["Un bit répond à une question oui/non","également incertaine. Désigner une case","parmi 64 demande 6 bits.","","Une pièce truquée surprend moins :","son entropie est plus faible, ses","résultats se compressent mieux.","Une pièce à 90 % ne produit en moyenne","que 0,47 bit par lancer."]:["Un bit répond à une question oui/non","également incertaine. Désigner une case","parmi 64 demande 6 bits (2⁶ = 64).","","Une pièce truquée surprend moins : son","entropie est plus faible et ses résultats","se compressent mieux. Une pièce à 90 %","ne produit que 0,47 bit par lancer.","","Shannon : on ne peut pas comprimer en","moyenne au-dessous de l'entropie."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Le bit : six questions pour une case de l'échiquier, et l'entropie d'une pièce",g);};
+
+FIG['ma9-pnp']=n=>{
+  const W=n?360:900,Hh=n?560:330;let g='';const cx=n?180:250,cy=n?150:165,s=n?.72:1;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="${f1(220*s)}" ry="${f1(140*s)}" fill="var(--ink3)" opacity=".08" stroke="var(--ink3)" stroke-dasharray="4 4"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy+12*s}" rx="${f1(170*s)}" ry="${f1(105*s)}" fill="var(--acc2)" opacity=".25" stroke="var(--ink)"/>`;
+  g+=`<ellipse cx="${f1(cx-55*s)}" cy="${f1(cy+30*s)}" rx="${f1(85*s)}" ry="${f1(55*s)}" fill="var(--acc)" opacity=".35" stroke="var(--ink)"/>`;
+  g+=`<ellipse cx="${f1(cx+90*s)}" cy="${f1(cy+5*s)}" rx="${f1(62*s)}" ry="${f1(40*s)}" fill="var(--acc)" opacity=".18" stroke="var(--acc-ink)" stroke-dasharray="3 3"/>`;
+  g+=T(f1(cx-55*s),f1(cy+16*s),'P','font-size="18" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"')+T(f1(cx-55*s),f1(cy+36*s),'trier, plus court','font-size="11" text-anchor="middle" fill="var(--ink)"')+T(f1(cx-55*s),f1(cy+50*s),'chemin, primalité','font-size="11" text-anchor="middle" fill="var(--ink)"');
+  g+=T(cx,f1(cy-62*s),'NP','font-size="18" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+  g+=T(f1(cx+90*s),f1(cy-2*s),'NP-complets','font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--acc-ink)"')+T(f1(cx+90*s),f1(cy+13*s),'voyageur, sudoku','font-size="10.5" text-anchor="middle" fill="var(--ink)"')+T(f1(cx+90*s),f1(cy+26*s),'généralisé','font-size="10.5" text-anchor="middle" fill="var(--ink)"');
+  g+=T(cx,f1(cy-120*s),'problèmes décidables','font-size="11.5" text-anchor="middle" fill="var(--ink2)"');
+  const tx=n?0:520,ty=n?cy+130:40;g+=lab(tx,ty,'Trouver ou vérifier');
+  const L=n?["P : problèmes résolus en temps","raisonnable. NP : problèmes dont on","vérifie vite une solution proposée.","Les NP-complets sont les plus durs de NP :","en résoudre un vite les résoudrait tous.","Si P = NP, les deux ensembles se","confondent. La question est ouverte."]:["P : problèmes résolus en un temps qui croît","comme une puissance de la taille des données.","NP : problèmes dont on vérifie vite une","solution proposée, comme une grille de sudoku.","","Les problèmes NP-complets sont les plus durs","de NP : un algorithme rapide pour l'un en","donnerait un pour tous. Si P = NP, toutes ces","zones se confondent. Personne ne le sait."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"Les classes de complexité P et NP, et les problèmes NP-complets",g);};
+
+/* ---------- 4.1 L'infini de Cantor ---------- */
+SC.scenes.ma10=(r,W,Hh)=>{let g='';for(let i=0;i<9;i++)for(let j=0;j<9;j++){const x=640+i*56,y=30+j*40,on=i===j;g+=`<text x="${x}" y="${y}" font-size="20" fill="${on?'var(--acc)':'#fff'}" opacity="${on?1:.35}" font-family="ui-monospace, monospace" class="${on?'pop':''}" style="animation-delay:${f1(i*.08)}s">${(i*7+j*3+i*j)%2}</text>`;}
+  let d='';g+=`<line class="dr" x1="630" y1="12" x2="1120" y2="372" stroke="var(--acc2)" stroke-width="2"/>`;return g;};
+
+FIG['ma10-hotel']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';const N=n?6:10,cw=n?54:80,ox=n?14:40;
+  const row=(y,lbl,f,col)=>{let s=T(ox,y-14,esc(lbl),'font-size="12.5" font-weight="700" fill="var(--ink)"');for(let i=1;i<=N;i++){const x=ox+(i-1)*cw;s+=`<rect x="${x}" y="${y}" width="${cw-8}" height="34" rx="4" fill="var(--card)" stroke="var(--ink)"/>`+T(x+(cw-8)/2,y+22,String(i),'font-size="13" text-anchor="middle" fill="var(--ink)"');}
+    for(let i=1;i<=N;i++){const j=f(i);if(j>N)continue;const x1=ox+(i-1)*cw+(cw-8)/2,x2=ox+(j-1)*cw+(cw-8)/2;s+=`<path class="dr" d="M${x1} ${y+38} Q ${(x1+x2)/2} ${y+62+(j-i)*3} ${x2} ${y+38}" fill="none" stroke="${col}" stroke-width="1.6"/>`;}
+    s+=T(ox+N*cw-4,y+22,'…','font-size="16" fill="var(--ink3)"');return s;};
+  g+=row(40,'Un client de plus : n → n + 1',i=>i+1,'var(--acc-ink)');
+  g+=row(n?170:150,'Une infinité de clients : n → 2n',i=>2*i,'var(--acc2)');
+  const ty=n?300:262;
+  if(n)g+=small(0,ty,"L'hôtel est complet, et pourtant la chambre 1")+small(0,ty+18,"se libère (en haut), puis toutes les impaires")+small(0,ty+36,"(en bas). Une partie d'un ensemble infini")+small(0,ty+54,"peut avoir autant d'éléments que le tout.");
+  else g+=small(ox,ty,"L'hôtel est complet. En décalant chaque client, la chambre 1 se libère ; en doublant les numéros, toutes les impaires se libèrent.")+small(ox,ty+20,"Une partie d'un ensemble infini peut avoir autant d'éléments que le tout : c'est la définition de l'infini selon Dedekind.");
+  return svg(W,Hh,"L'hôtel de Hilbert : un hôtel infini complet peut toujours accueillir de nouveaux clients",g);};
+
+FIG['ma10-diag']=n=>{
+  const W=n?360:900,Hh=n?580:330;let g='';const rows=[[0,1,1,0,1,0,0,1],[1,1,0,0,1,1,0,1],[0,0,0,1,0,1,1,0],[1,0,1,1,1,0,0,0],[0,1,0,0,0,1,1,1],[1,1,1,0,1,0,1,0],[0,0,1,1,0,0,1,1],[1,0,0,1,1,1,0,1]];
+  const cw=n?28:30,ox=n?66:80,oy=30;
+  rows.forEach((r,i)=>{g+=T(ox-12,oy+i*cw+20,'x'+'₁₂₃₄₅₆₇₈'[i]+' = 0,','font-size="13" text-anchor="end" fill="var(--ink2)"');r.forEach((b,j)=>{const d=i===j;g+=`<rect x="${ox+j*cw}" y="${oy+i*cw}" width="${cw-2}" height="${cw-2}" fill="${d?'var(--acc)':'var(--card)'}" opacity="${d?.4:1}" stroke="var(--line)"/>`+T(ox+j*cw+cw/2-1,oy+i*cw+cw*.68,String(b),`font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="${d?700:400}" font-family="ui-monospace, monospace"`);});g+=T(ox+8*cw+6,oy+i*cw+20,'…','font-size="14" fill="var(--ink3)"');});
+  g+=T(ox+cw*4,oy+8*cw+16,'⋮','font-size="16" text-anchor="middle" fill="var(--ink3)"');
+  const yd=oy+8*cw+44;g+=T(ox-12,yd+20,'d = 0,','font-size="14" text-anchor="end" font-weight="700" fill="var(--acc-ink)"');rows.forEach((r,j)=>{g+=`<rect class="pop" style="animation-delay:${f1(j*.1)}s" x="${ox+j*cw}" y="${yd}" width="${cw-2}" height="${cw-2}" fill="var(--acc2)" opacity=".6" stroke="var(--ink)"/>`+T(ox+j*cw+cw/2-1,yd+cw*.68,String(1-r[j]),'font-size="14" text-anchor="middle" font-weight="700" fill="var(--ink)" font-family="ui-monospace, monospace"');});
+  const tx=n?0:440,ty=n?yd+66:40;g+=lab(tx,ty,"L'argument de la diagonale (1891)");
+  const L=n?["Supposons une liste de tous les nombres","entre 0 et 1, écrits en binaire. On forme d","en changeant la n-ième décimale du n-ième","nombre (diagonale). d diffère de chaque","nombre de la liste : la liste n'était pas","complète. Les réels ne sont pas dénombrables."]:["Supposons qu'on ait mis en liste tous les nombres","entre 0 et 1, écrits ici en binaire.","","On forme d en changeant la n-ième décimale du","n-ième nombre (la diagonale colorée).","","d diffère de x₁ en 1ʳᵉ position, de x₂ en 2ᵉ, et ainsi","de suite : il n'est nulle part dans la liste. Aucune","liste ne peut être complète. Les réels ne sont pas","dénombrables."];
+  L.forEach((t,i)=>{if(t)g+=small(tx,ty+28+i*20,t);});
+  return svg(W,Hh,"L'argument diagonal de Cantor : un nombre qui échappe à toute liste",g);};
+
+FIG['ma10-tower']=n=>{
+  const W=n?360:900,Hh=n?520:320;let g='';
+  const L=[['ℵ₀','entiers, fractions, nombres algébriques, programmes','dénombrable'],['2^ℵ₀','nombres réels, points d\'une droite, d\'un plan, de l\'espace','le continu'],['2^(2^ℵ₀)','toutes les fonctions de ℝ dans ℝ, toutes les parties de ℝ',''],['…','toujours plus grand : |P(E)| > |E|','']];
+  L.forEach(([a,d,t],i)=>{const k=L.length-1-i;const y=n?20+k*110:20+k*70,w=n?W-k*18:860-k*80,x=n?k*9:20+k*40;
+    g+=`<rect class="pop" style="animation-delay:${f1(i*.15)}s" x="${x}" y="${y}" width="${w}" height="${n?96:58}" rx="10" fill="var(--acc)" opacity="${f1(.12+i*.08)}" stroke="var(--ink3)"/>`;
+    g+=T(x+14,y+(n?30:36),esc(a),'font-size="20" font-weight="700" fill="var(--acc-ink)" font-family="Georgia, serif"');
+    if(n){const words=d.split(' ');let ln='',ly=y+54;words.forEach(wd=>{if((ln+' '+wd).length>40){g+=T(x+14,ly,esc(ln.trim()),'font-size="12" fill="var(--ink)"');ly+=16;ln='';}ln+=' '+wd;});g+=T(x+14,ly,esc(ln.trim()),'font-size="12" fill="var(--ink)"');if(t)g+=T(x+w-12,y+30,esc(t),'font-size="11.5" text-anchor="end" fill="var(--ink2)"');}
+    else{g+=T(x+150,y+34,esc(d),'font-size="13" fill="var(--ink)"');if(t)g+=T(x+w-14,y+34,esc(t),'font-size="12" text-anchor="end" fill="var(--ink2)"');}});
+  const ty=n?470:310;g+=small(n?0:20,ty-(n?0:6),n?"Hypothèse du continu : rien entre ℵ₀ et 2^ℵ₀ ?":"Hypothèse du continu : n'y a-t-il aucun infini entre ℵ₀ et 2^ℵ₀ ? Ni démontrable ni réfutable dans ZFC.");
+  return svg(W,Hh,"La tour sans fin des infinis de Cantor",g);};
+
+FIG['ma10-russell']=n=>{
+  const W=n?360:900,Hh=n?520:300;let g='';const cx=n?180:200,cy=n?140:150,r=n?80:95;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${r+40}" fill="var(--acc)" opacity=".1" stroke="var(--ink)"/>`;
+  g+=T(cx,cy-r-14,'R = { ensembles qui ne se contiennent pas }','font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="700"');
+  const items=[['{1, 2}',-55,-40],['∅',40,-55],['{chats}',-60,30],['ℕ',50,25]];items.forEach(([t,dx,dy])=>g+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="22" fill="var(--card)" stroke="var(--ink3)"/>`+T(cx+dx,cy+dy+5,esc(t),'font-size="12" text-anchor="middle" fill="var(--ink)"'));
+  g+=`<circle cx="${cx}" cy="${cy+r+48}" r="20" fill="var(--acc2)" stroke="var(--ink)"/>`+T(cx,cy+r+53,'R','font-size="15" text-anchor="middle" font-weight="700" fill="var(--ink)"')+T(cx+28,cy+r+53,'R ∈ R ?','font-size="13" fill="var(--acc-ink)" font-weight="700"');
+  const tx=n?0:440,ty=n?cy+r+100:40;
+  g+=`<rect x="${tx}" y="${ty}" width="${n?W:420}" height="${n?56:62}" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(tx+12,ty+24,'Si R se contient,','font-size="13" font-weight="700" fill="var(--ink)"')+T(tx+12,ty+44,'il ne vérifie pas la condition : il ne se contient pas.','font-size="12" fill="var(--ink2)"');
+  g+=`<rect x="${tx}" y="${ty+(n?70:78)}" width="${n?W:420}" height="${n?56:62}" rx="10" fill="var(--card)" stroke="var(--line)"/>`+T(tx+12,ty+(n?94:102),'S\'il ne se contient pas,','font-size="13" font-weight="700" fill="var(--ink)"')+T(tx+12,ty+(n?114:122),'il vérifie la condition : il se contient.','font-size="12" fill="var(--ink2)"');
+  g+=small(tx,ty+(n?150:170),n?"Contradiction. Russell à Frege, 1902.":"Contradiction dans les deux cas. Russell l'écrit à Frege en 1902.")+small(tx,ty+(n?168:190),n?"Solution : des axiomes qui interdisent":"Solution adoptée : des axiomes (Zermelo, 1908) qui interdisent")+small(tx,ty+(n?186:210),n?"« l'ensemble de tous les ensembles ».":"de former « l'ensemble de tous les ensembles ».");
+  return svg(W,Hh,"Le paradoxe de Russell : l'ensemble des ensembles qui ne se contiennent pas eux-mêmes",g);};
+
+Object.assign(META,{
+ 'ma9-machine':{k:'Modèle',t:'Une machine de Turing',c:"Un ruban, une tête et trois règles suffisent pour ajouter 1 à un nombre binaire. Tout calcul se ramène à une table de règles de ce type.",s:"A. Turing, On Computable Numbers (1936)"},
+ 'ma9-halt':{k:'Démonstration',t:"L'arrêt est indécidable",c:"Un programme qui prédirait l'arrêt de tous les autres pourrait être retourné contre lui-même, ce qui mène à une contradiction.",s:"A. Turing (1936)"},
+ 'ma9-bits':{k:'Information',t:'Compter en bits',c:"Le bit mesure l'information d'une réponse oui ou non également incertaine. L'entropie d'une source baisse quand ses résultats deviennent prévisibles.",s:"C. Shannon (1948)"},
+ 'ma9-pnp':{k:'Complexité',t:'P et NP',c:"Résoudre et vérifier ne semblent pas aussi faciles l'un que l'autre. Savoir si P = NP est l'une des grandes questions ouvertes des mathématiques.",s:"S. Cook (1971), Institut Clay (2000)"},
+ 'ma10-hotel':{k:'Expérience de pensée',t:"L'hôtel de Hilbert",c:"Un hôtel infini complet peut toujours accueillir un client de plus, et même une infinité dénombrable de clients.",s:"D. Hilbert (1924), popularisé par G. Gamow"},
+ 'ma10-diag':{k:'Démonstration',t:'La diagonale de Cantor',c:"En changeant la diagonale d'une liste supposée complète, on construit un nombre qui n'y figure pas : les réels ne sont pas dénombrables.",s:"G. Cantor (1891)"},
+ 'ma10-tower':{k:'Hiérarchie',t:'Des infinis sans fin',c:"L'ensemble des parties d'un ensemble est toujours plus grand que lui : il existe une infinité d'infinis de tailles différentes.",s:"Théorème de Cantor"},
+ 'ma10-russell':{k:'Paradoxe',t:'Le paradoxe de Russell',c:"L'ensemble de tous les ensembles qui ne se contiennent pas eux-mêmes ne peut ni se contenir ni ne pas se contenir.",s:"B. Russell, lettre à Frege (1902)"}
+});
+
 })();

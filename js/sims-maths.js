@@ -1,4 +1,4 @@
-/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md, mt, ms, mg, me. */
+/* Simulations du module Mathématiques. Préfixes d'identifiants : mb, mq, mc, md, mt, ms, mg, me, mu, mn. */
 (function(){
 'use strict';
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#fff';
@@ -224,5 +224,47 @@ window.SIMS.echantillon={html:()=>box('simME','Simulation','Lance cent études',
 document.addEventListener('input',e=>{const id=e.target.id;if(id==='meD'){ME.d=+e.target.value;meRun();}if(id==='meN'){ME.n=+e.target.value;meRun();}});
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='meGo')meRun();});
 window.addEventListener('resize',()=>{if(document.getElementById('mgCv'))mgDraw();if(document.getElementById('meCv'))meDraw();});
+
+
+/* ---------- 3.3 : une machine de Turing pas à pas ---------- */
+/* Deux programmes : « ajouter 1 » en binaire, et « doubler les 1 » (unaire, recopie). */
+const MU={prog:'inc',tape:{},pos:0,state:'',steps:0,halted:false,timer:0};
+const PROGS={
+ inc:{start:'ajoute',init:'1011',rules:{'ajoute,1':['0',-1,'ajoute'],'ajoute,0':['1',0,'fin'],'ajoute,_':['1',0,'fin']},desc:"Ajoute 1 au nombre binaire écrit sur le ruban, en partant du dernier chiffre."},
+ copy:{start:'cherche',init:'111',rules:{'cherche,1':['X',1,'va'],'cherche,Y':['Y',1,'cherche'],'cherche,_':['_',-1,'nettoie'],'va,1':['1',1,'va'],'va,Y':['Y',1,'va'],'va,_':['Y',-1,'retour'],'retour,1':['1',-1,'retour'],'retour,Y':['Y',-1,'retour'],'retour,X':['X',1,'cherche'],'nettoie,Y':['1',-1,'nettoie'],'nettoie,X':['1',-1,'nettoie'],'nettoie,_':['_',1,'fin']},desc:"Double une suite de 1 : marque chaque 1 d'un X et ajoute un Y à droite, puis remplace X et Y par des 1."}};
+function muReset(){clearInterval(MU.timer);MU.timer=0;const P=PROGS[MU.prog];MU.tape={};const s=P.init;for(let i=0;i<s.length;i++)MU.tape[i]=s[i];MU.pos=MU.prog==='inc'?s.length-1:0;MU.state=P.start;MU.steps=0;MU.halted=false;muDraw();}
+function muStep(){if(MU.halted)return;const P=PROGS[MU.prog],sym=MU.tape[MU.pos]||'_',r=P.rules[MU.state+','+sym];if(!r){MU.halted=true;muDraw();return;}MU.tape[MU.pos]=r[0];MU.pos+=r[1];MU.state=r[2];MU.steps++;if(MU.state==='fin')MU.halted=true;muDraw();}
+function muDraw(){const el=document.getElementById('muT');if(!el)return;let h='';const lo=Math.min(-2,MU.pos-4),hi=Math.max(8,MU.pos+4);
+  for(let i=lo;i<=hi;i++){const c=MU.tape[i]||'_',on=i===MU.pos;h+=`<span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 1px"><span style="height:16px;color:var(--acc2);font-size:14px">${on?'▼':''}</span><span style="display:inline-block;width:30px;height:34px;line-height:34px;text-align:center;border:1.5px solid ${on?'var(--acc)':'var(--line)'};background:${on?'var(--acc)':'var(--card)'};color:${on?'var(--on-acc)':'var(--ink)'};font-family:ui-monospace,monospace;font-size:17px;font-weight:700">${c==='_'?'·':c}</span></span>`;}
+  el.innerHTML=h;document.getElementById('muS').textContent=MU.state;document.getElementById('muN').textContent=MU.steps;
+  const P=PROGS[MU.prog];document.getElementById('muR').innerHTML=Object.entries(P.rules).map(([k,v])=>{const [st,sy]=k.split(',');const cur=!MU.halted&&st===MU.state&&sy===(MU.tape[MU.pos]||'_');const td='style="padding:3px 10px"';return `<tr style="${cur?'background:var(--acc);color:var(--on-acc);font-weight:700':''}"><td ${td}>${st}</td><td ${td}>${sy==='_'?'·':sy}</td><td ${td}>${v[0]==='_'?'·':v[0]}</td><td ${td}>${v[1]<0?'←':(v[1]>0?'→':'·')}</td><td ${td}>${v[2]}</td></tr>`;}).join('');
+  document.getElementById('muX').textContent=MU.halted?`Arrêt après ${MU.steps} étapes.`+(MU.prog==='inc'?' Le ruban contient 1100, soit 12 : on avait 11.':' Il y a maintenant six 1 : la suite a doublé.'):P.desc;}
+window.SIMS.turing={html:()=>box('simMU','Simulation','Fais tourner une machine de Turing',`<div id="muT" style="overflow-x:auto;white-space:nowrap;padding:6px 0;text-align:center"></div>
+<div class="ctrls"><label>Programme ${sel('muP',[['inc','ajouter 1 (binaire)'],['copy','doubler une suite de 1']])}</label><button id="muStep" style="min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;cursor:pointer">Un pas</button><button id="muRun" style="min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;cursor:pointer">Lancer</button><button id="muZ" style="min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;cursor:pointer">Réinitialiser</button></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">état</span><br><span class="readout" id="muS"></span></span><span><span class="note">étapes</span><br><span class="readout" id="muN"></span></span></div>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:13px;font-family:ui-monospace,monospace;margin-top:6px"><thead><tr style="color:var(--ink3)"><th style="text-align:left;padding:2px 10px 2px 0">état</th><th style="padding:2px 8px">lit</th><th style="padding:2px 8px">écrit</th><th style="padding:2px 8px">va</th><th style="text-align:left;padding:2px 8px">nouvel état</th></tr></thead><tbody id="muR"></tbody></table></div>
+<p class="note" style="margin-top:8px" id="muX"></p>
+<p class="note" style="margin-top:10px">La ligne surlignée est la règle qui va s'appliquer. La machine ne « comprend » rien : elle consulte sa table, écrit, se déplace, change d'état. Turing a montré que ce mécanisme suffit pour tout calcul effectif, et qu'aucune table ne peut prédire l'arrêt de toutes les autres.</p>`),init:()=>{MU.prog='inc';muReset();}};
+document.addEventListener('click',e=>{const id=e.target&&e.target.id;if(id==='muStep')muStep();if(id==='muZ')muReset();if(id==='muRun'){if(MU.timer){clearInterval(MU.timer);MU.timer=0;return;}MU.timer=setInterval(()=>{if(!document.getElementById('muT')||MU.halted){clearInterval(MU.timer);MU.timer=0;return;}muStep();},380);}});
+document.addEventListener('change',e=>{if(e.target.id==='muP'){MU.prog=e.target.value;muReset();}});
+
+/* ---------- 4.1 : la diagonale de Cantor ---------- */
+const MN={rows:[],seed:5};
+const mnR=()=>{MN.seed=(Math.imul(MN.seed^MN.seed>>>15,2246822507)+0x9e3779b9)>>>0;return MN.seed/4294967296;};
+const mnNew=()=>{MN.rows=[];for(let i=0;i<8;i++){const r=[];for(let j=0;j<10;j++)r.push(mnR()<.5?1:0);MN.rows.push(r);}};
+function mnDraw(){const el=document.getElementById('mnT');if(!el)return;const n=MN.rows.length,L=Math.max(10,n+2);
+  MN.rows.forEach(r=>{while(r.length<L)r.push(mnR()<.5?1:0);});
+  const d=MN.rows.map((r,i)=>1-r[i]);
+  const cell=(b,hl,col)=>`<td style="width:24px;height:26px;text-align:center;font-family:ui-monospace,monospace;font-weight:${hl?700:400};background:${hl?col:'transparent'};color:${hl?'var(--on-acc)':'var(--ink)'};border:1px solid var(--line)">${b}</td>`;
+  let h='';MN.rows.forEach((r,i)=>{h+=`<tr><td style="padding-right:8px;color:var(--ink3);font-size:12px;white-space:nowrap">x${i+1} = 0,</td>${r.slice(0,L).map((b,j)=>cell(b,i===j,'var(--acc)')).join('')}<td style="color:var(--ink3)">…</td></tr>`;});
+  h+=`<tr><td colspan="${L+2}" style="height:10px"></td></tr><tr><td style="padding-right:8px;font-weight:700;color:var(--acc-ink);white-space:nowrap">d = 0,</td>${d.map(b=>cell(b,true,'var(--acc2)')).join('')}${Array(Math.max(0,L-n)).fill('<td style="border:1px solid var(--line);text-align:center;color:var(--ink3)">?</td>').join('')}<td style="color:var(--ink3)">…</td></tr>`;
+  el.innerHTML=h;document.getElementById('mnN').textContent=n;
+  document.getElementById('mnX').textContent=`d diffère de x1 en position 1, de x2 en position 2… et de x${n} en position ${n} : il n'est pas dans la liste. Ajoute-le, et une nouvelle diagonale produira un nouveau nombre absent.`;}
+window.SIMS.diagonale={html:()=>box('simMN','Simulation','Construis un nombre absent de la liste',`<div style="overflow-x:auto"><table id="mnT" style="border-collapse:collapse;font-size:14px;margin:4px 0"></table></div>
+<div class="ctrls"><button id="mnAdd" style="min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;cursor:pointer">Ajouter d à la liste</button><button id="mnNew" style="min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;cursor:pointer">Nouvelle liste</button></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">nombres dans la liste</span><br><span class="readout" id="mnN"></span></span></div>
+<p class="note" style="margin-top:8px" id="mnX"></p>
+<p class="note" style="margin-top:10px">Chaque ligne est le début du développement binaire d'un nombre entre 0 et 1. Le nombre d s'obtient en inversant les chiffres de la diagonale. Ajouter d en tête de liste ne sert à rien : la diagonale change, et un nouveau nombre échappe à la liste. Aucune liste, même infinie, ne contient tous les réels.</p>`),init:()=>{MN.seed=(Date.now()>>>0)||5;mnNew();mnDraw();}};
+document.addEventListener('click',e=>{const id=e.target&&e.target.id;if(id==='mnAdd'){const d=MN.rows.map((r,i)=>1-r[i]);MN.rows.unshift(d);if(MN.rows.length>14)MN.rows.pop();mnDraw();}if(id==='mnNew'){mnNew();mnDraw();}});
 
 })();

@@ -610,8 +610,155 @@ window.MODULES.push({
     {k:'Lien',t:'Le calcul des probabilités',s:'Voir le chapitre 3.1'},
     {k:'Lien',t:'Comment sait-on ce que l\'on sait ?',s:'Grande question (à venir)'}
    ]},
-  {id:'ma9',p:3,num:'3.3',titre:"Information",titreAcc:'et calcul',accroche:"En 1936, Turing définit ce qu'est un calcul et montre que certains problèmes n'ont pas de solution mécanique. En 1948, Shannon mesure l'information en bits. Deux idées sur lesquelles repose le monde numérique.",soon:true},
-  {id:'ma10',p:4,num:'4.1',titre:"L'infini",titreAcc:'de Cantor',accroche:"Il y a autant de nombres pairs que d'entiers, mais plus de nombres réels que d'entiers : Cantor montre qu'il existe des infinis de tailles différentes, et déclenche une crise des fondements.",soon:true},
+  {id:'ma9',p:3,num:'3.3',titre:"Information",titreAcc:'et calcul',
+   accroche:"Qu'est-ce qu'un calcul ? En 1936, Alan Turing répond par une machine imaginaire si simple qu'elle tient en quelques règles, et montre qu'il existe des questions qu'aucune machine ne pourra jamais trancher. Douze ans plus tard, Claude Shannon mesure l'information en bits. Le monde numérique repose sur ces deux idées.",
+   chiffres:[{v:'1936',u:'',l:"Turing et Church définissent le calcul et démontrent l'indécidabilité"},{v:'1948',u:'',l:"Shannon publie la théorie mathématique de la communication"},{v:'1',u:'bit',l:"Information d'une réponse oui ou non également probable"},{v:'1 M$',u:'',l:"Prix offert par l'Institut Clay pour résoudre la question P = NP"}],
+   synthese:[
+    "En 1928, David Hilbert pose le problème de la décision : existe-t-il une méthode mécanique qui, pour tout énoncé mathématique formalisé, dise en un nombre fini d'étapes s'il est démontrable ? Pour répondre non, il fallait d'abord définir précisément ce qu'est une « méthode mécanique », notion jusque-là intuitive. Trois définitions apparaissent presque simultanément : les fonctions récursives de Gödel et Herbrand, le lambda-calcul d'Alonzo Church, et la machine d'Alan Turing.",
+    "La machine de Turing, décrite dans un article de 1936, se compose d'un ruban infini divisé en cases, d'une tête qui lit et écrit un symbole à la fois, et d'une table finie de règles : dans tel état, si je lis tel symbole, j'écris ceci, je me déplace d'une case et je passe dans tel état. Turing l'a conçue en analysant ce que fait une personne qui calcule avec un crayon. Il montre aussi qu'une seule machine, dite universelle, peut imiter toutes les autres si on lui fournit leur table sur le ruban : c'est l'idée du programme enregistré, au cœur de tous les ordinateurs.",
+    "Les définitions de Church et de Turing, très différentes en apparence, se révèlent équivalentes : elles caractérisent exactement les mêmes fonctions. D'où la thèse de Church-Turing : tout ce qui est calculable par une méthode effective est calculable par une machine de Turing. Ce n'est pas un théorème, car « méthode effective » n'a pas de définition mathématique ; c'est une hypothèse sur ce que signifie calculer, qu'aucun contre-exemple n'a jamais ébranlée.",
+    "Turing démontre ensuite qu'il n'existe aucun programme capable de dire, pour n'importe quel programme et n'importe quelle donnée, si le calcul s'arrêtera un jour : c'est le problème de l'arrêt. La preuve reprend l'argument diagonal de Cantor (chapitre 4.1) : un programme qui saurait le faire pourrait être retourné contre lui-même. Church obtient de son côté l'indécidabilité du problème de la décision. Il existe donc des questions précises, à réponse oui ou non, qu'aucun algorithme ne peut résoudre.",
+    "En 1948, Claude Shannon, ingénieur aux laboratoires Bell, publie « Une théorie mathématique de la communication ». Il laisse de côté le sens des messages pour ne s'intéresser qu'à leur incertitude : l'information est ce qui réduit le nombre de possibilités. Il en propose une mesure, l'entropie, et une unité, le bit, terme qu'il attribue à John Tukey. Un message d'une lettre choisie parmi deux également probables apporte un bit ; parmi 1 024, dix bits.",
+    "Shannon démontre deux théorèmes fondateurs. On ne peut pas comprimer un message, en moyenne, au-dessous de son entropie : c'est la limite de toute compression. Et sur un canal bruité, on peut transmettre sans erreur à condition de rester sous une certaine capacité, grâce à des codes correcteurs qui ajoutent une redondance bien choisie. Toutes les communications numériques, du téléphone aux sondes spatiales, reposent sur ces résultats.",
+    "Après la calculabilité vient la complexité : un problème soluble en principe peut demander un temps astronomique. La classe P regroupe les problèmes résolus en un temps qui croît comme une puissance de la taille des données ; la classe NP, ceux dont on peut vérifier rapidement une solution proposée. Tout problème de P est dans NP, mais on ignore si l'inverse est vrai. La question P = NP figure parmi les sept problèmes du millénaire de l'Institut Clay ; la plupart des chercheurs pensent que P ≠ NP, et la sécurité de la cryptographie actuelle repose sur des hypothèses voisines.",
+    "Ces théories prolongent la question du chapitre suivant et du chapitre 4.2 : les limites du calcul sont aussi des limites de la démonstration. Elles nourrissent des débats actuels. L'esprit humain est-il une machine de Turing ? Les lois physiques permettent-elles des calculs qu'aucune machine de Turing ne ferait ? L'ordinateur quantique (module 1) ne calcule rien de plus en principe, mais pourrait résoudre certains problèmes beaucoup plus vite."
+   ],
+   textes:[
+    {p:1,t:"L'article de Church de 1936, qui introduit le lambda-calcul, montre l'insolubilité du problème de la décision et précède les travaux de Turing sur le problème de l'arrêt.",ref:"Wikipédia, « Alonzo Church »",url:'https://www.wikipedia.org/wiki/Alonzo_Church'},
+    {p:2,t:"L'un des apports de Turing en 1936 fut de remplacer le prédicat informel « peut être fait par une méthode effective » par un prédicat formellement exact.",ref:"B. J. Copeland, « The Church-Turing Thesis », Stanford Encyclopedia of Philosophy",url:'https://plato.stanford.edu/Entries/church-turing/'},
+    {p:3,t:"Les prédicats proposés par Church et Turing se révèlent équivalents : chacun désigne le même ensemble de fonctions mathématiques.",ref:"Stanford Encyclopedia of Philosophy, ibid.",url:'https://plato.stanford.edu/entrieS/church-turing/'},
+    {p:3,t:"La notion de méthode effective est informelle : l'exigence qu'elle ne demande aucune intuition ni ingéniosité reste sans définition précise.",ref:"Stanford Encyclopedia of Philosophy, ibid.",url:'https://plato.stanford.edu/entrieS/church-turing/'},
+    {p:5,t:"L'article de Shannon développe les notions d'entropie et de redondance et introduit le terme bit, que Shannon attribue à John Tukey.",ref:"Wikipédia, « A Mathematical Theory of Communication »",url:'https://wikipedia.com/wiki/Mathematical_Theory_of_Communication'},
+    {p:5,t:"L'article paraît en deux parties dans les numéros de juillet et d'octobre 1948 du Bell System Technical Journal.",ref:"Notices of the AMS (2002)",url:'https://community.ams.org/journals/notices/200201/fea-shannon.pdf'}
+   ],
+   figs:['ma9-machine','ma9-halt','ma9-bits','ma9-pnp'],
+   sim:'turing',
+   formules:[{f:'H = − Σ pᵢ log₂ pᵢ',d:"Entropie de Shannon, en bits : l'incertitude moyenne d'une source. Elle vaut 1 pour une pièce équilibrée et diminue si la pièce est truquée."},{f:'C = B log₂(1 + S/N)',d:"Capacité d'un canal de largeur de bande B et de rapport signal sur bruit S/N : au-delà, aucune transmission fiable n'est possible."},{f:'P ⊆ NP   et   P = NP ?',d:"Tout problème résoluble rapidement est vérifiable rapidement. La réciproque est la grande question ouverte de l'informatique théorique."}],
+   experiences:[
+    {y:'1928',t:'Hilbert',d:"Le problème de la décision.",ref:'Entscheidungsproblem',url:'https://plato.stanford.edu/Entries/church-turing/'},
+    {y:'1936',t:'Church',d:"Lambda-calcul, problème indécidable.",ref:'American Journal of Mathematics',url:'https://www.wikipedia.org/wiki/Alonzo_Church'},
+    {y:'1936',t:'Turing',d:"La machine, le problème de l'arrêt.",ref:'On Computable Numbers',url:'https://plato.stanford.edu/Entries/church-turing/'},
+    {y:'1948',t:'Shannon',d:"L'information mesurée en bits.",ref:'Bell System Technical Journal',url:'https://wikipedia.com/wiki/Mathematical_Theory_of_Communication'},
+    {y:'1971',t:'Cook',d:"La question P = NP est posée.",ref:'The complexity of theorem-proving procedures',url:'https://en.wikipedia.org/wiki/P_versus_NP_problem'},
+    {y:'2000',t:'Institut Clay',d:"P = NP, problème du millénaire.",ref:'Millennium Prize Problems',url:'https://www.claymath.org/millennium-problems/'}
+   ],
+   debats:[
+    {t:'La thèse de Church-Turing est-elle vraie ?',statut:'probable',d:"Aucune méthode effective connue n'échappe aux machines de Turing, et toutes les définitions proposées se sont révélées équivalentes. Mais la thèse ne peut pas être démontrée, faute de définition mathématique de « méthode effective »."},
+    {t:'P = NP ?',statut:'debattu',d:"La question est ouverte depuis 1971. La plupart des spécialistes pensent que P ≠ NP, sans preuve ; une réponse positive bouleverserait la cryptographie et l'optimisation."},
+    {t:"L'esprit humain est-il une machine de Turing ?",statut:'speculatif',d:"Lucas puis Penrose ont soutenu que le théorème de Gödel prouve le contraire ; la plupart des logiciens jugent l'argument invalide. La question reste ouverte et dépasse les mathématiques."},
+    {t:"La physique permet-elle de dépasser la machine de Turing ?",statut:'speculatif',d:"Des modèles d'« hypercalcul » ont été proposés, mais aucun dispositif physique réalisable n'est connu. L'ordinateur quantique accélère certains calculs sans sortir du calculable."}
+   ],
+   notions:[
+    {t:'Algorithme',d:"Suite finie d'instructions précises qui résout un problème en un nombre fini d'étapes."},
+    {t:'Machine de Turing',d:"Modèle abstrait de calcul : un ruban, une tête de lecture-écriture et une table finie de règles."},
+    {t:'Machine universelle',d:"Machine de Turing capable d'imiter n'importe quelle autre à partir de sa description ; modèle de l'ordinateur."},
+    {t:'Thèse de Church-Turing',d:"Tout ce qui est calculable par une méthode effective l'est par une machine de Turing."},
+    {t:"Problème de l'arrêt",d:"Décider si un programme donné s'arrête sur une donnée ; aucun algorithme ne le résout en général."},
+    {t:'Indécidable',d:"Se dit d'un problème qu'aucun algorithme ne peut résoudre pour toutes les données."},
+    {t:'Bit',d:"Unité d'information : celle d'un choix entre deux possibilités également probables."},
+    {t:'Entropie de Shannon',d:"Mesure de l'incertitude moyenne d'une source d'information, en bits."},
+    {t:'Code correcteur',d:"Ajout de redondance qui permet de détecter et corriger des erreurs de transmission."},
+    {t:'P et NP',d:"Problèmes résolubles rapidement, et problèmes dont une solution se vérifie rapidement."}
+   ],
+   auteurs:[
+    {a:'David Hilbert (1862-1943)',d:"Pose en 1928 le problème de la décision."},
+    {a:'Alonzo Church (1903-1995)',d:"Invente le lambda-calcul et démontre l'indécidabilité du problème de la décision (1936)."},
+    {a:'Alan Turing (1912-1954)',d:"Définit la machine qui porte son nom et démontre l'indécidabilité de l'arrêt (1936)."},
+    {a:'Claude Shannon (1916-2001)',d:"Fonde la théorie de l'information (1948)."},
+    {a:'Stephen Cook (né en 1939)',d:"Formule en 1971 la question P = NP."}
+   ],
+   etrange:"On ne sait pas combien de pas peut faire, au maximum, une machine de Turing à six états qui finit par s'arrêter. Pour cinq états, la réponse (47 176 870) n'a été démontrée qu'en 2024, par une collaboration en ligne vérifiée par ordinateur. Au-delà, la question touche à des problèmes ouverts de mathématiques.",
+   retenir:["Turing (1936) définit le calcul par une machine abstraite ; Church le fait par le lambda-calcul, et les deux définitions sont équivalentes.","Une machine universelle peut exécuter n'importe quel programme : c'est le principe de l'ordinateur.","Le problème de l'arrêt est indécidable : certaines questions précises n'ont pas de solution algorithmique.","Shannon (1948) mesure l'information en bits et fixe les limites de la compression et de la transmission.","La question P = NP, sur la difficulté des calculs, reste ouverte."],
+   quiz:[
+    {q:"Que voulait savoir Hilbert avec le problème de la décision ?",c:["Si les mathématiques sont vraies","S'il existe une méthode mécanique pour décider de tout énoncé formalisé","Combien il y a de nombres premiers","Comment construire un ordinateur"],r:1,e:"Church et Turing montrent en 1936 qu'une telle méthode n'existe pas."},
+    {q:"Qu'est-ce qu'une machine de Turing universelle ?",c:["Une machine très rapide","Une machine qui imite toute autre machine à partir de sa description","Une machine sans ruban","Une machine quantique"],r:1,e:"C'est l'idée du programme enregistré, réalisée par les ordinateurs."},
+    {q:"Pourquoi la thèse de Church-Turing n'est-elle pas un théorème ?",c:["Parce qu'elle est fausse","Parce que la notion intuitive de méthode effective n'a pas de définition mathématique","Parce que Turing n'a pas fini sa preuve","Parce qu'elle concerne la physique"],r:1,e:"Elle relie une notion informelle à une notion formelle ; on peut la conforter, pas la démontrer."},
+    {q:"Que dit le problème de l'arrêt ?",c:["Tout programme finit par s'arrêter","Aucun algorithme ne peut décider, pour tout programme et toute donnée, si le calcul s'arrête","Les ordinateurs plantent souvent","On peut toujours prévoir la durée d'un calcul"],r:1,e:"La preuve utilise un argument diagonal : un tel décideur pourrait être retourné contre lui-même."},
+    {q:"Combien de bits faut-il pour désigner une case parmi 64 également probables ?",c:["2","6","8","64"],r:1,e:"2⁶ = 64 : six questions oui ou non suffisent, comme sur un échiquier."},
+    {q:"Que signifie la question P = NP ?",c:["Les problèmes P sont-ils plus nombreux ?","Tout problème dont on vérifie vite une solution peut-il aussi être résolu vite ?","Les ordinateurs quantiques existent-ils ?","Le calcul est-il infini ?"],r:1,e:"La plupart des chercheurs pensent que non, mais personne ne l'a démontré."}
+   ],
+   plus:[
+    {k:'Encyclopédie',t:'The Church-Turing Thesis',s:'B. J. Copeland, Stanford Encyclopedia of Philosophy',url:'https://plato.stanford.edu/Entries/church-turing/'},
+    {k:'Article',t:'Claude Shannon (1916-2001)',s:'Notices of the AMS (2002)',url:'https://community.ams.org/journals/notices/200201/fea-shannon.pdf'},
+    {k:'Source',t:'A Mathematical Theory of Communication',s:'C. Shannon (1948)',url:'https://wikipedia.com/wiki/Mathematical_Theory_of_Communication'},
+    {k:'Lien',t:"L'information quantique",s:'Voir le module 1'},
+    {k:'Lien',t:'Gödel et les limites de la preuve',s:'Voir le chapitre 4.2'}
+   ]},
+  {id:'ma10',p:4,num:'4.1',titre:"L'infini",titreAcc:'de Cantor',
+   accroche:"Il y a autant de nombres pairs que de nombres entiers, mais plus de nombres réels que d'entiers. En montrant qu'il existe des infinis de tailles différentes, Georg Cantor a créé la théorie des ensembles, sur laquelle reposent aujourd'hui toutes les mathématiques, et déclenché une crise de leurs fondements.",
+   chiffres:[{v:'1874',u:'',l:"Cantor démontre que les nombres réels ne peuvent pas être comptés"},{v:'ℵ₀',u:'',l:"Aleph zéro, le plus petit infini : celui des entiers naturels"},{v:'1891',u:'',l:"Argument de la diagonale : il n'y a pas d'infini le plus grand"},{v:'1963',u:'',l:"Cohen montre que l'hypothèse du continu ne peut être ni prouvée ni réfutée"}],
+   synthese:[
+    "Depuis Aristote, la tradition distingue l'infini potentiel, celui d'un processus qui peut toujours continuer, et l'infini actuel, une totalité infinie achevée, que l'on jugeait contradictoire. En 1638, Galilée remarque un paradoxe : on peut associer chaque entier à son carré, 1 à 1, 2 à 4, 3 à 9, si bien qu'il y a autant de carrés que d'entiers, alors que les carrés ne sont qu'une partie des entiers. Il en conclut que les notions de plus grand et d'égal ne s'appliquent pas à l'infini.",
+    "Georg Cantor, à Halle, prend le parti inverse. Deux ensembles ont le même nombre d'éléments, la même « puissance », si l'on peut les mettre en correspondance un à un. Qu'un ensemble infini soit en correspondance avec une de ses parties n'est plus un paradoxe : c'est la définition même de l'infini, que Dedekind formule à la même époque. Les entiers pairs, les carrés, et même les fractions sont en correspondance avec les entiers : ces ensembles sont dénombrables, de taille ℵ₀.",
+    "En décembre 1873, Cantor découvre que les nombres réels, eux, ne peuvent pas être mis en liste ; il le publie en 1874. En 1891, il en donne une preuve plus simple, l'argument de la diagonale : supposons une liste de tous les nombres réels entre 0 et 1 ; formons un nombre dont la n-ième décimale diffère de la n-ième décimale du n-ième nombre de la liste. Ce nombre n'est nulle part dans la liste. Aucune liste n'est complète : il y a strictement plus de réels que d'entiers.",
+    "Le même argument montre que l'ensemble des parties d'un ensemble est toujours plus grand que l'ensemble lui-même. Il n'existe donc pas d'infini le plus grand : au-dessus de chaque infini s'en trouve un autre, en une hiérarchie sans fin, que Cantor nomme avec la lettre hébraïque aleph. Il montre aussi, à sa propre stupeur, qu'une droite et un carré ont autant de points l'un que l'autre : « je le vois, mais je ne le crois pas », écrit-il à Dedekind en 1877.",
+    "Ces idées rencontrent une opposition violente. Leopold Kronecker, influent à Berlin, refuse de parler d'objets qu'on ne peut construire en un nombre fini d'étapes ; Poincaré juge la théorie malsaine. Cantor, sujet à de graves dépressions, passe ses dernières années en partie en clinique. D'autres mathématiciens, au contraire, l'adoptent avec enthousiasme : Hilbert déclare en 1926 que nul ne nous chassera du paradis que Cantor a créé pour nous.",
+    "Le paradis contient pourtant des pièges. Cantor lui-même, puis Burali-Forti, rencontrent des contradictions en considérant « l'ensemble de tous les ensembles ». En 1901, Bertrand Russell en trouve une plus simple : l'ensemble de tous les ensembles qui ne se contiennent pas eux-mêmes se contient-il lui-même ? S'il se contient, il ne devrait pas ; s'il ne se contient pas, il devrait. Sa lettre à Frege, en 1902, ruine le système logique que celui-ci venait d'achever.",
+    "La réponse est l'axiomatisation. Zermelo en 1908, puis Fraenkel et d'autres, fixent des règles précises de formation des ensembles qui évitent les paradoxes connus : c'est la théorie ZFC, cadre dans lequel presque toutes les mathématiques peuvent aujourd'hui s'écrire. Elle a ses énigmes. L'axiome du choix, utile partout, entraîne des conséquences étranges comme le paradoxe de Banach-Tarski, où une boule est découpée en morceaux qui, réassemblés, forment deux boules identiques à la première.",
+    "Cantor avait conjecturé qu'il n'existe aucun infini intermédiaire entre celui des entiers et celui des réels : c'est l'hypothèse du continu, premier des 23 problèmes posés par Hilbert en 1900. Gödel montre en 1940 qu'on ne peut pas la réfuter à partir des axiomes ZFC, et Paul Cohen en 1963 qu'on ne peut pas non plus la démontrer. Elle est indépendante. Faut-il de nouveaux axiomes pour trancher, ou la question n'a-t-elle pas de réponse ? Le débat oppose encore les spécialistes, et rejoint celui du chapitre 4.3 sur la réalité des objets mathématiques."
+   ],
+   textes:[
+    {p:3,t:"En décembre 1873, Cantor parvient à démontrer que les nombres réels ne sont pas dénombrables.",ref:"MacTutor, université de St Andrews, « Georg Cantor »",url:'https://mathshistory.st-andrews.ac.uk/SH/cantor_sh.pdf'},
+    {p:3,t:"Bien que l'ensemble des entiers et celui des réels soient tous deux infinis, celui des réels est un infini strictement plus grand.",ref:"Britannica, « Mathematics in the 20th and 21st centuries »",url:'https://www.britannica.com/science/mathematics/Mathematics-in-the-20th-and-21st-centuries'},
+    {p:4,t:"Cantor montre que, pour tout ensemble M, l'ensemble de ses parties a une puissance strictement plus grande.",ref:"The Mathematical Intelligencer (2022), sur Hilbert et le paradoxe de Cantor",url:'https://link.springer.com/content/pdf/10.1007/s00283-022-10259-x.pdf'},
+    {p:5,t:"Kronecker, à la tête des mathématiques à Berlin jusqu'en 1891, voyait d'un mauvais œil la perspective d'avoir Cantor pour collègue.",ref:"Wikipédia, « Georg Cantor »",url:'https://Www.Wikipedia.org/wiki/Cantorian'},
+    {p:6,t:"Russell découvre le paradoxe vers la fin du printemps 1901, en étudiant l'argument de Cantor ; Frege répond à sa lettre avec consternation et admiration.",ref:"A. D. Irvine, « Russell's Paradox », Stanford Encyclopedia of Philosophy",url:'https://plato.stanford.edu/Entries/russell-paradox/'},
+    {p:8,t:"L'hypothèse du continu, premier des 23 problèmes de Hilbert en 1900, est indépendante des autres axiomes : travaux de Gödel (1940) et de Paul Cohen (1963).",ref:"O. Knill, université Harvard, « Set Theory and Logic »",url:'https://legacy-www.math.harvard.edu/~knill/teaching/mathe320_2012/handouts/06-settheory.pdf'}
+   ],
+   figs:['ma10-hotel','ma10-diag','ma10-tower','ma10-russell'],
+   sim:'diagonale',
+   formules:[{f:'|ℕ| = |pairs| = |ℚ| = ℵ₀',d:"Ces ensembles se mettent en correspondance un à un avec les entiers : ils sont dénombrables."},{f:'|ℝ| = 2^ℵ₀ > ℵ₀',d:"Les réels ont la puissance de l'ensemble des parties des entiers, strictement plus grande."},{f:'|P(E)| > |E|',d:"Théorème de Cantor : l'ensemble des parties d'un ensemble est toujours plus grand que lui. Il n'existe pas d'infini maximal."}],
+   experiences:[
+    {y:'1638',t:'Galilée',d:"Autant de carrés que d'entiers ?",ref:'Discours sur deux sciences nouvelles',url:'https://plato.stanford.edu/archives/spr2018/entries/paradoxes-contemporary-logic/'},
+    {y:'1874',t:'Cantor',d:"Les réels ne sont pas dénombrables.",ref:'Journal de Crelle',url:'https://mathshistory.st-andrews.ac.uk/SH/cantor_sh.pdf'},
+    {y:'1891',t:'Diagonale',d:"Il n'y a pas d'infini le plus grand.",ref:'Cantor',url:'https://link.springer.com/content/pdf/10.1007/s00283-022-10259-x.pdf'},
+    {y:'1901',t:'Russell',d:"Le paradoxe des ensembles.",ref:'Lettre à Frege, 1902',url:'https://plato.stanford.edu/Entries/russell-paradox/'},
+    {y:'1908',t:'Zermelo',d:"Axiomes de la théorie des ensembles.",ref:'Untersuchungen über die Grundlagen der Mengenlehre',url:'https://plato.stanford.edu/archives/spr2025/entries/russell-paradox/'},
+    {y:'1963',t:'Cohen',d:"L'hypothèse du continu est indépendante.",ref:'PNAS',url:'https://legacy-www.math.harvard.edu/~knill/teaching/mathe320_2012/handouts/06-settheory.pdf'}
+   ],
+   debats:[
+    {t:"L'infini actuel existe-t-il ?",statut:'debattu',d:"Les mathématiques classiques l'admettent ; les constructivistes et les finitistes, dans la lignée de Kronecker et Brouwer, n'acceptent que ce qui se construit en un nombre fini d'étapes. En physique, on ignore si quoi que ce soit d'infini existe réellement."},
+    {t:"L'hypothèse du continu est-elle vraie ?",statut:'debattu',d:"Elle est indépendante de ZFC. Pour certains (Woodin), de nouveaux axiomes bien motivés permettront de trancher ; pour d'autres (Hamkins), il existe plusieurs univers d'ensembles légitimes, et la question n'a pas de réponse unique."},
+    {t:"Faut-il accepter l'axiome du choix ?",statut:'probable',d:"La grande majorité des mathématiciens l'utilisent, car il est indispensable à de nombreux résultats. Ses conséquences contre-intuitives, comme Banach-Tarski, portent sur des ensembles non mesurables qu'aucun découpage physique ne réalise."}
+   ],
+   notions:[
+    {t:'Infini potentiel et actuel',d:"Processus qui peut toujours continuer, ou totalité infinie considérée comme achevée."},
+    {t:'Bijection',d:"Correspondance un à un entre les éléments de deux ensembles."},
+    {t:'Cardinal',d:"Mesure de la taille d'un ensemble ; deux ensembles en bijection ont le même cardinal."},
+    {t:'Dénombrable',d:"Se dit d'un ensemble infini qui peut être mis en liste, en bijection avec les entiers."},
+    {t:'Argument diagonal',d:"Construction d'un élément qui diffère de chaque élément d'une liste en un point ; preuve qu'aucune liste n'est complète."},
+    {t:'Aleph',d:"Notation de Cantor pour les cardinaux infinis : ℵ₀, ℵ₁, ℵ₂…"},
+    {t:'Paradoxe de Russell',d:"Contradiction née de l'ensemble de tous les ensembles qui ne se contiennent pas."},
+    {t:'ZFC',d:"Système d'axiomes de Zermelo-Fraenkel avec l'axiome du choix, fondement standard des mathématiques."},
+    {t:'Hypothèse du continu',d:"Il n'existe aucun cardinal entre celui des entiers et celui des réels ; indépendante de ZFC."},
+    {t:'Indépendance',d:"Un énoncé est indépendant d'axiomes s'il ne peut être ni démontré ni réfuté à partir d'eux."}
+   ],
+   auteurs:[
+    {a:'Galilée (1564-1642)',d:"Remarque en 1638 qu'il y a autant de carrés que d'entiers."},
+    {a:'Georg Cantor (1845-1918)',d:"Fonde la théorie des ensembles et des nombres transfinis."},
+    {a:'Richard Dedekind (1831-1916)',d:"Définit l'infini par la bijection avec une partie propre ; correspondant de Cantor."},
+    {a:'Leopold Kronecker (1823-1891)',d:"Adversaire de l'infini actuel et des méthodes non constructives."},
+    {a:'Bertrand Russell (1872-1970)',d:"Découvre en 1901 le paradoxe qui porte son nom."},
+    {a:'Ernst Zermelo (1871-1953)',d:"Propose en 1908 la première axiomatique de la théorie des ensembles."},
+    {a:'Paul Cohen (1934-2007)',d:"Démontre en 1963 l'indépendance de l'hypothèse du continu."}
+   ],
+   etrange:"Un hôtel infini affiche complet. Un nouveau client arrive : il suffit de demander à chacun de passer de la chambre n à la chambre n + 1, et la chambre 1 se libère. Un car infini de clients arrive : chacun passe en chambre 2n, et toutes les chambres impaires se libèrent. Cette image, due à Hilbert, ne marche plus pour un car contenant autant de clients qu'il y a de nombres réels.",
+   retenir:["Deux ensembles ont la même taille s'ils peuvent être mis en correspondance un à un.","Les entiers, les pairs et les fractions sont dénombrables ; les réels ne le sont pas (Cantor, 1874).","L'argument de la diagonale montre qu'il n'existe pas d'infini le plus grand.","Les paradoxes, dont celui de Russell, imposent une axiomatique : ZFC.","L'hypothèse du continu ne peut être ni démontrée ni réfutée dans ZFC (Gödel 1940, Cohen 1963)."],
+   quiz:[
+    {q:"Comment Cantor compare-t-il la taille de deux ensembles infinis ?",c:["En comptant leurs éléments","En cherchant une correspondance un à un entre eux","En les mesurant","En comparant leurs plus grands éléments"],r:1,e:"S'il existe une bijection, ils ont la même taille, même si l'un est une partie de l'autre."},
+    {q:"Y a-t-il plus de fractions que d'entiers ?",c:["Oui, infiniment plus","Non, elles sont dénombrables","On ne peut pas le savoir","Oui, deux fois plus"],r:1,e:"On peut ranger toutes les fractions dans une liste ; elles ont la même taille ℵ₀ que les entiers."},
+    {q:"Que montre l'argument de la diagonale ?",c:["Que les réels sont dénombrables","Qu'aucune liste de réels ne peut être complète","Que π est irrationnel","Que l'infini n'existe pas"],r:1,e:"Le nombre construit diffère de chaque nombre de la liste en au moins une décimale."},
+    {q:"Que dit le paradoxe de Russell ?",c:["Il n'y a pas d'ensemble vide","L'ensemble des ensembles qui ne se contiennent pas mène à une contradiction","Les ensembles infinis n'existent pas","La logique est fausse"],r:1,e:"S'il se contient, il ne devrait pas ; s'il ne se contient pas, il devrait."},
+    {q:"Qu'ont montré Gödel et Cohen sur l'hypothèse du continu ?",c:["Qu'elle est vraie","Qu'elle est fausse","Qu'elle ne peut être ni démontrée ni réfutée à partir de ZFC","Qu'elle est contradictoire"],r:2,e:"Gödel (1940) : non réfutable ; Cohen (1963) : non démontrable."},
+    {q:"Pourquoi l'œuvre de Cantor a-t-elle provoqué une crise des fondements ?",c:["Parce qu'elle était fausse","Parce que la notion naïve d'ensemble menait à des contradictions qu'il fallait éliminer par des axiomes","Parce que Kronecker l'a interdite","Parce qu'elle remplaçait l'arithmétique"],r:1,e:"Les paradoxes ont conduit à l'axiomatisation, puis aux travaux de Gödel sur les limites des systèmes formels."}
+   ],
+   plus:[
+    {k:'Encyclopédie',t:"Russell's Paradox",s:'A. D. Irvine, Stanford Encyclopedia of Philosophy',url:'https://plato.stanford.edu/Entries/russell-paradox/'},
+    {k:'Source',t:'Georg Cantor',s:'MacTutor, université de St Andrews',url:'https://mathshistory.st-andrews.ac.uk/SH/cantor_sh.pdf'},
+    {k:'Article',t:"Hilbert's First Two Paris Problems",s:'The Mathematical Intelligencer (2022)',url:'https://link.springer.com/content/pdf/10.1007/s00283-022-10259-x.pdf'},
+    {k:'Lien',t:'Gödel et les limites de la preuve',s:'Voir le chapitre 4.2'},
+    {k:'Lien',t:"L'Univers est-il infini ?",s:'Grande question (à venir)'}
+   ]},
   {id:'ma11',p:4,num:'4.2',titre:"Gödel",titreAcc:'et les limites de la preuve',accroche:"En 1931, Gödel démontre que toute théorie assez riche contient des énoncés vrais qu'elle ne peut pas démontrer. Le rêve d'une mathématique entièrement formalisée et complète prend fin.",soon:true},
   {id:'ma12',p:4,num:'4.3',titre:"La déraisonnable",titreAcc:'efficacité',accroche:"En 1960, le physicien Eugene Wigner s'étonne que des mathématiques nées de la seule imagination décrivent si bien la nature. Platonisme, formalisme, sélection : les réponses possibles et leurs limites.",soon:true}
   ]
