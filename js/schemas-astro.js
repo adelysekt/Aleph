@@ -367,4 +367,197 @@ Object.assign(META,{
  'as4-interior':{k:'Coupe',t:"Le long voyage de l'énergie",c:"L'énergie naît au cœur, à quinze millions de degrés. La lumière erre des dizaines de milliers d'années avant d'atteindre la surface ; les neutrinos, eux, sortent en deux secondes.",s:"Modèle standard du Soleil ; proportions approchées"},
  'as4-neutrino':{k:'Mesure',t:'Le tiers manquant',c:"Pendant trente ans, on a capté trois fois moins de neutrinos solaires que prévu. En 2002, l'observatoire de Sudbury compte tous les types de neutrinos et retrouve exactement la prévision.",s:"Davis (Homestake), SNO (2001-2002) ; valeurs arrondies"}
 });
+
+/* ---------- 2.2 La naissance des étoiles ---------- */
+const arrow2=(x1,y1,x2,y2,col,w)=>{const a=Math.atan2(y2-y1,x2-x1),L=8,S=5,bx=x2-Math.cos(a)*L,by=y2-Math.sin(a)*L;return `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(bx)}" y2="${f1(by)}" stroke="${col}" stroke-width="${w||1.8}"/><path d="M${f1(x2)} ${f1(y2)} L${f1(bx-Math.sin(a)*S)} ${f1(by+Math.cos(a)*S)} L${f1(bx+Math.sin(a)*S)} ${f1(by-Math.cos(a)*S)}Z" fill="${col}"/>`;};
+SC.scenes.as5=(r,W,Hh)=>{let g='';
+  for(let i=0;i<26;i++){const rr=40+r()*120,x=520+r()*(680-rr*1.05),y=r()*Hh;g+=`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rr)}" ry="${f1(rr*.5)}" fill="#3A2A1A" opacity="${f1(.25+r()*.35)}"/>`;}
+  [[760,150],[930,250],[1080,120]].forEach(([x,y],i)=>{g+=`<g class="pop" style="animation-delay:${(.3+i*.2).toFixed(1)}s"><ellipse cx="${x}" cy="${y}" rx="60" ry="12" fill="none" stroke="var(--acc)" stroke-width="1.6" opacity=".8"/><circle cx="${x}" cy="${y}" r="7" fill="#FFE6A8"/><line x1="${x}" y1="${y-14}" x2="${x}" y2="${y-70}" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 4" opacity=".7"/><line x1="${x}" y1="${y+14}" x2="${x}" y2="${y+70}" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 4" opacity=".7"/></g>`;});
+  return g;};
+
+FIG['as5-jeans']=n=>{
+  const W=n?360:900,Hh=n?470:300;let g='';
+  const cloud=(cx,cy,R,col)=>{let d='';for(let i=0;i<=36;i++){const a=i/36*6.283,rr=R*(1+.08*Math.sin(5*a)+.05*Math.cos(3*a));d+=(i?' L':'M')+f1(cx+Math.cos(a)*rr)+' '+f1(cy+Math.sin(a)*rr*.85);}return `<path d="${d}Z" fill="${col}" opacity=".5"/>`;};
+  const pan=(cx,cy,R,t,sub,inw,outw,tag,col)=>{let s2=cloud(cx,cy,R,col);
+    for(let k=0;k<8;k++){const a=k/8*6.283,x1=cx+Math.cos(a)*R*1.25,y1=cy+Math.sin(a)*R*1.05,x2=cx+Math.cos(a)*R*.55,y2=cy+Math.sin(a)*R*.47;
+      s2+=k%2?arrow2(x1,y1,x1+(x2-x1)*inw,y1+(y2-y1)*inw,'var(--ink)',1.6):arrow2(cx+Math.cos(a)*R*.5,cy+Math.sin(a)*R*.42,cx+Math.cos(a)*R*(.5+outw),cy+Math.sin(a)*R*(.42+outw*.85),'var(--acc2-ink)',1.6);}
+    s2+=T(cx,cy+R+30,esc(t),'font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(cx,cy+R+48,esc(sub),'font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(cx,cy+5,esc(tag),'font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"');return s2;};
+  if(!n){g+=pan(170,120,62,'Petit nuage tiède','la pression l\'emporte',.55,.9,'stable','#9DB4FF')+pan(450,120,82,'Grand nuage froid','la gravité l\'emporte',.9,.35,'s\'effondre','#FFB56C');
+    g+=lab(640,60,'Gravité contre pression')+T(640,84,'→ vers le centre : la gravité','font-size="13" fill="var(--ink)"')+T(640,104,'→ vers l\'extérieur : la pression du gaz','font-size="13" fill="var(--acc2-ink)"')+small(640,140,'Plus un nuage est massif et froid,')+small(640,158,'plus il est instable (Jeans, 1902).')+small(640,194,'Masse de Jeans : quelques masses')+small(640,212,'solaires pour un cœur dense à 10 K.');}
+  else{g+=pan(90,90,50,'Petit nuage tiède','stable',.55,.9,'stable','#9DB4FF')+pan(270,90,60,'Grand et froid','s\'effondre',.9,.35,'chute','#FFB56C');
+    g+=lab(0,250,'Gravité contre pression')+T(0,274,'flèches noires : la gravité','font-size="12.5" fill="var(--ink)"')+T(0,292,'flèches colorées : la pression','font-size="12.5" fill="var(--acc2-ink)"')+small(0,322,'Plus un nuage est massif et froid,')+small(0,340,'plus il est instable (Jeans, 1902).')+small(0,372,'Masse de Jeans : quelques masses')+small(0,390,'solaires pour un cœur dense à 10 K.');}
+  return svg(W,Hh,"Critère de Jeans : la gravité contre la pression dans un nuage de gaz",g);};
+
+FIG['as5-stages']=n=>{
+  const W=n?360:900,Hh=n?640:290;let g='';
+  const st=[['Nuage moléculaire','froid, sombre','≈ 10 K'],['Cœur dense','s\'effondre','≈ 100 000 ans'],['Proto-étoile','disque et jets','quelques 10⁵ ans'],['Jeune étoile','disque de poussière','≈ 1 à 10 millions d\'ans'],['Étoile et planètes','fusion allumée','séquence principale']];
+  const draw=(i,x,y)=>{let s2='';if(i===0){for(let k=0;k<6;k++)s2+=`<ellipse cx="${f1(x-20+k*8)}" cy="${f1(y-6+(k%2)*10)}" rx="26" ry="15" fill="#6B5A48" opacity=".45"/>`;}
+    if(i===1){s2+=`<ellipse cx="${x}" cy="${y}" rx="34" ry="24" fill="#6B5A48" opacity=".35"/><circle cx="${x}" cy="${y}" r="14" fill="#6B5A48" opacity=".75"/>`;}
+    if(i>=2){const dr=i===2?36:i===3?40:44;s2+=`<ellipse cx="${x}" cy="${y}" rx="${dr}" ry="8" fill="none" stroke="#C2622A" stroke-width="${i===4?1:5}" opacity="${i===4?.5:.6}"/>`;}
+    if(i===2)s2+=`<line x1="${x}" y1="${y-10}" x2="${x}" y2="${y-40}" stroke="var(--acc2)" stroke-width="2"/><line x1="${x}" y1="${y+10}" x2="${x}" y2="${y+40}" stroke="var(--acc2)" stroke-width="2"/>`;
+    if(i===3)s2+=`<ellipse cx="${x}" cy="${y}" rx="28" ry="5" fill="none" stroke="var(--bg)" stroke-width="2"/>`;
+    if(i===4){[[18,4],[30,3],[42,5]].forEach(([d,r2],k)=>{s2+=`<circle cx="${x+d}" cy="${y+(k===1?-3:2)}" r="${r2}" fill="var(--ink2)"/>`;});}
+    if(i>=2)s2+=`<circle cx="${x}" cy="${y}" r="${i===2?7:i===3?8:9}" fill="${i===4?'#FFC94A':'#FFB347'}"/>`;
+    return s2;};
+  st.forEach(([t,sub,d],i)=>{const x=n?70:90+i*180,y=n?60+i*120:110;g+=`<g class="pop" style="animation-delay:${(i*.15).toFixed(2)}s">${draw(i,x,y)}</g>`;
+    if(!n){g+=T(x,y+66,esc(t),'font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(x,y+84,esc(sub),'font-size="12" text-anchor="middle" fill="var(--ink2)"')+T(x,y+102,esc(d),'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');if(i<4)g+=arrow2(x+52,y,x+128,y,'var(--ink3)',1.4);}
+    else{g+=T(140,y-6,esc(t),'font-size="13.5" font-weight="700" fill="var(--ink)"')+T(140,y+12,esc(sub),'font-size="12" fill="var(--ink2)"')+T(140,y+30,esc(d),'font-size="11.5" fill="var(--ink3)"');if(i<4)g+=arrow2(x,y+46,x,y+72,'var(--ink3)',1.4);}});
+  g+=small(n?0:20,Hh-8,n?'Durées : ordres de grandeur, étoile comme le Soleil.':'Durées : ordres de grandeur pour une étoile comme le Soleil ; elles varient beaucoup avec la masse.');
+  return svg(W,Hh,"Les étapes de la naissance d'une étoile, du nuage moléculaire à l'étoile et ses planètes",g);};
+
+FIG['as5-disk']=n=>{
+  const W=n?360:900,Hh=n?430:350;let g='';const cx=n?180:250,cy=n?150:160,S=n?1.3:1.4;
+  /* disque vu de face : anneaux et sillons (rayons en unités astronomiques, allure schématique) */
+  g+=`<circle cx="${cx}" cy="${cy}" r="${f1(105*S)}" fill="#C2622A" opacity=".12"/>`;
+  [[100,10,.25],[86,6,.45],[60,10,.5],[45,6,.6],[30,8,.7],[14,8,.85]].forEach(([rr,w,o])=>{g+=`<circle cx="${cx}" cy="${cy}" r="${f1(rr*S)}" fill="none" stroke="#E07A3C" stroke-width="${f1(w*S)}" opacity="${o}"/>`;});
+  [[24,'sillon'],[72,'sillon']].forEach(([rr],i)=>{g+=`<circle cx="${cx}" cy="${cy}" r="${f1(rr*S)}" fill="none" stroke="var(--bg)" stroke-width="${f1(4*S)}"/>`;});
+  g+=`<circle cx="${cx}" cy="${cy}" r="${f1(5*S)}" fill="#FFE6A8"/>`;
+  /* planètes supposées dans les sillons */
+  [[24,.6],[72,-1.1]].forEach(([rr,a])=>{g+=`<circle class="pop" cx="${f1(cx+Math.cos(a)*rr*S)}" cy="${f1(cy+Math.sin(a)*rr*S)}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/>`;});
+  /* échelle */
+  const sy=cy+112*S;g+=`<line x1="${cx}" y1="${f1(sy)}" x2="${f1(cx+50*S)}" y2="${f1(sy)}" stroke="var(--ink)" stroke-width="2"/>`+T(f1(cx+25*S),f1(sy-6),'50 au','font-size="11.5" text-anchor="middle" fill="var(--ink)"');
+  if(!n){g+=lab(520,60,'Un système solaire en construction')+small(520,82,'HL Tauri : environ un million d\'années,')+small(520,100,'à 450 années-lumière (ALMA, 2014).')+small(520,136,'Anneaux brillants : poussière.')+small(520,154,'Sillons sombres, vers 20 à 30 et')+small(520,172,'vers 70 unités astronomiques :')+small(520,190,'probablement creusés par des planètes')+small(520,208,'(points noirs, positions supposées).')+small(520,244,'1 au = distance Terre-Soleil.')+small(520,280,'Schéma inspiré des mesures, non à l\'échelle exacte.');}
+  else{g+=lab(0,Hh-104,'HL Tauri, un million d\'années')+small(0,Hh-82,'Anneaux de poussière et sillons,')+small(0,Hh-64,'probablement creusés par des planètes')+small(0,Hh-46,'(points noirs, positions supposées).')+small(0,Hh-16,'Schéma ; 1 au = distance Terre-Soleil.');}
+  return svg(W,Hh,"Disque protoplanétaire avec anneaux et sillons, d'après les observations d'ALMA",g);};
+
+FIG['as5-imf']=n=>{
+  const W=n?360:900,Hh=n?400:300;let g='';
+  /* Kroupa (2001) : pente 1,3 de 0,08 à 0,5 M☉, 2,3 au-delà ; nombre d'étoiles par tranche pour 1 000 étoiles */
+  const xi=m=>m<.5?2*Math.pow(m,-1.3):Math.pow(m,-2.3),N=(a,b)=>{let s3=0;const k=400;for(let i=0;i<k;i++){const m=a*Math.pow(b/a,(i+.5)/k),dm=a*Math.pow(b/a,(i+1)/k)-a*Math.pow(b/a,i/k);s3+=xi(m)*dm;}return s3;};
+  const bins=[[.08,.5,'0,08 à 0,5'],[.5,1,'0,5 à 1'],[1,2,'1 à 2'],[2,8,'2 à 8'],[8,120,'plus de 8']];const tot=N(.08,120),v=bins.map(([a,b])=>1000*N(a,b)/tot);
+  const L0=n?110:200,R=n?W-40:600,top=n?40:40,rh=n?56:46;
+  g+=T(n?0:L0,top-16,'Sur 1 000 étoiles qui naissent, combien dans chaque tranche de masse ?','font-size="12" fill="var(--ink3)"'.replace('',''));
+  bins.forEach(([a,b,lb],i)=>{const y=top+i*rh,w=Math.max(3,(R-L0)*v[i]/v[0]);
+    g+=T(L0-10,y+15,lb+' M☉','font-size="12.5" font-weight="700" text-anchor="end" fill="var(--ink)"')+`<rect class="pop" style="animation-delay:${(i*.1).toFixed(1)}s" x="${L0}" y="${y}" width="${f1(w)}" height="22" fill="${i===4?'var(--acc2)':'var(--acc)'}"/>`+T(f1(L0+w+8),y+16,(v[i]>=10?Math.round(v[i]):v[i].toLocaleString('fr-FR',{maximumFractionDigits:1})),'font-size="12.5" font-weight="700" fill="var(--ink2)"');});
+  if(!n)g+=lab(660,60,'Beaucoup de petites')+lab(660,80,'étoiles, peu de grosses')+small(660,104,'Pour une étoile de plus de')+small(660,122,'huit masses solaires, il en naît')+small(660,140,'plus d\'une centaine plus petites')+small(660,158,'que le Soleil.')+small(660,196,'Fonction de masse initiale de')+small(660,214,'Kroupa (2001), qui prolonge celle')+small(660,232,'de Salpeter (1955) ; ordres de grandeur.');
+  else g+=small(0,Hh-46,'Fonction de masse initiale de Kroupa')+small(0,Hh-28,'(2001), qui prolonge Salpeter (1955).')+small(0,Hh-8,'Ordres de grandeur.');
+  return svg(W,Hh,"Répartition des masses des étoiles à leur naissance",g);};
+
+/* ---------- 3.1 Les naines blanches ---------- */
+SC.scenes.as6=(r,W,Hh)=>{let g='';const cx=900,cy=200;
+  for(let i=0;i<5;i++)g+=`<ellipse class="dr" style="animation-delay:${(i*.15).toFixed(2)}s" cx="${cx}" cy="${cy}" rx="${70+i*40}" ry="${55+i*30}" fill="none" stroke="${i%2?'var(--acc)':'#7FE3F0'}" stroke-width="${3-i*.4}" opacity="${(.7-i*.1).toFixed(2)}"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="9" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="18" fill="none" stroke="#fff" opacity=".5"/>`;return g;};
+
+FIG['as6-pauli']=n=>{
+  const W=n?360:900,Hh=n?470:320;let g='';
+  const box=(x,y,w,h,levels,fill,label,sub)=>{let s2=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+    for(let k=0;k<levels;k++){const ly=y+h-14-k*(h-24)/9;s2+=`<line x1="${x+10}" y1="${f1(ly)}" x2="${x+w-10}" y2="${f1(ly)}" stroke="var(--line)"/>`;if(k<fill){s2+=`<circle cx="${x+w/2-9}" cy="${f1(ly-5)}" r="4.5" fill="var(--acc-ink)"/><circle cx="${x+w/2+9}" cy="${f1(ly-5)}" r="4.5" fill="var(--acc-ink)"/>`;}}
+    s2+=T(x+w/2,y+h+22,esc(label),'font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(x+w/2,y+h+40,esc(sub),'font-size="12" text-anchor="middle" fill="var(--ink2)"');return s2;};
+  if(!n){g+=box(60,40,140,200,10,3,'Gaz ordinaire','électrons en bas, à froid')+box(300,40,140,200,10,10,'Matière comprimée','électrons forcés vers le haut');
+    g+=arrow2(216,140,284,140,'var(--ink3)',1.6)+T(250,128,'compression','font-size="11.5" text-anchor="middle" fill="var(--ink3)"');
+    g+=T(30,40,'énergie','font-size="11.5" fill="var(--ink3)" transform="rotate(-90 30 40)" text-anchor="end"');
+    g+=lab(500,60,'Le principe d\'exclusion de Pauli')+small(500,82,'Deux électrons au plus par niveau')+small(500,100,'(un par sens de spin).')+small(500,134,'Comprimés, les électrons doivent occuper')+small(500,152,'des niveaux de plus en plus énergétiques.')+small(500,170,'Cette énergie forcée crée une pression,')+small(500,188,'même au zéro absolu : la pression')+small(500,206,'de dégénérescence (Fowler, 1926).')+small(500,242,'C\'est elle qui soutient les naines blanches.');}
+  else{g+=box(20,20,130,190,10,3,'Gaz ordinaire','à froid')+box(210,20,130,190,10,10,'Comprimé','forcés vers le haut');
+    g+=lab(0,290,'Principe d\'exclusion de Pauli')+small(0,312,'Deux électrons au plus par niveau.')+small(0,340,'Comprimés, ils occupent des niveaux de')+small(0,358,'plus en plus énergétiques : cela crée')+small(0,376,'une pression, même au zéro absolu.')+small(0,406,'Elle soutient les naines blanches')+small(0,424,'(Fowler, 1926).');}
+  return svg(W,Hh,"Pression de dégénérescence : les électrons comprimés occupent des niveaux d'énergie de plus en plus hauts",g);};
+
+FIG['as6-massradius']=n=>{
+  const W=n?360:900,Hh=n?460:340;let g='';
+  const L=n?52:80,R=n?W-14:560,T0=24,B=n?280:280;const X=m=>L+(R-L)*m/1.6,Y=r=>B-(B-T0)*r/.025;
+  const Rch=m=>m>=1.44?0:.0126*Math.pow(m,-1/3)*Math.sqrt(1-Math.pow(m/1.44,4/3)),Rfo=m=>.0126*Math.pow(m,-1/3);
+  g+=`<line x1="${L}" y1="${T0}" x2="${L}" y2="${B}" stroke="var(--ink)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)"/>`;
+  [0,.5,1,1.5].forEach(m=>{const x=X(m);g+=`<line x1="${f1(x)}" y1="${B}" x2="${f1(x)}" y2="${B+4}" stroke="var(--ink)"/>`+T(f1(x),B+17,String(m).replace('.',','),'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  [0,.01,.02].forEach(r=>{const y=Y(r);g+=T(L-8,f1(y+4),String(r).replace('.',','),'font-size="11.5" text-anchor="end" fill="var(--ink3)"');});
+  g+=T((L+R)/2,B+36,'masse (masses solaires)','font-size="12" text-anchor="middle" fill="var(--ink3)"')+T(L-4,T0-8,'rayon (rayons solaires)','font-size="12" fill="var(--ink3)"');
+  let d1='',d2='';for(let i=1;i<=200;i++){const m=.25+1.35*i/200;if(Rfo(m)<.026)d1+=(d1?' L':'M')+f1(X(m))+' '+f1(Y(Rfo(m)));if(m<1.44)d2+=(d2?' L':'M')+f1(X(m))+' '+f1(Y(Rch(m)));}
+  d2+=` L${f1(X(1.44))} ${f1(Y(0))}`;
+  g+=`<path d="${d1}" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-dasharray="5 5"/><path class="dr" d="${d2}" fill="none" stroke="var(--acc-ink)" stroke-width="3"/>`;
+  g+=`<line x1="${f1(X(1.44))}" y1="${T0}" x2="${f1(X(1.44))}" y2="${B}" stroke="var(--acc2-ink)" stroke-width="1.5" stroke-dasharray="4 4"/>`+T(f1(X(1.44)-6),T0+12,'1,44 M☉','font-size="12.5" font-weight="700" text-anchor="end" fill="var(--acc2-ink)"');
+  [[1.018,.0081,'Sirius B'],[.573,.0131,'40 Eridani B']].forEach(([m,r,nm])=>{g+=`<circle cx="${f1(X(m))}" cy="${f1(Y(r))}" r="6" fill="var(--acc2)" stroke="var(--ink)"/>`+T(f1(X(m)+10),f1(Y(r)-8),nm,'font-size="12.5" font-weight="700" fill="var(--ink)"');});
+  if(!n){const lx=600;g+=lab(lx,50,'Plus lourde, plus petite')+T(lx,76,'trait plein : Chandrasekhar','font-size="13" fill="var(--acc-ink)"')+small(lx,94,'(avec la relativité)')+T(lx,120,'tirets : Fowler (sans relativité)','font-size="13" fill="var(--ink3)"')+small(lx,156,'Avec la relativité, le rayon tombe')+small(lx,174,'à zéro à 1,44 masse solaire :')+small(lx,192,'au-delà, plus d\'équilibre possible.')+small(lx,228,'Points : masses et rayons mesurés.')+small(lx,264,'Courbe : approximation de')+small(lx,282,'Nauenberg (1972), carbone-oxygène.');}
+  else{g+=T(0,B+64,'trait plein : Chandrasekhar (relativité)','font-size="12.5" fill="var(--acc-ink)"')+T(0,B+82,'tirets : Fowler (sans relativité)','font-size="12.5" fill="var(--ink3)"')+small(0,B+110,'Le rayon tombe à zéro à 1,44 M☉ :')+small(0,B+128,'au-delà, plus d\'équilibre possible.')+small(0,B+156,'Points : mesures de Sirius B et 40 Eri B.');}
+  return svg(W,Hh,"Relation masse-rayon des naines blanches et limite de Chandrasekhar",g);};
+
+FIG['as6-future']=n=>{
+  const W=n?360:900,Hh=n?600:300;let g='';
+  const st=[['Aujourd\'hui','4,6 milliards d\'années',22,'#FFC94A'],['Fin de l\'hydrogène','dans ≈ 5 milliards d\'années',26,'#FFB347'],['Géante rouge','engloutit Mercure et Vénus',60,'#E2663C'],['Nébuleuse planétaire','quelques milliers d\'années',44,'none'],['Naine blanche','≈ la moitié de la masse',6,'#fff']];
+  st.forEach(([t,sub,rr,c],i)=>{const x=n?60:90+i*180,y=n?60+i*112:110;
+    if(i===3){g+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="#7FE3F0" opacity=".25"/><circle cx="${x}" cy="${y}" r="${rr*.7}" fill="none" stroke="#7FE3F0" stroke-width="3" opacity=".7"/><circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="var(--ink)"/>`;}
+    else g+=`<circle class="pop" style="animation-delay:${(i*.15).toFixed(2)}s" cx="${x}" cy="${y}" r="${n?Math.min(rr,46):rr}" fill="${c}" ${i===4?'stroke="var(--ink)"':''}/>`;
+    if(!n){g+=T(x,y+80,esc(t),'font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(x,y+98,esc(sub),'font-size="12" text-anchor="middle" fill="var(--ink2)"');if(i<4)g+=arrow2(x+(i===2?64:rr+10),y,x+180-(i===2?50:i===1?64:i===3?14:30),y,'var(--ink3)',1.4);}
+    else{g+=T(130,y-4,esc(t),'font-size="13.5" font-weight="700" fill="var(--ink)"')+T(130,y+14,esc(sub),'font-size="12" fill="var(--ink2)"');}});
+  g+=small(n?0:20,Hh-8,n?'Tailles non à l\'échelle.':'Tailles non à l\'échelle : la géante rouge serait des centaines de fois plus grande que le Soleil actuel, la naine blanche cent fois plus petite.');
+  return svg(W,Hh,"L'avenir du Soleil : géante rouge, nébuleuse planétaire, puis naine blanche",g);};
+
+FIG['as6-limit']=n=>{
+  const W=n?360:900,Hh=n?440:290;let g='';
+  const bx=n?20:40,bw=n?320:820,by=n?70:80;
+  /* échelle de masse du cœur mort */
+  const X=m=>bx+bw*m/3.2;
+  g+=`<rect x="${bx}" y="${by}" width="${f1(X(1.44)-bx)}" height="34" fill="#7FE3F0" opacity=".6"/><rect x="${f1(X(1.44))}" y="${by}" width="${f1(X(2.3)-X(1.44))}" height="34" fill="var(--acc2)" opacity=".55"/><rect x="${f1(X(2.3))}" y="${by}" width="${f1(bx+bw-X(2.3))}" height="34" fill="var(--ink)" opacity=".75"/>`;
+  [0,1,1.44,2,3].forEach(m=>{const x=X(m);g+=`<line x1="${f1(x)}" y1="${by+34}" x2="${f1(x)}" y2="${by+40}" stroke="var(--ink)"/>`+T(f1(x),by+54,String(m).replace('.',','),`font-size="11.5" text-anchor="middle" fill="var(--ink3)" ${m===1.44?'font-weight="700"':''}`);});
+  g+=T(bx,by-14,'Masse du cœur restant après la mort de l\'étoile (masses solaires)','font-size="12" fill="var(--ink3)"'.replace('',''));
+  const lb=[[.72,'Naine blanche','pression des électrons'],[1.87,'Étoile à neutrons','pression des neutrons'],[2.75,'Trou noir','rien ne résiste']];
+  lb.forEach(([m,t,s3],i)=>{const x=X(m);if(!n){g+=T(f1(x),by+86,t,'font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(f1(x),by+104,s3,'font-size="12" text-anchor="middle" fill="var(--ink2)"');}
+    else{const y=by+80+i*44;g+=T(0,y,t,'font-size="13" font-weight="700" fill="var(--ink)"')+T(0,y+17,s3,'font-size="12" fill="var(--ink2)"');}});
+  if(!n)g+=small(bx,by+150,'Limite de Chandrasekhar : 1,44 masse solaire. La frontière entre étoile à neutrons et trou noir, vers 2 à 3 masses solaires,')+small(bx,by+168,'est encore mal connue (chapitres 3.3 et 3.4).');
+  else g+=small(0,Hh-46,'Limite de Chandrasekhar : 1,44 M☉.')+small(0,Hh-28,'Frontière neutrons/trou noir : vers')+small(0,Hh-10,'2 à 3 M☉, encore mal connue.');
+  return svg(W,Hh,"Ce que devient un cœur d'étoile mort selon sa masse",g);};
+
+/* ---------- 3.2 Supernovae ---------- */
+SC.scenes.as7=(r,W,Hh)=>{let g='';const cx=880,cy=200;
+  for(let i=0;i<70;i++){const a=r()*6.283,d=40+r()*260;g+=`<line class="dr" style="animation-delay:${(r()*.6).toFixed(2)}s" x1="${f1(cx+Math.cos(a)*d*.25)}" y1="${f1(cy+Math.sin(a)*d*.25*.8)}" x2="${f1(cx+Math.cos(a)*d)}" y2="${f1(cy+Math.sin(a)*d*.8)}" stroke="${['#FFC94A','#FF6F5E','#7FB2FF','#fff'][i%4]}" stroke-width="${f1(.8+r()*1.6)}" opacity="${f1(.4+r()*.5)}"/>`;}
+  g+=`<circle cx="${cx}" cy="${cy}" r="16" fill="#fff"/>`;return g;};
+
+FIG['as7-onion']=n=>{
+  const W=n?360:900,Hh=n?520:360;let g='';const cx=n?180:200,cy=n?170:180,R=n?150:160;
+  const L=[['Hydrogène','#9DB4FF',1],['Hélium','#B8E0F0',.78],['Carbone','#F2D27A',.6],['Oxygène, néon','#F0A860',.45],['Silicium','#E07A5C',.3],['Fer','#7A6A6A',.15]];
+  L.forEach(([t,c,f],i)=>{g+=`<circle class="pop" style="animation-delay:${(i*.1).toFixed(1)}s" cx="${cx}" cy="${cy}" r="${f1(R*f)}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`;});
+  if(!n){L.forEach(([t,c,f],i)=>{const y=40+i*44,xr=R*(f-.08);g+=`<line x1="${f1(cx+xr*.7)}" y1="${f1(cy-xr*.7)}" x2="420" y2="${y-4}" stroke="var(--ink3)"/>`+T(430,y,t,'font-size="13.5" font-weight="700" fill="var(--ink)"');});
+    g+=lab(620,60,'Une étoile en oignon')+small(620,82,'Plus de huit masses solaires.')+small(620,100,'Chaque couche fusionne les cendres')+small(620,118,'de la précédente, de plus en plus vite.')+small(620,154,'Au centre, le fer : sa fusion')+small(620,172,'consomme de l\'énergie. Quand ce cœur')+small(620,190,'dépasse 1,44 masse solaire, il')+small(620,208,'s\'effondre en une fraction de seconde.')+small(620,244,'Épaisseurs non à l\'échelle.');}
+  else{L.forEach(([t],i)=>{const y=350+i*20;g+=`<rect x="0" y="${y-11}" width="12" height="12" fill="${L[i][1]}"/>`+T(18,y,t,'font-size="12.5" fill="var(--ink)"');});g+=small(170,362,'Au centre, le fer : sa')+small(170,380,'fusion consomme de')+small(170,398,'l\'énergie. Au-delà de')+small(170,416,'1,44 M☉, le cœur')+small(170,434,'s\'effondre.')+small(0,Hh-8,'Épaisseurs non à l\'échelle.');}
+  return svg(W,Hh,"Structure en couches d'une étoile massive avant son explosion",g);};
+
+FIG['as7-binding']=n=>{
+  const W=n?360:900,Hh=n?440:330;let g='';
+  const L=n?44:70,R=n?W-14:560,T0=24,B=n?260:260;const X=A=>L+(R-L)*Math.log10(A)/Math.log10(250),Y=e=>B-(B-T0)*e/9.5;
+  /* énergie de liaison par nucléon (MeV), valeurs tabulées arrondies */
+  const P=[[2,1.11,'²H'],[4,7.07,'⁴He'],[7,5.61,'⁷Li'],[12,7.68,'¹²C'],[16,7.98,'¹⁶O'],[20,8.03,''],[28,8.45,'²⁸Si'],[40,8.55,'⁴⁰Ca'],[56,8.79,'⁵⁶Fe'],[62,8.79,''],[90,8.71,''],[120,8.5,''],[197,7.92,'¹⁹⁷Au'],[238,7.57,'²³⁸U']];
+  g+=`<rect x="${f1(X(56))}" y="${T0}" width="${f1(R-X(56))}" height="${B-T0}" fill="var(--acc2)" opacity=".08"/><rect x="${L}" y="${T0}" width="${f1(X(56)-L)}" height="${B-T0}" fill="var(--acc)" opacity=".1"/>`;
+  g+=`<line x1="${L}" y1="${T0}" x2="${L}" y2="${B}" stroke="var(--ink)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)"/>`;
+  [0,2,4,6,8].forEach(e=>g+=T(L-8,f1(Y(e)+4),String(e),'font-size="11.5" text-anchor="end" fill="var(--ink3)"'));
+  [2,10,50,200].forEach(A=>{const x=X(A);g+=`<line x1="${f1(x)}" y1="${B}" x2="${f1(x)}" y2="${B+4}" stroke="var(--ink)"/>`+T(f1(x),B+17,String(A),'font-size="11.5" text-anchor="middle" fill="var(--ink3)"');});
+  g+=T((L+R)/2,B+36,'nombre de nucléons du noyau (échelle logarithmique)','font-size="12" text-anchor="middle" fill="var(--ink3)"')+T(L-4,T0-8,'énergie de liaison par nucléon (MeV)','font-size="12" fill="var(--ink3)"');
+  let d='';P.forEach(([A,e],i)=>{d+=(i?' L':'M')+f1(X(A))+' '+f1(Y(e));});g+=`<path class="dr" d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  P.filter(p=>p[2]&&(!n||['⁴He','¹²C','⁵⁶Fe','²³⁸U'].includes(p[2]))).forEach(([A,e,nm])=>{g+=`<circle cx="${f1(X(A))}" cy="${f1(Y(e))}" r="${nm==='⁵⁶Fe'?6:4}" fill="${nm==='⁵⁶Fe'?'var(--acc2)':'var(--ink)'}"/>`+T(f1(X(A)),f1(Y(e)+(A<5||A>230?18:-10)),nm,`font-size="12" text-anchor="middle" font-weight="${nm==='⁵⁶Fe'?700:500}" fill="var(--ink)"`);});
+  g+=T(f1((L+X(56))/2),f1(B-14),n?'libère':'fusion : libère de l\'énergie','font-size="12" text-anchor="middle" fill="var(--acc-ink)" font-weight="700"')+T(f1((X(56)+R)/2),f1(B-14),n?'consomme':'fusion : en consomme','font-size="12" text-anchor="middle" fill="var(--acc2-ink)" font-weight="700"');
+  if(!n){const lx=600;g+=lab(lx,50,'Le fer, fin de partie')+small(lx,72,'Les noyaux les plus solidement liés')+small(lx,90,'sont ceux du fer et du nickel.')+small(lx,126,'Fusionner des noyaux légers vers le')+small(lx,144,'fer libère de l\'énergie : c\'est ce qui')+small(lx,162,'fait briller les étoiles.')+small(lx,198,'Au-delà du fer, il faut en fournir :')+small(lx,216,'les éléments lourds naissent autrement,')+small(lx,234,'par captures de neutrons.')+small(lx,270,'Valeurs arrondies.');}
+  else g+=small(0,Hh-64,'Les noyaux du fer sont les plus liés :')+small(0,Hh-46,'au-delà, la fusion consomme de l\'énergie,')+small(0,Hh-28,'et les éléments lourds naissent par')+small(0,Hh-10,'captures de neutrons. Valeurs arrondies.');
+  return svg(W,Hh,"Énergie de liaison par nucléon selon la taille du noyau, maximale vers le fer",g);};
+
+FIG['as7-1987']=n=>{
+  const W=n?360:900,Hh=n?440:300;let g='';
+  const D=[['Kamiokande II (Japon)',11],['IMB (États-Unis)',8],['Baksan (Russie)',5]];
+  const L0=n?0:230,R=n?W-100:470,top=n?50:56,rh=n?72:46;
+  D.forEach(([t,v],i)=>{const y=top+i*rh,w=(R-L0)*v/11;if(n)g+=T(0,y-8,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"');else g+=T(L0-12,y+16,esc(t),'font-size="13.5" font-weight="700" text-anchor="end" fill="var(--ink)"');
+    g+=`<rect class="pop" style="animation-delay:${(i*.15).toFixed(2)}s" x="${L0}" y="${y}" width="${f1(w)}" height="22" fill="var(--acc2)"/>`+T(f1(L0+w+8),y+16,v+' neutrinos','font-size="12.5" font-weight="700" fill="var(--ink2)"');});
+  const ty=n?top+3*rh+10:top+3*rh+20;
+  if(!n){g+=lab(560,60,'23 février 1987')+small(560,84,'7 h 35 (temps universel) : les trois')+small(560,102,'détecteurs captent une bouffée de')+small(560,120,'neutrinos en quelques secondes.')+small(560,156,'Quelques heures plus tard : la lumière.')+small(560,174,'Vue le 24 février au Chili.')+small(560,210,'Grand Nuage de Magellan,')+small(560,228,'environ 160 000 années-lumière.');g+=small(20,Hh-8,'24 événements en tout, sur des milliards de milliards de neutrinos qui ont traversé la Terre.');}
+  else{g+=lab(0,ty,'23 février 1987, 7 h 35 TU')+small(0,ty+22,'Les neutrinos arrivent quelques heures')+small(0,ty+40,'avant la lumière, vue le 24 au Chili.')+small(0,ty+68,'Grand Nuage de Magellan,')+small(0,ty+86,'≈ 160 000 années-lumière.');}
+  return svg(W,Hh,"Neutrinos de la supernova 1987A captés par trois détecteurs",g);};
+
+FIG['as7-origins']=n=>{
+  const W=n?360:900,Hh=n?620:380;let g='';
+  const SRC=[['Big bang','#9DB4FF',['H','He','Li']],['Étoiles moyennes en fin de vie','#F2D27A',['C','N','Sr','Ba','Pb']],['Étoiles massives et leurs supernovae','#F0A860',['O','Ne','Mg','Si','S','Ca']],['Naines blanches qui explosent (type Ia)','#7FE3F0',['Fe','Ni','Mn']],['Fusions d\'étoiles à neutrons','#FF6F5E',['Au','Pt','Eu','U']]];
+  SRC.forEach(([t,c,els],i)=>{const y=n?40+i*112:40+i*56;const x0=n?0:330;
+    if(n)g+=T(0,y,esc(t),'font-size="13" font-weight="700" fill="var(--ink)"');else g+=T(x0-14,y+24,esc(t),'font-size="13.5" font-weight="700" text-anchor="end" fill="var(--ink)"');
+    els.forEach((e,k)=>{const bx=n?k*62:x0+k*70,by=n?y+12:y;const ww=e.length>3?(n?58:64):(n?50:56);g+=`<rect class="pop" style="animation-delay:${(i*.1+k*.04).toFixed(2)}s" x="${bx}" y="${by}" width="${ww}" height="38" rx="4" fill="${c}" stroke="var(--ink)" stroke-width="1"/>`+T(bx+ww/2,by+25,e,`font-size="${e.length>3?11:16}" font-weight="700" text-anchor="middle" fill="#111"`);});});
+  if(!n)g+=small(20,Hh-26,'Quelques exemples ; la plupart des éléments ont plusieurs origines. L\'or vient aussi peut-être de supernovae rares (débattu).')+small(20,Hh-8,'D\'après B²FH (1957) et les observations de la kilonova de 2017.');
+  else g+=small(0,Hh-44,'Quelques exemples ; la plupart des éléments')+small(0,Hh-26,'ont plusieurs origines.')+small(0,Hh-8,'D\'après B²FH (1957) et la kilonova de 2017.');
+  return svg(W,Hh,"Origine cosmique de quelques éléments chimiques",g);};
+
+Object.assign(META,{
+ 'as5-jeans':{k:'Principe',t:'Gravité contre pression',c:"Un nuage de gaz est un équilibre fragile : sa gravité le comprime, l'agitation de ses molécules le fait gonfler. Assez massif ou assez froid, il perd la partie et s'effondre.",s:"Jeans (1902) ; schéma de la plateforme"},
+ 'as5-stages':{k:'Étapes',t:"Du nuage à l'étoile",c:"Un cœur dense s'effondre, la rotation forme un disque, des jets s'échappent par les pôles. Quand le centre atteint dix millions de degrés, la fusion s'allume ; le disque restant forme des planètes.",s:"Ordres de grandeur ; schéma de la plateforme"},
+ 'as5-disk':{k:'Observation',t:'Des planètes déjà en route',c:"Autour d'une étoile d'un million d'années, le disque de poussière est sillonné d'anneaux. Les sillons sont probablement creusés par des planètes en formation, bien plus tôt qu'on ne le pensait.",s:"ALMA (2014) ; schéma inspiré des observations"},
+ 'as5-imf':{k:'Statistique',t:'La répartition des masses',c:"Les étoiles naissent surtout petites. Les étoiles massives, rares, sont pourtant celles qui fabriquent la plupart des éléments lourds et sculptent leur galaxie.",s:"Kroupa (2001), Salpeter (1955) ; ordres de grandeur"},
+ 'as6-pauli':{k:'Mécanisme',t:'Ce qui soutient une étoile morte',c:"Deux électrons ne peuvent pas partager le même état. Comprimés, ils sont forcés vers des états de plus en plus énergétiques, et cette agitation imposée crée une pression qui ne dépend pas de la température.",s:"Fowler (1926) ; schéma de la plateforme"},
+ 'as6-massradius':{k:'Loi',t:'Plus lourde, plus petite',c:"Une naine blanche rétrécit quand on lui ajoute de la masse. En tenant compte de la relativité, le rayon tombe à zéro à 1,44 masse solaire : au-delà, aucun équilibre n'existe.",s:"Chandrasekhar (1935) ; approximation de Nauenberg (1972) ; Bond et al. (2017)"},
+ 'as6-future':{k:'Avenir',t:'La fin du Soleil',c:"Dans environ cinq milliards d'années, le Soleil gonflera en géante rouge, soufflera ses couches externes, puis laissera un cœur chaud et minuscule qui se refroidira pendant des milliards d'années.",s:"Modèles d'évolution stellaire ; tailles non à l'échelle"},
+ 'as6-limit':{k:'Seuils',t:"Trois destins pour un cœur mort",c:"Sous 1,44 masse solaire, les électrons tiennent : naine blanche. Au-dessus, ce sont les neutrons, jusqu'à 2 ou 3 masses solaires. Au-delà, plus rien ne résiste à la gravité.",s:"Chandrasekhar (1935) ; frontière supérieure incertaine"},
+ 'as7-onion':{k:'Structure',t:"L'oignon d'une étoile massive",c:"En fin de vie, une étoile massive brûle plusieurs combustibles à la fois, en couches emboîtées. Le cœur de fer qui s'accumule au centre ne peut plus produire d'énergie.",s:"B²FH (1957) ; modèles d'évolution ; épaisseurs non à l'échelle"},
+ 'as7-binding':{k:'Physique',t:'Pourquoi tout s\'arrête au fer',c:"L'énergie qui lie les nucléons d'un noyau est maximale pour le fer. Fusionner jusqu'au fer libère de l'énergie ; au-delà, il en faut. C'est la clé de la vie et de la mort des étoiles.",s:"Valeurs arrondies des tables de masses nucléaires"},
+ 'as7-1987':{k:'Preuve',t:"Les neutrinos d'une supernova",c:"Vingt-quatre neutrinos, captés en quelques secondes sur trois continents, ont signé l'effondrement d'un cœur d'étoile à 160 000 années-lumière, quelques heures avant que l'explosion ne devienne visible.",s:"Kamiokande, IMB, Baksan (1987)"},
+ 'as7-origins':{k:'Synthèse',t:"D'où viennent les éléments",c:"Le big bang n'a fabriqué que les plus légers. Les autres viennent des étoiles, de leurs vents, de leurs explosions et de leurs collisions : chaque famille de sources laisse sa signature dans la composition de la matière.",s:"B²FH (1957), Kasen et al. (2017) ; exemples simplifiés"}
+});
 })();

@@ -156,4 +156,71 @@ window.SIMS.fusion={html:()=>box('simFU','Simulation','Deux moteurs pour une ét
 <p class="note" style="margin-top:10px">Les deux réactions transforment l'hydrogène en hélium, mais n'ont pas la même sensibilité à la température. Bethe (1939) l'estimait en T^3,5 pour la chaîne proton-proton et en T^16 pour le cycle CNO ; on prend ici T^4 et T^16, en calant le cycle CNO sur 1 % de l'énergie du Soleil, la valeur mesurée par Borexino en 2020. Ces lois simplifiées donnent des ordres de grandeur ; la densité et la composition du cœur comptent aussi.</p>`),init:()=>{FU.T=15.7;fuUpd();}};
 document.addEventListener('input',e=>{if(e.target.id==='fuR'){FU.T=+e.target.value;fuUpd();}});
 window.addEventListener('resize',()=>{if(document.getElementById('fuCv'))fuDraw();});
+
+/* ---------- 2.2 : un nuage s'effondre-t-il ? ---------- */
+/* Masse de Jeans M_J = (π^(5/2)/6) c_s³ / (G^(3/2) ρ^(1/2)), gaz moléculaire μ = 2,33 ; temps de chute libre √(3π / 32 G ρ). */
+const JE={T:10,lg:4,M:10};const Gc=6.674e-11,mH=1.6735e-27,Msun=1.989e30,yr=3.156e7;
+const jeR=()=>{const n=Math.pow(10,JE.lg)*1e6,rho=n*2.33*mH,cs=Math.sqrt(1.380649e-23*JE.T/(2.33*mH));const MJ=Math.pow(Math.PI,2.5)/6*Math.pow(cs,3)/(Math.pow(Gc,1.5)*Math.sqrt(rho))/Msun;const tff=Math.sqrt(3*Math.PI/(32*Gc*rho))/yr;const R=Math.cbrt(3*JE.M*Msun/(4*Math.PI*rho))/3.086e16;return {MJ,tff,R};};
+function jeDraw(){const cv=document.getElementById('jeCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.7:.36);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const r=jeR(),col=JE.M>r.MJ;const cx=w/2,cy=h/2,base=Math.min(w,h)*.34;
+  const t=performance.now()/1000;const sh=col?(1-.25*((t%4)/4)):1;
+  for(let i=0;i<60;i++){const a=i*2.399,d=base*Math.sqrt((i+.5)/60)*sh,jit=(col?0:3*Math.sin(t*3+i));c.fillStyle=`rgba(${col?'255,181,108':'157,180,255'},${.35+.4*((i%5)/5)})`;c.beginPath();c.arc(cx+Math.cos(a)*d+jit,cy+Math.sin(a)*d*.8+jit,5+((i*7)%6),0,7);c.fill();}
+  if(col){c.fillStyle='#FFE6A8';c.beginPath();c.arc(cx,cy,4+6*((t%4)/4),0,7);c.fill();}
+  c.fillStyle='#fff';c.font='700 14px Inter, sans-serif';c.textAlign='center';c.fillText(col?'la gravité l\'emporte : le nuage s\'effondre':'la pression l\'emporte : le nuage tient',cx,h-14);
+  JE.raf=requestAnimationFrame(jeDraw);}
+function jeUpd(){const r=jeR();const f=(x,d)=>x>=100?nf(Math.round(x),0):nf(x,d);
+  document.getElementById('jeTv').textContent=nf(JE.T,0)+' K';document.getElementById('jeNv').textContent=(JE.lg>=6?'1 000 000':nf(Math.round(Math.pow(10,JE.lg)),0))+' /cm³';
+  document.getElementById('jeMv').textContent=f(JE.M,1)+' M☉';document.getElementById('jeJ').textContent=f(r.MJ,1)+' M☉';
+  document.getElementById('jeF').textContent=r.tff>=1e6?nf(r.tff/1e6,1)+' millions d\'années':nf(Math.round(r.tff/1000)*1000,0)+' ans';
+  document.getElementById('jeR2').textContent=r.R<1?nf(r.R,2)+' parsec':nf(r.R,1)+' parsecs';}
+window.SIMS.jeans={html:()=>box('simJE','Simulation','Le nuage va-t-il s’effondrer ?',`<canvas id="jeCv" aria-label="Nuage de gaz qui s'effondre ou reste stable"></canvas>
+<div class="ctrls"><label>Température <input type="range" id="jeT" min="5" max="100" step="1" value="10"></label><label>Densité <input type="range" id="jeN" min="2" max="6" step="0.05" value="4"></label><label>Masse du nuage <input type="range" id="jeM" min="-0.5" max="3" step="0.05" value="1"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">température</span><br><span class="readout" id="jeTv"></span></span><span><span class="note">densité (molécules)</span><br><span class="readout" id="jeNv"></span></span><span><span class="note">masse du nuage</span><br><span class="readout" id="jeMv"></span></span><span><span class="note">masse de Jeans</span><br><span class="readout" id="jeJ"></span></span><span><span class="note">durée de l'effondrement</span><br><span class="readout" id="jeF"></span></span><span><span class="note">rayon du nuage</span><br><span class="readout" id="jeR2"></span></span></div>
+<p class="note" style="margin-top:10px">Le nuage s'effondre si sa masse dépasse la masse de Jeans, calculée pour de l'hydrogène moléculaire mêlé d'hélium (Jeans, 1902). La durée affichée est le temps de chute libre, sans résistance : l'effondrement réel est plus lent, freiné par la turbulence, la rotation et le champ magnétique, que ce calcul ignore.</p>`),init:()=>{JE.T=10;JE.lg=4;JE.M=10;cancelAnimationFrame(JE.raf);jeUpd();JE.raf=requestAnimationFrame(jeDraw);}};
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='jeT')JE.T=+e.target.value;else if(id==='jeN')JE.lg=+e.target.value;else if(id==='jeM')JE.M=Math.pow(10,+e.target.value);else return;jeUpd();});
+
+/* ---------- 3.1 : la naine blanche selon sa masse ---------- */
+/* R ≈ 0,0126 R☉ M^(−1/3) [1 − (M/1,44)^(4/3)]^(1/2) (approximation de Nauenberg, 1972, carbone-oxygène). */
+const NB={M:.6};const Rsun=6.957e8;
+const nbR=M=>M>=1.44?0:.0126*Math.pow(M,-1/3)*Math.sqrt(1-Math.pow(M/1.44,4/3));
+function nbDraw(){const cv=document.getElementById('nbCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.62:.32);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const R=nbR(NB.M)*Rsun/1e3,Re=6371;const sc=(narrow?w*.17:h*.36)/9000;
+  const ex=w*.3,wx=w*.7,cy=h*.46;c.fillStyle='#4F86C6';c.beginPath();c.arc(ex,cy,Re*sc,0,7);c.fill();c.fillStyle='#fff';c.font='600 13px Inter, sans-serif';c.textAlign='center';c.fillText('la Terre',ex,h-14);
+  if(R>0){const g=c.createRadialGradient(wx,cy,R*sc,wx,cy,R*sc*1.5);g.addColorStop(0,'rgba(207,232,255,.6)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(wx,cy,R*sc*1.5,0,7);c.fill();c.fillStyle='#EAF4FF';c.beginPath();c.arc(wx,cy,R*sc,0,7);c.fill();c.fillStyle='#fff';c.fillText('la naine blanche',wx,h-14);}
+  else{c.fillStyle=css('--acc2');c.fillText('effondrement : plus de naine blanche',wx,cy);}}
+function nbUpd(){const M=NB.M,Rr=nbR(M);document.getElementById('nbMv').textContent=nf(M,2)+' M☉';
+  if(Rr<=0){['nbRv','nbDv','nbGv'].forEach(id=>document.getElementById(id).textContent='—');document.getElementById('nbN').textContent="Au-delà de 1,44 masse solaire, la pression des électrons ne peut plus équilibrer la gravité : l'astre s'effondre en étoile à neutrons ou en trou noir (chapitres 3.3 et 3.4).";nbDraw();return;}
+  const R=Rr*Rsun,rho=M*Msun/(4/3*Math.PI*R*R*R),g=Gc*M*Msun/(R*R);
+  document.getElementById('nbRv').textContent=nf(Math.round(R/1e3/10)*10,0)+' km';document.getElementById('nbDv').textContent=(rho/1e9<10?nf(rho/1e9,1):nf(Math.round(rho/1e9),0))+' t/cm³';document.getElementById('nbGv').textContent='× '+nf(Math.round(g/9.81/1000)*1000,0);
+  document.getElementById('nbN').textContent=M<.5?"Une naine blanche légère, plus grande que la Terre. Un cœur aussi léger ne peut sortir que d'une étoile de faible masse, ou d'un couple d'étoiles qui ont échangé de la matière.":Math.abs(M-1.018)<.03?"La masse de Sirius B : 1,018 masse solaire. Son rayon mesuré est d'environ 5 600 km, un peu plus que cette approximation pour une naine blanche froide : elle est encore jeune et chaude.":M<.75?"La masse typique d'une naine blanche, et celle que devrait avoir le Soleil à la fin de sa vie : un peu plus de la moitié de sa masse actuelle.":M>1.3?"Près de la limite : le rayon fond. Une naine blanche qui gagne encore de la matière peut exploser en supernova de type Ia (chapitre 3.2).":"Plus de masse, rayon plus petit : la gravité comprime davantage la matière dégénérée.";
+  nbDraw();}
+window.SIMS.naine={html:()=>box('simNB','Simulation','Pèse une naine blanche',`<canvas id="nbCv" aria-label="Taille d'une naine blanche comparée à la Terre"></canvas>
+<div class="ctrls"><label>Masse de la naine blanche <input type="range" id="nbM" min="0.2" max="1.5" step="0.005" value="0.6"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">masse</span><br><span class="readout" id="nbMv"></span></span><span><span class="note">rayon</span><br><span class="readout" id="nbRv"></span></span><span><span class="note">densité moyenne</span><br><span class="readout" id="nbDv"></span></span><span><span class="note">gravité en surface (Terre = 1)</span><br><span class="readout" id="nbGv"></span></span></div>
+<p class="note" style="margin-top:8px" id="nbN"></p>
+<p class="note" style="margin-top:10px">Rayon calculé avec une approximation de la relation de Chandrasekhar (Nauenberg, 1972) pour une naine blanche de carbone et d'oxygène, froide et sans rotation. La Terre et la naine blanche sont dessinées à la même échelle. Une tonne par centimètre cube : la masse d'une voiture dans un dé à coudre.</p>`),init:()=>{NB.M=.6;const r=document.getElementById('nbM');if(r)r.value=.6;nbUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='nbM'){NB.M=+e.target.value;nbUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('nbCv'))nbDraw();});
+
+/* ---------- 3.2 : le destin d'une étoile selon sa masse ---------- */
+const DE={lg:0};
+const deLife=M=>{const t=M<=10?1e10*Math.pow(M,-2.5):3.16e7*Math.pow(M/10,-1);return Math.max(t,3e6);};
+const deFate=M=>M<.08?['Naine brune',"Trop légère pour allumer la fusion de l'hydrogène : elle se refroidit lentement.","Aucun élément nouveau.",'#8A6A55']:
+  M<.5?['Naine blanche d\'hélium (dans un avenir lointain)',"Elle brûle si lentement que l'univers n'est pas assez vieux pour qu'une seule de ces étoiles soit déjà morte.","De l'hélium, gardé en son sein.",'#FF9A6A']:
+  M<8?['Naine blanche de carbone et d\'oxygène',"Géante rouge, puis nébuleuse planétaire ; le cœur reste une naine blanche (chapitre 3.1).","Carbone, azote, et des éléments lourds lents comme le strontium ou le baryum, rejetés dans l'espace.",'#FFE08A']:
+  M<25?['Supernova, puis étoile à neutrons',"Le cœur de fer s'effondre ; l'étoile explose et laisse une étoile à neutrons (chapitre 3.3).","Oxygène, néon, magnésium, silicium, calcium, une partie du fer, projetés par l'explosion.",'#9DB4FF']:
+  ['Trou noir, avec ou sans explosion',"Le cœur est trop lourd même pour les neutrons : il devient un trou noir (chapitre 3.4). Le seuil exact est incertain et dépend de la composition et de la perte de masse.","Une partie des éléments peut rester piégée dans le trou noir.",'#B794FF'];
+function deDraw(){const cv=document.getElementById('deCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.55:.26);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const M=Math.pow(10,DE.lg),[,,,col]=deFate(M);
+  const r=Math.max(4,Math.min(h*.38,10*Math.pow(M,.6)));const g=c.createRadialGradient(w*.5,h*.5,1,w*.5,h*.5,r*1.8);g.addColorStop(0,'#fff');g.addColorStop(.5,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(w*.5,h*.5,r*1.8,0,7);c.fill();}
+function deUpd(){const M=Math.pow(10,DE.lg),[f,d,el]=deFate(M),t=deLife(M);document.getElementById('deMv').textContent=(M<1?nf(M,2):M<10?nf(M,1):nf(M,0))+' M☉';
+  document.getElementById('deTv').textContent=M<.08?'—':t>=1e9?(t>1e12?'plus de 1 000 milliards d\'années':nf(t/1e9,t<1e10?1:0)+' milliards d\'années'):nf(Math.round(t/1e6),0)+' millions d\'années';
+  document.getElementById('deF').textContent=f;document.getElementById('deD').textContent=d;document.getElementById('deE').textContent=el;deDraw();}
+window.SIMS.destin={html:()=>box('simDE','Simulation','Le destin d’une étoile',`<canvas id="deCv" aria-label="Étoile dont la masse est réglable"></canvas>
+<div class="ctrls"><label>Masse de l'étoile à sa naissance <input type="range" id="deR" min="-1.3" max="1.85" step="0.01" value="0"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">masse</span><br><span class="readout" id="deMv"></span></span><span><span class="note">durée de vie sur la séquence principale</span><br><span class="readout" id="deTv"></span></span></div>
+<p style="margin:10px 0 0"><b class="lab" id="deF"></b><br><span id="deD"></span></p><p class="note" style="margin-top:6px"><b>Ce qu'elle rend à l'univers :</b> <span id="deE"></span></p>
+<p class="note" style="margin-top:10px">Durées en ordre de grandeur : 10 milliards d'années pour le Soleil, et environ M^−2,5 en dessous de 10 masses solaires (chapitre 1.3) ; les étoiles les plus massives ne vivent que quelques millions d'années. Seuils approximatifs : 0,08 masse solaire pour la fusion de l'hydrogène, environ 8 pour une supernova ; le seuil des trous noirs, autour de 20 à 25, est incertain.</p>`),init:()=>{DE.lg=0;const r=document.getElementById('deR');if(r)r.value=0;deUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='deR'){DE.lg=+e.target.value;deUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('deCv'))deDraw();});
 })();
