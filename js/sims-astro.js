@@ -84,4 +84,48 @@ window.SIMS.raies={html:()=>box('simRA','Simulation','Pourquoi l’hydrogène se
 document.addEventListener('input',e=>{if(e.target.id==='raR'){RA.T=+e.target.value;const s=document.getElementById('raS');if(s)s.value='';raUpd();}});
 document.addEventListener('change',e=>{if(e.target.id==='raS'&&STARS[e.target.value]){RA.T=STARS[e.target.value][1];document.getElementById('raR').value=RA.T;raUpd();}});
 window.addEventListener('resize',()=>{if(document.getElementById('raCv'))raDraw();});
+
+/* ---------- 1.3 : placer une étoile sur le diagramme HR ---------- */
+/* L = R² (T / 5 772)⁴ en unités solaires (loi de Stefan-Boltzmann). Rayon typique de la séquence
+   principale estimé par R ∝ T^1,68 (déduit de L ∝ M^3,5 et R ∝ M^0,8) : ordre de grandeur. */
+const HRP={sun:['Soleil',5772,1],proxima:['Proxima du Centaure',3040,.15],sirius:['Sirius A',9940,1.7],siriusb:['Sirius B',25000,.0084],aldeb:['Aldébaran',3900,45],betel:['Bételgeuse',3600,760],rigel:['Rigel',12100,79]};
+const HR={T:5772,R:1};
+const hrL=(T,R)=>R*R*Math.pow(T/5772,4);
+const hrKind=(T,R)=>{const L=hrL(T,R),rms=Math.pow(T/5772,1.68),q=R/rms;
+  if(R<.05)return ['Naine blanche',"Un cœur d'étoile éteinte, de la taille d'une planète : très chaud mais minuscule, donc peu lumineux."];
+  if(q<2.5&&q>.3)return ['Séquence principale',"Une étoile dans la force de l'âge, qui transforme de l'hydrogène en hélium dans son cœur, comme le Soleil."];
+  if(L>1e4)return ['Supergéante',"Une étoile très massive en fin de vie, gonflée et extrêmement lumineuse ; elle finira probablement en supernova."];
+  if(q>=2.5)return ['Géante',"Une étoile qui a épuisé l'hydrogène de son cœur et s'est dilatée : c'est l'avenir du Soleil, dans environ 5 milliards d'années."];
+  return ['Cas inhabituel',"Ni sur la séquence principale ni parmi les géantes : peu d'étoiles réelles occupent cette zone."];};
+function hrDraw(){const cv=document.getElementById('hrCv');if(!cv)return;const narrow=W0(cv)<560;const {c,w,h}=fit(cv,narrow?.95:.5);
+  c.fillStyle=css('--scene');c.fillRect(0,0,w,h);const acc=css('--acc'),acc2=css('--acc2');
+  const x0=narrow?40:60,x1=w-16,y0=16,y1=h-40;
+  const X=T=>x0+(x1-x0)*(Math.log10(40000)-Math.log10(T))/(Math.log10(40000)-Math.log10(2500)),Y=L=>y1-(y1-y0)*(Math.log10(L)+5)/11;
+  c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=1;c.strokeRect(x0,y0,x1-x0,y1-y0);
+  /* séquence principale */
+  c.strokeStyle=acc;c.globalAlpha=.25;c.lineWidth=narrow?16:22;c.lineCap='round';c.beginPath();for(let i=0;i<=40;i++){const T=2800*Math.pow(38000/2800,i/40),L=hrL(T,Math.pow(T/5772,1.68));const x=X(T),y=Y(L);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.globalAlpha=1;c.lineCap='butt';
+  /* rayons constants */
+  c.setLineDash([3,5]);c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.font='11px Inter, sans-serif';c.fillStyle='rgba(255,255,255,.55)';
+  [.01,1,100].forEach(r=>{c.beginPath();let st=0,lx=0,ly=0;for(let i=0;i<=40;i++){const T=2600*Math.pow(39000/2600,i/40),L=hrL(T,r),y=Y(L);if(y<y0||y>y1)continue;const x=X(T);st?c.lineTo(x,y):c.moveTo(x,y);st=1;lx=x;ly=y;}c.stroke();});
+  c.setLineDash([]);
+  /* repères */
+  c.textAlign='center';[30000,10000,5000,3000].forEach(T=>c.fillText(nf(T,0),X(T),y1+15));c.fillText('température (K)',(x0+x1)/2,y1+31);
+  c.textAlign='right';[-4,-2,0,2,4,6].forEach(e=>c.fillText(e?'10^'+e:'1',x0-5,Y(Math.pow(10,e))+4));
+  /* étoiles de référence */
+  c.textAlign='left';Object.values(HRP).forEach(([nm,T,R])=>{const x=X(T),y=Y(hrL(T,R));c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(x,y,3,0,7);c.fill();if(!narrow||nm==='Soleil')c.fillText(nm,x+6,y-5);});
+  /* l'étoile choisie */
+  const x=X(HR.T),y=Y(hrL(HR.T,HR.R)),col=`rgb(${bbCol(HR.T)})`;const rr=Math.max(4,Math.min(narrow?18:24,5+3*Math.log10(HR.R*100)));
+  c.fillStyle=col;c.beginPath();c.arc(x,y,rr,0,7);c.fill();c.strokeStyle=acc2;c.lineWidth=2;c.beginPath();c.arc(x,y,rr+4,0,7);c.stroke();}
+function hrUpd(){const L=hrL(HR.T,HR.R),[k,d]=hrKind(HR.T,HR.R);
+  document.getElementById('hrTv').textContent=nf(HR.T,0)+' K';document.getElementById('hrRv').textContent=(HR.R<.1?nf(HR.R,3):HR.R<10?nf(HR.R,2):nf(HR.R,0))+' R☉';
+  document.getElementById('hrLv').textContent=L<.01?nf(L,4):L<10?nf(L,2):nf(Math.round(L),0);document.getElementById('hrMv').textContent=nf(4.74-2.5*Math.log10(L),1);
+  document.getElementById('hrK').textContent=k;document.getElementById('hrD').textContent=d;hrDraw();}
+window.SIMS.hr={html:()=>box('simHR','Simulation','Place une étoile sur le diagramme',`<canvas id="hrCv" aria-label="Diagramme de Hertzsprung-Russell avec l'étoile choisie"></canvas>
+<div class="ctrls"><label>Étoile ${sel('hrS',[['','au choix'],...Object.keys(HRP).map(k=>[k,HRP[k][0]])])}</label><label>Température <input type="range" id="hrT" min="2600" max="38000" step="50" value="5772"></label><label>Rayon <input type="range" id="hrR" min="-2.3" max="3" step="0.01" value="0"></label></div>
+<div class="ctrls" style="gap:18px 26px"><span><span class="note">température</span><br><span class="readout" id="hrTv"></span></span><span><span class="note">rayon (Soleil = 1)</span><br><span class="readout" id="hrRv"></span></span><span><span class="note">luminosité (Soleil = 1)</span><br><span class="readout" id="hrLv"></span></span><span><span class="note">magnitude absolue</span><br><span class="readout" id="hrMv"></span></span></div>
+<p style="margin:10px 0 0"><b class="lab" id="hrK"></b> <span id="hrD"></span></p>
+<p class="note" style="margin-top:10px">La luminosité se calcule par la loi de Stefan-Boltzmann : L = R² × (T / 5 772)⁴, en prenant le Soleil pour unité. Une même température avec un rayon cent fois plus grand donne dix mille fois plus de lumière. Pointillés : rayon de 0,01, 1 et 100 fois celui du Soleil. Les étoiles de référence ont des valeurs approchées ; la bande colorée est la séquence principale, tracée en ordre de grandeur.</p>`),init:()=>{HR.T=5772;HR.R=1;hrUpd();}};
+document.addEventListener('input',e=>{if(e.target.id==='hrT'){HR.T=+e.target.value;}else if(e.target.id==='hrR'){HR.R=Math.pow(10,+e.target.value);}else return;const s=document.getElementById('hrS');if(s)s.value='';hrUpd();});
+document.addEventListener('change',e=>{if(e.target.id==='hrS'&&HRP[e.target.value]){const [,T,R]=HRP[e.target.value];HR.T=T;HR.R=R;document.getElementById('hrT').value=T;document.getElementById('hrR').value=Math.log10(R);hrUpd();}});
+window.addEventListener('resize',()=>{if(document.getElementById('hrCv'))hrDraw();});
 })();

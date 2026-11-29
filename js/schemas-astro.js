@@ -199,4 +199,96 @@ Object.assign(META,{
  'as2-barcode':{k:'Méthode',t:'Une signature par élément',c:"Chaque élément émet et absorbe ses propres couleurs. En comparant les raies du Soleil à celles mesurées en laboratoire, on lit sa composition à 150 millions de kilomètres.",s:"Longueurs d'onde : NIST Atomic Spectra Database ; schéma de la plateforme"},
  'as2-sequence':{k:'Classement',t:'La température commande les raies',c:"Les étoiles se rangent en sept types, du bleu très chaud au rouge plus froid. La force d'une raie dépend surtout de la température : c'est la clé qui a permis à Cecilia Payne de mesurer la vraie composition des étoiles.",s:"Cannon (1918-1924), Saha (1920), Payne (1925) ; allure qualitative"}
 });
+
+/* ---------- 1.3 Le diagramme de Hertzsprung-Russell ---------- */
+/* étoiles de référence : température (K), luminosité (Soleil = 1), valeurs approchées */
+const HRS=[['Soleil',5772,1],['Sirius A',9940,25],['Véga',9600,40],['Rigel',12100,1.2e5],['Bételgeuse',3600,1e5],['Aldébaran',3900,440],['Proxima du Centaure',3040,.0016],['Sirius B',25000,.025],['40 Eridani B',16500,.013]];
+const hrAxes=(L,R,T0,B)=>{const X=t=>L+(R-L)*(Math.log10(40000)-Math.log10(t))/(Math.log10(40000)-Math.log10(2500)),Y=l=>B-(B-T0)*(Math.log10(l)+5)/11;return {X,Y};};
+SC.scenes.as3=(r,W,Hh)=>{let g='';const {X,Y}=hrAxes(420,1160,40,370);
+  for(let i=0;i<220;i++){const t=Math.log10(3000)+r()*(Math.log10(30000)-Math.log10(3000)),T=Math.pow(10,t),lm=7.2*Math.log10(T/5772)+(r()-.5)*.8;const x=X(T),y=Y(Math.pow(10,lm));if(y<30||y>390)continue;
+    const c=wl(700-(t-3.47)/(4.48-3.47)*300);g+=`<circle class="pop" style="animation-delay:${(i*.004).toFixed(3)}s" cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.5+r()*2.5)}" fill="${c}" opacity="${f1(.5+r()*.5)}"/>`;}
+  for(let i=0;i<40;i++){const T=3500+r()*1800,l=Math.pow(10,1.6+r()*1.6);g+=`<circle cx="${f1(X(T))}" cy="${f1(Y(l))}" r="${f1(2.5+r()*3)}" fill="#FFB56C" opacity=".8"/>`;}
+  for(let i=0;i<14;i++){const T=8000+r()*14000,l=Math.pow(10,-3.3+r()*1.3);g+=`<circle cx="${f1(X(T))}" cy="${f1(Y(l))}" r="2" fill="#fff" opacity=".85"/>`;}
+  return g;};
+
+FIG['as3-diagram']=n=>{
+  const W=n?360:900,Hh=n?520:470;let g='';
+  const L=n?44:80,R=n?W-12:620,T0=24,B=n?330:400;const {X,Y}=hrAxes(L,R,T0,B);
+  /* zones */
+  let ms='';for(let i=0;i<=40;i++){const t=Math.log10(2800)+i/40*(Math.log10(38000)-Math.log10(2800)),T=Math.pow(10,t),lm=7.2*Math.log10(T/5772);ms+=(i?' L':'M')+f1(X(T))+' '+f1(Y(Math.pow(10,lm)));}
+  g+=`<path d="${ms}" fill="none" stroke="var(--acc)" stroke-width="${n?20:28}" stroke-linecap="round" opacity=".35"/>`;
+  g+=`<ellipse cx="${f1(X(4300))}" cy="${f1(Y(200))}" rx="${n?36:60}" ry="${n?26:36}" fill="#FFB56C" opacity=".35"/>`;
+  g+=`<rect x="${f1(X(30000))}" y="${f1(Y(1e6))}" width="${f1(X(3200)-X(30000))}" height="${f1(Y(1e4)-Y(1e6))}" rx="12" fill="var(--acc2)" opacity=".18"/>`;
+  g+=`<ellipse cx="${f1(X(15000))}" cy="${f1(Y(.004))}" rx="${n?26:46}" ry="${n?14:20}" fill="var(--ink3)" opacity=".25"/>`;
+  /* rayons constants : L = R² (T/5772)^4 */
+  [[.01,'0,01 R☉'],[1,'1 R☉'],[100,'100 R☉']].forEach(([rr,lb])=>{let d='',last=null;for(let i=0;i<=30;i++){const t=Math.log10(2600)+i/30*(Math.log10(39000)-Math.log10(2600)),T=Math.pow(10,t),l=rr*rr*Math.pow(T/5772,4);const y=Y(l);if(y<T0||y>B)continue;d+=(d?' L':'M')+f1(X(T))+' '+f1(y);last=[X(T),y];}
+    if(d)g+=`<path d="${d}" fill="none" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="3 5"/>`;});
+  /* axes */
+  g+=`<line x1="${L}" y1="${T0}" x2="${L}" y2="${B}" stroke="var(--ink)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)"/>`;
+  [-4,-2,0,2,4,6].forEach(e=>{const y=Y(Math.pow(10,e));g+=`<line x1="${L-4}" y1="${f1(y)}" x2="${L}" y2="${f1(y)}" stroke="var(--ink)"/>`+T(L-8,f1(y+4),e===0?'1':'10'+({'-4':'⁻⁴','-2':'⁻²','2':'²','4':'⁴','6':'⁶'}[e]),'font-size="11.5" text-anchor="end" fill="var(--ink3)"');});
+  (n?[30000,10000,5000,3000]:[30000,10000,6000,4000,3000]).forEach(t=>{const x=X(t);g+=`<line x1="${f1(x)}" y1="${B}" x2="${f1(x)}" y2="${B+4}" stroke="var(--ink)"/>`+T(f1(x),B+17,t>=10000?(t/1000)+' 000':String(t).replace(/(\d)(\d{3})$/,'$1 $2'),'font-size="11" text-anchor="middle" fill="var(--ink3)"');});
+  g+=T((L+R)/2,B+34,n?'température de surface (K)':'température de surface (K) · de la plus chaude à la plus froide','font-size="11.5" text-anchor="middle" fill="var(--ink3)"');
+  g+=T(L-6,T0-8,'luminosité (Soleil = 1)','font-size="11.5" fill="var(--ink3)"');
+  /* zones nommées */
+  g+=T(f1(X(16000)),f1(Y(300)),'séquence principale','font-size="13" font-weight="700" fill="var(--acc-ink)" transform="rotate(-38 '+f1(X(16000))+' '+f1(Y(300))+')"');
+  g+=T(f1(X(4300)),f1(Y(200)-(n?32:44)),'géantes','font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+  g+=T(f1(X(9000)),f1(Y(1e6)+16),'supergéantes','font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+  g+=T(f1(X(15000)),f1(Y(.004)+(n?28:36)),'naines blanches','font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+  /* étoiles */
+  const show=n?['Soleil','Rigel','Bételgeuse','Proxima du Centaure','Sirius B']:HRS.map(h=>h[0]);
+  HRS.filter(h=>show.includes(h[0])).forEach(([nm,t,l],i)=>{const x=X(t),y=Y(l),sun=nm==='Soleil';
+    g+=`<circle class="pop" style="animation-delay:${(.2+i*.06).toFixed(2)}s" cx="${f1(x)}" cy="${f1(y)}" r="${sun?7:5}" fill="${sun?'var(--acc2)':'var(--ink)'}" stroke="var(--bg)" stroke-width="1.5"/>`;
+    const right=t<7000?false:true,dx=right?9:-9,anc=right?'start':'end';const lbl=n&&nm==='Proxima du Centaure'?'Proxima':nm;
+    g+=T(f1(x+(nm==='Proxima du Centaure'?-9:dx)),f1(y+4+(nm==='Véga'?-10:nm==='Sirius A'?10:0)),esc(lbl),`font-size="12" font-weight="${sun?700:500}" text-anchor="${nm==='Proxima du Centaure'?'end':anc}" fill="var(--ink)"`);});
+  if(!n){const lx=650;g+=lab(lx,40,'Lire le diagramme')+small(lx,62,'En haut, les étoiles lumineuses ;')+small(lx,80,'à gauche, les plus chaudes.')+lab(lx,120,'9 étoiles sur 10','fill="var(--acc-ink)"')+small(lx,142,'sont sur la séquence principale :')+small(lx,160,'elles transforment de l\'hydrogène')+small(lx,178,'en hélium dans leur cœur.')+small(lx,214,'Pointillés : rayon constant.')+small(lx,232,'Une même température avec plus')+small(lx,250,'de lumière veut dire une étoile')+small(lx,268,'plus grande.')+small(lx,310,'Valeurs approchées ; le Soleil')+small(lx,328,'est le point coloré.');}
+  else{g+=lab(0,B+64,'9 étoiles sur 10 sur la séquence','fill="var(--acc-ink)"')+lab(0,B+84,'principale.','fill="var(--acc-ink)"')+small(0,B+108,'Pointillés : rayon constant (0,01, 1 et')+small(0,B+126,'100 fois celui du Soleil). Le Soleil')+small(0,B+144,'est le point coloré. Valeurs approchées.');}
+  return svg(W,Hh,"Diagramme de Hertzsprung-Russell : luminosité en fonction de la température des étoiles",g);};
+
+FIG['as3-maury']=n=>{
+  const W=n?360:900,Hh=n?380:290;let g='';const x0=n?20:220,w=n?320:420;
+  const lines=[[656.3],[486.1],[434.0],[410.2],[589.3],[527],[430.8]];
+  const strip=(y,wd,id)=>{let gg=band(id,x0,y,w,40,[],'cont');lines.forEach(([l],i)=>{const x=NM(x0,w,l);gg+=`<defs><linearGradient id="${id}${i}" x1="0" x2="1"><stop offset="0" stop-color="#05060A" stop-opacity="0"/><stop offset=".5" stop-color="#05060A" stop-opacity=".95"/><stop offset="1" stop-color="#05060A" stop-opacity="0"/></linearGradient></defs><rect x="${f1(x-wd/2)}" y="${y}" width="${wd}" height="40" fill="url(#${id}${i})"/>`;});return gg;};
+  const y1=n?44:50,y2=n?150:140;
+  g+=strip(y1,3,'mya')+strip(y2,12,'myb');
+  if(!n){g+=lab(20,y1+16,'Géante')+small(20,y1+36,'raies fines')+lab(20,y2+16,'Naine')+small(20,y2+36,'raies élargies');
+    g+=small(x0+w+20,y1+16,'atmosphère étendue,')+small(x0+w+20,y1+34,'gaz peu dense')+small(x0+w+20,y2+16,'atmosphère compacte,')+small(x0+w+20,y2+34,'gaz plus dense');
+    g+=lab(20,y2+90,'Même type spectral, même température, mais pas la même taille')+small(20,y2+112,'Dans un gaz dense, les atomes se bousculent et leurs raies s\'élargissent. Antonia Maury remarque dès 1897')+small(20,y2+130,'des étoiles aux raies particulièrement fines ; Hertzsprung montre en 1905 qu\'elles sont bien plus lumineuses.');}
+  else{g+=T(x0,y1-8,'Géante : raies fines','font-size="13" font-weight="700" fill="var(--ink)"')+T(x0,y2-8,'Naine : raies élargies','font-size="13" font-weight="700" fill="var(--ink)"');
+    g+=lab(0,y2+80,'Même température,')+lab(0,y2+100,'pas la même taille')+small(0,y2+124,'Dans un gaz dense, les raies')+small(0,y2+142,'s\'élargissent. Maury (1897) repère les')+small(0,y2+160,'raies fines ; Hertzsprung (1905) montre')+small(0,y2+178,'que ces étoiles sont plus lumineuses.');}
+  return svg(W,Hh,"Raies fines d'une géante et raies élargies d'une naine de même type spectral",g);};
+
+FIG['as3-radius']=n=>{
+  const W=n?360:900,Hh=n?470:330;let g='';
+  /* tailles à l'échelle relative, Bételgeuse tronquée */
+  const cy=n?150:150,sunR=n?10:14;
+  g+=`<defs><clipPath id="as3rc"><rect x="0" y="0" width="${W}" height="${n?250:Hh}"/></clipPath></defs><circle clip-path="url(#as3rc)" cx="${n?-560:-760}" cy="${cy}" r="${n?660:900}" fill="#FFB56C" opacity=".55"/>`;
+  const bx=n?120:200;g+=T(n?10:14,cy-(n?110:120),'Bételgeuse (bord)','font-size="12.5" font-weight="700" fill="var(--ink)"');
+  const sx=n?190:380;g+=`<circle class="pop" cx="${sx}" cy="${cy}" r="${sunR}" fill="var(--acc2)"/>`+T(sx,cy+sunR+20,'Soleil','font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+  const wx=n?250:470;g+=`<circle class="pop" cx="${wx}" cy="${cy}" r="1.6" fill="var(--ink)"/>`+T(wx,cy+22,'Sirius B','font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)"')+T(wx,cy+38,'(taille de la Terre)','font-size="11" text-anchor="middle" fill="var(--ink3)"');
+  if(!n){const lx=600;g+=lab(lx,50,'L = 4π R² σ T⁴','fill="var(--acc-ink)"')+small(lx,72,'Loi de Stefan-Boltzmann : connaissant la')+small(lx,90,'luminosité L et la température T, on en')+small(lx,108,'déduit le rayon R.')+lab(lx,150,'Bételgeuse')+small(lx,170,'3 600 K, environ 100 000 Soleils :')+small(lx,188,'un rayon de plusieurs centaines de Soleils.')+lab(lx,226,'Sirius B')+small(lx,246,'25 000 K, mais environ 40 fois moins lumineuse')+small(lx,264,'que le Soleil : un rayon de l\'ordre de')+small(lx,282,'1 % de celui du Soleil.');
+    g+=small(170,Hh-8,'Soleil et Sirius B à la même échelle ; Bételgeuse déborderait largement le cadre.');}
+  else{g+=lab(0,270,'L = 4π R² σ T⁴','fill="var(--acc-ink)"')+small(0,292,'Luminosité et température donnent')+small(0,310,'le rayon (loi de Stefan-Boltzmann).')+small(0,340,'Bételgeuse : 3 600 K, ~100 000 Soleils,')+small(0,358,'rayon de plusieurs centaines de Soleils.')+small(0,388,'Sirius B : 25 000 K, mais 40 fois moins')+small(0,406,'lumineuse que le Soleil : environ 1 %')+small(0,424,'de son rayon, la taille de la Terre.')+small(0,456,'Même échelle pour le Soleil et Sirius B.');}
+  return svg(W,Hh,"Tailles comparées de Bételgeuse, du Soleil et de la naine blanche Sirius B",g);};
+
+FIG['as3-mass']=n=>{
+  const W=n?360:900,Hh=n?500:320;let g='';
+  const rows=[[.5,'0,5'],[1,'1 (Soleil)'],[2,'2'],[5,'5'],[10,'10'],[20,'20']];
+  const L0=n?100:150,R=n?W-110:470,top=n?40:40,rh=n?40:38;
+  const ly=m=>Math.log10(Math.pow(m,3.5)),ty=m=>Math.log10(10e9*Math.pow(m,-2.5));
+  g+=T(n?0:L0,top-14,n?'luminosité (Soleil = 1) et durée de vie':'luminosité (Soleil = 1) et durée de vie sur la séquence principale','font-size="12" fill="var(--ink3)"');
+  rows.forEach(([m,lb],i)=>{const y=top+i*rh*(n?1.5:1.25);const lum=Math.pow(m,3.5),life=10e9*Math.pow(m,-2.5);
+    const wl1=(R-L0)*(Math.log10(lum)+1.2)/6.2,wl2=(R-L0)*(Math.log10(life)-6.5)/4.6;
+    g+=T(L0-10,y+12,lb+' M☉','font-size="12.5" font-weight="700" text-anchor="end" fill="var(--ink)"');
+    g+=`<rect class="pop" style="animation-delay:${(i*.06).toFixed(2)}s" x="${L0}" y="${y}" width="${f1(Math.max(4,wl1))}" height="12" fill="var(--acc2)"/>`+T(f1(L0+Math.max(4,wl1)+6),y+11,(lum>=100?Math.round(lum).toLocaleString('fr-FR'):lum.toLocaleString('fr-FR',{maximumFractionDigits:2}))+' L☉','font-size="11.5" fill="var(--ink2)"');
+    g+=`<rect class="pop" style="animation-delay:${(.3+i*.06).toFixed(2)}s" x="${L0}" y="${y+15}" width="${f1(Math.max(4,wl2))}" height="12" fill="var(--acc)"/>`+T(f1(L0+Math.max(4,wl2)+6),y+26,life>=1e9?(life/1e9).toLocaleString('fr-FR',{maximumFractionDigits:0})+(n?' milliards':' milliards d\'années'):Math.round(life/1e6).toLocaleString('fr-FR')+(n?' millions':' millions d\'années'),'font-size="11.5" fill="var(--ink2)"');});
+  if(!n){const lx=680;g+=lab(lx,60,'L ≈ M^3,5','fill="var(--acc-ink)"')+small(lx,82,'Eddington, 1924 : sur la séquence')+small(lx,100,'principale, la luminosité dépend')+small(lx,118,'surtout de la masse.')+lab(lx,160,'Les grosses étoiles')+lab(lx,180,'vivent vite')+small(lx,202,'Deux fois plus de carburant, mais')+small(lx,220,'onze fois plus dépensé : leur vie')+small(lx,238,'est bien plus courte.')+small(lx,276,'Ordres de grandeur, échelles')+small(lx,294,'logarithmiques.');}
+  else{g+=lab(0,Hh-80,'L ≈ M^3,5 (Eddington, 1924)','fill="var(--acc-ink)"')+small(0,Hh-56,'Les grosses étoiles brillent bien plus')+small(0,Hh-38,'et vivent bien moins longtemps.')+small(0,Hh-10,'Ordres de grandeur, échelles log.');}
+  return svg(W,Hh,"Relation masse-luminosité et durée de vie des étoiles sur la séquence principale",g);};
+
+Object.assign(META,{
+ 'as3-diagram':{k:'Carte',t:'Le diagramme de Hertzsprung-Russell',c:"En plaçant chaque étoile selon sa température et sa luminosité, on découvre qu'elles ne se répartissent pas au hasard. La plupart s'alignent sur une diagonale, la séquence principale ; quelques-unes sont des géantes, d'autres de minuscules naines blanches.",s:"Hertzsprung (1911), Russell (1914) ; valeurs approchées ; schéma de la plateforme"},
+ 'as3-maury':{k:'Indice',t:'Des raies fines pour les géantes',c:"Deux étoiles de même couleur peuvent avoir des raies plus ou moins larges. Les raies fines trahissent une atmosphère étendue et peu dense : celle d'une géante.",s:"Maury (1897), Hertzsprung (1905) ; schéma de la plateforme"},
+ 'as3-radius':{k:'Calcul',t:'Peser la lumière pour mesurer la taille',c:"Une étoile émet d'autant plus qu'elle est chaude et grande. Connaissant sa luminosité et sa température, on calcule son rayon, sans jamais la voir comme un disque.",s:"Loi de Stefan-Boltzmann ; valeurs approchées"},
+ 'as3-mass':{k:'Loi',t:'La masse décide de tout',c:"Sur la séquence principale, une étoile deux fois plus massive brille environ onze fois plus. Elle épuise donc son carburant bien plus vite : la masse fixe à la fois l'éclat et la durée de vie.",s:"Eddington (1924) ; ordres de grandeur avec L ∝ M^3,5 et une durée de 10 milliards d'années pour le Soleil"}
+});
 })();
